@@ -715,22 +715,6 @@ function iqFormHTML(p){
   h += `</section>`;
   h += iqHistory();
 
-  h += `<section class="iq-q"><h3>רגש ומחשבה</h3><p class="iq-hint">בחרו את הדברים שהכי מתארים אתכם בתקופה האחרונה, עד שבעה.</p>`;
-  h += iqChecks(IQ_EMO,"col iq-grid2",'data-lim="emo"');
-  h += `<div class="iq-item" style="margin-top:16px"><span class="iq-lbl">ומה מהדברים האלה מוכר לכם, לאורך זמן? אפשר לסמן כמה</span>${iqChecks(IQ_THOUGHT)}</div>`;
-  h += `<div class="iq-item" style="margin-top:16px"><span class="iq-lbl">כשיש לחץ, איפה הוא מורגש אצלכם בעיקר?</span>${iqChecks(IQ_PRESS,"col")}</div>`;
-  h += iqTA("e_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
-  h += `</section>`;
-
-  h += `<section class="iq-q"><h3>משפטים</h3><p class="iq-hint">סמנו ליד כל משפט כמה הוא מתאים לכם.</p>`;
-  IQ_STMTS.forEach(s=>{ h += `<div class="iq-stmt"><span class="t">${s.t}<span class="iq-tg"><i class="floor">${s.gap}</i></span></span><span class="iq-tri" data-tri="${s.id}"><button type="button" data-tv="yes">מתאים</button><button type="button" data-tv="part">חלקית</button><button type="button" data-tv="no">לא מתאים</button></span></div>`; });
-  h += iqTA("s_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
-  h += `</section>`;
-  h += `<section class="iq-q"><h3>בקשרים ובעשייה</h3><p class="iq-hint">סמנו את המשפטים שהכי מוכרים לכם, בדרך כלל ולא רק בתקופה האחרונה, עד שבעה.</p>`;
-  h += `<div data-lim="sef" class="iq-item">${iqChecks(IQ_SEF,"col")}</div>`;
-  h += iqTA("sf_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
-  h += `</section>`;
-
   h += `<section class="iq-q"><h3>אורח חיים</h3>`;
   h += `<div class="iq-item iq-grid2"><div><span class="iq-lbl">שעות שינה בלילה</span>${iqRadios("l_sleep",IQ_L.l_sleep)}</div><div><span class="iq-lbl">איך אתם מתעוררים</span>${iqRadios("l_wake",IQ_L.l_wake)}</div></div>`;
   h += `<div class="iq-item"><span class="iq-lbl">מעשנים? סיגריות, נרגילה או אחר</span>${iqRadios("l_smoke",IQ_L.l_smoke)}</div>`;
@@ -750,6 +734,23 @@ function iqFormHTML(p){
   h += `<div class="iq-other" data-other="st_other" hidden>${iqInp("l_stress_other","מה עוד?")}</div>`;
   h += iqTA("l_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
   h += `</section>`;
+
+  h += `<section class="iq-q"><h3>רגש ומחשבה</h3><p class="iq-hint">בחרו את הדברים שהכי מתארים אתכם בתקופה האחרונה, עד שבעה.</p>`;
+  h += iqChecks(IQ_EMO,"col iq-grid2",'data-lim="emo"');
+  h += `<div class="iq-item" style="margin-top:16px"><span class="iq-lbl">ומה מהדברים האלה מוכר לכם, לאורך זמן? אפשר לסמן כמה</span>${iqChecks(IQ_THOUGHT)}</div>`;
+  h += `<div class="iq-item" style="margin-top:16px"><span class="iq-lbl">כשיש לחץ, איפה הוא מורגש אצלכם בעיקר?</span>${iqChecks(IQ_PRESS,"col")}</div>`;
+  h += iqTA("e_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
+  h += `</section>`;
+
+  h += `<section class="iq-q"><h3>משפטים</h3><p class="iq-hint">סמנו ליד כל משפט כמה הוא מתאים לכם.</p>`;
+  IQ_STMTS.forEach(s=>{ h += `<div class="iq-stmt"><span class="t">${s.t}<span class="iq-tg"><i class="floor">${s.gap}</i></span></span><span class="iq-tri" data-tri="${s.id}"><button type="button" data-tv="yes">מתאים</button><button type="button" data-tv="part">חלקית</button><button type="button" data-tv="no">לא מתאים</button></span></div>`; });
+  h += iqTA("s_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
+  h += `</section>`;
+  h += `<section class="iq-q"><h3>בקשרים ובעשייה</h3><p class="iq-hint">סמנו את המשפטים שהכי מוכרים לכם, בדרך כלל ולא רק בתקופה האחרונה, עד שבעה.</p>`;
+  h += `<div data-lim="sef" class="iq-item">${iqChecks(IQ_SEF,"col")}</div>`;
+  h += iqTA("sf_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
+  h += `</section>`;
+
 
   h += `<section class="iq-q"><h3>מי אתם בדרך כלל</h3><p class="iq-hint">לא איך אתם בתקופה האחרונה, אלא איך אתם לאורך השנים. בכל שאלה אפשר לסמן תשובה אחת, את זו שהכי נכונה עבורכם. אם אף תשובה לא מתאימה, אפשר להשאיר ריק.</p>`;
   IQ_NATURE.forEach(n=>{ h += `<div class="iq-nature"><span class="iq-lbl">${n.q}</span><div class="iq-opts col">${n.o.map(([el,l])=>`<label class="iq-opt"><input type="radio" name="iq_${n.id}" value="${el}" data-r="${n.id}"><span>${l}${iqTag([el])}</span></label>`).join("")}</div></div>`; });
