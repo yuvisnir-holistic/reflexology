@@ -799,6 +799,12 @@
   .ph-cmp-h small{display:block;font-family:'Assistant',sans-serif;font-weight:400;color:#6a756f;}
   @media print{ .ph-sec{display:none;} }
   .arch-why{font-size:0.8rem;color:#6a756f;margin:-4px 8px 12px;}
+
+.iq-stmt1{display:block!important;width:100%;min-width:0;padding:3px 0!important;border-bottom:0!important}
+.iq-tri.iq-stmt1 button.iq-stmtb{display:flex;align-items:flex-start;gap:10px;width:100%;box-sizing:border-box;white-space:normal;min-width:0;text-align:right;background:transparent;border:1.5px solid rgba(44,95,91,0.18);border-radius:10px;padding:9px 12px;font:inherit;font-weight:400;color:inherit;cursor:pointer;box-shadow:none;transform:none}
+.iq-tri.iq-stmt1 button.iq-stmtb .ck{flex-shrink:0;width:18px;height:18px;border:2px solid rgba(44,95,91,0.45);border-radius:5px;margin-top:3px;background:#fff}
+.iq-tri.iq-stmt1 button.iq-stmtb.on{background:rgba(44,95,91,0.08);border-color:#2C5F5B;color:inherit}
+.iq-tri.iq-stmt1 button.iq-stmtb.on .ck{background:#2C5F5B;border-color:#2C5F5B;box-shadow:inset 0 0 0 3px #fff}
 </style>
 <style>
 /* כותרת שמתכווצת ונפתחת באנימציה רכה, ולא קופצת */
@@ -2542,6 +2548,8 @@ const IQ_L = {
   l_smoke:[["no","לא"],["some","לפעמים"],["daily","כן, כל יום"],["past","עישנתי בעבר והפסקתי"]]
 };
 /* סוג הכלים לתרגול. המזהים תואמים לסגנונות שבמאגר התרגילים (EX_STYLES), עם pr_ לפניהם */
+const IQ_FALL = [{id:"fall_lazy",label:"עצלות, קושי להתחיל"},{id:"fall_procr",label:"דחיינות"},{id:"fall_anger",label:"כעס שעולה מהר"},{id:"fall_worry",label:"דאגה ופחד"},{id:"fall_crit",label:"ביקורת עצמית"},{id:"fall_please",label:"ריצוי, קושי לומר לא"},{id:"fall_impat",label:"חוסר סבלנות"},{id:"fall_scatter",label:"פיזור, קפיצה מדבר לדבר"},{id:"fall_control",label:"צורך בשליטה"},{id:"fall_envy",label:"השוואה לאחרים וקנאה"},{id:"fall_sad",label:"עצבות וייאוש"},{id:"fall_habit",label:"הרגל שקשה להיפרד ממנו"}];
+const IQ_FALL_FOCUS = IQ_FALL.map(x=>[x.id, x.label]);
 const IQ_PRACTICE = [{id:"pr_write",label:"כתיבה"},{id:"pr_breath",label:"נשימה"},{id:"pr_still",label:"התבוננות, ושאלות שאפשר לשאול את עצמי"},{id:"pr_imagine",label:"דמיון ותמונות"},{id:"pr_body",label:"תנועה, ומשהו שעושים עם הגוף"},{id:"pr_voice",label:"קול, דיבור או ניגון"},{id:"pr_act",label:"מעשה קטן ביום יום"},{id:"pr_any",label:"כל סוג מתאים לי, אין לי העדפה"}];
 /* "כל סוג מתאים לי" מבטל את השאר, וסימון של סוג מסוים מבטל אותו */
 document.addEventListener('change', e=>{
@@ -2650,22 +2658,6 @@ function iqFormHTML(p){
   h += `</section>`;
   h += iqHistory();
 
-  h += `<section class="iq-q"><h3>רגש ומחשבה</h3><p class="iq-hint">בחרו את הדברים שהכי מתארים אתכם בתקופה האחרונה, עד שבעה.</p>`;
-  h += iqChecks(IQ_EMO,"col iq-grid2",'data-lim="emo"');
-  h += `<div class="iq-item" style="margin-top:16px"><span class="iq-lbl">ומה מהדברים האלה מוכר לכם, לאורך זמן? אפשר לסמן כמה</span>${iqChecks(IQ_THOUGHT)}</div>`;
-  h += `<div class="iq-item" style="margin-top:16px"><span class="iq-lbl">כשיש לחץ, איפה הוא מורגש אצלכם בעיקר?</span>${iqChecks(IQ_PRESS,"col")}</div>`;
-  h += iqTA("e_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
-  h += `</section>`;
-
-  h += `<section class="iq-q"><h3>משפטים</h3><p class="iq-hint">סמנו ליד כל משפט כמה הוא מתאים לכם.</p>`;
-  IQ_STMTS.forEach(s=>{ h += `<div class="iq-stmt"><span class="t">${s.t}<span class="iq-tg"><i class="floor">${s.gap}</i></span></span><span class="iq-tri" data-tri="${s.id}"><button type="button" data-tv="yes">מתאים</button><button type="button" data-tv="part">חלקית</button><button type="button" data-tv="no">לא מתאים</button></span></div>`; });
-  h += iqTA("s_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
-  h += `</section>`;
-  h += `<section class="iq-q"><h3>בקשרים ובעשייה</h3><p class="iq-hint">סמנו את המשפטים שהכי מוכרים לכם, בדרך כלל ולא רק בתקופה האחרונה, עד שבעה.</p>`;
-  h += `<div data-lim="sef" class="iq-item">${iqChecks(IQ_SEF,"col")}</div>`;
-  h += iqTA("sf_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
-  h += `</section>`;
-
   h += `<section class="iq-q"><h3>אורח חיים</h3>`;
   h += `<div class="iq-item iq-grid2"><div><span class="iq-lbl">שעות שינה בלילה</span>${iqRadios("l_sleep",IQ_L.l_sleep)}</div><div><span class="iq-lbl">איך אתם מתעוררים</span>${iqRadios("l_wake",IQ_L.l_wake)}</div></div>`;
   h += `<div class="iq-item"><span class="iq-lbl">מעשנים? סיגריות, נרגילה או אחר</span>${iqRadios("l_smoke",IQ_L.l_smoke)}</div>`;
@@ -2686,6 +2678,23 @@ function iqFormHTML(p){
   h += iqTA("l_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
   h += `</section>`;
 
+  h += `<section class="iq-q"><h3>רגש ומחשבה</h3><p class="iq-hint">בחרו את הדברים שהכי מתארים אתכם בתקופה האחרונה, עד שבעה.</p>`;
+  h += iqChecks(IQ_EMO,"col iq-grid2",'data-lim="emo"');
+  h += `<div class="iq-item" style="margin-top:16px"><span class="iq-lbl">ומה מהדברים האלה מוכר לכם, לאורך זמן? אפשר לסמן כמה</span>${iqChecks(IQ_THOUGHT)}</div>`;
+  h += `<div class="iq-item" style="margin-top:16px"><span class="iq-lbl">כשיש לחץ, איפה הוא מורגש אצלכם בעיקר?</span>${iqChecks(IQ_PRESS,"col")}</div>`;
+  h += iqTA("e_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
+  h += `</section>`;
+
+  h += `<section class="iq-q"><h3>משפטים</h3><p class="iq-hint">סמנו רק את המשפטים שמתאימים לכם. את השאר אפשר לדלג.</p>`;
+  IQ_STMTS.forEach(s=>{ h += `<div class="iq-stmt iq-stmt1 iq-tri" data-tri="${s.id}"><button type="button" data-tv="yes" class="iq-stmtb"><span class="ck" aria-hidden="true"></span><span class="t">${s.t}<span class="iq-tg"><i class="floor">${s.gap}</i></span></span></button></div>`; });
+  h += iqTA("s_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
+  h += `</section>`;
+  h += `<section class="iq-q"><h3>בקשרים ובעשייה</h3><p class="iq-hint">סמנו את המשפטים שהכי מוכרים לכם, בדרך כלל ולא רק בתקופה האחרונה, עד שבעה.</p>`;
+  h += `<div data-lim="sef" class="iq-item">${iqChecks(IQ_SEF,"col")}</div>`;
+  h += iqTA("sf_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
+  h += `</section>`;
+
+
   h += `<section class="iq-q"><h3>מי אתם בדרך כלל</h3><p class="iq-hint">לא איך אתם בתקופה האחרונה, אלא איך אתם לאורך השנים. בכל שאלה אפשר לסמן תשובה אחת, את זו שהכי נכונה עבורכם. אם אף תשובה לא מתאימה, אפשר להשאיר ריק.</p>`;
   IQ_NATURE.forEach(n=>{ h += `<div class="iq-nature"><span class="iq-lbl">${n.q}</span><div class="iq-opts col">${n.o.map(([el,l])=>`<label class="iq-opt"><input type="radio" name="iq_${n.id}" value="${el}" data-r="${n.id}"><span>${l}${iqTag([el])}</span></label>`).join("")}</div></div>`; });
   h += iqTA("n_notes","עוד משהו שתרצו להוסיף כאן, שלא מופיע ברשימה?",1);
@@ -2694,14 +2703,16 @@ function iqFormHTML(p){
   h += `<section class="iq-q"><h3>לסיום</h3>`;
   h += iqTA("c_wish","אילו יכולתם לעשות בדיוק את מה שאתם באמת רוצים, מה הייתם עושים?",2);
   h += iqTA("c_talent","מה הכישרון הטבעי שלכם, משהו שתמיד בא לכם בקלות?",1);
-  h += iqTA("c_hobby","תחביבים, ומה אתם אוהבים לעשות בזמן הפנוי",1);
-  h += iqTA("c_hard","ומה תמיד היה לכם קשה, יותר מלאחרים?",1);
-  h += iqTA("c_world","אם הייתם מתארים את העולם בתמונה אחת, הוא כמו... (גן, ג׳ונגל, שדה קרב, מסלול, או משהו אחר)",1);
+  h += iqTA("c_hobby","תחביבים, ומה אתם אוהבים לעשות בזמן הפנוי (לא חובה)",1);
+  h += `<div class="iq-item"><span class="iq-lbl">ומה תמיד היה לכם קשה? איפה אתם נופלים שוב ושוב? אפשר לסמן כמה</span>${iqChecks(IQ_FALL,"iq-grid2")}</div>`;
+  h += `<div class="iq-item"><span class="iq-lbl">ועל איזה מהם הכי הייתם רוצים לעבוד?</span>${iqRadios("c_focus",IQ_FALL_FOCUS)}</div>`;
+  h += iqTA("c_hard","משהו אחר שתמיד היה לכם קשה, יותר מלאחרים (לא חובה)",1);
+  h += iqTA("c_world","אם הייתם מתארים את העולם בתמונה אחת, הוא כמו... (גן, ג׳ונגל, שדה קרב, מסלול, או משהו אחר) (לא חובה)",1);
   h += iqTA("c_goal","מה הייתם רוצים שישתנה בעקבות הטיפולים?",2);
   h += `<div class="iq-item"><span class="iq-lbl">עד כמה אתם רוצים ומוכנים לעבוד על עצמכם גם בין המפגשים?</span>${iqScale("c_ready","מעט","מאוד")}</div>`;
   h += `<div class="iq-item"><span class="iq-lbl">איזה סוג של כלים לתרגול בבית מתאים לכם? אפשר לסמן כמה</span><span class="iq-hint">אין תשובה נכונה. זה רק עוזר לי להתאים לכם את מה שאתן.</span>${iqChecks(IQ_PRACTICE,"iq-practice")}</div>`;
-  h += iqTA("c_events","אירועים משמעותיים בחיים, טובים או קשים, שכדאי שאדע עליהם",2);
-  h += iqTA("c_more","עוד משהו שחשוב לכם שאדע?",2);
+  h += iqTA("c_events","אירועים משמעותיים בחיים, טובים או קשים, שכדאי שאדע עליהם (לא חובה)",2);
+  h += iqTA("c_more","עוד משהו שחשוב לכם שאדע? (לא חובה)",2);
   h += `</section>`;
   return h;
 }
@@ -3113,6 +3124,8 @@ function iqText(){
   L.push(`מה הייתי עושה אילו יכולתי: ${v("c_wish")}`);
   L.push(`כישרון טבעי: ${v("c_talent")}`);
   L.push(`תחביבים וזמן פנוי: ${v("c_hobby")}`);
+  { const fl = IQ_FALL.filter(x=>S[x.id]).map(x=>x.label); if(fl.length) L.push(`איפה נופל או נופלת שוב ושוב: ${fl.join(", ")}`); }
+  { const fid = S.c_focus || (IQ_FALL.filter(x=>S[x.id]).length===1 ? IQ_FALL.find(x=>S[x.id]).id : ""); const f = IQ_FALL.find(x=>x.id===fid); if(f) L.push(`הדפוס שהכי רוצה לעבוד עליו, התיקון המרכזי: ${f.label}`); }
   L.push(`מה תמיד היה קשה: ${v("c_hard")}`);
   L.push(`העולם בתמונה אחת: ${v("c_world")}`);
   L.push(`מה ארצה שישתנה: ${v("c_goal")}`);
@@ -5174,6 +5187,21 @@ try{ if(document.getElementById('iqWrap') && typeof renderIntake==='function') r
   if(st) new MutationObserver(()=>{ ui.sel=null; ui.cal=false; gcRender(); const m=monOf(selD()); if(tok() && !ui.busy && stale(m)) gcFetch(m); }).observe(st,{childList:true});
   if(tok() && stale(monOf(selD()))) gcFetch();
   try{ localStorage.removeItem('gcal-cache'); }catch(e){}
+})();
+</script>
+<script>
+/* התיקון המרכזי: בשאלה "על איזה מהם הכי הייתם רוצים לעבוד" מופיעים רק הדפוסים שסומנו, והיא מופיעה רק כשסומנו שניים או יותר */
+(function(){
+  let t=0;
+  function upd(){ t=0;
+    const sel=new Set([...document.querySelectorAll('input[data-c^="fall_"]:checked')].map(i=>i.dataset.c));
+    const rs=[...document.querySelectorAll('input[data-r="c_focus"]')]; if(!rs.length) return;
+    rs.forEach(r=>{ const l=r.closest('label'); if(l) l.style.display=(sel.has(r.value)||r.checked)?'':'none'; });
+    const it=rs[0].closest('.iq-item'); if(it) it.style.display=(sel.size>1||rs.some(r=>r.checked))?'':'none';
+  }
+  const sch=()=>{ if(!t) t=requestAnimationFrame(upd); };
+  document.addEventListener('change',e=>{ if(e.target.matches && e.target.matches('input[data-c^="fall_"]')) sch(); });
+  new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 </body>
