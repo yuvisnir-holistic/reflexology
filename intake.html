@@ -412,7 +412,7 @@ html body header.top:not(.compact){padding-bottom:24px!important}
 .iq-group.ys-gate + .iq-opts:not(.ys-closed){border:1px solid rgba(184,154,94,.35);border-top:0;border-radius:0 0 8px 8px;padding:6px 10px 8px}
 @media print{.iq-opts.ys-closed{display:grid!important}.iq-group.ys-gate{border:0;background:none;padding:0}.iq-group.ys-gate::before,.iq-group.ys-gate::after{display:none}.ys-gate-hint{display:none}}
 </style>
-<style id="ys-logo-css">.ys-logo{order:-1;display:block;width:max-content;max-width:100%;margin:0 0 12px auto;margin-inline:0 auto;align-self:flex-start;justify-self:start;line-height:0;text-decoration:none}.ys-logo img{height:34px;width:auto;display:block}@media(max-width:600px){.ys-logo img{height:28px}.ys-logo{margin-bottom:10px}}header.compact .ys-logo,.compact .ys-logo{display:none!important}</style>
+<style id="ys-logo-css">.ys-logo{display:block;width:max-content;max-width:100%;margin:0 0 8px auto;margin-inline:0 auto;align-self:flex-start;justify-self:start;order:-1;line-height:0;text-decoration:none}.ys-logo img{height:26px;width:auto;display:block}@media(min-width:900px){.ys-logo{position:absolute;right:clamp(24px,8vw,190px);top:20px;margin:0!important;z-index:5}.ys-logo img{height:52px}}header.compact .ys-logo,.compact .ys-logo{display:none!important}</style>
 </head>
 <body>
 <header class="top"><a class="ys-logo" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><img src="logo-white.png" alt="יובל שניר"></a><h1>שאלון היכרות</h1><div class="sub">כדי שנדע במה חשוב להתמקד</div></header>
@@ -1189,5 +1189,6 @@ try{ render(); }catch(e){}
   new MutationObserver(sch).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+<script id="ys-logo-js">(function(){function go(){var l=document.querySelector('.ys-logo');if(!l)return;var c=l.closest('header,.header,.top');if(!c)return;if(l.parentNode!==c)c.insertBefore(l,c.firstChild);var t=c.querySelector('h1,.header-title');function place(){if(innerWidth<900||!t){l.style.top='';l.style.right='';return}if(getComputedStyle(c).position==='static')c.style.position='relative';var r=t.getBoundingClientRect(),cr=c.getBoundingClientRect();l.style.top=Math.max(8,r.top-cr.top+r.height/2-l.offsetHeight/2)+'px';var d=Math.min(190,Math.max(24,innerWidth*.08));l.style.right=(d-(document.documentElement.clientWidth-cr.right))+'px'}place();addEventListener('resize',place);addEventListener('load',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);var im=l.querySelector('img');if(im&&!im.complete)im.addEventListener('load',place);new MutationObserver(place).observe(c,{attributes:true,attributeFilter:['class']})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
 </body>
 </html>
