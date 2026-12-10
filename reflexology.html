@@ -362,12 +362,25 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 .gallery-item .cap{padding:10px 12px;font-size:13px;color:var(--forest-2);font-weight:600;}
 .gallery-hero{width:100%;border-radius:16px;border:1px solid var(--line);cursor:pointer;margin-bottom:8px;}
 
-#lightbox{
-  display:none;position:fixed;inset:0;background:rgba(20,22,17,.88);z-index:200;
-  align-items:center;justify-content:center;padding:30px;cursor:zoom-out;
-}
-#lightbox.open{display:flex;}
-#lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+#lightbox{display:none;position:fixed;inset:0;background:#12140F;z-index:100000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#lightbox.open{display:block}
+#lb-stage{position:absolute;inset:56px 0 64px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab}
+#lb-stage.drag{cursor:grabbing}
+#lightbox-img{max-width:calc(100% - 24px);max-height:100%;transform-origin:0 0;will-change:transform;border-radius:6px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5);-webkit-user-drag:none}
+#lb-top{position:absolute;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#F4EFE3;z-index:2}
+#lb-cap{flex:1;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lb-count{font-size:13px;opacity:.7}
+#lb-bar{position:absolute;bottom:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:center;gap:8px;z-index:2}
+.lb-b{min-width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 14px;font-family:inherit}
+.lb-b:hover{background:rgba(255,255,255,.18)}
+.lb-b.txt{font-size:14px}
+#lb-close{font-size:22px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:64px;border-radius:12px}
+#lb-prev{right:8px}#lb-next{left:8px}
+#lb-hint{position:absolute;bottom:70px;left:0;right:0;text-align:center;color:#fff;opacity:.55;font-size:12.5px;pointer-events:none}
+.zoomable{cursor:zoom-in}
+.lb-zoombtn{display:inline-flex;align-items:center;gap:6px;margin:10px auto 0;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--forest-2);font:600 13px inherit;cursor:pointer}
+@media(max-width:640px){.lb-nav{display:none}#lb-stage{inset:52px 0 60px 0}.lb-b{min-width:40px;height:40px}}
 </style>
 <style>
 /* ===== מעטפת לפי מדריך העיצוב ===== */
@@ -772,8 +785,13 @@ html body .topbar:not(.compact){padding-bottom:23px!important}
   </div>
 </div>
 
-<div id="lightbox">
-  <img id="lightbox-img" src="" alt="">
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="הגדלת תרשים">
+  <div id="lb-top"><span id="lb-cap"></span><span id="lb-count"></span><button type="button" class="lb-b" id="lb-close" aria-label="סגירה">✕</button></div>
+  <div id="lb-stage"><img id="lightbox-img" src="" alt="" draggable="false"></div>
+  <button type="button" class="lb-b lb-nav" id="lb-prev" aria-label="התרשים הקודם">›</button>
+  <button type="button" class="lb-b lb-nav" id="lb-next" aria-label="התרשים הבא">‹</button>
+  <div id="lb-hint">גלגלת או צביטה להגדלה · גרירה כדי לזוז · לחיצה כפולה להגדלה מהירה</div>
+  <div id="lb-bar"><button type="button" class="lb-b" id="lb-in" aria-label="הגדלה">+</button><button type="button" class="lb-b" id="lb-out" aria-label="הקטנה">−</button><button type="button" class="lb-b txt" id="lb-fit">גודל מלא במסך</button></div>
 </div>
 
 <!-- ============================================================ HOME ============================================================ -->
@@ -1488,7 +1506,7 @@ function renderElementsMap(){
   const overlays = bands.map(b=>`<div class="zone-hot-img" data-elem="${b.elem}" style="position:absolute;right:0;left:0;top:${b.top}%;height:${b.height}%;cursor:pointer;"></div>`).join('');
   el.innerHTML = `
   <div style="position:relative;max-width:320px;margin:0 auto;">
-    <img src="${IMG.elements_chart}" alt="מפת ארבעת היסודות בכף הרגל" style="width:100%;display:block;border-radius:10px;">
+    <img class="zoomable" data-key="elements_chart" title="לחיצה להגדלה" src="${IMG.elements_chart}" alt="מפת ארבעת היסודות בכף הרגל" style="width:100%;display:block;border-radius:10px;">
     ${overlays}
   </div>`;
   el.querySelectorAll('.zone-hot-img').forEach(r=>{
@@ -1501,7 +1519,7 @@ function renderZonesMap(){
   // Real page from the course booklet (background cleaned to white) — the zone numbers sit
   // between the dividing lines, exactly as drawn in the source, rather than on top of them.
   el.innerHTML = `
-  <img src="${IMG.zones_chart}" alt="מפת קווי האורך (הזונים) בכף הרגל" style="width:100%;max-width:320px;margin:0 auto;display:block;border-radius:10px;">
+  <img class="zoomable" data-key="zones_chart" title="לחיצה להגדלה" src="${IMG.zones_chart}" alt="מפת קווי האורך (הזונים) בכף הרגל" style="width:100%;max-width:320px;margin:0 auto;display:block;border-radius:10px;">
   <p style="font-size:12.5px;color:var(--ink-soft);text-align:center;margin-top:10px;">המספרים בין הקווים מציינים את חמשת הזונים שבכל צד גוף, מהזון הקרוב ביותר לאמצע (ליד הבוהן הגדולה או האגודל) ועד הזון החיצוני ביותר (ליד הזרת).</p>`;
 }
 
@@ -1511,8 +1529,8 @@ function renderAgeMap(){
   // (ages 26–75, three 25-year cycles echoing the same four elements), side by side.
   el.innerHTML = `
   <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;justify-content:center;">
-    <img src="${IMG.age_foot_chart}" alt="תרשים תקופת הגדילה (0–25) על פני ארבעת היסודות בכף הרגל" style="flex:2;min-width:260px;max-width:420px;border-radius:10px;display:block;">
-    <img src="${IMG.age_table_chart}" alt="טבלת מחזורי המודעות (26–75) לפי יסוד" style="flex:1;min-width:160px;max-width:220px;border-radius:10px;display:block;">
+    <img class="zoomable" data-key="age_foot_chart" title="לחיצה להגדלה" src="${IMG.age_foot_chart}" alt="תרשים תקופת הגדילה (0–25) על פני ארבעת היסודות בכף הרגל" style="flex:2;min-width:260px;max-width:420px;border-radius:10px;display:block;">
+    <img class="zoomable" data-key="age_table_chart" title="לחיצה להגדלה" src="${IMG.age_table_chart}" alt="טבלת מחזורי המודעות (26–75) לפי יסוד" style="flex:1;min-width:160px;max-width:220px;border-radius:10px;display:block;">
   </div>`;
 }
 
@@ -1607,17 +1625,92 @@ function renderGallery(){
 }
 renderGallery();
 
-function openLightbox(key){
-  document.getElementById('lightbox-img').src = IMG[key];
-  document.getElementById('lightbox').classList.add('open');
+/* ===== צפייה בתרשים עם הגדלה: גלגלת, צביטה, גרירה, לחיצה כפולה, כפתורים, וחצים בין התרשימים ===== */
+const LB = {list:[], i:0, s:1, x:0, y:0, ptrs:new Map(), start:null};
+function lbCollect(){
+  const out = [], seen = new Set();
+  GALLERY_GROUPS.forEach(g=>g.images.forEach(im=>{ if(!seen.has(im.key)){ seen.add(im.key); out.push({key:im.key, cap:g.title+' · '+im.cap}); } }));
+  document.querySelectorAll('img.zoomable').forEach(img=>{ const k = img.dataset.key; if(k && !seen.has(k)){ seen.add(k); out.push({key:k, cap:img.alt||''}); } });
+  return out;
 }
-function closeLightbox(){
-  document.getElementById('lightbox').classList.remove('open');
+const lbEl = id => document.getElementById(id);
+function lbApply(){ lbEl('lightbox-img').style.transform = `translate(${LB.x}px,${LB.y}px) scale(${LB.s})`; lbEl('lb-hint').style.display = LB.s>1.01 ? 'none' : ''; }
+function lbReset(){ LB.s=1; LB.x=0; LB.y=0; lbApply(); }
+function lbShow(){
+  const it = LB.list[LB.i]; if(!it) return;
+  const img = lbEl('lightbox-img'); img.src = IMG[it.key]; img.alt = it.cap;
+  lbEl('lb-cap').textContent = it.cap; lbEl('lb-count').textContent = LB.list.length>1 ? (LB.i+1)+' / '+LB.list.length : '';
+  lbEl('lb-prev').style.visibility = lbEl('lb-next').style.visibility = LB.list.length>1 ? '' : 'hidden';
+  lbReset();
 }
-const lightboxEl = document.getElementById('lightbox');
-if(lightboxEl){
-  lightboxEl.addEventListener('click', closeLightbox);
+function openLightbox(key, cap){
+  LB.list = lbCollect(); LB.i = Math.max(0, LB.list.findIndex(x=>x.key===key));
+  if(!LB.list.length || LB.list[LB.i].key!==key){ LB.list = [{key, cap:cap||''}]; LB.i = 0; }
+  lbEl('lightbox').classList.add('open'); document.body.style.overflow='hidden'; lbShow();
 }
+function closeLightbox(){ lbEl('lightbox').classList.remove('open'); document.body.style.overflow=''; }
+function lbStep(d){ if(LB.list.length<2) return; LB.i = (LB.i + d + LB.list.length) % LB.list.length; lbShow(); }
+/* הגדלה סביב נקודה במסך */
+function lbZoomAt(ns, cx, cy){
+  ns = Math.min(8, Math.max(1, ns));
+  const img = lbEl('lightbox-img'), r = img.getBoundingClientRect();
+  const bx = r.left - LB.x, by = r.top - LB.y;            /* מיקום התמונה בלי ההזזה */
+  const px = (cx - r.left) / LB.s, py = (cy - r.top) / LB.s; /* הנקודה בתוך התמונה */
+  LB.x = cx - bx - px*ns; LB.y = cy - by - py*ns; LB.s = ns;
+  if(ns===1){ LB.x=0; LB.y=0; }
+  lbClamp(); lbApply();
+}
+function lbClamp(){
+  const img = lbEl('lightbox-img'), st = lbEl('lb-stage').getBoundingClientRect();
+  const w = img.offsetWidth*LB.s, h = img.offsetHeight*LB.s;
+  const bx = img.offsetLeft, by = img.offsetTop;
+  const minX = Math.min(0, st.width - w - bx) - 40, maxX = Math.max(0, -bx) + 40;
+  const minY = Math.min(0, st.height - h - by) - 40, maxY = Math.max(0, -by) + 40;
+  if(LB.s>1){ LB.x = Math.min(maxX, Math.max(minX, LB.x)); LB.y = Math.min(maxY, Math.max(minY, LB.y)); }
+}
+function lbCenter(){ const st = lbEl('lb-stage').getBoundingClientRect(); return [st.left+st.width/2, st.top+st.height/2]; }
+(function(){
+  const lb = lbEl('lightbox'), stage = lbEl('lb-stage'), img = lbEl('lightbox-img');
+  lbEl('lb-close').onclick = closeLightbox;
+  lbEl('lb-prev').onclick = ()=>lbStep(-1); lbEl('lb-next').onclick = ()=>lbStep(1);
+  lbEl('lb-in').onclick = ()=>{ const [cx,cy] = lbCenter(); lbZoomAt(LB.s*1.6, cx, cy); };
+  lbEl('lb-out').onclick = ()=>{ const [cx,cy] = lbCenter(); lbZoomAt(LB.s/1.6, cx, cy); };
+  lbEl('lb-fit').onclick = lbReset;
+  stage.addEventListener('wheel', e=>{ e.preventDefault(); lbZoomAt(LB.s * Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*0.0018), e.clientX, e.clientY); }, {passive:false});
+  stage.addEventListener('dblclick', e=>{ if(LB.s>1.05) lbReset(); else lbZoomAt(2.6, e.clientX, e.clientY); });
+  let lastTap = 0, moved = false;
+  stage.addEventListener('pointerdown', e=>{
+    stage.setPointerCapture(e.pointerId); LB.ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY}); moved = false;
+    if(LB.ptrs.size===2){ const [a,b] = [...LB.ptrs.values()]; LB.start = {d:Math.hypot(a.x-b.x, a.y-b.y), s:LB.s}; }
+    stage.classList.add('drag');
+  });
+  stage.addEventListener('pointermove', e=>{
+    const p = LB.ptrs.get(e.pointerId); if(!p) return;
+    const dx = e.clientX-p.x, dy = e.clientY-p.y; if(Math.abs(dx)+Math.abs(dy)>3) moved = true;
+    p.x = e.clientX; p.y = e.clientY;
+    if(LB.ptrs.size===2 && LB.start){ const [a,b] = [...LB.ptrs.values()]; const d = Math.hypot(a.x-b.x, a.y-b.y); lbZoomAt(LB.start.s * d / LB.start.d, (a.x+b.x)/2, (a.y+b.y)/2); }
+    else if(LB.ptrs.size===1 && LB.s>1){ LB.x += dx; LB.y += dy; lbClamp(); lbApply(); }
+  });
+  const up = e=>{
+    if(!LB.ptrs.has(e.pointerId)) return; LB.ptrs.delete(e.pointerId); if(LB.ptrs.size<2) LB.start = null;
+    if(!LB.ptrs.size) stage.classList.remove('drag');
+    if(e.type==='pointerup' && !moved && e.pointerType!=='mouse'){ const t = Date.now(); if(t-lastTap<300){ if(LB.s>1.05) lbReset(); else lbZoomAt(2.6, e.clientX, e.clientY); lastTap = 0; } else lastTap = t; }
+    if(e.type==='pointerup' && !moved && e.pointerType==='mouse' && e.target===stage && LB.s<=1.01) closeLightbox();
+  };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  document.addEventListener('keydown', e=>{
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') closeLightbox();
+    else if(e.key==='ArrowLeft') lbStep(1); else if(e.key==='ArrowRight') lbStep(-1);
+    else if(e.key==='+'||e.key==='=') lbEl('lb-in').click(); else if(e.key==='-') lbEl('lb-out').click(); else if(e.key==='0') lbReset();
+  });
+  addEventListener('resize', ()=>{ if(lb.classList.contains('open')) lbReset(); });
+  /* כל תרשים בדף נפתח בהגדלה בלחיצה */
+  document.addEventListener('click', e=>{
+    const im = e.target.closest && e.target.closest('img.zoomable'); if(!im) return;
+    openLightbox(im.dataset.key, im.alt);
+  });
+})();
 
 // ============================================================
 // SET DEFAULT SHOWN STATE — done last, after all content has been built,
@@ -2110,7 +2203,7 @@ document.addEventListener('click', e => {
  const panel=document.createElement('section');panel.className='ys-foot-panel';panel.setAttribute('aria-label','מפת האיברים על סוליית כף הרגל');
  const hotspotSvg=zones.map((z,i)=>'<a class="ys-zone" data-ys-hotspot="'+i+'" data-ys-organ="'+z.name+'" data-ys-label="'+z.mapLabel+'" data-ys-side="'+z.side+'" href="#organ:'+encodeURIComponent(z.name)+'" aria-label="'+z.mapLabel+' → '+z.name+'" tabindex="0"><title>'+z.mapLabel+' → '+z.name+'</title>'+z.shape+'</a>').join('');
  panel.innerHTML='<div class="ys-foot-art"><h2>מפת האיברים על סוליית כף הרגל</h2><div class="ys-foot-map"><img class="ys-foot-original" alt="מפת האיברים על סוליית כף הרגל" width="820" height="722"><svg class="ys-foot-overlay" viewBox="0 0 820 722" aria-label="אזורי האיברים במפה">'+hotspotSvg+'</svg><span class="ys-foot-tooltip" role="tooltip"></span></div><div class="ys-foot-readout" aria-live="polite"></div></div><nav class="ys-foot-legend" aria-label="איברים במפת כף הרגל">'+organNames.map(name=>'<a href="#organ:'+encodeURIComponent(name)+'" data-ys-organ="'+name+'">'+name+'</a>').join('')+'</nav>';
- const image=panel.querySelector('.ys-foot-original');if(image)image.src=IMG.foot_master;
+ const image=panel.querySelector('.ys-foot-original');if(image)image.src=IMG.foot_master;const mapEl=panel.querySelector('.ys-foot-map');if(mapEl&&!panel.querySelector('.lb-zoombtn')){mapEl.insertAdjacentHTML('afterend','<div style="text-align:center"><button type="button" class="lb-zoombtn" onclick="openLightbox(\'foot_master\',\'מפת האיברים על סוליית כף הרגל\')">🔍 הגדלת המפה</button></div>');}
  const home=document.querySelector('#view-home .wrap');if(home)home.appendChild(panel);
  const readout=panel.querySelector('.ys-foot-readout'),tooltip=panel.querySelector('.ys-foot-tooltip');
  function highlight(name,label){
