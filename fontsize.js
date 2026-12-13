@@ -17,9 +17,9 @@
     if (document.getElementById('ysFontBtn') || !document.body) return;
     var css = document.createElement('style'); css.id = 'ys-font-css';
     css.textContent =
-      '#ysFontBtn{position:fixed;bottom:calc(var(--ysf-b,18px) + env(safe-area-inset-bottom,0px));right:16px;z-index:1300;width:36px;height:36px;border-radius:50%;border:1px solid rgba(22,51,45,.25);background:rgba(255,255,255,.94);color:#16332D;font:700 15px/1 Assistant,Arial,sans-serif;cursor:pointer;box-shadow:0 2px 10px -4px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:0}' +
+      '#ysFontBtn{position:fixed;bottom:calc(var(--ysf-b,18px) + env(safe-area-inset-bottom,0px));right:16px;z-index:2147483000;width:44px;height:44px;border-radius:50%;border:2px solid #16332D;background:#fff;color:#16332D;font:800 17px/1 Assistant,Arial,sans-serif;cursor:pointer;box-shadow:0 2px 10px -4px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:0}' +
       '#ysFontBtn small{font-size:10px;margin-inline-start:1px}' +
-      '#ysFontMenu{position:fixed;bottom:calc(var(--ysf-b,18px) + 46px + env(safe-area-inset-bottom,0px));right:16px;z-index:1301;display:none;gap:4px;background:#fff;border:1px solid rgba(22,51,45,.2);border-radius:14px;padding:6px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);direction:rtl}' +
+      '#ysFontMenu{position:fixed;bottom:calc(var(--ysf-b,18px) + 46px + env(safe-area-inset-bottom,0px));right:16px;z-index:2147483001;display:none;gap:4px;background:#fff;border:1px solid rgba(22,51,45,.2);border-radius:14px;padding:6px;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);direction:rtl}' +
       '#ysFontMenu.open{display:flex}' +
       '#ysFontMenu button{min-width:58px;min-height:44px;border:0;border-radius:10px;background:none;color:#16332D;font-family:Assistant,Arial,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 8px}' +
       '#ysFontMenu button b{line-height:1}#ysFontMenu button span{font-size:11px;opacity:.75}' +
@@ -50,7 +50,7 @@
       for (var i = 0; i < all.length; i++){
         var el = all[i]; if (el === b || el === m || m.contains(el)) continue;
         var cs = getComputedStyle(el); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
-        var r = el.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < H - 140 || r.top > H) continue;
+        var r = el.getBoundingClientRect(); if (!r.width || !r.height || r.height > 160 || r.bottom < H - 140 || r.top > H) continue;
         if (r.right > W - 70 && r.left < W - 10) lift = Math.max(lift, H - r.top + 10);
       }
       document.documentElement.style.setProperty('--ysf-b', Math.min(lift, H/2) + 'px');
