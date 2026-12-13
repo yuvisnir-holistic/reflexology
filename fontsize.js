@@ -5,10 +5,14 @@
   function get(){ try{ return localStorage.getItem(KEY) || '1'; }catch(e){ return '1'; } }
   function apply(k){
     var s = SIZES.filter(function(x){ return x[0]===k; })[0] || SIZES[0];
-    document.documentElement.style.zoom = s[2] === 1 ? '' : String(s[2]);
+    var de = document.documentElement; de.style.zoom = s[2] === 1 ? '' : String(s[2]);
+    /* זום מגדיל גם את הרוחב, אז מקטינים את רוחב הדף באותו יחס כדי שלא תהיה גלילה לצד */
+    de.style.width = s[2] === 1 ? '' : (100 / s[2]).toFixed(3) + 'vw';
     document.documentElement.setAttribute('data-ys-font', s[0]);
   }
   apply(get());
+  window.ysFontGet = get;
+  window.ysFontSet = function(k){ try{ localStorage.setItem(KEY, k); }catch(e){} apply(k); };
   function mount(){
     if (document.getElementById('ysFontBtn') || !document.body) return;
     var css = document.createElement('style'); css.id = 'ys-font-css';
