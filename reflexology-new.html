@@ -638,7 +638,7 @@ html body .topbar:not(.compact){padding-bottom:23px!important}
   .hdr-links{position:absolute!important;left:10px;top:12px;margin:0!important}
   .hdr-link{min-height:36px;padding:5px 11px}
  }
- @media(min-width:600px) and (max-width:899px){.topbar:not(.compact) nav.mainnav button{padding:7px 9px!important}.topbar:not(.compact) nav.mainnav{gap:2px}}
+ @media(min-width:600px) and (max-width:899px){.topbar:not(.compact) nav.mainnav button{padding:7px 7px!important;font-size:16px!important}.topbar:not(.compact) nav.mainnav{gap:2px}}
  @media(max-width:420px){.hdr-link{font-size:16px!important;padding:5px 9px}}
 
  /* --- רוחב קריאה נוח במחשב --- */
@@ -678,6 +678,27 @@ html body .topbar:not(.compact){padding-bottom:23px!important}
  .ys-foot-legend a{font-size:17px!important}
  .ys-foot-svg text{font-size:17px}
 }
+
+/* ===== פריון, הריון ולידה ===== */
+@media screen{
+ .fert-howto{margin:0 0 22px}
+ #fertility-list{display:flex;flex-direction:column;gap:14px}
+ .fert-card .system-title h3{font-family:'Assistant',sans-serif}
+ .fert-sub{font:700 19px 'Assistant',sans-serif!important;color:var(--forest-dark);margin:22px 0 8px!important}
+ .fert-card .body>.fert-sub:first-child{margin-top:4px!important}
+ .fert-figs{display:grid;grid-template-columns:1fr;gap:18px}
+ .fert-figs{max-width:780px;margin-inline:auto}
+ .fert-fig{margin:0;background:#fff;border:1px solid var(--tag-line);border-radius:8px;padding:10px;box-shadow:var(--shadow)}
+ .fert-fig img{width:100%;height:auto;border-radius:6px;display:block}
+ .fert-fig figcaption{font:600 16px 'Assistant',sans-serif;color:var(--forest-dark);margin:8px 4px 2px}
+ .fert-steps{margin:6px 0 0;border-top:1px dashed var(--line);padding-top:6px}
+ .fert-steps>summary{cursor:pointer;font:600 16px 'Assistant',sans-serif;color:var(--forest);padding:6px 4px;list-style:none}
+ .fert-steps>summary::-webkit-details-marker{display:none}
+ .fert-steps>summary::before{content:"+ ";font-weight:700}
+ .fert-steps[open]>summary::before{content:"− "}
+ .fert-steps ol{margin:4px 0 6px;padding-inline-start:22px}
+ .fert-steps li{font-size:17px!important;line-height:1.7;margin-bottom:6px}
+}
 </style>
 </head>
 <body>
@@ -698,6 +719,7 @@ html body .topbar:not(.compact){padding-bottom:23px!important}
       <button type="button" data-nav="view-ch3">ארבעת היסודות</button>
       <button type="button" data-nav="view-ch4">הוליסטיקה של האיברים</button>
       <button type="button" data-nav="view-pathologies">פתולוגיות</button>
+      <button type="button" data-nav="view-fertility">פריון, הריון ולידה</button>
       <button type="button" data-nav="view-maps">מפות ותרשימים</button>
     </nav>
   </div>
@@ -804,6 +826,186 @@ html body .topbar:not(.compact){padding-bottom:23px!important}
       <p class="lead">בשונה מפרק האיברים, הפרק הזה אינו מאורגן לפי איברים אלא לפי תופעות ומצבים נפוצים שיש להם טביעת אצבע מוכרת בכף הרגל, לרוב חוצה כמה איברים ויסודות בבת אחת. מקובץ כאן לפי מערכת הגוף שהתופעה קרובה אליה ביותר.</p>
     </div>
     <div class="system-list" id="pathology-list"></div>
+  </div>
+</div>
+
+
+<!-- ============================================================ FERTILITY ============================================================ -->
+<div class="view" id="view-fertility">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">פריון, הריון ולידה</div>
+      <h1>רפלקסולוגיה לפריון, הריון ולידה</h1>
+      <p class="lead">מערכת הרבייה של האישה והגבר, מעגל הפוריות, ההריון, הלידה והתקופה שאחריה: הידע הרפואי, הרגשי והאנרגטי של כל שיעור, ולצידו תרשימי הטיפול עם ציור כף הרגל.</p>
+    </div>
+    <div class="mind-note fert-howto"><b>איך קוראים את התרשימים:</b> בכל תרשים מצוירת כף רגל ימין מצד הסוליה, והבוהן בצד ימין של הציור. המספרים על הציור תואמים לשלבי הטיפול שכתובים לצידו. קו אדום מסמן עבודה ותנועה, קו כחול מסמן זונים, הזרמה ותמיכה, וקו מקווקו שמתעקל סביב כף הרגל מסמן חיבור בין שני רפלקסים. הטחול נמצא ברגל שמאל, ולכן הוא מופיע בטקסט בלבד. לחיצה על תרשים פותחת אותו בהגדלה.</div>
+    <div class="system-list" id="fertility-list">
+<details class="system-card fert-card"><summary><div class="system-title"><h3>שיעור 1: מערכת הרבייה הנשית וטיפולי פוריות</h3></div><span class="elems-tag">רקע וידע</span></summary><div class="body"><h4 class="fert-sub">אנטומיה ופיזיולוגיה</h4>
+<p>צוואר הרחם מלא בריר צמיגי שמגן מפני זיהומים. כשהביצית מוכנה להפריה, הריר הופך לנוזלי ומאפשר לזרע לעבור. בהריון צוואר הרחם צריך להיות מוארך ואחורי, ולקראת הלידה הוא נמחק ונפתח. הרחם הוא איבר שרירי וחלול בצורת אגס, שעשר רצועות מחזיקות בחלל האגן. רירית הרחם מתעבה במחצית השנייה של המחזור כדי לקלוט ביצית מופרית. החצוצרות אוספות את הביצית ומובילות אותה לרחם, ולרוב הביוץ מתחלף בין ימין לשמאל.</p>
+<p>בכל שחלה יש 300,000 עד 400,000 זקיקים, ומספר הביציות אינו מתחדש, ולכן לגיל יש משמעות. ההיפופיזה מפרישה FSH, שמגרה את גדילת הזקיקים, ו־LH, שמבשיל את הביצית ומגרה את הביוץ. אחרי הביוץ הגופיף הצהוב מפריש אסטרוגן, שהופך את הרירית לעשירה בכלי דם, ופרוגסטרון, שמעבה אותה לקראת ההשרשה.</p>
+<h4 class="fert-sub">מצבים ופתולוגיות</h4>
+<p>רחם אחורית מתעקלת לכיוון הגב, ויכולה לגרום לכאבי וסת ולעצירות. רחם דו־קרנית היא מום מולד שבו חלל הרחם מחולק, והיא קשורה להפלות וללידה מוקדמת. שחלות פוליציסטיות הן תסמונת הורמונלית שכיחה (5 עד 10 אחוזים מהנשים), עם וסת לא סדירה, שיעור יתר, אקנה ונטייה לסוכרת. באנדומטריוזיס רירית הרחם נודדת אל מחוץ לרחם ויוצרת הידבקויות ודלקות, עם כאבים ובעיות פוריות. שרירנים הם גידולים שפירים משריר הרחם, שגדלים בהשפעת אסטרוגן.</p>
+<p>כשאיבר הוסר, ממשיכים לעבוד על הרפלקס שלו, כי ברמה האנרגטית הגוף מכיר אותו. כאבי בטן בזמן הווסת אינם מצב שאמור להתקיים, ולרוב הם מעידים על סטגנציה.</p>
+<h4 class="fert-sub">טיפולי פוריות</h4>
+<p>אי פריון מוגדר כחוסר יכולת להרות באופן ספונטני במשך שנה, והוא נוגע ל־10 עד 15 אחוזים מהזוגות. הקושי נמצא אצל האישה, אצל הגבר או אצל שניהם, בשיעורים דומים. התהליך הרפואי כולל בדיקות, איקקלומין להסדרת ביוץ, הזרעה, ואם צריך, הפריה חוץ־גופית: גירוי שחלתי, שאיבת ביציות, הפריה במעבדה והחזרת עוברים. סיכויי ההצלחה של הזרעה יורדים עם הגיל.</p>
+<p>התהליך מטלטל רגשית את שני בני הזוג, ובעיקר את האישה. האינטימיות נפגעת, ויחסי האהבה הופכים לאמצעי טכני. זה מרתון ולא ספרינט. התפקיד שלנו הוא להבין באיזה שלב התהליך נעצר, כי שם נמצא גם השורש הרגשי, ולחבר את האישה לגוף שלה. אנחנו נותנים לה מרחב בטוח ומכיל, ולא שוכחים את בן הזוג. הליווי מותאם לחמשת שלבי המחזור: קבלת הווסת, אחרי הווסת, לקראת הביוץ, לקראת טיפול רפואי, ואחרי ביוץ או טיפול. מהשלב האחרון מתייחסים לאישה כאל הריונית.</p></div></details>
+<details class="system-card fert-card"><summary><div class="system-title"><h3>שיעור 2: מעגל הפוריות</h3></div><span class="elems-tag">תרשים טיפול</span></summary><div class="body"><p>כל תהליכי החיים מתקיימים במחזוריות, ובריאות היא התאמה בין המחזורים השונים. הירח, הלבנה, מזוהה עם האישה. הוא משפיע על הנוזלים בטבע ובגוף, ומסמל התחדשות. בעבר זמן הווסת היה זמן מקודש של ניקוי, התכנסות וחלימה, וחיבר בין נשים. עם השנים הוא הפך לזמן של טומאה, והאישה התנתקה מהקשבה לגוף ולמחזוריות. תאורה מלאכותית, מזון מעובד והורמונים חיצוניים פוגעים בסנכרון עם הטבע. כדי לחדש אותו מומלץ להיחשף לאור הבוקר, לא להאריך את הלילות, להיות בטבע, לאכול מזון טבעי ולהוריד קצב בזמן הווסת.</p>
+<p>מעגל הפוריות נמשך 28 ימים, והאירוע המרכזי בו הוא הביוץ, חלון ההזדמנויות להריון ולכל יצירה. ארבעת רבעי המחזור מקבילים לירח. ברבע הראשון, הגאות, האנרגיה מופנית החוצה. ברבע השני, הירח המלא, האישה בשיא הפוריות והאור שלה. ברבע השלישי היא מתכנסת, ומה שעולה בו הוא האמת שצריך להתייחס אליה. ברבע הרביעי, זמן הווסת, היא מנקה ומשחררת.</p>
+<p>נשים רבות אימצו אנרגיה אקטיבית וגברית, והדחיקו תכונות נשיות כמו הכלה, זרימה והקשבה לרגשות. בכף הרגל זה נראה כחלק עליון אקטיבי וחלק תחתון פסיבי, וזה מעיד על ניתוק מהחלק התחתון של הגוף. הסרעפת מאזנת בין האקטיבי לפסיבי, ואצבע 3 היא אצבע האיזון. כדי לחבר את האישה למחזוריות שלה, מבקשים ממנה להתבונן באנרגיה, בתיאבון ובצורך שלה בהתכנסות לאורך החודש.</p><h4 class="fert-sub">תרשימי טיפול</h4><div class="fert-figs"><figure class="fert-fig"><img class="zoomable" data-key="fert_t_cycle" src="img/fertility/t_cycle.png" alt="תרשים טיפול: טכניקת מחזוריות" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: טכניקת מחזוריות</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>רחם.</strong> שהייה על הרחם, לחיבור והכרה. מנסים להרגיש מה הרחם צריכה: מגע, לחיצה או שהייה.</li>
+<li><strong>ספירלה ביסוד המים.</strong> לתנועה ולזרימה רגשית, עם כיוון השעון. מתחילים מהמרכז ופותחים את הספירלה לאט עד גבולות האש והאדמה, ואז חוזרים שוב למרכז. אם המים יבשים ולא מאפשרים כניסה, נשארים על האזור זמן רב יותר.</li>
+<li><strong>יסוד האדמה.</strong> לחיזוק, תמיכה והכלה. מגע של אדמה: לחיצות איטיות ברמת העצם. אם האדמה חלשה, אפשר לעסות אותה באגרוף, כי ההתנגדות טובה לאדמה.</li>
+<li><strong>זון 5.</strong> חיזוק, והעלאת אנרגיית האדמה לכיוון האש לאורך פס הדריכה, באותו מגע של אדמה.</li>
+<li><strong>הזנת האש בשתי וערב.</strong> מזון 5 לכיוון זון 2, כך שאנרגיית האדמה נכנסת לאש. פותחים ומעסים את האזור, וכך גם מחזקים את הסרעפת.</li>
+<li><strong>רכבת הרים על האצבעות.</strong> לאוורור הראש ולפתיחתו לרעיונות חדשים.</li>
+<li><strong>ואגוס.</strong> להרגעה.</li>
+<li><strong>אצטרובל.</strong> לחיבור למחזוריות.</li>
+<li><strong>עמוד השדרה.</strong> לחיבור למרכז ולתמיכה.</li>
+<li><strong>חזרה לרחם.</strong> שהייה על הרחם עם התכוונות לחיבור ליצירה, לחלומות ולהגשמה.</li>
+<li><strong>צ'אקרות 1 ו־2.</strong> עבודה עדינה ומרפרפת של אוויר, בתנועת אינסוף, כמו שמונה עומדת.</li>
+<li><strong>חיבור לב ורחם.</strong> מחברים בין החלומות והרצונות לבין הרחם. בגוף אפשר לעשות זאת ביד אחת על הלב וביד שנייה על הרחם.</li>
+<li><strong>חיבור ראש ורחם.</strong> מחברים את אצבע 1 (הראש) לרחם ולשחלות, להעלאת מודעות.</li>
+<li><strong>אחזקת עקבים.</strong> לחיבור לאדמה.</li>
+</ol></details></figure></div></div></details>
+<details class="system-card fert-card"><summary><div class="system-title"><h3>שיעור 3: הרחם, השחלות והאגן</h3></div><span class="elems-tag">4 תרשימי טיפול</span></summary><div class="body"><h4 class="fert-sub">הרחם</h4>
+<p>הרחם היא משכן הרחמים, הלב הנשי, מקום החלומות והיצירה. היא מיכל, וכשהיא מלאה בזיכרונות, בטראומות או באובדן, אין בה מקום לתינוק. לכן השאלה המרכזית היא במה הרחם מלאה. הריון יכול להתעכב בגלל קונפליקט פנימי (קריירה, מעבר, חוסר מוכנות), קושי או פחד בזוגיות, הפיכת ההריון למשימה מתוכננת שמכווצת את הרחם, חוסר אמון בגוף אחרי טיפולים והפלות, או רחם שמלאה במשהו אחר. רצועות הרחם מושפעות מניתוחים, ממאמץ בזמן הווסת, מלידות קשות ומנפילות.</p>
+<h4 class="fert-sub">השחלות</h4>
+<p>השחלות מייצגות את הפוטנציאל, את הרעיונות ואת היצירתיות העמוקה ביותר. הן מקבלות דם מהלב ומהרחם, ולכן הבחירה בהן משלבת אהבה והכלה. ליצירה, כמו לעובר, יש חיים משלה, ואי אפשר להאיץ אותה בכוח הרצון.</p>
+<h4 class="fert-sub">זרימה, סרעפת ואגן</h4>
+<p>"כשאין זרימה יש כאב." ההורמונים תלויים בזרימת דם טובה, וסרעפת מכווצת מחלישה את הזרימה לאגן. נשימה טובה מזינה את הפראנה ומאפשרת תנועה, גם לרגש. האגן הוא המיכל המייצב, והוא מתקשר איתנו מהווסת הראשונה. חינוך שמרני, מבוכה או פגיעה יוצרים ניתוק מהאגן. רצפת האגן היא קהילת שרירים תומכת, ומולה בנדהה מחברת בין סרעפת הנשימה לרצפת האגן ונותנת יציבות. האפאנה זורמת כלפי מטה ומפנה, והפראנה נמצאת בחזה.</p>
+<h4 class="fert-sub">הוואגוס וצוואר הרחם</h4>
+<p>עצב הוואגוס מווסת חלק גדול מתפקודי הגוף הלא רצוניים, וקשור לאוקסיטוצין, לרוגע, לפוריות ולאורגזמה הנשית. אצל אישה, מתח מכבה את התשוקה. מה שמרגיע את הוואגוס הוא סביבה בטוחה, נשימה, חיבוק ושירה. צוואר הרחם הוא שומר הסף, שנפתח בזמן הנכון, והוא קשור למיתרי הקול. היכולת של האישה להשמיע את קולה חשובה בחיים, בלידה ובמעשה אהבה.</p>
+<h4 class="fert-sub">הצ'אקרות</h4>
+<p>הצ'אקרות הן מרכזי אנרגיה לאורך עמוד השדרה, שכל אחד מהם קשור לבלוטה. צ'אקרה 1, הבסיס, קשורה להישרדות ולקרקוע. צ'אקרה 2, המין, קשורה לשמחה, ליצירה וליכולת ליהנות. צ'אקרה 3, מקלעת השמש, מחברת בין רגש למחשבה. צ'אקרה 4, הלב, היא האיזון בין קבלה לנתינה. צ'אקרה 5, הגרון, קשורה לביטוי ולעיתוי. צ'אקרה 6, העין השלישית, קשורה לראייה ולחזון. צ'אקרה 7, הכתר, היא החיבור לרוח. בכף הרגל הן ממוקמות לאורך רפלקס עמוד השדרה.</p>
+<h4 class="fert-sub">המשמעות הרגשית של מצבי הרחם</h4>
+<p>אנדומטריוזיס מכונה "המחלה של נשות הקריירה". היא מתעוררת כשהצרכים הרגשיים של האישה מתנגשים עם מה שהעולם דורש ממנה, לעיתים קרובות על רקע קונפליקט עם ההורים. שרירנים מייצגים יצירתיות שלא נולדה, או אנרגיה שהוזרמה לדברים ללא מוצא. בשחלות פוליציסטיות העבודה מתמקדת בהחזרת המחזוריות.</p><h4 class="fert-sub">תרשימי טיפול</h4><div class="fert-figs"><figure class="fert-fig"><img class="zoomable" data-key="fert_t_chakras" src="img/fertility/t_chakras.png" alt="תרשים טיפול: הצ'אקרות בכף הרגל (מיקומים)" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: הצ'אקרות בכף הרגל (מיקומים)</figcaption></figure><figure class="fert-fig"><img class="zoomable" data-key="fert_t_pcos" src="img/fertility/t_pcos.png" alt="תרשים טיפול: שחלות פוליציסטיות" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: שחלות פוליציסטיות</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>אצבעות מלמעלה למטה.</strong> להרגעה. עובדים מקצה כל אצבע לכיוון כף הרגל, על כל האצבעות.</li>
+<li><strong>זונים מלמעלה למטה.</strong> להורדת רעיונות לביצוע. מתחילים מהזרת ומתקדמים לבוהן, מקצה האצבע עד העקב.</li>
+<li><strong>ואגוס.</strong> הוא מעצבב את כל המערכות המרגיעות, את המערכת הפרה־סימפתטית ואת צוואר הרחם.</li>
+<li><strong>עמוד השדרה.</strong> לתמיכה ולחיבור למרכז. מקצה הבוהן ועד העקב, בצד הפנימי של כף הרגל.</li>
+<li><strong>ספירלה ביסוד המים.</strong> לזרימה ולתנועה של המצב הרגשי, במרכז כף הרגל.</li>
+<li><strong>ספירלה בין הגידים בגב כף הרגל.</strong> תנועה מעגלית שהולכת וחוזרת, כמו אדוות (לא מופיע בציור, כי העבודה היא בצד הדורסלי).</li>
+<li><strong>היפותלמוס.</strong> מדבר על היכולת להעביר אחריות, להקשיב ולתקשר. כאן מלמדים את הגוף להעביר סמכות.</li>
+<li><strong>היפופיזה.</strong> לחיבור, ליצירתיות ולתקשורת.</li>
+<li><strong>בלוטת התריס.</strong> בבסיס הבוהן. מדברת על טיימינג.</li>
+<li><strong>איזון צ'אקרות 1 ו־2.</strong></li>
+<li><strong>איזון וחיבור בין הרחם לשחלות.</strong></li>
+<li><strong>חיבור לב ושחלות, וחיבור לב ורחם.</strong></li>
+</ol></details></figure><figure class="fert-fig"><img class="zoomable" data-key="fert_t_endo" src="img/fertility/t_endo.png" alt="תרשים טיפול: אנדומטריוזיס" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: אנדומטריוזיס</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>זונים מזון 5 לזון 1.</strong> לחיבור פנימה.</li>
+<li><strong>עמוד השדרה.</strong> לחיבור לציר הפנימי ולתחושת תמיכה.</li>
+<li><strong>זון 3 והסרעפת.</strong> זון 3 (אצבע 3 והאזור שמתחתיה) מאזן בין הפנים לחוץ. הסרעפת מאזנת בין האנרגיה הפסיבית לאקטיבית, ופותחת כלפי חוץ. באזור הסרעפת נמצאים רוב המשברים, כמו גיל ההתבגרות וגיל 40.</li>
+<li><strong>אוזן פנימית.</strong> לחיבור להקשבה פנימית. נמצאת בין הזרת לקמיצה.</li>
+<li><strong>חיזוק האש התחתונה.</strong> לחיבור לרצונות ולחלומות ולחיזוקם.</li>
+<li><strong>חיזוק האש העליונה והכתף.</strong> להוצאה החוצה ולהגשמה של החלומות.</li>
+<li><strong>חיבור לב ורחם.</strong> מחבר בין הרצונות והחלומות שלי ליכולת ללדת אותם.</li>
+<li><strong>חיזוק האדמה וזון 5.</strong> עבודה בלחיצות, בנקודות או באגרוף, והעלאת אנרגיית האדמה לכיוון האש.</li>
+<li><strong>איזון צ'אקרות 1, 2 ו־4.</strong></li>
+<li><strong>מקלעת השמש.</strong></li>
+<li><strong>אחזקת עקבים.</strong></li>
+</ol></details></figure><figure class="fert-fig"><img class="zoomable" data-key="fert_t_lining" src="img/fertility/t_lining.png" alt="תרשים טיפול: עיבוי רירית הרחם" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: עיבוי רירית הרחם</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>היפותלמוס.</strong></li>
+<li><strong>היפופיזה.</strong></li>
+<li><strong>ואגוס.</strong></li>
+<li><strong>הנעת הקרסול.</strong> הזרמה לכיוון הקרסול בתנועות סיבוביות.</li>
+<li><strong>שחלות.</strong></li>
+<li><strong>רחם.</strong></li>
+<li><strong>עיסוי סרעפת ועיסוי בטן</strong> (ראו בהמשך).</li>
+<li><strong>דמיון מודרך ויוגה נשית.</strong></li>
+</ol></details></figure></div></div></details>
+<details class="system-card fert-card"><summary><div class="system-title"><h3>שיעור 4: פוריות הגבר</h3></div><span class="elems-tag">תרשים טיפול</span></summary><div class="body"><p>האשכים מייצרים זרע וטסטוסטרון לפי הוראות מציר ההיפותלמוס וההיפופיזה. הזרע מבשיל ביותרת האשך, עובר בצינור הזרע, ומקבל נוזל משלפוחית הזרע ומהערמונית. ייצור תא זרע נמשך 60 עד 75 ימים, ואיכות הזרע יורדת עם הגיל. בדגימה תקינה יש לפחות 20 מיליון תאים למ"ל, לפחות 40 אחוזים מהם בתנועה, ולפחות 4 אחוזים בצורה תקינה. וריקוצלה מופיעה אצל כ־40 אחוזים מהגברים שמתקשים בפוריות. חום, תחתונים צמודים, אלכוהול, עישון, קרינה וסטרס פוגעים באיכות הזרע.</p>
+<p>אישה צריכה רוגע, וגבר צריך עוררות. אצל הגבר נדרש שילוב בין המערכת הסימפתטית למערכת הפרה־סימפתטית, ולפעמים יש קושי בסנכרון ביניהן. אם יש זקפה בבוקר, בעיית זקפה אינה פיזיולוגית. אי פוריות מערערת את תחושת הגבריות, ויש סביבה מיתוסים רבים. פוריות אינה מצב קבוע, ואין קשר הכרחי בינה לבין תפקוד מיני.</p>
+<p>לפי הרפואה הסינית, הכליות (ג'ינג וכוח רצון) קשורות לכמות הזרע ולריכוזו, הכבד (זרימה ותנועה) לתנועתיות, והטחול (הזנה ובנייה) לצורה ולאיכות הנוזל. ציר האורך, לאורך עמוד השדרה, מייצג יציבות, עמידה זקופה והגנה. ציר העומק, בקו האמצע הקדמי, מייצג התמסרות ונתינה רגשית, וכשהוא סגור הגבר מחזיק את האנרגיה בפנים. מסע הפוריות עובר דרך ארבעה שלבים: מפגש (אוויר), היפתחות (אש), איחוד (מים) ופרידה (אדמה). צבע כף הרגל מספר על מצב הגוף: חיוורון מעיד על עייפות, כחלחל על סטגנציה וצהוב על רעלים.</p><h4 class="fert-sub">תרשימי טיפול</h4><div class="fert-figs"><figure class="fert-fig"><img class="zoomable" data-key="fert_t_male" src="img/fertility/t_male.png" alt="תרשים טיפול: מערך להעצמת פוריות הגבר" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: מערך להעצמת פוריות הגבר</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>עיסוי כללי</strong> מרגיע ופותח.</li>
+<li><strong>מערכת העצבים המרכזית.</strong> יורדים לאורך עמוד השדרה מהבוהן ועד העקב, עוברים דרך מרכז הערנות בעקב, ועולים דרך מקלעת המותן ומסגרת האצבעות, ברכבת על האצבעות. חוזרים על כך שלוש פעמים.</li>
+<li><strong>פתיחת ציר האורך והעומק.</strong> בתנועות זחל איטיות וחוזרות, מהעקב כלפי מעלה לאורך קו 3. עובדים מלמטה למעלה, מהאדמה אל האוויר. העבודה תורמת להתמסרות ולנתינה.</li>
+<li><strong>תמיכה ביסוד האדמה.</strong> אופי המגע נקבע לפי הפלישות, אם יש: מגע איטי או תמיכה בעקבים, למשל כשיש פלישה של מים.</li>
+<li><strong>כליות, מערכת השתן, צינור הזרע, ערמונית ורצפת האגן.</strong> עבודה על הכליות מתאימה לספירה נמוכה ולאי פוריות, כשרוצים לעודד את הספירה. צינור הזרע מקביל לחצוצרות: עובדים מהאשכים לכיוון הפין, מהחלק החיצוני של הרגל בקו 5, בסיבובים. על הערמונית (במקום הרחם) ועל האשכים עובדים בסיבובים.</li>
+<li><strong>שני צדי העקב במקביל.</strong> עבודה נמרצת יותר על הערמונית ועל האשכים יחד.</li>
+<li><strong>חיבור אשכים עם היפופיזה והיפותלמוס.</strong> ההיפותלמוס נמצא בקצה הבוהן, בצד הקרוב לאצבע השנייה. החיבור מחבר את הציר ההורמונלי ומעודד הפרשת טסטוסטרון.</li>
+<li><strong>גבול המים והאש.</strong> עבודה על הסרעפת ועל מקלעת השמש.</li>
+<li><strong>טחול, כבד ומעי דק.</strong> בתנועות זורמות ומעגליות. הכבד נמצא ברגל ימין והטחול ברגל שמאל. אם הרגל צהובה, עדיף לא לעבוד על הכבד.</li>
+<li><strong>גבול המים והאדמה (אגן הירכיים).</strong> אפשר למסגר את כל העקב.</li>
+<li><strong>חיבור לב ואשכים, לב ופין־ערמונית.</strong> אפשר גם לעסות את מרכז העקב.</li>
+<li><strong>צ'אקרה ראשונה ושנייה.</strong> בתנועת שמונה, או לפי אבחון צ'אקרות ספציפי.</li>
+<li><strong>סיום באינטגרציה והרגעה.</strong> עיסוי הרמוני, אחזקת עקבים וסיבובים נוספים על האשכים. אם הגבר מתמודד עם תכנים של פנים וחוץ ועם הערך שלו מול העולם, עובדים על מקלעת השמש ועל הוואגוס, ומשם יורדים דרך רוחב הצוואר, התימוס ואזור הלב אל מקלעת השמש והמעי הדק, עד גבול האדמה.</li>
+</ol></details></figure></div></div></details>
+<details class="system-card fert-card"><summary><div class="system-title"><h3>שיעור 5: הריון</h3></div><span class="elems-tag">2 תרשימי טיפול</span></summary><div class="body"><p>ההריון נמשך 40 שבועות, מתחיל ביסוד האוויר ומסתיים באדמה. בטרימסטר הראשון העובר מתפתח בקצב מואץ. בחודש השלישי, באמצע האש, נמצא מקום הבחירה אם להישאר, ורוב ההפלות מתרחשות עד שבוע 12. הבחילות נגרמות מהאסטרוגן והפרוגסטרון, שמרפים את שסתום הקיבה. נשים שעברו טיפולי פוריות חוות לעיתים קרובות פחד מתמשך, והטיפול בשלב הזה תומך ומרגיע. בכליות נמצא הג'ינג, מחסן האנרגיה של החיים.</p>
+<p>בטרימסטר השני, מאמצע האש עד אמצע המים, הבטן נראית ונוצר דיאלוג בין האם לעובר. אם שמגיבה לעובר ומדברת אליו מגדלת ילד תקשורתי. זה זמן של עיכול רגשי ושל שאלות על האמהות. התסמינים העיקריים הם עצירות, צרבת, אנמיה, בצקות וכאבי גב. בתקופה הזו עושים סקירות מערכות, בדיקת חלבון עוברי ודיקור מי שפיר לפי הצורך. סוכרת הריון (4 עד 5 אחוזים) מאובחנת בהעמסת סוכר בשבועות 24 עד 28, ומסכנת את העובר בגדילת יתר ובלידה קשה. מערכת הנשימה קשורה לנשמה ולאם, ואם חרדתית מצמצמת את נשימת הילד.</p>
+<p>הטרימסטר השלישי הוא זמן של הבשלה, התכנסות וכינון. העובר עולה במשקל, ואין להאיץ בו. הבצקות נובעות מהכפלת כמות הדם ומלחץ על הלימפה במפשעה, וברובד הרגשי הן קשורות לפחדים מהלידה. רעלת הריון מופיעה אחרי שבוע 20, עם לחץ דם גבוה, חלבון בשתן ובצקות, ומחייבת מעקב ולעיתים לידה מוקדמת. בסימפיזיוליזיס הסחוס בין עצמות האגן מתרכך יותר מדי בגלל עודף רלקסין, וזה גורם לכאבים במפשעה. להריונית ממליצים על תנועה, נשימה, כריעה וסיבובי אגן.</p><h4 class="fert-sub">תרשימי טיפול</h4><div class="fert-figs"><figure class="fert-fig"><img class="zoomable" data-key="fert_t_nausea" src="img/fertility/t_nausea.png" alt="תרשים טיפול: בחילות והקאות בהריון" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: בחילות והקאות בהריון</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>ושט כלפי מטה.</strong></li>
+<li><strong>עבודה על הסוגר</strong> (הפתח העליון של הקיבה).</li>
+<li><strong>קיבה בשתי וערב,</strong> בכיוון מטה.</li>
+<li><strong>תריסריון ומעי דק.</strong></li>
+<li><strong>טחול</strong> (ברגל שמאל). לוחצים ומרימים מעט כלפי מעלה, כדי להעלות אנרגיה.</li>
+<li><strong>ואגוס, מקלעת השמש ואדרנל.</strong></li>
+<li><strong>אחזקת עקבים.</strong></li>
+<li><strong>חיזוק הכליות.</strong> לוחצים, או לוחצים ומרימים. בכליות נמצאת אנרגיית החיים, ומהן מגיע הכוח, אצל שני המינים: "כוחו במותניו". חשוב לשמור עליהן.</li>
+<li><strong>זונים כלפי מטה.</strong> אם המטופלת חלשה, לא עובדים על הזונים בכלל.</li>
+</ol></details></figure><figure class="fert-fig"><img class="zoomable" data-key="fert_t_trim2" src="img/fertility/t_trim2.png" alt="תרשים טיפול: טרימסטר שני" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: טרימסטר שני</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>מערכת הנשימה.</strong> פותחים ומרחיבים, וזה מרגיע מאוד. אפשר לעבוד בשתי וערב פנימה. אם ההריונית מרגישה חנוקה, עובדים מהריאות החוצה, לכיוון קנה הנשימה וכלפי מעלה. אם רוצים להכניס אוויר, עובדים בכיוון ההפוך, מקנה הנשימה אל הריאות.</li>
+<li><strong>סרעפת.</strong> פותחים, החוצה או פנימה.</li>
+<li><strong>מקלעת השמש.</strong></li>
+<li><strong>טחול</strong> (ברגל שמאל). להנעה ולחיזוק: הטחול משנע נוזלים וממיר אנרגיה.</li>
+<li><strong>חיזוק הכליות.</strong> בלחיצה או בתנועה סיבובית.</li>
+<li><strong>אדמה.</strong> תמיכה, אחזקה וחיבוק של העקבים.</li>
+<li><strong>מעי דק ומעי גס,</strong> במקרה של עצירות.</li>
+<li><strong>לימפה,</strong> במקרה של בצקות. עובדים עד הברך.</li>
+<li><strong>מערכת השתן.</strong></li>
+</ol></details></figure></div></div></details>
+<details class="system-card fert-card"><summary><div class="system-title"><h3>שיעור 6: הלידה</h3></div><span class="elems-tag">תרשים טיפול</span></summary><div class="body"><p>לידה היא אירוע אישי שמשקף את האמונות, ההתנסויות והבחירות של האישה, ואת היכולת שלה לשחרר, להרפות ולסמוך. גם העובר צריך להיות בשל ומוכן להיפרד, ואין להאיץ את ההבשלה שלו. נשים שמנסות לשלוט בתהליך חוות יותר התערבות, ונשים שבוחרות לזרז מאמינות פחות בגוף שלהן. הלידה משקפת את הדרך שבה האישה מתמודדת עם משבר, ולכן מחזקים את יסוד האדמה. הלידה היא הזדמנות להתחבר לכוחות הפנימיים.</p>
+<p>שלבי הלידה הם פתיחה של 0 עד 4 ס"מ עם צירים מרווחים, פתיחה של 4 עד 8 ס"מ עם צירים תכופים, שלב הערפול האנדורפיני, שלב המעבר וצירי הלחץ, שלב המנוחה, ולבסוף לידת השליה. כאב הצירים הוא חלק מתוכנית הטבע, ואפשר להשתמש בו כדי לקדם את הלידה. בן הזוג תומך ומנהל את מה שסוכם מראש. ניתוח קיסרי הוא ניתוח וטראומה, שעלולים להשאיר הידבקויות ורגשות לא מעובדים. אפידורל יוצר פיצול בין גוף לנפש ומעלה את הסיכוי לניתוח. אין למהר לפקוע מים, ומזרזים לידה רק כשיש סיבה רפואית. רוב הסיבוכים נובעים מחוסר הקשבה ליולדת.</p><h4 class="fert-sub">תרשימי טיפול</h4><div class="fert-figs"><figure class="fert-fig"><img class="zoomable" data-key="fert_t_labor" src="img/fertility/t_labor.png" alt="תרשים טיפול: קידום לידה" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: קידום לידה</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>עיסוי מכין.</strong></li>
+<li><strong>סיבובים סביב הקרסול.</strong> בקצב מהיר, משני צדי הרגל, בתנועה חוזרת ואפילו במשיכה קלה כלפי מטה. העבודה מזרימה דם.</li>
+<li><strong>סחיטת גיד אכילס לכיוון הברכיים.</strong> משחררת אוקסיטוצין, שמכווץ את הרחם.</li>
+<li><strong>סחיטת גיד אכילס כלפי מטה.</strong> כדי להוריד את התינוק למטה. חוזרים על שלבים 3 ו־4 כמה פעמים.</li>
+<li><strong>מעי דק ומעי גס.</strong> העבודה עליהם מעוררת פעילות רחמית.</li>
+<li><strong>טחול</strong> (ברגל שמאל). משנע ומביא תנועה.</li>
+<li><strong>ואגוס.</strong> כשהיולדת רגועה, הרחם יכולה לעשות את עבודתה.</li>
+<li><strong>מקלעת השמש.</strong></li>
+<li><strong>כליה ואדרנל.</strong></li>
+</ol></details></figure></div></div></details>
+<details class="system-card fert-card"><summary><div class="system-title"><h3>שיעור 7: התקופה שאחרי הלידה</h3></div><span class="elems-tag">5 תרשימי טיפול</span></summary><div class="body"><p>משכב הלידה נמשך כשבעה שבועות. הרחם חוזרת לגודלה עם דימום של עד שלושה שבועות, וההתכווצויות כואבות בעיקר בזמן ההנקה. ירידה חדה בהורמונים משפיעה על מצב הרוח. אחרי אפידורל יכול להיות קושי במתן שתן. תפרים מחלימים עד עשרה ימים. טחורים מעידים על טחול חלש, וטחול חלש מתבטא גם בצורך במתוק. ייצור החלב תלוי בפרולקטין מההיפופיזה, ולכן במנוחה ובשקט. בגודש תעלות החלב והלימפה נחסמות.</p>
+<p>לגוף לוקח עד שנה לחזור לעצמו. היולדת עוברת קפיצה מנטלית ואנרגטית שבן הזוג לא חווה, והיא צריכה תמיכה, שינה וזמן, ולספר את סיפור הלידה שלה. דכדוך אחרי לידה שכיח (כ־80 אחוזים) וחולף בתוך שבועיים. דיכאון אחרי לידה (כ־11 אחוזים) מחייב טיפול. פסיכוזה אחרי לידה (אחת מכל אלף) היא מצב חירום שמחייב התערבות מיידית. התפקיד שלנו הוא להמליץ על טיפולים, לעודד קבלת עזרה ולתת מרחב של שקט, תמיכה וחיבור לכוחות הפנימיים.</p><h4 class="fert-sub">תרשימי טיפול</h4><div class="fert-figs"><figure class="fert-fig"><img class="zoomable" data-key="fert_t_puerperium" src="img/fertility/t_puerperium.png" alt="תרשים טיפול: משכב לידה" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: משכב לידה</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>עיסוי עדין באזור הרחם והשחלות.</strong></li>
+<li><strong>סחיטת גיד אכילס כלפי מעלה.</strong> לכיווץ הרחם.</li>
+<li><strong>הנעת הקרסול.</strong> מחזיקים את הקרסול ועושים תנועה סיבובית, או כיפוף ויישור של כף הרגל (פוינט ופלקס).</li>
+<li><strong>ואגוס, מקלעת השמש ואדרנל.</strong> מכניסים לרגיעה.</li>
+<li><strong>חיזוק הכליה.</strong> הכליה קשורה לאנרגיה ולכוח. הג'ינג של האישה מתכלה בזמן ההריון, ולכן מחזקים אותו.</li>
+<li><strong>זונים כלפי מעלה.</strong> כדי לתת לה כוח ואנרגיה.</li>
+</ol></details></figure><figure class="fert-fig"><img class="zoomable" data-key="fert_t_urine" src="img/fertility/t_urine.png" alt="תרשים טיפול: קושי במתן שתן" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: קושי במתן שתן</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>מערכת השתן.</strong></li>
+<li><strong>לימפה.</strong> תנועה וזרימה לכיוון הברך.</li>
+<li><strong>נקודות משתנות.</strong></li>
+<li><strong>עמוד השדרה.</strong> החוליות שמעצבבות את שלפוחית השתן. אפשר לעבוד על כל עמוד השדרה.</li>
+<li><strong>חיבור בין הראש לשלפוחית.</strong> לוחצים על שניהם יחד, או מחברים ביניהם בתנועת אינסוף.</li>
+</ol></details></figure><figure class="fert-fig"><img class="zoomable" data-key="fert_t_hemorrhoids" src="img/fertility/t_hemorrhoids.png" alt="תרשים טיפול: טחורים אחרי לידה" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: טחורים אחרי לידה</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>מערכת הלימפה.</strong> להזרמה. אפשר לעשות את הלימפה כטיפול נפרד, ואת שאר השלבים בטיפול אחר.</li>
+<li><strong>כלי הדם.</strong></li>
+<li><strong>עמוד השדרה התחתון.</strong></li>
+<li><strong>פי הטבעת.</strong> להזרמת דם.</li>
+<li><strong>חיזוק הטחול והרמתו</strong> (ברגל שמאל). לוחצים ומרימים.</li>
+<li><strong>חיזוק האדמה.</strong></li>
+<li><strong>ואגוס, מקלעת השמש ואדרנל.</strong></li>
+<li><strong>אחזקת עקבים.</strong></li>
+</ol></details></figure><figure class="fert-fig"><img class="zoomable" data-key="fert_t_calm" src="img/fertility/t_calm.png" alt="תרשים טיפול: הרגעה וחיזוק אחרי לידה" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: הרגעה וחיזוק אחרי לידה</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>עיסוי הרמוני.</strong> בדרך כלל כלפי מטה. אם הברזל או לחץ הדם נמוכים, לא עובדים כלפי מטה.</li>
+<li><strong>זונים.</strong></li>
+<li><strong>הרגעה.</strong> עובדים על האצבעות מלמעלה למטה, כדי להשקיט מחשבות.</li>
+<li><strong>חיזוק האדמה ורצועות 1 ו־2.</strong> רצועה 1, בחלק התחתון של העקב, מדברת על התמודדות עם משבר. אצל מי שחסרה לו אנרגיית אדמה כדי להתמודד עם משבר, החלק התחתון של האדמה נראה צר, ריק או מלא במים. עובדים בלחיצות עמוקות וחוזרות ומגבירים את רצועה 1, כדי לחבר את האישה למשאבים הפנימיים שלה. רצועה 2 מדברת על היכולת ליהנות ועל ביטחון: ליהנות מאוכל ומהדברים שהיא עושה.</li>
+<li><strong>מערכת השלד, עם דגש על עמוד השדרה.</strong> לחיבור למרכז שלה.</li>
+<li><strong>איזון הצ'אקרות.</strong> עובדים צ'אקרה אחרי צ'אקרה, מהאדומה לכתומה וכך עד העליונה, או מחברים ביניהן בתנועות סיבוביות.</li>
+</ol></details></figure><figure class="fert-fig"><img class="zoomable" data-key="fert_t_balance" src="img/fertility/t_balance.png" alt="תרשים טיפול: טיפול איזונים" title="לחיצה להגדלה" loading="lazy"><figcaption>תרשים טיפול: טיפול איזונים</figcaption><details class="fert-steps"><summary>מהלך הטיפול בכתב</summary><ol>
+<li><strong>זונים מזון 5 לזון 1.</strong> לחיבור למרכז שלה.</li>
+<li><strong>עמוד השדרה.</strong> מדבר על המרכז שלנו ועל התמיכה.</li>
+<li><strong>טיפול קצוות.</strong> סוחטים, לוחצים ומשחררים כל אצבע, ומזרימים את האנרגיה לכיוון הזרועות והלב.</li>
+<li><strong>עבודה מהקצוות למרכז.</strong></li>
+<li><strong>איזון פנימי: אוזן פנימית.</strong> בין הזרת לקמיצה, בגב כף הרגל.</li>
+<li><strong>צ'אקרת העין השלישית.</strong> להתבוננות.</li>
+<li><strong>היפותלמוס.</strong> היכולת להעביר סמכות. אצל מי שקשה לו להעביר סמכות מגבירים את העבודה כאן.</li>
+<li><strong>איזון הצ'אקרות.</strong> בסוף טיפול האיזונים רוצים לחבר את האישה למרכז שלה.</li>
+</ol></details></figure></div></div></details>
+    </div>
   </div>
 </div>
 
@@ -2307,5 +2509,6 @@ document.addEventListener('click', e => {
 
 </script>
 <script id="ys-logo-js">(function(){function go(){var l=document.querySelector('.ys-logo');if(!l)return;var c=l.closest('header,.header,.top,.topbar');if(!c)return;if(l.parentNode!==c)c.insertBefore(l,c.firstChild);var busy=false;function txtRect(e){var r=document.createRange();r.selectNodeContents(e);var a=r.getClientRects(),o=null;for(var i=0;i<a.length;i++){var q=a[i];if(!q.width||!q.height)continue;if(!o)o={left:q.left,right:q.right,top:q.top,bottom:q.bottom};else{o.left=Math.min(o.left,q.left);o.right=Math.max(o.right,q.right);o.top=Math.min(o.top,q.top);o.bottom=Math.max(o.bottom,q.bottom)}}if(o)o.height=o.bottom-o.top;return o}function place(){if(busy)return;busy=true;if(getComputedStyle(c).position==='static')c.style.position='relative';if(c.dataset.ysPad==null)c.dataset.ysPad=c.style.paddingTop||'';c.style.paddingTop=c.dataset.ysPad;var cr=c.getBoundingClientRect(),W=document.documentElement.clientWidth;if(innerWidth<900){l.style.top='10px';l.style.right=(14-(W-cr.right))+'px';var lr=l.getBoundingClientRect(),need=0;[].forEach.call(c.querySelectorAll('*'),function(e){if(l.contains(e))return;var has=false;for(var k=e.firstChild;k;k=k.nextSibling){if(k.nodeType===3&&k.nodeValue.trim()){has=true;break}}if(!has&&!/^(INPUT|BUTTON|SELECT)$/i.test(e.tagName))return;var q=has?txtRect(e):e.getBoundingClientRect();if(!q||!q.height)return;if(q.left<lr.right+6&&q.right>lr.left-6&&q.top<lr.bottom+6)need=Math.max(need,lr.bottom+6-q.top)});if(need>0)c.style.paddingTop=(parseFloat(getComputedStyle(c).paddingTop)+need)+'px'}else{var bt=cr.bottom;[].forEach.call(c.querySelectorAll('nav,.tabnav,.tabs,.tabbar,.search-wrap,.mainnav'),function(e){var q=e.getBoundingClientRect();if(q.height&&q.top>cr.top+20&&q.top<bt)bt=q.top});l.style.top=Math.max(8,(bt-cr.top)/2-l.offsetHeight/2)+'px';var d=Math.min(190,Math.max(24,innerWidth*.08));l.style.right=(d-(W-cr.right))+'px'}busy=false}place();setTimeout(place,300);setTimeout(place,1500);addEventListener("resize",place);addEventListener('load',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);var im=l.querySelector('img');if(im&&!im.complete)im.addEventListener('load',place);new MutationObserver(function(){if(!busy)place()}).observe(c,{attributes:true,attributeFilter:['class']})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
+<script id="ys-fertility-js">(function(){IMG["fert_t_cycle"]="img/fertility/t_cycle.png";IMG["fert_t_chakras"]="img/fertility/t_chakras.png";IMG["fert_t_pcos"]="img/fertility/t_pcos.png";IMG["fert_t_endo"]="img/fertility/t_endo.png";IMG["fert_t_lining"]="img/fertility/t_lining.png";IMG["fert_t_male"]="img/fertility/t_male.png";IMG["fert_t_nausea"]="img/fertility/t_nausea.png";IMG["fert_t_trim2"]="img/fertility/t_trim2.png";IMG["fert_t_labor"]="img/fertility/t_labor.png";IMG["fert_t_puerperium"]="img/fertility/t_puerperium.png";IMG["fert_t_urine"]="img/fertility/t_urine.png";IMG["fert_t_hemorrhoids"]="img/fertility/t_hemorrhoids.png";IMG["fert_t_calm"]="img/fertility/t_calm.png";IMG["fert_t_balance"]="img/fertility/t_balance.png";})();</script>
 </body>
 </html>
