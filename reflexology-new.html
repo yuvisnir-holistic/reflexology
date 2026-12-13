@@ -768,6 +768,20 @@ html body .topbar:not(.compact){padding-bottom:23px!important}
  footer .wrap{font-size:16px!important;line-height:1.6;color:var(--ink-soft)!important}
  .ys-foot-legend a{font-size:17px!important}
 }
+@media screen{
+ .view,footer{zoom:var(--ys-fs,1)}
+ #ys-fs{min-width:44px;min-height:40px;padding:0 10px;border-radius:999px;border:1px solid rgba(184,154,94,.6);background:transparent;color:var(--on-dark);font:700 17px 'Assistant',sans-serif;display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+ #ys-fs small{font-size:12px;font-weight:600;opacity:.85}
+ #ys-fs.on{background:var(--on-dark);color:var(--forest-deep)}
+ @media(min-width:768px){#ys-fs{min-height:44px}}
+ @media(max-width:420px){.hdr-link{padding:0 10px!important}.hdr-links{gap:4px!important;left:8px!important}}
+ .ps-wrap{position:relative;margin:0 0 18px}
+ .ps-wrap input{width:100%;min-height:52px;padding:0 48px 0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-card);font:400 18px 'Assistant',sans-serif;color:var(--ink);outline:none}
+ .ps-wrap input:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(184,154,94,.35)}
+ .ps-wrap svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;stroke:var(--forest);fill:none;stroke-width:2;pointer-events:none}
+ #pathology-count{font-size:16px;color:var(--ink-soft);margin:-8px 4px 14px;min-height:0}
+ #pathology-count:empty{display:none}
+}
 
 /* ===== פריון, הריון ולידה ===== */
 @media screen{
@@ -795,7 +809,7 @@ html body .topbar:not(.compact){padding-bottom:23px!important}
 <div class="topbar">
 <a class="ys-logo" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><img src="logo-white.png" alt="יובל שניר"></a>
   <div class="topbar-inner wrap" style="padding-left:0;padding-right:0;">
-<span class="hdr-links"><a class="hdr-link" href="clinic.html">הקליניקה</a><a class="hdr-link" href="body-map.html">מפת הגוף</a></span>
+<span class="hdr-links"><a class="hdr-link" href="clinic.html">הקליניקה</a><a class="hdr-link" href="body-map.html">מפת הגוף</a><button type="button" id="ys-fs" aria-label="גודל טקסט">א+<small></small></button></span>
     <button type="button" class="brand" data-nav="view-home">
       <div class="brand-text">
         <span>אבחון רפלקסולוגי הוליסטי</span>
@@ -914,7 +928,7 @@ html body .topbar:not(.compact){padding-bottom:23px!important}
       <h1>פתולוגיות נפוצות</h1>
       <p class="lead">בשונה מפרק האיברים, הפרק הזה אינו מאורגן לפי איברים אלא לפי תופעות ומצבים נפוצים שיש להם טביעת אצבע מוכרת בכף הרגל, לרוב חוצה כמה איברים ויסודות בבת אחת. מקובץ כאן לפי מערכת הגוף שהתופעה קרובה אליה ביותר.</p>
     </div>
-    <div class="system-list" id="pathology-list"></div>
+    <div class="ps-wrap"><input type="search" id="pathology-search" placeholder="חיפוש תופעה, איבר או סימן בכף הרגל" aria-label="חיפוש בפתולוגיות" autocomplete="off"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><div id="pathology-count" aria-live="polite"></div><div class="system-list" id="pathology-list"></div>
   </div>
 </div>
 
@@ -1495,6 +1509,20 @@ const PATHOLOGY_CATEGORIES = [
   {key:'sexual', name:'המערכת המינית', dot:'var(--earth)', items:[
     {name:'קשיי פוריות', text:'קשיי פוריות, מבלי לגרוע מהיבטיהם הרפואיים, מתקשרים הוליסטית ליכולת להכיל את העולם החיצוני ולפנות לו מקום רגשי וגופני כאחד. הרחם מדבר על מוכנות להורות, והמערכת המינית כולה יושבת באזור הפסיבי של אדמה ומים, אזור הקבלה וההכלה, כך שקושי ממושך שם עשוי לשקף גם קושי רגשי מקביל בלקבל ולתת מקום.', signs:'רגישות או חריצים באזור המערכת המינית והרחם/אשכים; מדדים של חוסר אדמה או חוסר מים בכף הרגל הכללית; רגישות באזור הוואגוס (אצל נשים) או האדרנל (אצל גברים).'}
   ]}
+  ,{key:'fertility', name:'פריון, הריון ולידה', dot:'var(--earth)', items:[
+    {name:'שחלות פוליציסטיות', text:'תסמונת שנובעת מחוסר איזון הורמונלי, ומופיעה אצל 5 עד 10 אחוזים מהנשים. התסמינים כוללים לרוב וסת לא סדירה שמשפיעה על הביוץ, שיעור יתר בגלל עודף הורמונים גבריים, אקנה, נטייה לסוכרת ולעיתים השמנת יתר. הטיפול הרפלקסולוגי עובד על החזרת הגוף למחזוריות, ולצידו מומלצים תזונה, פעילות גופנית, צמחי מרפא ודיקור.'},
+    {name:'אנדומטריוזיס', text:'רירית הרחם נודדת אל מחוץ לרחם, בעיקר לרצועות הרחם, לחצוצרות, לשחלות ולשלפוחית, ומגיבה שם לשינויים ההורמונליים של הווסת. לדם אין דרך לצאת, ונוצרות הידבקויות ודלקות. התסמינים: דימום מוגבר, כאבים בווסת ובביוץ, לחץ על הרקטום ועצירות, לחץ על דרכי השתן, נפיחות וכובד בבטן ובעיות פוריות. מבחינה רגשית זו מחלה של התמודדות, שמתעוררת כשהצרכים העמוקים של האישה מתנגשים עם מה שהעולם דורש ממנה.'},
+    {name:'רירית רחם דקה', text:'לפעמים רירית הרחם לא מתעבה מספיק לקראת השרשה. טיפול של הנעה וזרימה יכול לעזור, בשילוב עבודה בכף הרגל ובגוף. מתאים לתקופת הניסיונות להיכנס להריון, ואצל נשים עם וסת חלשה או זרימת דם חלשה, למשל כשהבטן התחתונה קרה והעליונה חמה.'},
+    {name:'וסת לא סדירה וחוסר מחזוריות', text:'המחזור הוא תנועה של גאות ושפל: בנייה לקראת הביוץ, ואז ניקוי ושחרור. כשהמחזוריות מופרת הביוץ נפגע, ועמו הפוריות. טכניקת המחזוריות עובדת על החזרת הקצב הטבעי של הגוף, דרך ציר ההיפותלמוס, ההיפופיזה והשחלות.'},
+    {name:'פוריות הגבר: ספירת זרע ותנועתיות נמוכות', text:'אוליגוספרמיה היא ספירת זרע נמוכה (מתחת ל־15 מיליון תאים למ"ל), אסתנוזוספרמיה היא ירידה בתנועתיות, וטראטוזוספרמיה היא אחוז גבוה של תאים במבנה לא תקין. באזואוספרמיה אין תאי זרע בנוזל כלל. גם הפרעות הורמונליות, סוכרת, בעיות בבלוטת התריס, השמנה, עישון, אלכוהול וסטרס משפיעים על הפוריות. אי פוריות עלולה לערער את תחושת הגבריות ולהוביל לבושה ולהימנעות מאבחון.'},
+    {name:'בחילות והקאות בהריון', text:'מופיעות בעיקר בשבועות 6 עד 15. האסטרוגן והפרוגסטרון מרככים את הרקמות ומרפים את השרירים, וההרפיה מגיעה גם לשסתום הקיבה, ומכאן הבחילות וההקאות. ברוב המקרים הן חולפות בתחילת השליש השני.'},
+    {name:'עצירות וצרבת בהריון', text:'מופיעות בעיקר מהשליש השני. העצירות נגרמת מכדורי ברזל, משתייה מועטה, מקפאין, מהאטת המעיים בגלל הפרוגסטרון ומלחץ הרחם על המעי. מומלצים תזונה עשירה בסיבים, שתייה מרובה ופרוביוטיקה.'},
+    {name:'סוכרת הריון', text:'מופיעה אצל כ־4 עד 5 אחוזים מהיולדות, לרוב במחצית השנייה של ההריון. גורמי הסיכון: היסטוריה משפחתית, הריון בגיל מבוגר, לידה קודמת של תינוק מעל 4 ק"ג ועודף משקל. הסוכר עובר דרך השליה, והעובר מגיב בהפרשת יתר של אינסולין. הסיכונים: גדילת יתר של העובר, לידה קשה, ניתוח קיסרי, נפילת סוכר אצל הילוד וסיכון מוגבר לסוכרת מסוג 2 ולרעלת הריון.'},
+    {name:'רעלת הריון', text:'מופיעה אחרי שבוע 20 אצל 3 עד 5 אחוזים מההריוניות, ועלולה לסכן את האם ואת העובר. התסמינים: לחץ דם גבוה, חלבון בשתן, טשטוש ראייה, כאב בחלק העליון של הבטן, בצקות בידיים ובפנים, אגירת נוזלים והקאות. גורמי הסיכון: הריון מעל גיל 40, הריון מרובה עוברים, סוכרת, היסטוריה משפחתית ומחלת כליות. זהו מצב שדורש מעקב רפואי צמוד.'},
+    {name:'טחורים בהריון ואחרי לידה', text:'בהריון הטחורים נגרמים מעצירות ומחולשת טחול. אחרי לידה הם נגרמים מהלחיצות בזמן הלידה, מהעומס והעלייה במשקל ומהתרחבות כלי הדם בהריון. הטחול מחזיק את האיברים במקומם, ולכן טחורים, ורידים בולטים ודימומים מרובים מעידים על טחול חלש. אפשר להמליץ על תזונה עם סיבים, שתייה, ג׳ל אלוורה ואמבטיה חמימה עם חליטת קלנדולה, לבנדר או קמומיל.'},
+    {name:'קושי במתן שתן אחרי לידה', text:'במשכב הלידה הנוזלים שהצטברו בגוף משתחררים בהשתנה מוגברת, אבל יש נשים שמתקשות במתן שתן, בעיקר אחרי אפידורל.'},
+    {name:'משכב לידה: התאוששות, חולשה ודכדוך', text:'משכב הלידה נמשך כשבעה שבועות, שבהם הרחם חוזרת לגודלה וההתכווצויות מלוות בדימום ובכאבים, בעיקר בזמן ההנקה. אישה שלא עיבדה את חוויית הלידה, למשל אחרי ניתוח קיסרי לא מתוכנן, עלולה להגיע לדכדוך ומשם לדיכאון, לחולשה חיסונית ולקושי בחיבור לתינוק. טיפול מרגיע ומחזק תומך בהתאוששות.'}
+  ]}
 ];
 
 // ---------------- AGE CYCLES ----------------
@@ -1817,7 +1845,7 @@ if(pathologyList){
         <summary><h4>${p.name}</h4></summary>
         <div class="body">
           <p>${p.text}</p>
-          <div class="mind-note"><b>סימנים אופייניים בכף הרגל:</b> ${p.signs}</div>
+          ${p.signs ? `<div class="mind-note"><b>סימנים אופייניים בכף הרגל:</b> ${p.signs}</div>` : ''}
         </div>
       </details>
     `).join('');
@@ -2609,15 +2637,40 @@ document.addEventListener('click', e => {
 </script>
 <script id="ys-logo-js">(function(){function go(){var l=document.querySelector('.ys-logo');if(!l)return;var c=l.closest('header,.header,.top,.topbar');if(!c)return;if(l.parentNode!==c)c.insertBefore(l,c.firstChild);var busy=false;function txtRect(e){var r=document.createRange();r.selectNodeContents(e);var a=r.getClientRects(),o=null;for(var i=0;i<a.length;i++){var q=a[i];if(!q.width||!q.height)continue;if(!o)o={left:q.left,right:q.right,top:q.top,bottom:q.bottom};else{o.left=Math.min(o.left,q.left);o.right=Math.max(o.right,q.right);o.top=Math.min(o.top,q.top);o.bottom=Math.max(o.bottom,q.bottom)}}if(o)o.height=o.bottom-o.top;return o}function place(){if(busy)return;busy=true;if(getComputedStyle(c).position==='static')c.style.position='relative';if(c.dataset.ysPad==null)c.dataset.ysPad=c.style.paddingTop||'';c.style.paddingTop=c.dataset.ysPad;var cr=c.getBoundingClientRect(),W=document.documentElement.clientWidth;if(innerWidth<900){l.style.top='10px';l.style.right=(14-(W-cr.right))+'px';var lr=l.getBoundingClientRect(),need=0;[].forEach.call(c.querySelectorAll('*'),function(e){if(l.contains(e))return;var has=false;for(var k=e.firstChild;k;k=k.nextSibling){if(k.nodeType===3&&k.nodeValue.trim()){has=true;break}}if(!has&&!/^(INPUT|BUTTON|SELECT)$/i.test(e.tagName))return;var q=has?txtRect(e):e.getBoundingClientRect();if(!q||!q.height)return;if(q.left<lr.right+6&&q.right>lr.left-6&&q.top<lr.bottom+6)need=Math.max(need,lr.bottom+6-q.top)});if(need>0)c.style.paddingTop=(parseFloat(getComputedStyle(c).paddingTop)+need)+'px'}else{var bt=cr.bottom;[].forEach.call(c.querySelectorAll('nav,.tabnav,.tabs,.tabbar,.search-wrap,.mainnav'),function(e){var q=e.getBoundingClientRect();if(q.height&&q.top>cr.top+20&&q.top<bt)bt=q.top});l.style.top=Math.max(8,(bt-cr.top)/2-l.offsetHeight/2)+'px';var d=Math.min(190,Math.max(24,innerWidth*.08));l.style.right=(d-(W-cr.right))+'px'}busy=false}place();setTimeout(place,300);setTimeout(place,1500);addEventListener("resize",place);addEventListener('load',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);var im=l.querySelector('img');if(im&&!im.complete)im.addEventListener('load',place);new MutationObserver(function(){if(!busy)place()}).observe(c,{attributes:true,attributeFilter:['class']})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
 <script id="ys-fertility-js">(function(){IMG["fert_t_cycle"]="img/fertility/t_cycle.png";IMG["fert_t_chakras"]="img/fertility/t_chakras.png";IMG["fert_t_pcos"]="img/fertility/t_pcos.png";IMG["fert_t_endo"]="img/fertility/t_endo.png";IMG["fert_t_lining"]="img/fertility/t_lining.png";IMG["fert_t_male"]="img/fertility/t_male.png";IMG["fert_t_nausea"]="img/fertility/t_nausea.png";IMG["fert_t_trim2"]="img/fertility/t_trim2.png";IMG["fert_t_labor"]="img/fertility/t_labor.png";IMG["fert_t_puerperium"]="img/fertility/t_puerperium.png";IMG["fert_t_urine"]="img/fertility/t_urine.png";IMG["fert_t_hemorrhoids"]="img/fertility/t_hemorrhoids.png";IMG["fert_t_calm"]="img/fertility/t_calm.png";IMG["fert_t_balance"]="img/fertility/t_balance.png";document.addEventListener("click",function(e){var it=e.target.closest&&e.target.closest(".fert-gal .gallery-item");if(it&&!e.target.closest("img.zoomable"))openLightbox(it.dataset.key);});document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("nav.mainnav button");if(b&&b.scrollIntoView)setTimeout(function(){b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});},50);});})();</script>
+<script id="ys-extras-js">(function(){
+ /* חיפוש בפתולוגיות */
+ var inp=document.getElementById('pathology-search'), cnt=document.getElementById('pathology-count');
+ function norm(t){return (t||'').replace(/[֑-ׇ]/g,'').toLowerCase();}
+ function run(){
+  var q=norm(inp.value.trim()), cards=document.querySelectorAll('#pathology-list > details.system-card'), n=0;
+  cards.forEach(function(c){
+   var items=c.querySelectorAll(':scope > .body > details.organ-block'), hit=0;
+   var catHit=q && norm(c.querySelector('summary').textContent).indexOf(q)>-1;
+   items.forEach(function(it){
+    var m=!q||catHit||norm(it.textContent).indexOf(q)>-1;
+    it.style.display=m?'':'none'; if(q&&m&&!catHit){it.open=true;} if(!q)it.open=false; if(m)hit++;
+   });
+   c.style.display=(!q||hit)?'':'none'; c.open=!!(q&&hit); if(q)n+=hit;
+  });
+  cnt.textContent=q?(n?('נמצאו '+n+' תופעות'):'לא נמצאו תופעות. נסו מילה אחרת, למשל שם של איבר או סימן בכף הרגל.'):'';
+ }
+ if(inp){inp.addEventListener('input',run);}
+ /* גודל טקסט */
+ var SC=[1,1.12,1.25], K='ys-font-scale', i=0;
+ try{i=Math.max(0,SC.indexOf(parseFloat(localStorage.getItem(K))));}catch(e){}
+ function apply(){document.documentElement.style.setProperty('--ys-fs',SC[i]);var b=document.getElementById('ys-fs');if(b){b.setAttribute('aria-label','גודל טקסט: '+Math.round(SC[i]*100)+'%');b.classList.toggle('on',i>0);b.querySelector('small').textContent=i?String(i):'';}}
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#ys-fs');if(!b)return;i=(i+1)%SC.length;try{localStorage.setItem(K,SC[i]);}catch(x){}apply();});
+ apply();
+})();</script>
 <script id="ys-patho-diagrams">(function(){
  var done=false;function init(){
  if(done||typeof PATHOLOGY_CATEGORIES==='undefined'||typeof GALLERY_GROUPS==='undefined'||typeof IMG==='undefined')return;
  if(!document.querySelectorAll('#pathology-list > details.system-card').length)return; done=true;
  var CAP={};GALLERY_GROUPS.forEach(function(g){g.images.forEach(function(im){CAP[im.key]=g.title+' · '+im.cap;});});
- var F={t_cycle:'טכניקת מחזוריות',t_pcos:'שחלות פוליציסטיות',t_endo:'אנדומטריוזיס',t_lining:'עיבוי רירית הרחם',t_male:'פוריות הגבר',t_chakras:"הצ'אקרות בכף הרגל"};
+ var F={t_cycle:'טכניקת מחזוריות',t_pcos:'שחלות פוליציסטיות',t_endo:'אנדומטריוזיס',t_lining:'עיבוי רירית הרחם',t_male:'פוריות הגבר',t_chakras:"הצ'אקרות בכף הרגל",t_nausea:'בחילות והקאות בהריון',t_trim2:'טרימסטר שני',t_labor:'קידום לידה',t_puerperium:'משכב לידה',t_urine:'קושי במתן שתן',t_hemorrhoids:'טחורים אחרי לידה',t_calm:'הרגעה וחיזוק אחרי לידה',t_balance:'טיפול איזונים'};
  Object.keys(F).forEach(function(k){CAP['fert_'+k]='פריון · '+F[k];});
  var BY_CAT={digest:['digest_loc1','digest_loc2','digest_flow'],muscskel:['movement_loc','movement_muscles','movement_flow','spine'],nervous:['nerves_loc','nerves_flow','emotional_flow'],cardioresp:['cardio_loc','cardio_flow','respiratory_loc','respiratory_flow'],hormone:['hormone_loc','hormone_flow'],immune:['immune_loc','immune_flow','lymph_flow'],sexual:['sexual_loc','fert_t_cycle','fert_t_pcos','fert_t_endo','fert_t_lining','fert_t_male']};
- var BY_ITEM=[[/גב/,['spine','movement_flow']],[/דורבן/,['movement_flow']],[/מיגרנ/,['nerves_flow']],[/שינה|חרדה|דיכאון/,['emotional_flow','nerves_flow']],[/לחץ דם/,['cardio_flow']],[/אסתמה|נשימה/,['respiratory_flow']],[/תריס/,['hormone_flow']],[/עייפות/,['hormone_flow','immune_flow']],[/אלרגי/,['immune_flow','lymph_flow']],[/עצירות|שלשול|עיכול/,['digest_flow']],[/פוריות/,['fert_t_cycle','fert_t_pcos','fert_t_endo','fert_t_lining','fert_t_male','fert_t_chakras']]];
+ var BY_ITEM=[[/פוליציסט/,['fert_t_pcos','fert_t_cycle']],[/אנדומטר/,['fert_t_endo']],[/רירית/,['fert_t_lining']],[/מחזוריות|וסת לא סדירה/,['fert_t_cycle']],[/פוריות הגבר/,['fert_t_male']],[/בחילות/,['fert_t_nausea']],[/צרבת/,['fert_t_trim2','digest_flow']],[/טחור/,['fert_t_hemorrhoids']],[/שתן אחרי/,['fert_t_urine']],[/משכב/,['fert_t_puerperium','fert_t_calm']],[/גב/,['spine','movement_flow']],[/דורבן/,['movement_flow']],[/מיגרנ/,['nerves_flow']],[/שינה|חרדה|דיכאון/,['emotional_flow','nerves_flow']],[/לחץ דם/,['cardio_flow']],[/אסתמה|נשימה/,['respiratory_flow']],[/תריס/,['hormone_flow']],[/עייפות/,['hormone_flow','immune_flow']],[/אלרגי/,['immune_flow','lymph_flow']],[/עצירות|שלשול|עיכול/,['digest_flow']],[/פוריות/,['fert_t_cycle','fert_t_pcos','fert_t_endo','fert_t_lining','fert_t_male','fert_t_chakras']]];
  function chips(keys,label){keys=keys.filter(function(k){return IMG[k];});if(!keys.length)return null;var d=document.createElement('div');d.className='dx-links';var l=document.createElement('span');l.className='dx-l';l.textContent=label;d.appendChild(l);keys.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='dx-chip';b.dataset.key=k;b.textContent=CAP[k]||k;d.appendChild(b);});return d;}
  var cards=document.querySelectorAll('#pathology-list > details.system-card');
  PATHOLOGY_CATEGORIES.forEach(function(cat,i){var c=cards[i];if(!c)return;var body=c.querySelector(':scope > .body');var x=chips(BY_CAT[cat.key]||[],'תרשימים של המערכת:');if(x)body.insertBefore(x,body.firstChild);
