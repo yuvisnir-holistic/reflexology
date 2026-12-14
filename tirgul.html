@@ -138,7 +138,7 @@
   var done = load(DONE, {}); var dk = cur.key;
   done[dk] = done[dk] || {};
 
-  var html = '<div class="card intro"><p>חמש עד עשר דקות ביום, בזמן קבוע אם אפשר. פעולה שחוזרת שלוש פעמים יוצרת אחיזה, ושבע פעמים יוצרת טבע שני. וביום קשה, מקטינים ולא מוותרים.</p></div>';
+  var html = '';
   if(cur.m) html += '<div class="card note"><h3>כמה מילים ממני</h3><p>' + esc(cur.m) + '</p><p class="sig">יובל</p></div>';
   ex.forEach(function(e, i){
     var marks = done[dk][e.id] || [];
