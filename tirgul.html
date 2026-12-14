@@ -28,10 +28,10 @@
   html,body{margin:0}
   body{background:var(--page);color:var(--fg);font-family:'Assistant',Arial,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
   header{background:var(--forest);color:#EEF3EA;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 26px;position:relative}
-  header .in{max-width:720px;margin:0 auto}
-  .ys-logo{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:18px;line-height:0}
-  .ys-logo img{height:22px;width:auto}
-  header .kick{font-size:.85rem;opacity:.8;margin:26px 0 2px}
+  header .in{max-width:720px;margin:0 auto;text-align:center}
+  .ys-logo{display:block;width:max-content;margin:0 auto;line-height:0}
+  .ys-logo img{height:30px;width:auto}
+  header .kick{font-size:.85rem;opacity:.8;margin:18px 0 2px}
   header h1{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:2rem;line-height:1.2;margin:0}
   header .when{margin:6px 0 0;opacity:.85;font-size:.95rem}
   main{max-width:720px;margin:0 auto;padding:18px 16px 120px}
@@ -86,7 +86,7 @@
 </style>
 </head>
 <body>
-<header><a class="ys-logo" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><img src="logo-white.png" alt="יובל שניר"></a>
+<header class="tg-h"><a class="ys-logo" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><img src="logo-white.png" alt="יובל שניר"></a>
   <div class="in"><p class="kick" id="kick">עבודה פנימית בין המפגשים</p><h1 id="ttl">התרגול שלי</h1><p class="when" id="when"></p></div>
 </header>
 <main id="main"></main>
