@@ -58,6 +58,7 @@
   .note{border-inline-start:4px solid var(--gold);background:#FBF7EF}
   .note h3,.qs h3{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.15rem;margin:0 0 6px;color:var(--forest)}
   .note p{margin:0;white-space:pre-line;line-height:1.7}
+  .note a{color:var(--forest);font-weight:600;text-decoration:underline;word-break:break-all;direction:ltr;unicode-bidi:isolate}
   .note .sig{margin-top:8px;text-align:left;font-family:'Frank Ruhl Libre',serif;color:var(--forest)}
   .qs p{margin:0 0 6px}
   .save{display:grid;gap:10px}
@@ -140,7 +141,8 @@
   done[dk] = done[dk] || {};
 
   var html = '';
-  if(cur.m) html += '<div class="card note"><h3>כמה מילים ממני</h3><p>' + esc(cur.m) + '</p><p class="sig">יובל</p></div>';
+  function linkify(t){ return esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,!?:;)\]'"])/g, function(u){ return '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + '</a>'; }); }
+  if(cur.m) html += '<div class="card note"><h3>כמה מילים ממני</h3><p>' + linkify(cur.m) + '</p><p class="sig">יובל</p></div>';
   ex.forEach(function(e, i){
     var marks = done[dk][e.id] || [];
     var start = cur.s ? addDays(cur.s, 0) : null;

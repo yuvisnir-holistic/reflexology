@@ -1628,10 +1628,30 @@ function exArchived(id){ return EX_ARCHIVE.has(id); }
   const OUT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
   let IN = ''; for(let c=0x05D0;c<=0x05EA;c++) IN += String.fromCharCode(c);
   IN += ' \n.,?!:-\'"()0123456789|/;%+=&*aeiostn';
-  const enc = str => { let o = ''; for(const ch of String(str)){ for(let i=0;i<ch.length;i++){ const c = ch[i], k = IN.indexOf(c);
-      o += k>=0 ? OUT[k] : '.' + c.charCodeAt(0).toString(16).padStart(4,'0'); } } return o; };
+  /* קיצורים: נקודה ואחריה אות גדולה. נקודה ואחריה ארבע ספרות הקס היא תו בודד.
+     .R פותח קטע לטיני (קישור, מילה באנגלית) שנכתב כמו שהוא, עד הנקודה הבאה.
+     בתוכו: _s לוכסן, _d נקודה, _c נקודתיים, _q סימן שאלה, _e שווה, _a אמפרסנד, _h סולמית, _p אחוז, _u קו תחתון, _t טילדה */
+  const TOK = {Y:'https://yuvalsnir.co.il/', T:'https://tools.yuvalsnir.co.il/', H:'https://', W:'www.'};
+  const RAWX = {'/':'s','.':'d',':':'c','?':'q','=':'e','&':'a','#':'h','%':'p','_':'u','~':'t'};
+  const RAWB = Object.fromEntries(Object.entries(RAWX).map(([a,b])=>[b,a]));
+  const RAWOK = /[A-Za-z0-9\-\/.:?=&#%_~]/;
+  const encCh = c => { const k = IN.indexOf(c); return k>=0 ? OUT[k] : '.' + c.charCodeAt(0).toString(16).padStart(4,'0'); };
+  const enc = str => { str = String(str); let o = '', i = 0;
+    while(i < str.length){
+      const tk = Object.keys(TOK).find(k=>str.startsWith(TOK[k], i));
+      if(tk){ o += '.'+tk; i += TOK[tk].length; continue; }
+      let j = i; while(j < str.length && RAWOK.test(str[j])) j++;
+      const run = str.slice(i, j);
+      if(run.length >= 3 && /[A-Za-z]/.test(run)){
+        o += '.R' + run.replace(/[\/.:?=&#%_~]/g, c=>'_'+RAWX[c]) + (j < str.length ? '.' : ''); i = j; continue; }
+      o += encCh(str[i]); i++;
+    } return o; };
   const dec = s => { let o = ''; for(let i=0;i<s.length;i++){ const c = s[i];
-      if(c==='.'){ o += String.fromCharCode(parseInt(s.substr(i+1,4),16)); i += 4; } else { const k = OUT.indexOf(c); if(k<0 || k>=IN.length) throw new Error('bad'); o += IN[k]; } } return o; };
+      if(c==='.'){ const n = s[i+1];
+        if(TOK[n]){ o += TOK[n]; i += 1; continue; }
+        if(n==='R'){ let j = i+2; while(j < s.length && s[j]!=='.'){ if(s[j]==='_'){ o += RAWB[s[j+1]]||''; j += 2; } else { o += s[j]; j++; } } i = j; continue; }
+        o += String.fromCharCode(parseInt(s.substr(i+1,4),16)); i += 4; }
+      else { const k = OUT.indexOf(c); if(k<0 || k>=IN.length) throw new Error('bad'); o += IN[k]; } } return o; };
   const idEnc = id => { const m = String(id).match(/^(.*):(\d+)$/), pi = m ? PFX.indexOf(m[1]) : -1; return pi>=0 ? pi+'.'+m[2] : '*'+id; };
   const idDec = x => x[0]==='*' ? x.slice(1) : (()=>{ const [a,b] = x.split('.'); return PFX[+a]+':'+b; })();
   /* d = {n, s:'YYYY-MM-DD', k, i:[ids], m} */
