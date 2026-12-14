@@ -1615,3 +1615,31 @@ function exArchived(id){ return EX_ARCHIVE.has(id); }
   if(EX_LAYOUT['tool-hashkata']) EX_LAYOUT['tool-hashkata'].sections.unshift(['סיטואציה שמדחיקים: להיכנס לסרט ולצאת ממנו', idx]);
   window.EX_SERET = idx.map(i=>`tool-hashkata:${i}`);
 })();
+
+/* ===================================================================
+   לינק קצר לדף התרגול (tirgul.html#t=...). משותף לקליניקה ולדף.
+   כל אות עברית הופכת לתו אחד בלינק, ותרגיל לכמה ספרות. הרשימה למטה
+   רק מתארכת: לא מוחקים ולא משנים סדר, כדי שלינקים ישנים ימשיכו לעבוד.
+   =================================================================== */
+(function(){
+  const PFX = ['el:earth:guf','el:earth:regesh','el:earth:machshava','el:earth:ratzon','el:water:guf','el:water:regesh','el:water:machshava','el:water:ratzon','el:air:guf','el:air:regesh','el:air:machshava','el:air:ratzon','el:fire:guf','el:fire:regesh','el:fire:machshava','el:fire:ratzon'];
+  ['חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות','כתר','חכמה','בינה','דעת'].forEach(s=>['guf','regesh','machshava','ratzon'].forEach(c=>PFX.push('sf:'+s+':'+c)));
+  PFX.push('tool-hachnaa','tool-neshima','tool-hashkata','tool-pius','tool-pius-bore','tool-pius-atzmi','tool-marot','tool-gadlut','tool-hester','tool-tashlich','tool-hishtavut','tool-medame','tool-hitmakrut','tool-emuna','tool-omek','tool-evarim','tool-dibur','gen:guf','gen:regesh','gen:machshava','gen:ratzon','tool-hatara','tool-guf-neshama','tool-avanim','tool-maslul');
+  const OUT = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  let IN = ''; for(let c=0x05D0;c<=0x05EA;c++) IN += String.fromCharCode(c);
+  IN += ' \n.,?!:-\'"()0123456789|/;%+=&*aeiostn';
+  const enc = str => { let o = ''; for(const ch of String(str)){ for(let i=0;i<ch.length;i++){ const c = ch[i], k = IN.indexOf(c);
+      o += k>=0 ? OUT[k] : '.' + c.charCodeAt(0).toString(16).padStart(4,'0'); } } return o; };
+  const dec = s => { let o = ''; for(let i=0;i<s.length;i++){ const c = s[i];
+      if(c==='.'){ o += String.fromCharCode(parseInt(s.substr(i+1,4),16)); i += 4; } else { const k = OUT.indexOf(c); if(k<0 || k>=IN.length) throw new Error('bad'); o += IN[k]; } } return o; };
+  const idEnc = id => { const m = String(id).match(/^(.*):(\d+)$/), pi = m ? PFX.indexOf(m[1]) : -1; return pi>=0 ? pi+'.'+m[2] : '*'+id; };
+  const idDec = x => x[0]==='*' ? x.slice(1) : (()=>{ const [a,b] = x.split('.'); return PFX[+a]+':'+b; })();
+  /* d = {n, s:'YYYY-MM-DD', k, i:[ids], m} */
+  window.TG_LINK = {
+    enc(d){ const n = String(d.n||'').replace(/\|/g,' '), s = String(d.s||'').replace(/-/g,'').slice(2);
+      return enc([n, s, d.k||'', (d.i||[]).map(idEnc).join(','), d.m||''].join('|')); },
+    dec(str){ try{ const f = dec(str).split('|'), s = f[1]||'';
+      return {v:2, n:f[0]||'', s: s.length===6 ? '20'+s.slice(0,2)+'-'+s.slice(2,4)+'-'+s.slice(4,6) : '', k:+f[2]||1,
+        i: (f[3]||'').split(',').filter(Boolean).map(idDec), m: f.slice(4).join('|')}; }catch(e){ return null; } }
+  };
+})();

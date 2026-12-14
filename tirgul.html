@@ -105,11 +105,12 @@
 
   /* תוכנית מהלינק נשמרת בטלפון, כדי שתיפתח גם בלי ההודעה */
   var progs = load(STORE, []);
-  var cur = null, h = location.hash.match(/[#&]d=([^&]+)/);
+  var cur = null, h = location.hash.match(/[#&]([dt])=([^&]+)/);
   if(h){
-    var data = decode(h[1]);
+    var data = h[1]==='t' ? (window.TG_LINK ? TG_LINK.dec(h[2]) : null) : decode(h[2]);
+    h = [h[0], h[2]];
     if(data && data.i && data.i.length){
-      data.key = h[1].slice(0, 40);
+      data.key = h[1].slice(0, 80);
       progs = progs.filter(function(x){ return x.key !== data.key; });
       progs.unshift(data); progs = progs.slice(0, 12); save(STORE, progs);
       cur = data;
