@@ -1658,6 +1658,9 @@ function exArchived(id){ return EX_ARCHIVE.has(id); }
   window.TG_LINK = {
     enc(d){ const n = String(d.n||'').replace(/\|/g,' '), s = String(d.s||'').replace(/-/g,'').slice(2);
       return enc([n, s, d.k||'', (d.i||[]).map(idEnc).join(','), d.m||''].join('|')); },
+    /* דף האבחון: a.html#a=... שם|תאריך|תרגילים|הטקסט */
+    encA(d){ return enc([String(d.n||'').replace(/\|/g,' '), String(d.d||'').replace(/\|/g,' '), (d.i||[]).map(idEnc).join(','), d.t||''].join('|')); },
+    decA(str){ try{ const f = dec(str).split('|'); return {n:f[0]||'', d:f[1]||'', i:(f[2]||'').split(',').filter(Boolean).map(idDec), t:f.slice(3).join('|')}; }catch(e){ return null; } },
     dec(str){ try{ const f = dec(str).split('|'), s = f[1]||'';
       return {v:2, n:f[0]||'', s: s.length===6 ? '20'+s.slice(0,2)+'-'+s.slice(2,4)+'-'+s.slice(4,6) : '', k:+f[2]||1,
         i: (f[3]||'').split(',').filter(Boolean).map(idDec), m: f.slice(4).join('|')}; }catch(e){ return null; } }
