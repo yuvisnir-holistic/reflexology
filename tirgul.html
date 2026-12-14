@@ -57,7 +57,8 @@
   .day.on{background:var(--forest);border-color:var(--forest);color:#fff}
   .note{border-inline-start:4px solid var(--gold);background:#FBF7EF}
   .note h3,.qs h3{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.15rem;margin:0 0 6px;color:var(--forest)}
-  .note p{margin:0;white-space:pre-line}
+  .note p{margin:0;white-space:pre-line;line-height:1.7}
+  .note .sig{margin-top:8px;text-align:left;font-family:'Frank Ruhl Libre',serif;color:var(--forest)}
   .qs p{margin:0 0 6px}
   .save{display:grid;gap:10px}
   .save h3{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.15rem;margin:0;color:var(--forest)}
@@ -138,6 +139,7 @@
   done[dk] = done[dk] || {};
 
   var html = '<div class="card intro"><p>חמש עד עשר דקות ביום, בזמן קבוע אם אפשר. פעולה שחוזרת שלוש פעמים יוצרת אחיזה, ושבע פעמים יוצרת טבע שני. וביום קשה, מקטינים ולא מוותרים.</p></div>';
+  if(cur.m) html += '<div class="card note"><h3>כמה מילים ממני</h3><p>' + esc(cur.m) + '</p><p class="sig">יובל</p></div>';
   ex.forEach(function(e, i){
     var marks = done[dk][e.id] || [];
     var start = cur.s ? addDays(cur.s, 0) : null;
@@ -152,7 +154,6 @@
       '<div class="days"><span class="l">סימון ימים שתרגלתי</span>' + dayBtns + '</div></div></details>';
   });
   if(!ex.length) html += '<div class="card empty"><p>התרגילים לא נמצאו. כדאי לבקש מיובל לינק חדש.</p></div>';
-  if(cur.m) html += '<div class="card note"><h3>מילה ממני</h3><p>' + esc(cur.m) + '</p></div>';
   var qs = [];
   ex.forEach(function(e){ var s = e.src || ''; var q = null;
     if(s.indexOf('el:') === 0 && typeof WEEK_EL !== 'undefined' && WEEK_EL[s.slice(3)]) q = WEEK_EL[s.slice(3)].q;
