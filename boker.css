@@ -141,15 +141,19 @@ html[data-theme="night"] body .t-body,html[data-theme="night"] body .t-sef,html[
 html[data-theme="night"] body .ysj-dot{background:#2E4F47 !important}
 html[data-theme="night"] body .ysj-do{background:#21403A !important}
 
-/* ===== צבע היסוד: כל שבוע צובע את הדף בצבע שלו ===== */
-html[data-el="esh"]{--bk-bg:#FFF5EE;--bk-primary:#B24A2B;--bk-on-primary:#FFF8F3;--bk-secondary:#F8DFD3;--bk-muted:#F7E6DC;--bk-muted-fg:#7A5A4E;--bk-accent:#FBE2C6;--bk-accent-fg:#7A3B12;--bk-border:#F0D6C8;--bk-gold:#E0894A;--bk-el:#B24A2B;--bk-el2:#F2A65A}
-html[data-el="ruach"]{--bk-bg:#FFFAEB;--bk-primary:#94700F;--bk-on-primary:#FFFCF2;--bk-secondary:#F5EAC4;--bk-muted:#F5EDD6;--bk-muted-fg:#76693F;--bk-accent:#FAEDBD;--bk-accent-fg:#66500E;--bk-border:#EDE0B8;--bk-gold:#D9AB2B;--bk-el:#B88A14;--bk-el2:#F0D47A}
-html[data-el="mayim"]{--bk-bg:#F2F8FC;--bk-primary:#2F6690;--bk-on-primary:#F5FAFE;--bk-secondary:#D9E9F5;--bk-muted:#E4EEF6;--bk-muted-fg:#4E6577;--bk-accent:#D5E7F4;--bk-accent-fg:#1E4A6C;--bk-border:#D2E1EC;--bk-gold:#5B9BD0;--bk-el:#2F6690;--bk-el2:#8EC3E8}
-html[data-el="afar"]{--bk-bg:#F6F7EC;--bk-primary:#56663A;--bk-on-primary:#F8FAF1;--bk-secondary:#E2E8CF;--bk-muted:#EBEEDD;--bk-muted-fg:#5E6650;--bk-accent:#ECE3C9;--bk-accent-fg:#5A4A24;--bk-border:#DCE2C8;--bk-gold:#A68B4E;--bk-el:#56663A;--bk-el2:#B5C27C}
-html[data-theme="night"][data-el="esh"]{--bk-bg:#21140F;--bk-card:#31201A;--bk-primary:#F0A07E;--bk-on-primary:#21140F;--bk-secondary:#43291F;--bk-muted:#2B1A14;--bk-muted-fg:#C7AFA4;--bk-accent:#47301E;--bk-accent-fg:#F3C9A0;--bk-border:#4A2E23;--bk-gold:#E89A60;--bk-fg:#F5E9E1;--bk-el:#F0A07E;--bk-el2:#F2A65A}
-html[data-theme="night"][data-el="ruach"]{--bk-bg:#1E1A0E;--bk-card:#2D2715;--bk-primary:#E8C766;--bk-on-primary:#1E1A0E;--bk-secondary:#3D341A;--bk-muted:#272112;--bk-muted-fg:#C4B98F;--bk-accent:#40361A;--bk-accent-fg:#F0DA8E;--bk-border:#463B1E;--bk-gold:#E0BC4E;--bk-fg:#F4EEDC;--bk-el:#E8C766;--bk-el2:#F0D47A}
-html[data-theme="night"][data-el="mayim"]{--bk-bg:#0E1A24;--bk-card:#162836;--bk-primary:#8DB9DE;--bk-on-primary:#0E1A24;--bk-secondary:#1D3448;--bk-muted:#132330;--bk-muted-fg:#A4B8C7;--bk-accent:#1B3346;--bk-accent-fg:#B7D6EE;--bk-border:#22394C;--bk-gold:#6FAEDC;--bk-fg:#E8F0F6;--bk-el:#8DB9DE;--bk-el2:#8EC3E8}
-html[data-theme="night"][data-el="afar"]{--bk-bg:#161A10;--bk-card:#222919;--bk-primary:#B5C58B;--bk-on-primary:#161A10;--bk-secondary:#2D3620;--bk-muted:#1D2315;--bk-muted-fg:#B2B99E;--bk-accent:#363121;--bk-accent-fg:#DCCB98;--bk-border:#33402A;--bk-gold:#C2A766;--bk-fg:#EEF0E3;--bk-el:#B5C58B;--bk-el2:#B5C27C}
+/* ===== צבע היסוד, בפלטת הקליניקה: רקע שמנת קבוע, היסוד צובע רק את ההדגשות ===== */
+html[data-el]{--bk-bg:#FCFAF6;--bk-card:#FFFFFF;--bk-fg:#28312E;--bk-muted-fg:#5E6B66;--bk-border:#E6E4DC;--bk-gold:#B89A5E}
+html[data-el="esh"]{--bk-primary:#A8442B;--bk-on-primary:#FFF;--bk-secondary:#F3E3DD;--bk-muted:#F8EEEA;--bk-accent:#F3E3DD;--bk-accent-fg:#8A3622;--bk-el:#A8442B;--bk-el2:#E3B3A4}
+html[data-el="ruach"]{--bk-primary:#8C6B17;--bk-on-primary:#FFF;--bk-secondary:#F1E9D2;--bk-muted:#F7F2E4;--bk-accent:#F1E9D2;--bk-accent-fg:#6E5410;--bk-el:#A9821F;--bk-el2:#DCC88E}
+html[data-el="mayim"]{--bk-primary:#2F6690;--bk-on-primary:#FFF;--bk-secondary:#DFE8ED;--bk-muted:#EDF2F5;--bk-accent:#DFE8ED;--bk-accent-fg:#234E6E;--bk-el:#2F6690;--bk-el2:#A9C3D6}
+html[data-el="afar"]{--bk-primary:#5C6B3F;--bk-on-primary:#FFF;--bk-secondary:#E4E7D9;--bk-muted:#F0F2EA;--bk-accent:#E4E7D9;--bk-accent-fg:#47532F;--bk-el:#5C6B3F;--bk-el2:#B9C29E}
+html[data-el="none"]{--bk-primary:#2C5F5B;--bk-on-primary:#FFF;--bk-secondary:#E3ECE9;--bk-muted:#EFF3F1;--bk-accent:#E3ECE9;--bk-accent-fg:#1E4744;--bk-el:#2C5F5B;--bk-el2:#AEBFAE}
+html[data-theme="night"][data-el]{--bk-bg:#14211F;--bk-card:#1C2D2A;--bk-fg:#EEF1EC;--bk-muted-fg:#AEBBB5;--bk-border:#2A3F3B;--bk-muted:#192825;--bk-gold:#C9AE78}
+html[data-theme="night"][data-el="esh"]{--bk-primary:#E39A82;--bk-on-primary:#14211F;--bk-secondary:#3A2620;--bk-accent:#3A2620;--bk-accent-fg:#F0BFAE;--bk-el:#E39A82;--bk-el2:#8A4A38}
+html[data-theme="night"][data-el="ruach"]{--bk-primary:#DDBE6A;--bk-on-primary:#14211F;--bk-secondary:#363019;--bk-accent:#363019;--bk-accent-fg:#E8D49A;--bk-el:#DDBE6A;--bk-el2:#7E6A2E}
+html[data-theme="night"][data-el="mayim"]{--bk-primary:#8DB6D6;--bk-on-primary:#14211F;--bk-secondary:#1E3242;--bk-accent:#1E3242;--bk-accent-fg:#B6D2E6;--bk-el:#8DB6D6;--bk-el2:#3E6A8A}
+html[data-theme="night"][data-el="afar"]{--bk-primary:#AEBF86;--bk-on-primary:#14211F;--bk-secondary:#283220;--bk-accent:#283220;--bk-accent-fg:#CBD6AA;--bk-el:#AEBF86;--bk-el2:#5E6E40}
+html[data-theme="night"][data-el="none"]{--bk-primary:#8FC1B4;--bk-on-primary:#14211F;--bk-secondary:#22383A;--bk-accent:#22383A;--bk-accent-fg:#B8D8CF;--bk-el:#8FC1B4;--bk-el2:#4E7A70}
 html[data-el] body .ysj-today{border-top-color:var(--bk-el,var(--bk-gold)) !important}
 
 /* סצנה מונפשת בכותרת לפי היסוד */
@@ -170,7 +174,7 @@ html body header #bkTheme{position:absolute !important}
 @keyframes bk-twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 
 /* מספר השבוע מרחף, וכרטיס היום עם סמל היסוד */
-html body .week-head .num{animation:bk-float 4s ease-in-out infinite;background:var(--bk-secondary) !important;color:var(--bk-el,var(--bk-primary)) !important}
+html body .week-head .num{background:var(--bk-secondary) !important;color:var(--bk-el,var(--bk-primary)) !important}
 @keyframes bk-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 html body .ysj-wk.cur .ysj-num{background:var(--el) !important;color:#fff !important}
 html body .dchip .c{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background-color .25s ease !important}
@@ -181,8 +185,7 @@ html body .dchip:active .c{transform:scale(.88)}
 .bk-how h3{margin:0 0 10px;font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.15rem;color:var(--bk-fg)}
 .bk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .bk-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 4px;border-radius:18px;background:var(--bk-muted)}
-.bk-step i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bk-card);color:var(--bk-primary);font-style:normal;animation:bk-float 4s ease-in-out infinite}
-.bk-step:nth-child(2) i{animation-delay:-1.3s}.bk-step:nth-child(3) i{animation-delay:-2.6s}
+.bk-step i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bk-card);color:var(--bk-primary);font-style:normal}
 .bk-step i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bk-step b{font-size:.9rem;color:var(--bk-fg)}
 .bk-step span{font-size:.78rem;color:var(--bk-muted-fg);line-height:1.4}
