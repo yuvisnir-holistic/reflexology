@@ -462,8 +462,8 @@ details.acc.day > summary .pm{display:none !important}
 .bk-about{margin-top:4px}
 html body .tabnav button{flex:1 1 0;min-width:0;padding-inline:6px !important;font-size:15px !important;white-space:nowrap}
 </style>
-<link rel="stylesheet" href="boker.css">
-<script src="boker.js"></script>
+<link rel="stylesheet" href="boker.css?v=3">
+<script src="boker.js?v=3"></script>
 </head>
 <body>
 
@@ -475,8 +475,9 @@ html body .tabnav button{flex:1 1 0;min-width:0;padding-inline:6px !important;fo
 <div class="tabbar" id="tabbar">
   <nav class="tabnav" role="tablist">
     <button data-go="home" class="active">בית</button>
+    <button data-go="path">המסלול</button>
     <button data-go="yesodot">היסודות</button>
-    <button data-go="journal">היומן שלי</button>
+    <button data-go="journal">היומן</button>
     <button data-go="about">על התהליך</button>
   </nav>
 </div>
@@ -497,9 +498,10 @@ html body .tabnav button{flex:1 1 0;min-width:0;padding-inline:6px !important;fo
       <button class="bk-more" data-go="about">לקרוא עוד על התהליך</button>
     </div>
     <div id="mineBox"></div>
-
-    <button class="ysj-wk bk-about" data-go="about" style="--el:var(--gold);--elbg:var(--cream-2)"><span class="ysj-num">?</span><span class="ysj-head"><span class="ysj-name">על התהליך<small>מה זו עבודה פנימית ואיך זה עובד</small></span></span></button>
   </section>
+
+  <!-- המסלול -->
+  <section class="view" id="v-path"><div class="ysj" id="pathBox"></div></section>
 
   <!-- יסודות -->
   <section class="view" id="v-yesodot">
@@ -1262,6 +1264,7 @@ function go(route, push=true, restore=null){
   if(v==='week' && WEEKS[arg]){ renderWeek(arg); view=$('#v-week'); }
   else if(v==='journal'){ renderJournal(); view=$('#v-journal'); }
   else if(v==='about'){ view=$('#v-about'); }
+  else if(v==='path'){ renderHome(); view=$('#v-path'); }
   else if((v==='yesodot'||v==='middot') && $('#v-'+v)){ renderLists(); view=$('#v-'+v); }
   else { renderHome(); view=$('#v-home'); }
   view.classList.add('active');
@@ -1516,7 +1519,7 @@ Object.keys(WEEKS).forEach(k=>{ if(WEEKS[k].kind!=='element') delete WEEKS[k]; }
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 (function init(){
   const h=location.hash.slice(1);
-  const route = h && (['home','yesodot','journal','about'].includes(h) || (h.startsWith('week:') && WEEKS[h.split(':')[1]])) ? h : 'home';
+  const route = h && (['home','yesodot','journal','about','path'].includes(h) || (h.startsWith('week:') && WEEKS[h.split(':')[1]])) ? h : 'home';
   history.replaceState({route}, '', '#'+route);
   go(route, false);
   window.scrollTo(0,0); setTimeout(()=>window.scrollTo(0,0),50);
@@ -1582,7 +1585,8 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
         <span class="ysj-head"><span class="ysj-name">${w.name}<small>${w.plain}</small></span>${cur?'<span class="ysj-tag">השבוע</span>':(s?`<span class="ysj-dates">${nice(s)} – ${nice(add(s,6))}</span>`:'')}</span>
         <span class="ysj-dots">${dots}</span></button>`;}).join('')+`</div>`;}
   function render(){const box=document.getElementById('mineBox');if(!box)return;sync();const j=getJ(),p=pos();
-    box.innerHTML=`<div class="ysj">${calBar()}${j.start&&!render.edit?todayCard(p):startForm(render.edit)}${path(p)}</div>`;
+    box.innerHTML=`<div class="ysj">${calBar()}${j.start&&!render.edit?todayCard(p):startForm(render.edit)}${j.start?'<button class="bk-more" data-go="path">לראות את כל המסלול שלי</button>':''}</div>`;
+    const pb=document.getElementById('pathBox');if(pb){pb.innerHTML=calBar()+path(p);pb.querySelectorAll('[data-cal]').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('ys-cal',b.dataset.cal)}catch(e){}render();}));}
     const q=s=>box.querySelector(s);
     q('#ysjGo')&&q('#ysjGo').addEventListener('click',()=>{const v=q('#ysjDate').value;if(!v)return;const old=getJ().start;
       if(old&&old!==v)ORDER.forEach((id,n)=>{const st=S.weeks[id];if(st&&st.start===add(old,7*n))st.start=null;});

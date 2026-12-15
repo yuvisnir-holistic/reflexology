@@ -31,8 +31,10 @@ html body{background:var(--bk-bg) !important;color:var(--bk-fg);transition:backg
 html body header,html body header#hdr{background:var(--bk-bg) !important;color:var(--bk-fg) !important;padding:22px 16px 4px !important;box-shadow:none !important}
 html body header h1{font-family:'Frank Ruhl Libre',serif !important;font-weight:500 !important;color:var(--bk-fg) !important;font-size:34px !important;letter-spacing:0 !important}
 html body header .sub{color:var(--bk-muted-fg) !important;font-family:'Assistant',sans-serif !important;font-size:16px !important}
-html body .ys-logo img{content:url(logo-color.png)}
-html[data-theme="night"] body .ys-logo img{content:url(logo-white.png)}
+/* לוגו בצבע אחיד, ממורכז מעל הכותרת */
+html body header .ys-logo{position:static !important;display:block !important;width:150px;margin:0 auto 8px !important}
+html body header .ys-logo img{content:url(logo-mono-dark.png);width:100%;height:auto;display:block}
+html[data-theme="night"] body header .ys-logo img{content:url(logo-mono-light.png)}
 
 /* לשוניות כגלולה */
 html body .tabbar{background:color-mix(in srgb,var(--bk-bg) 90%,transparent) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:0 !important;box-shadow:none !important;padding:8px 14px 12px !important}
@@ -193,3 +195,6 @@ html body .dchip:active .c{transform:scale(.88)}
 
 /* קונפטי */
 .bk-confetti{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:9999;will-change:transform,opacity}
+
+/* חמש לשוניות */
+html body .tabnav button{font-size:14px !important;padding:10px 2px !important;white-space:nowrap}
