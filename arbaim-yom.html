@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#16332D">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ארבעים יום, תוכנית לשחרור מהרגל</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Noto+Serif+Hebrew:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest-deep:#16332D; --forest-dark:#1F443D; --forest:#2F6358; --sage:#AEC6B8;
+  --gold:#B89A5E; --gold-soft:#D9C394; --gold-deep:#8C7240;
+  --ivory:#F6F1E7; --page:#F8F8F5; --surface:#FFFFFF;
+  --ink:#293C35; --read:#36403C; --soft:#60736A; --muted:#66756F;
+  --border-gold:rgba(184,154,94,.22); --border-reading:rgba(47,99,88,.15);
+  --s1:#A8442B; --s1-soft:#F3E3DD; --s2:#2F6690; --s2-soft:#DFE8ED; --s3:#5C6B3F; --s3-soft:#E4E7D9;
+  --practice:#8A6D3B; --practice-bg:#F2E8D5;
+  --shadow-reading:0 3px 12px -8px rgba(22,51,45,.25);
+  --shadow:0 1px 2px rgba(22,51,45,0.05),0 8px 24px -12px rgba(22,51,45,0.18);
+  --shadow-hover:0 2px 4px rgba(22,51,45,0.06),0 18px 40px -16px rgba(22,51,45,0.30);
+}
+*{box-sizing:border-box}
+html{--fs:1;font-size:calc(20px * var(--fs))}
+@media(min-width:900px){html{font-size:calc(18px * var(--fs))}}
+html,body{margin:0}
+body{background:linear-gradient(180deg,#F8F8F5 0%,#F6F1E7 100%) fixed;color:var(--ink);font-family:'Assistant',sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Frank Ruhl Libre','Assistant',serif}
+button,input{font-family:'Assistant',sans-serif}
+::selection{background:rgba(47,99,88,0.18)}
+
+/* header, patient-facing variant */
+header.top{position:sticky;top:0;z-index:50;overflow:hidden;text-align:center;color:#F7F4EA;
+  background:radial-gradient(120% 140% at 50% -30%,#2F6358 0%,#16332D 65%);
+  padding:calc(22px + env(safe-area-inset-top)) 16px 16px;box-shadow:0 10px 30px -18px rgba(0,0,0,0.5);
+  transition:padding .28s cubic-bezier(.4,0,.2,1)}
+header.top::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 130% at 50% -25%,rgba(217,195,148,.14),rgba(22,51,45,0) 62%)}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#B89A5E;opacity:.7}
+.wm{position:absolute;right:8px;top:-34%;width:130px;height:130px;opacity:.13;pointer-events:none}
+@media(min-width:641px){.wm{right:18px;width:180px;height:180px}}
+header.top h1{position:relative;font-size:32px;font-weight:700;line-height:1.25;margin:0 0 4px;color:#FFFFFF;transition:font-size .28s cubic-bezier(.4,0,.2,1)}
+@media(min-width:641px){header.top h1{font-size:44px}}
+header .sub{position:relative;font-size:.85rem;color:#D9C394;line-height:1.45;transition:opacity .24s ease,max-height .28s ease;max-height:40px}
+.hprog{position:relative;max-width:560px;margin:12px auto 0}
+.hprog .lbl{display:flex;justify-content:space-between;color:#D9C394;font-size:13px;margin-bottom:6px;white-space:nowrap}
+.hprog .lbl b{font-weight:700}
+.hprog .track{height:5px;border-radius:999px;background:rgba(217,195,148,.2);overflow:hidden}
+.hprog .fill{height:100%;background:#D9C394;width:0;transition:width .4s ease}
+.tabnav{position:relative;display:flex;flex-wrap:nowrap;gap:4px;max-width:760px;margin:14px auto 0;padding:4px;border-radius:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.10)}
+.tabnav button{flex:1 1 0;min-width:0;border:none;background:transparent;color:#FFFFFF;padding:8px 8px;min-height:40px;border-radius:6px;font-weight:400;font-size:15.5px;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s}
+.tabnav button:hover{background:rgba(255,255,255,0.08)}
+.tabnav button.active{background:#FFFFFF;color:#16332D;box-shadow:0 4px 12px -6px rgba(0,0,0,0.4)}
+.hdr-link{position:absolute;left:12px;top:calc(14px + env(safe-area-inset-top));z-index:2;display:inline-flex;align-items:center;padding:6px 12px;border-radius:6px;border:1.5px solid rgba(247,243,234,0.45);color:#F7F3EA;background:transparent;font-weight:700;font-size:.72rem;cursor:pointer}
+.hdr-link:hover{background:rgba(255,255,255,0.12)}
+.fs-btn{position:absolute;right:12px;top:calc(14px + env(safe-area-inset-top));z-index:2;display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:5px 10px 6px;border-radius:6px;border:1.5px solid rgba(247,243,234,0.45);color:#F7F3EA;background:transparent;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:16px;line-height:1;cursor:pointer;min-width:44px}
+.fs-btn:hover{background:rgba(255,255,255,0.12)}
+.fs-btn .lv{display:flex;gap:3px}
+.fs-btn .lv i{width:5px;height:5px;border-radius:50%;background:rgba(217,195,148,.35)}
+.fs-btn .lv i.on{background:#D9C394}
+header.top.compact .fs-btn{top:calc(6px + env(safe-area-inset-top));padding:3px 8px 4px;font-size:14px}
+header.top.compact{padding:calc(6px + env(safe-area-inset-top)) 12px 8px}
+header.top.compact h1{font-size:21px;margin:0}
+header.top.compact .sub,header.top.compact .hdr-link,header.top.compact .wm{opacity:0;max-height:0;pointer-events:none;margin:0}
+header.top.compact .hprog{margin-top:6px}
+header.top.compact .tabnav{margin-top:8px}
+
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px calc(120px + env(safe-area-inset-bottom))}
+.view{animation:lxFade .45s ease both}
+@keyframes lxFade{from{opacity:0}to{opacity:1}}
+@keyframes lxUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1.page{font-size:1.85rem;line-height:1.25;margin:16px 0 8px;color:#16332D;font-weight:700}
+h2{font-size:1.35rem;line-height:1.35;margin:0 0 10px;color:#16332D;font-weight:700}
+h3{font-size:1.05rem;margin:0 0 6px;color:#16332D;font-weight:700}
+p{margin:0 0 12px;color:var(--read)}
+.lead{color:var(--soft)}
+.card{background:var(--surface);border:1px solid var(--border-gold);border-radius:8px;box-shadow:var(--shadow-reading);padding:18px 16px;margin:12px 0;animation:lxUp .6s ease both}
+.card p{line-height:1.8}
+@media(min-width:900px){.card p{text-align:justify;text-align-last:start}}
+.hidden{display:none !important}
+.tag{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.76rem;padding:4px 10px;border-radius:999px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st1 .tag{background:var(--s1-soft);color:var(--s1)}
+.st2 .tag{background:var(--s2-soft);color:var(--s2)}
+.st3 .tag{background:var(--s3-soft);color:var(--s3)}
+.habit{display:inline-block;font-size:.78rem;padding:2px 10px;border-radius:999px;background:rgba(184,154,94,.12);color:var(--gold-deep);font-weight:600;margin-inline-start:6px}
+.dayhead{border-top:2px solid var(--gold)}
+.daynum{font-size:.85rem;color:var(--soft);margin-top:8px}
+.bignum{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:2.3rem;line-height:1.1;color:#16332D}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0 2px}
+.dot{aspect-ratio:1;border-radius:50%;border:1px solid var(--border-gold);background:#fff;cursor:pointer;padding:0;font-size:.58rem;color:var(--muted);display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.dot:hover{transform:translateY(-1px)}
+.dot.d1.done{background:var(--s1);border-color:var(--s1);color:#fff}
+.dot.d2.done{background:var(--s2);border-color:var(--s2);color:#fff}
+.dot.d3.done{background:var(--s3);border-color:var(--s3);color:#fff}
+.dot.today{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--gold);color:#16332D;font-weight:700}
+.dot.future{opacity:.5}
+.task{font-family:'Frank Ruhl Libre',serif;font-size:1.15rem;line-height:1.7;margin:4px 0 0;color:#16332D}
+.label{font-size:.85rem;font-weight:700;color:var(--forest);margin-bottom:6px;display:block}
+.anchors{display:flex;flex-direction:column;gap:0}
+.anchor{display:flex;gap:14px;align-items:flex-start;padding:14px 4px;border:none;border-bottom:1px solid var(--border-reading);background:none;cursor:pointer;text-align:right;width:100%;color:var(--ink)}
+.anchor .box{flex:0 0 24px;height:24px;border-radius:6px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin-top:3px;background:#fff;transition:background .2s}
+.anchor.on .box{background:var(--forest);border-color:var(--forest)}
+.anchor.on .box::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-3px}
+.anchor .t{font-weight:700;font-size:.95rem;display:block;color:#16332D}
+.anchor .d{font-size:.88rem;color:var(--muted);display:block;line-height:1.65}
+.anchor.on .t{color:var(--forest)}
+.waves{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px 2px}
+.waves .n{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:1.7rem;color:var(--gold-deep);min-width:28px;text-align:center}
+.btn{font-weight:600;font-size:.88rem;border-radius:8px;padding:9px 16px;min-height:42px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn.primary{background:linear-gradient(180deg,#2F6358,#1F443D);color:#F4EEDF;border:1px solid rgba(217,195,148,0.45);box-shadow:0 10px 24px -10px rgba(15,36,32,.6)}
+.btn.ghost{background:#fff;color:var(--forest);border:1px solid var(--forest)}
+.btn.ghost:hover{background:rgba(47,99,88,0.08)}
+.btn.gold{background:var(--practice);color:#fff;border:1px solid var(--practice)}
+.btn.red{background:#fff;color:var(--s1);border:1px solid var(--s1)}
+.btn.small{font-size:.8rem;padding:5px 12px;min-height:36px}
+.btn:disabled{opacity:.35;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label.ui{font-size:.88rem;font-weight:700;display:block;margin:14px 0 6px;color:#1F443D}
+input[type=date],input[type=text]{font-size:1rem;padding:11px 14px;border:1px solid var(--border-gold);border-radius:8px;background:#fff;width:100%;max-width:360px;color:var(--ink);min-height:46px;outline:none}
+input:focus{box-shadow:0 0 0 3px rgba(184,154,94,0.55)}
+.toggle{display:flex;gap:10px;align-items:center;font-size:.92rem;margin:16px 0;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--forest)}
+.stagehead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 6px;padding-bottom:6px;border-bottom:1px solid rgba(184,154,94,.35)}
+.stagehead h2{margin:0}
+.stagehead.st1 h2{color:var(--s1)} .stagehead.st2 h2{color:var(--s2)} .stagehead.st3 h2{color:var(--s3)}
+.dayline{display:flex;gap:12px;padding:12px 6px;border-bottom:1px solid var(--border-reading);cursor:pointer;transition:background .15s}
+.dayline:last-child{border-bottom:none}
+.dayline:hover{background:#F6F1E7}
+.dayline .k{flex:0 0 56px;font-weight:700;color:#16332D;font-family:'Frank Ruhl Libre',serif;font-size:.95rem}
+.dayline .k small{display:block;font-family:'Assistant',sans-serif;font-weight:400;font-size:.72rem;color:var(--muted)}
+.dayline .t{color:var(--read);font-size:.92rem;line-height:1.65}
+.dayline.isdone .k{color:var(--forest)}
+.dayline.isdone .k::after{content:" ✓";color:var(--forest);font-size:.8rem}
+.dayline.istoday{background:rgba(184,154,94,.10);border-radius:6px}
+.list{padding:4px 12px}
+.sos{position:fixed;bottom:0;left:0;right:0;background:#FFFFFF;border-top:1px solid rgba(184,154,94,.28);padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:40}
+.sos .btn{flex:1;max-width:220px;min-height:46px;font-size:16px;white-space:nowrap;padding:9px 8px}
+.modal{position:fixed;inset:0;background:rgba(22,51,45,.5);display:flex;align-items:flex-end;justify-content:center;z-index:60;animation:lxFade .25s ease both}
+.sheet{background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:14px 14px 0 0;border-top:3px solid var(--gold);padding:22px 20px calc(24px + env(safe-area-inset-bottom));animation:lxUp .3s ease both}
+.step{display:flex;gap:14px;margin:14px 0}
+.step .num{flex:0 0 30px;height:30px;border-radius:50%;background:#D9C394;color:#16332D;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.modal.red .sheet{border-top-color:var(--s1)}
+.modal.red .step .num{background:var(--s1-soft);color:var(--s1)}
+.step div:last-child{color:var(--read);line-height:1.75}
+.note{font-size:.85rem;color:var(--muted)}
+.shabbat{background:#EDF1E4;border-color:transparent;box-shadow:none}
+
+/* exercises */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chip{flex:0 0 auto;border:1px solid var(--border-gold);background:#fff;color:var(--forest);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.chip.on{background:#16332D;color:#fff;border-color:#16332D}
+.ex{border-bottom:1px solid var(--border-reading)}
+.ex:last-child{border-bottom:none}
+.ex-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 4px;cursor:pointer}
+.ex-head .tt{font-weight:700;color:#16332D;font-size:.95rem}
+.ex-head .src{display:block;font-size:.75rem;color:var(--gold-deep);font-weight:600}
+.ex-head .car{color:var(--forest);opacity:.6;transition:transform .2s;flex:0 0 auto}
+.ex.open .car{transform:rotate(180deg)}
+.ex-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.ex.open .ex-body{max-height:3000px}
+.ex-body .in{padding:0 4px 14px}
+.ex-body p{white-space:pre-line;margin:0 0 10px}
+.ex-why{background:#EDF1E4;border-radius:8px;padding:10px 12px;font-size:.88rem;color:var(--read)}
+.ex-why b{color:var(--forest)}
+.state-lead{color:var(--soft);font-size:.9rem;margin:4px 0 6px}
+.exnote{font-size:.85rem;color:var(--muted);padding:10px 4px}
+/* verses and letters */
+.ashuri{font-family:'Frank Ruhl Libre','Noto Serif Hebrew',serif;font-weight:700;color:#16332D;text-align:center;line-height:1.6}
+.verse-big{font-size:1.75rem;margin:8px 0 2px}
+.verse-ref{text-align:center;color:var(--gold-deep);font-size:.82rem;margin-bottom:12px}
+.counter{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 4px}
+.counter .c{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:2.2rem;color:var(--gold-deep);min-width:70px;text-align:center}
+.counter .of{color:var(--muted);font-size:.85rem}
+.vlist .v{display:flex;gap:10px;align-items:baseline;justify-content:space-between;padding:12px 4px;border-bottom:1px solid var(--border-reading);cursor:pointer}
+.vlist .v:last-child{border-bottom:none}
+.vlist .v .need{flex:0 0 auto;font-size:.72rem;font-weight:700;padding:2px 10px;border-radius:999px;background:rgba(184,154,94,.12);color:var(--gold-deep)}
+.vlist .v .vt{font-family:'Frank Ruhl Libre','Noto Serif Hebrew',serif;font-size:1.05rem;color:#16332D}
+.vlist .v.on{background:rgba(184,154,94,.10);border-radius:6px}
+.name-panel{background:radial-gradient(120% 140% at 50% -30%,#2F6358 0%,#16332D 70%);border-radius:8px;padding:26px 12px 18px;text-align:center;position:relative;overflow:hidden}
+.name-panel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#B89A5E;opacity:.7}
+.name-panel .nm{font-family:'Frank Ruhl Libre','Noto Serif Hebrew',serif;font-weight:900;font-size:4.2rem;line-height:1.3;color:#F7F4EA;text-shadow:0 0 28px rgba(217,195,148,.45)}
+.name-panel .md{color:#D9C394;font-size:.9rem;margin-top:4px}
+.seg{display:flex;gap:4px;padding:4px;border-radius:8px;background:#F6F1E7;margin:12px 0 4px}
+.seg button{flex:1;border:none;background:transparent;border-radius:6px;padding:8px;font-weight:600;color:var(--forest);cursor:pointer;font-size:.85rem}
+.seg button.on{background:#fff;color:#16332D;box-shadow:0 4px 12px -8px rgba(0,0,0,.4)}
+/* signature */
+.ys-sign{max-width:900px;margin:30px auto 0;padding:14px 16px 18px;border-top:1px solid rgba(184,154,94,.18);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 9px;font-size:14px;color:#60736A;text-align:center}
+.ys-sign-name{color:#293C35;font-weight:400}
+.ys-sign-dot{color:rgba(140,114,64,.5)}
+.ys-sign-site{color:#8C7240;text-decoration:none;border-bottom:1px dotted rgba(140,114,64,.45);padding-bottom:1px}
+.ys-sign-site:hover{color:#B89A5E;border-bottom-style:solid}
+.ys-sign-social{display:inline-flex;align-items:center;gap:6px;margin-inline-start:4px}
+.ys-sign-ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#8C7240;border:1px solid rgba(184,154,94,.35)}
+.ys-sign-ic:hover{color:#B89A5E;border-color:rgba(184,154,94,.7);background:rgba(184,154,94,.08)}
+.ys-sign-ic svg{width:18px;height:18px}
+@media(max-width:640px){
+  .ys-sign{margin-top:22px;padding-top:12px;font-size:13.5px;column-gap:5px}
+  .ys-sign-social{flex-basis:100%;justify-content:center;margin:4px 0 0}
+  .ys-sign-ic{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+<header class="top" id="hdr">
+  <svg class="wm" viewBox="0 0 100 100" fill="none" stroke="#D9C394" stroke-width="1.2"><circle cx="50" cy="10" r="6"/><circle cx="25" cy="25" r="6"/><circle cx="75" cy="25" r="6"/><circle cx="25" cy="50" r="6"/><circle cx="75" cy="50" r="6"/><circle cx="50" cy="40" r="6"/><circle cx="25" cy="75" r="6"/><circle cx="75" cy="75" r="6"/><circle cx="50" cy="70" r="6"/><circle cx="50" cy="92" r="6"/><path d="M50 16v18M50 46v18M50 76v10M31 25h38M31 50h38M31 75h38M25 31v13M75 31v13M25 56v13M75 56v13M30 29l15 8M70 29l-15 8M30 54l15 12M70 54l-15 12M30 79l15 9M70 79l-15 9M45 13l-15 8M55 13l15 8"/></svg>
+  <button class="hdr-link hidden" id="settingsBtn">הגדרות</button>
+  <button class="fs-btn" id="fsBtn" aria-label="הגדלת הטקסט"><span>א+</span><span class="lv"><i></i><i></i><i></i></span></button>
+  <h1>ארבעים יום</h1>
+  <div class="sub">תוכנית לשחרור מהרגל</div>
+  <div class="hprog hidden" id="hprog"><div class="lbl"><b id="hpL"></b><span id="hpR"></span></div><div class="track"><div class="fill" id="hpF"></div></div></div>
+  <nav class="tabnav hidden" id="tabs">
+    <button data-tab="today" class="active">היום</button>
+    <button data-tab="days">40 ימים</button>
+    <button data-tab="tools">כלים</button>
+    <button data-tab="otiot">פסוקים</button>
+    <button data-tab="about">התוכנית</button>
+  </nav>
+</header>
+
+<div class="wrap">
+  <section id="setup" class="hidden">
+    <h1 class="page">ארבעים יום של שחרור</h1>
+    <p class="lead">יש הרגלים שנכנסו לחיים בשקט ונשארו. עישון, מסך, מתוק, משהו שעושים בלי לשים לב. התוכנית הזאת באה ללוות את הרגע שבו משהו שהיה תמיד שם מפסיק להיות שם, ולתת למקום שמתפנה להתמלא בדברים ששייכים באמת: תנועה, שירה, נשימה, מדיטציה ולימוד.</p>
+    <div class="card">
+      <label class="ui" for="habitInput">ממה אני משתחרר או משתחררת?</label>
+      <input type="text" id="habitInput" placeholder="למשל: עישון, הגלילה בטלפון בלילה">
+      <label class="ui" for="startInput">מתי מתחיל יום 1?</label>
+      <input type="date" id="startInput">
+      <p class="note" style="margin-top:6px">אפשר לבחור תאריך עתידי. עד אז יופיעו ההכנות שלפני יום 1.</p>
+      <label class="toggle"><input type="checkbox" id="shabbatInput" checked> שבת היא יום מנוחה, בלי משימות</label>
+      <label class="toggle"><input type="checkbox" id="srcInput" checked> אני מתחבר או מתחברת לשפת המקורות, לפסוקים ולאותיות</label>
+      <button class="btn primary" id="startBtn">מתחילים</button>
+    </div>
+    <p class="note">ההתקדמות נשמרת בטלפון או במחשב שבו מסמנים. כדאי לפתוח את הדף תמיד מאותו מכשיר.</p>
+  </section>
+
+  <section id="app" class="hidden">
+    <div id="tab-today"></div>
+    <div id="tab-days" class="hidden"></div>
+    <div id="tab-tools" class="hidden"></div>
+    <div id="tab-otiot" class="hidden"></div>
+    <div id="tab-about" class="hidden"></div>
+  </section>
+
+  <footer class="ys-sign">
+    <span class="ys-sign-name">יובל שניר</span><span class="ys-sign-dot">·</span><span>רפלקסולוגיה והילינג</span><span class="ys-sign-dot">·</span>
+    <a class="ys-sign-site" href="https://www.yuvalsnir.co.il" target="_blank" rel="noopener" dir="ltr">yuvalsnir.co.il</a>
+    <span class="ys-sign-social">
+      <a class="ys-sign-ic" href="https://www.instagram.com/yuvalsnir.holistic" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="ys-sign-ic" href="https://www.facebook.com/yuvalsnir.holistic" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+    </span>
+  </footer>
+</div>
+
+<div class="sos hidden" id="sos">
+  <button class="btn ghost" data-sos="wave">מגיע גל</button>
+  <button class="btn red" data-sos="red">רגע אדום</button>
+  <button class="btn ghost" data-sos="worry">דאגה</button>
+</div>
+
+<div class="modal hidden" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script src="exercises.js" onerror="(function(){var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/gh/yuvisnir-holistic/reflexology@main/exercises.js';x.onload=function(){window.__exReady&&window.__exReady()};document.head.appendChild(x);})()"></script>
+<script>
+const STAGES = {
+  1:{name:"הגוף משתחרר", range:"ימים 1 עד 10", cls:"st1",
+     intro:"אלה הימים שבהם הגוף מתרגל לחסר. עצבנות, קושי להירדם, דחפים חזקים. המטרה בשלב הזה היא לעבור אותם, לא להצטיין בהם."},
+  2:{name:"הריקנות והצמצום", range:"ימים 11 עד 25", cls:"st2",
+     intro:"כאן מגיעה ההרגשה שחסר משהו. בקבלה זה צמצום: מקום שמתפנה כדי שמשהו חדש יוכל להיכנס. הריקנות היא לא סימן שמשהו חסר בי. היא סימן שהתפנה מקום."},
+  3:{name:"בניין", range:"ימים 26 עד 40", cls:"st3",
+     intro:"עכשיו בונים את מי שאני בלי ההרגל. שבעת הימים הראשונים של השלב עוברים דרך שבע המידות, מידה ליום."}
+};
+const DAYS = [
+ null,
+ "יום החירות. רק שלושת העוגנים, הרבה מים, ואוכל מסודר. זה מספיק.",
+ "לספור את הגלים במקום להילחם בהם. כל גל שעבר מקבל לחיצה על הכפתור.",
+ "בדרך כלל אחד הימים הקשים. להוריד ציפיות מהיום, ולהוסיף תנועה פעם נוספת.",
+ "דומיה: כמה שניות של עצירה לפני כל מעבר ביום. לפני שנכנסים לרכב, לפני שעונים לטלפון, לפני שנכנסים הביתה.",
+ "לבחור ניגון או שיר אחד שילווה את כל ארבעים הימים, ולשיר אותו בקול לפחות פעם אחת חוץ מהבוקר.",
+ "לא להתווכח עם השינה. אם לא נרדמים, נשימה איטית במיטה, בלי מסך.",
+ "יום בדיקה ראשון, שבוע. לקרוא את מה שנכתב בערבים ולסמן מה עזר הכי הרבה.",
+ "הליכה של עשרים דקות בחוץ, אם אפשר ליד מים או עצים.",
+ "לספר לאדם קרוב אחד מה באמת עובר עליי השבוע.",
+ "סוף השלב. אם יש ליווי מקצועי או תחליף בדרך, לעדכן את מי שמלווה. ולומר תודה על עשרה ימים.",
+ "לשבת עם הריקנות חמש דקות, בלי למלא אותה. לשאול אותה מה היא מבקשת.",
+ "התבוננות. לראות את המחשבה \"חסר לי\" עוברת כמו מים בנחל, בלי להיות היא.",
+ "לעשות משהו עם הידיים: לנגן, לתופף, לבשל, לצייר.",
+ "יום בדיקה, שבועיים. מה כבר השתנה בגוף, בשינה, בסבלנות.",
+ "הכנעה. לזהות את הרגע שבו מתעורר הרצון, ולהכיר בו בלי בושה.",
+ "הבדלה. לומר לעצמי: אני לא הרצון הזה, הוא עובר דרכי.",
+ "המתקה. לקחת את האנרגיה של הדחף ולהפוך אותה לתנועה, ריקוד של שיר שלם.",
+ "לכתוב על דף את הדאגה הכי גדולה שלי עכשיו, ולבחור פעולה קטנה אחת לעשות היום.",
+ "חוק המראות. מה הכעס שלי על הקרובים לי מראה לי על עצמי.",
+ "אמצע הדרך. אם יש ליווי מקצועי או תחליף, לבדוק את תאריך הסיום שלו.",
+ "לימוד. לבחור פסוק אחד או משפט אחד שמדבר אליי ולהחזיק אותו כל היום.",
+ "לשיר בקול במקום שאף אחד לא שומע. ברכב, בהליכה, במקלחת.",
+ "עבודת ההשתוות. לקבל יום טוב ויום קשה באותה נחת.",
+ "מדיטציה ארוכה יותר, עשרים דקות.",
+ "סוף השלב. לכתוב מה נכנס למקום שהתפנה.",
+ "חסד. לתת משהו למישהו בלי לחכות לתמורה.",
+ "גבורה. לשמור על גבול אחד שהצבתי לעצמי היום.",
+ "תפארת. איזון בין העבודה, הבית ואני. יום בדיקה, ארבעה שבועות.",
+ "נצח. להתמיד בעוגנים גם ביום שאין חשק.",
+ "הוד. לכתוב עשרה דברים שאני מודה עליהם.",
+ "יסוד. זמן אמיתי עם אנשים קרובים, לשיר או לרקוד יחד.",
+ "מלכות. צעד קטן ומוחשי אחד בדבר שדחיתי עד היום.",
+ "לשיר את הניגון של יום 5 ולשמוע איך הקול השתנה.",
+ "לתכנן איך נראה יום רגיל שלי אחרי יום 40.",
+ "יום בדיקה, חמישה שבועות. לזהות את המצבים שעדיין מסוכנים לי ולהכין להם תגובה.",
+ "לכתוב מכתב לעצמי של יום 1.",
+ "יום של גוף. ריקוד, הליכה ארוכה, משהו שמזיע.",
+ "מדיטציה של הודיה.",
+ "להחליט אילו עוגנים נשארים איתי לתמיד.",
+ "יום החתימה. ארוחה קטנה עם אנשים אהובים, הניגון, ותודה. כמו יציאה מהמקווה."
+];
+const ANCHORS = [
+ {k:"m", t:"עוגן הבוקר", d:"תנועה עדינה או יוגה, מדיטציה קצרה, הניגון בקול ומשפט כוונה אחד ליום. בימים הראשונים מספיקות עשר דקות. אם הבוקר התפספס, עושים גרסה קצרה ברגע שאפשר."},
+ {k:"e", t:"עוגן הערב", d:"עשר דקות מדיטציה או דומיה לפני השינה, ושתי שורות במחברת: מה עזר היום, ומה היה קשה."}
+];
+const SOS = {
+ wave:{title:"מגיע גל", cls:"", lead:"הדחף הוא גל. הוא עולה ויורד בתוך כמה דקות. עוברים אותו בתנועה, לא בישיבה.",
+   steps:["שלוש נשימות שבהן הנשיפה ארוכה מהשאיפה. לאט, דרך האף.",
+          "לקום. חמש דקות של גוף: לרקוד שיר אחד, לשיר, לצאת להליכה קצרה, לתופף על השולחן.",
+          "לשתות כוס מים.",
+          "לסמן שעבר עוד גל."], count:true},
+ red:{title:"רגע אדום", cls:"red", lead:"עצבנות בימים הראשונים היא חלק מהתהליך. היא לא אומרת שום דבר על מי שאני.",
+   steps:["לעצור. לנשום פעם אחת עמוק דרך שני הנחיריים ולתת לנשיפה לצאת לאט מאוד. אוויר כועס עדיף לא לנשוף על אחרים.",
+          "אם צריך, לצאת לחדר אחר לדקה ולומר בפשטות שאני צריך או צריכה רגע.",
+          "רק אחרי הנשיפה השנייה או השלישית לחזור לדבר.",
+          "ואם כבר התפרצתי: הכנעה, להכיר בזה שזה קרה. הבדלה, הכעס עבר דרכי אבל הוא לא אני. המתקה, לחזור, לומר סליחה ולעשות יחד משהו טוב. תיקון מלמד יותר מאשר אף פעם לא לכעוס."]},
+ worry:{title:"דאגה שחוזרת", cls:"", lead:"כשמחשבה מדאיגה חוזרת שוב ושוב, הגוף נכנס לכוננות והדחף מתחזק.",
+   steps:["שלוש עד חמש נשימות איטיות מאוד: שאיפה ארוכה, השהיה קצרה, ונשיפה איטית עוד יותר. בלי לנסות לפתור תוך כדי.",
+          "לכתוב את הדאגה על דף, במשפט אחד.",
+          "לבחור פעולה קטנה אחת ומעשית שאפשר לעשות היום, ולעשות אותה.",
+          "הדאגה מחפשת פתרון גדול. הביטחון בנוי מצעד אחד קטן."]}
+};
+
+const ADMIN = /[?&#]admin\b/.test(location.search+location.hash);
+const KEY = ADMIN ? "arbaim-yom-admin" : "arbaim-yom-v1";
+let SIM = null;
+let state = load();
+let viewDay = null;
+
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function $(s){ return document.querySelector(s); }
+function esc(t){ return String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function parseDate(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
+function today0(){ const t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
+function dayIndex(){ if(SIM!==null) return SIM; return Math.round((today0()-parseDate(state.start))/86400000)+1; }
+function dateOf(n){ const d=parseDate(state.start); d.setDate(d.getDate()+n-1); return d; }
+function fmt(d){ return d.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"numeric"}); }
+function fmtShort(d){ return d.getDate()+"."+(d.getMonth()+1); }
+function stageOf(n){ return n<=10?1:(n<=25?2:3); }
+function isShabbat(n){ return state.shabbat && dateOf(n).getDay()===6; }
+function rec(n){ state.days=state.days||{}; state.days[n]=state.days[n]||{m:false,e:false,waves:0}; return state.days[n]; }
+function isDone(n){ const r=(state.days||{})[n]; if(!r) return false; if(isShabbat(n)) return !!(r.m||r.e); return r.m && r.e; }
+function habitLine(){ return state.habit ? `<span class="habit">${esc(state.habit)}</span>` : ""; }
+
+function showTab(name){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("active", b.dataset.tab===name));
+  ["today","days","tools","otiot","about"].forEach(t=>{const e=$("#tab-"+t); e.classList.toggle("hidden", t!==name); e.classList.toggle("view", t===name);});
+  window.scrollTo(0,0);
+}
+
+function renderToday(){
+  const box=$("#tab-today"); const idx=dayIndex();
+  let n = viewDay || idx;
+  if(idx<1 && !viewDay){
+    const left=1-idx;
+    box.innerHTML=`<div class="card">${habitLine()}
+      <div class="daynum">יום 1 מתחיל ב${fmt(parseDate(state.start))}</div>
+      <div class="bignum">${left}</div>
+      <p>${left===1?"יום אחד":left+" ימים"} עד ההתחלה. זה הזמן להכנות.</p>
+      <button class="btn ghost" onclick="showTab('about')">מה עושים לפני יום 1</button></div>`;
+    return;
+  }
+  if(idx>40 && !viewDay){
+    const done=[...Array(40)].filter((_,i)=>isDone(i+1)).length;
+    box.innerHTML=`<div class="card st3"><span class="tag">הושלם</span>
+      <h2>ארבעים יום</h2>
+      <p>ארבעים סאה של מים במקווה, ארבעים יום של משה בהר. משהו חדש קיבל צורה.</p>
+      <p class="note">${done} ימים סומנו כמושלמים.</p>
+      <p>עכשיו נשארים העוגנים שבחרתי ביום 39. הם כבר לא תוכנית, הם חלק מהיום.</p>
+      <button class="btn ghost" onclick="go(40)">צפייה בימים</button></div>`;
+    return;
+  }
+  n=Math.max(1,Math.min(40,n));
+  const st=STAGES[stageOf(n)]; const r=rec(n); const sh=isShabbat(n);
+  const isToday = n===idx;
+  let h=`<div class="card dayhead ${st.cls}">
+    <span class="tag">${st.name}</span>${habitLine()}
+    <div class="daynum">${isToday?"היום, ":""}${fmt(dateOf(n))}</div>
+    <div class="row" style="justify-content:space-between">
+      <div class="bignum">יום ${n}</div>
+      <div class="row">
+        <button class="btn ghost small" ${n<=1?"disabled":""} onclick="go(${n-1})">הקודם</button>
+        <button class="btn ghost small" ${n>=40?"disabled":""} onclick="go(${n+1})">הבא</button>
+      </div>
+    </div>
+    <div class="dots">${[...Array(40)].map((_,i)=>{const k=i+1;return `<button class="dot d${stageOf(k)} ${isDone(k)?"done":""} ${k===idx?"today":""} ${k>idx?"future":""}" onclick="go(${k})" aria-label="יום ${k}">${k}</button>`}).join("")}</div>
+  </div>`;
+  if(sh){
+    h+=`<div class="card shabbat"><h3>שבת שלום</h3>
+      <p>שבת היא יום מנוחה. אין בה משימות, והיא עדיין נספרת בתוך ארבעים הימים. העוגן של השבת הוא השבת עצמה: ניגון ליד השולחן, זמן עם הבית, מנוחה.</p>
+      <p class="note">בשבתות הראשונות הגוף עלול לחפש את ההרגל דווקא ברגעי הפנאי. כדאי לדעת מראש מה עושים ברגע כזה: הליכה, לימוד או שירה.</p>
+      <p class="note">הנושא של היום, אם מתאים: ${DAYS[n]}</p></div>`;
+  } else {
+    const dx=(DAY_EX[n]||[]); const dxh=dx.length&&hasEX()?exHTML(dx):"";
+    h+=`<div class="card"><span class="label">המשימה של היום</span><p class="task">${DAYS[n]}</p>${dxh?`<div style="margin-top:10px;border-top:1px solid rgba(184,154,94,.35)"><span class="label" style="margin-top:10px">התרגיל שמלווה את היום</span>${dxh}</div>`:""}</div>`;
+  }
+  h+=`<div class="card"><span class="label">העוגנים</span><div class="anchors">
+      ${ANCHORS.map(a=>`<button class="anchor ${r[a.k]?"on":""}" onclick="toggleA(${n},'${a.k}')"><span class="box"></span><span><span class="t">${a.t}</span><span class="d">${a.d}</span></span></button>`).join("")}
+    </div>
+    <div class="waves"><div><span class="t" style="font-weight:700;color:#16332D">גלים שעברו היום</span><br><span class="note">כל גל שעבר הוא ניצחון קטן</span></div>
+      <div class="row"><span class="n">${r.waves||0}</span><button class="btn gold small" onclick="addWave(${n})">עוד גל עבר</button></div></div>
+  </div>`;
+  if(state.src!==false){ const v=VERSES[dayVerse()]; h+=`<div class="card" onclick="showTab('otiot')" style="cursor:pointer"><span class="label">פסוק לניגון</span><div class="ashuri" style="font-size:1.3rem">${v.t}</div><div class="verse-ref" style="margin:0">${v.ref}</div></div>`; }
+  if(viewDay && viewDay!==idx && idx>=1 && idx<=40) h+=`<p style="text-align:center"><button class="btn ghost" onclick="go(null)">חזרה להיום</button></p>`;
+  box.innerHTML=h;
+}
+function go(n){ viewDay=n; renderToday(); showTab("today"); }
+function toggleA(n,k){ const r=rec(n); r[k]=!r[k]; save(); renderAll(); }
+function addWave(n){ const r=rec(n); r.waves=(r.waves||0)+1; save(); renderAll(); }
+
+function renderDays(){
+  const idx=dayIndex(); let h="";
+  [1,2,3].forEach(s=>{
+    const st=STAGES[s];
+    h+=`<div class="stagehead ${st.cls}"><h2>${st.name}</h2><span class="note">${st.range}</span></div><p class="lead">${st.intro}</p><div class="card list">`;
+    for(let n=1;n<=40;n++){ if(stageOf(n)!==s) continue;
+      h+=`<div class="dayline ${isDone(n)?"isdone":""} ${n===idx?"istoday":""}" onclick="go(${n})">
+        <div class="k">יום ${n}<small>${fmtShort(dateOf(n))}${isShabbat(n)?" · שבת":""}</small></div><div class="t">${DAYS[n]}</div></div>`;
+    }
+    h+=`</div>`;
+  });
+  $("#tab-days").innerHTML=h;
+}
+
+function anchorsHTML(){
+  return `
+  <div class="card"><h2>שלושת העוגנים היומיים</h2>
+    <h3>עוגן הבוקר</h3><p>${ANCHORS[0].d} העקביות חשובה יותר מהשעה.</p>
+    <h3>עוגן הגל</h3><p>בלי שעה קבועה. הוא מופעל ברגע שמגיע הדחף, הלחץ או הריקנות. שלוש נשימות שבהן הנשיפה ארוכה מהשאיפה, ואז חמש דקות של גוף. הכפתור "מגיע גל" בתחתית המסך פותח אותו בכל רגע.</p>
+    <h3>עוגן הערב</h3><p>${ANCHORS[1].d} הרציפות חשובה יותר מהעומק. עשר דקות כל יום בונות יותר משעה פעם בשבוע.</p>
+  </div>
+  <div class="card"><h2>הרגע האדום</h2>
+    <p>כשהכעס עולה מול הקרובים לי, עוצרים, נושמים פעם אחת עמוק ונותנים לנשיפה לצאת לאט מאוד. ואם התפרצתי, לא נכנסים לכעס על עצמי: מכירים בזה שזה קרה, זוכרים שהכעס עבר דרכי אבל הוא לא אני, וחוזרים לתקן.</p>
+    <button class="btn red" onclick="openSos('red')">פתיחת הרגע האדום</button></div>
+  <div class="card"><h2>כשהדאגה עולה</h2>
+    <p>דאגה, על פרנסה או על כל דבר אחר, היא אחד הטריגרים החזקים. נשימות איטיות מאוד, לכתוב את הדאגה במשפט אחד, ולבחור צעד קטן אחד לעשות היום.</p>
+    <button class="btn ghost" onclick="openSos('worry')">פתיחת הנשימה לדאגה</button></div>`;
+}
+
+function beforeHTML(){
+  return `<div class="card"><h2>לפני יום 1</h2>
+  <p>לקבוע תאריך ולסמן אותו ביומן. יום שאין בו לחץ חריג, ועדיף שיהיו לפניו יום או יומיים רגועים יחסית.</p>
+  <p>אם יש ליווי מקצועי או תחליף בדרך, לבנות יחד תוכנית מעבר עם תאריך סיום. תחליף הוא גשר ולא יעד. בלי תאריך סיום הוא הופך בשקט להרגל החדש.</p>
+  <p>מי שנוטל או נוטלת תרופות קבועות, כדאי לספר לרופא או לרופאה על התהליך ולא לשנות דבר לבד.</p>
+  <p>בערב של יום 0 להיפרד מהחפצים שקשורים להרגל. לא להשאיר "אחד לחירום" במגירה. אפשר לעשות מזה רגע קטן: לומר בקול ממה אני משתחרר או משתחררת, ולמה.</p>
+  <p>לבחור ניגון או שיר אחד שילווה את כל ארבעים הימים. משהו שאפשר לשיר גם בלי מילים.</p>
+  <p>לספר לבית. לא כדי שישמרו עליי, אלא כדי שיבינו למה אולי אהיה קצר או קצרת רוח בשבוע הראשון, ושאני עובד או עובדת על זה.</p></div>`;
+}
+
+function renderAbout(){
+  $("#tab-about").innerHTML=beforeHTML()+anchorsHTML()+`<div class="card"><h2>למה ארבעים יום</h2>
+  <p>בקבלה ארבעים הם מספר של לידה מחדש. ארבעים סאה של מים במקווה, ארבעים יום של משה בהר, ובתלמוד נאמר שהעובר מקבל את צורתו אחרי ארבעים יום. האות מ׳ שערכה ארבעים היא אות המים, משהו שזורם ומנקה.</p>
+  <p>ארבעים יום הם בדיוק הזמן שבו הרגל ישן מתפרק והרגל חדש מתחיל לקבל צורה. התוכנית בנויה משלושה שלבים: הגוף משתחרר, הריקנות והצמצום, ובניין.</p></div>
+  <div class="card"><h2>אם מעדתי</h2>
+  <p>מעידה היא לא נפילה. "שבע יפול צדיק וקם". אם חזרתי להרגל, לא מתחילים מאפס ולא מוחקים את מה שנבנה. כותבים בערב מה הוביל לזה, ולמחרת חוזרים בדיוק ליום שבו הייתי.</p></div>
+  <div class="card"><h2>מתי לפנות לעזרה</h2>
+  <p>אם מצב הרוח יורד מאוד, אם השינה לא חוזרת אחרי שבועיים, או אם יש תחושה שקשה להחזיק, לא מחכים. זה הזמן לפנות לרופא, לרופאה או למי שמלווה ולספר. התוכנית תומכת בתהליך ואינה מחליפה ליווי רפואי.</p></div>
+  <div class="card"><h3>הגדרות</h3>
+  <p class="note">תאריך יום 1: ${fmt(parseDate(state.start))}</p>
+  <button class="btn ghost small" onclick="openSettings()">שינוי ההגדרות</button></div>
+  <div class="card"><h3>הוספה ליומן</h3>
+  <p>אפשר להכניס את כל ארבעים הימים ליומן בטלפון או במחשב. כל יום יופיע כאירוע בשעת עוגן הבוקר, עם המשימה של אותו יום.${state.shabbat?" בשבתות לא נוצרים אירועים.":""}</p>
+  <div class="row"><label class="note" for="icsTime">שעה</label><input type="time" id="icsTime" value="${state.icsTime||"06:00"}" style="max-width:130px;font-size:1rem;padding:8px 10px;border:1px solid var(--border-gold);border-radius:8px">
+  <button class="btn primary small" onclick="downloadICS()">הורדה ליומן</button></div>
+  <p class="note" style="margin-top:8px">נפתח קובץ שהיומן מציע לייבא. בטלפון אפשר לבחור לאיזה יומן להוסיף.</p></div>
+  <div class="card"><h3>איפוס</h3>
+  <p class="note">מוחק את כל הסימונים, הגלים וההגדרות במכשיר הזה, ומתחיל מחדש.</p>
+  <div id="resetBox"><button class="btn red small" onclick="askReset()">איפוס התוכנית</button></div></div>`;
+}
+function askReset(){ $("#resetBox").innerHTML=`<p style="margin:0 0 8px">בטוח? כל מה שסומן יימחק ואי אפשר להחזיר אותו.</p><div class="row"><button class="btn red small" onclick="doReset()">כן, לאפס</button><button class="btn ghost small" onclick="renderAbout()">ביטול</button></div>`; }
+function doReset(){ try{ localStorage.removeItem(KEY); }catch(e){} state={}; SIM=null; $("#app").classList.add("hidden"); $("#sos").classList.add("hidden"); $("#settingsBtn").classList.add("hidden"); $("#tabs").classList.add("hidden"); $("#hprog").classList.add("hidden"); window.scrollTo(0,0); boot(); }
+function icsEsc(t){ return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
+function fold(l){ const out=[]; let u=new TextEncoder(); let cur=""; for(const ch of l){ if(u.encode(cur+ch).length>73){ out.push(cur); cur=" "+ch; } else cur+=ch; } out.push(cur); return out.join("\r\n"); }
+function downloadICS(){
+  const tm=($("#icsTime")&&$("#icsTime").value)||"06:00"; state.icsTime=tm; save();
+  const [hh,mm]=tm.split(":").map(Number); const p=n=>String(n).padStart(2,"0");
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//yuvalsnir//arbaim-yom//HE","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:ארבעים יום"];
+  for(let n=1;n<=40;n++){
+    if(isShabbat(n)) continue;
+    const d=dateOf(n), ds=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+    const end=new Date(d.getFullYear(),d.getMonth(),d.getDate(),hh,mm+20);
+    const de=end.getFullYear()+p(end.getMonth()+1)+p(end.getDate())+"T"+p(end.getHours())+p(end.getMinutes())+"00";
+    const desc=DAYS[n]+"\n\nעוגן הבוקר: "+ANCHORS[0].d+"\nבערב: "+ANCHORS[1].d;
+    L.push("BEGIN:VEVENT","UID:arbaim-yom-"+state.start+"-"+n+"@yuvalsnir.co.il","DTSTAMP:"+stamp,
+      "DTSTART:"+ds+"T"+p(hh)+p(mm)+"00","DTEND:"+de,
+      fold("SUMMARY:"+icsEsc("ארבעים יום · יום "+n)), fold("DESCRIPTION:"+icsEsc(desc)),
+      "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc("יום "+n),"TRIGGER:PT0M","END:VALARM","END:VEVENT");
+  }
+  L.push("END:VCALENDAR");
+  const blob=new Blob([L.join("\r\n")],{type:"text/calendar;charset=utf-8"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="arbaim-yom.ics"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+}
+
+function openSos(key){
+  const s=SOS[key]; const m=$("#modal");
+  m.className="modal "+s.cls;
+  const idx=dayIndex(); const n=Math.max(1,Math.min(40,idx));
+  $("#sheet").innerHTML=`<h2>${s.title}</h2><p class="lead">${s.lead}</p>
+   ${s.steps.map((t,i)=>`<div class="step"><div class="num">${i+1}</div><div>${t}</div></div>`).join("")}
+   ${hasEX()?`<div style="margin-top:14px;border-top:1px solid rgba(184,154,94,.35);padding-top:8px"><span class="label">עוד כלים לרגע הזה</span>${exHTML(SOS_EX[key]||[])}</div>`:""}
+   <div class="row" style="margin-top:18px">
+     ${s.count && idx>=1 && idx<=40?`<button class="btn primary" onclick="addWave(${n});closeModal()">הגל עבר</button>`:""}
+     <button class="btn ghost" onclick="closeModal()">סגירה</button></div>`;
+}
+function closeModal(){ $("#modal").className="modal hidden"; }
+$("#modal").addEventListener("click",e=>{ if(e.target.id==="modal") closeModal(); });
+document.querySelectorAll("[data-sos]").forEach(b=>b.addEventListener("click",()=>openSos(b.dataset.sos)));
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.tab==="today"){ viewDay=null; renderToday(); } showTab(b.dataset.tab); }));
+
+function openSettings(){
+  $("#startInput").value=state.start||"";
+  $("#habitInput").value=state.habit||"";
+  $("#shabbatInput").checked = state.shabbat!==false; $("#srcInput").checked = state.src!==false;
+  $("#setup").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#sos").classList.add("hidden");
+  $("#settingsBtn").classList.add("hidden"); $("#tabs").classList.add("hidden"); $("#hprog").classList.add("hidden");
+}
+$("#settingsBtn").addEventListener("click",openSettings);
+$("#startBtn").addEventListener("click",()=>{
+  const v=$("#startInput").value; if(!v){ $("#startInput").focus(); return; }
+  if(state.start && state.start!==v && !confirmReset()) return;
+  if(state.start && state.start!==v) state.days={};
+  state.start=v; state.habit=$("#habitInput").value.trim(); state.shabbat=$("#shabbatInput").checked; state.src=$("#srcInput").checked; save(); boot();
+});
+function confirmReset(){ return true; }
+
+function renderProg(){
+  const idx=dayIndex(); const done=[...Array(40)].filter((_,i)=>isDone(i+1)).length;
+  if(idx<1){ $("#hpL").textContent="ההכנות לפני יום 1"; $("#hpR").textContent=(1-idx)+" ימים להתחלה"; $("#hpF").style.width="0%"; }
+  else if(idx>40){ $("#hpL").textContent="ארבעים יום הושלמו"; $("#hpR").textContent=done+" ימים מסומנים"; $("#hpF").style.width="100%"; }
+  else { $("#hpL").textContent="יום "+idx+" מתוך 40"; $("#hpR").textContent=STAGES[stageOf(idx)].name; $("#hpF").style.width=(idx/40*100)+"%"; }
+}
+
+/* ===== חיבור למאגר התרגילים (exercises.js) ===== */
+const STATES = [
+ {k:"urge", name:"ברגע הדחף", lead:"כשהרצון חוזר בכוח. תרגילים קצרים שעוברים איתם את הגל.",
+  ids:["tool-hitmakrut:3","tool-hitmakrut:6","tool-hitmakrut:4","tool-neshima:46","tool-hitmakrut:14","tool-hitmakrut:12","tool-hashkata:34","tool-hitmakrut:8"]},
+ {k:"anger", name:"כעס ועצבנות", lead:"לפני שעונים, ובמיוחד מול הקרובים.",
+  ids:["tool-neshima:4","tool-hashkata:13","tool-hashkata:21","tool-hashkata:41","tool-hashkata:37"]},
+ {k:"worry", name:"דאגה ופחד", lead:"כשהמחשבה רצה קדימה, על פרנסה, עבודה או מה שיהיה.",
+  ids:["tool-neshima:5","tool-hashkata:31","tool-hashkata:25","tool-neshima:38","tool-neshima:47","tool-emuna:0"]},
+ {k:"empty", name:"ריקנות ועצבות", lead:"כשחסר משהו ואין לו שם. לתת לזה מקום במקום למלא.",
+  ids:["tool-hashkata:32","tool-neshima:12","tool-neshima:23","tool-neshima:10","tool-hitmakrut:9"]},
+ {k:"load", name:"עומס ולחץ", lead:"כשהכול בבת אחת. להאט ולבחור דבר אחד.",
+  ids:["tool-neshima:3","tool-hashkata:33","tool-hashkata:36","tool-neshima:37","tool-neshima:1"]},
+ {k:"sleep", name:"לפני השינה", lead:"כשקשה להירדם והמחשבות לא נחות.",
+  ids:["tool-hashkata:42","tool-hashkata:28","tool-hashkata:8","tool-neshima:5"]}
+];
+const SOS_EX = { wave:["tool-hitmakrut:3","tool-hitmakrut:6","tool-neshima:46"], red:["tool-neshima:4","tool-hashkata:21"], worry:["tool-neshima:5","tool-hashkata:31","tool-emuna:0"] };
+const DAY_EX = {2:["tool-hitmakrut:6"],4:["tool-hashkata:36"],6:["tool-hashkata:42"],11:["tool-hashkata:32"],12:["tool-hashkata:0"],
+  15:["tool-hitmakrut:3"],16:["tool-hitmakrut:3"],17:["tool-hitmakrut:3"],18:["tool-hashkata:31"],19:["tool-marot:0"],21:["tool-emuna:0"],
+  23:["tool-hishtavut:0"],24:["tool-hashkata:36"],29:["tool-hitmakrut:2"],38:["tool-omek:30"]};
+let toolState="urge";
+function hasEX(){ return typeof EXR!=="undefined"; }
+function exOk(id){ const E=hasEX()&&EXR[id]; if(!E) return null; if(state.src===false && E.aud==="src") return null; return E; }
+function exHTML(ids,opts){
+  opts=opts||{};
+  if(!hasEX()) return `<div class="exnote">התרגילים נטענים ממאגר הכלים. אם הם לא מופיעים, כדאי לבדוק שיש חיבור לאינטרנט.</div>`;
+  return ids.map(exOk).filter(Boolean).map(E=>`<div class="ex${opts.open?" open":""}"><div class="ex-head" onclick="this.parentNode.classList.toggle('open')">
+     <div><span class="src">${esc(E.srcLabel||"")}</span><span class="tt">${esc(E.title)}</span></div>
+     <svg class="car" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div>
+     <div class="ex-body"><div class="in"><p>${esc(E.text)}</p>${E.why?`<div class="ex-why"><b>למה זה עובד. </b>${esc(E.why)}</div>`:""}</div></div></div>`).join("");
+}
+function renderTools(){
+  const st=STATES.find(x=>x.k===toolState)||STATES[0];
+  $("#tab-tools").innerHTML=`<h1 class="page">כלים לכל מצב</h1>
+   <p class="lead">תרגילי נשימה, כללי ההשקטה ועבודה עם הרגלים, מתוך מאגר התרגילים של הקליניקה. בוחרים את מה שעובר עליי עכשיו.</p>
+   <div class="chips">${STATES.map(x=>`<button class="chip ${x.k===st.k?"on":""}" onclick="toolState='${x.k}';renderTools()">${x.name}</button>`).join("")}</div>
+   <div class="card"><h2>${st.name}</h2><p class="state-lead">${st.lead}</p>${exHTML(st.ids)}</div>`;
+}
+
+/* ===== פסוקים לניגון ואותיות ===== */
+const VERSES = [
+ {need:"ביטחון", t:"קַוֵּה אֶל ה׳ חֲזַק וְיַאֲמֵץ לִבֶּךָ", ref:"תהילים כז, יד"},
+ {need:"נוכחות", t:"שִׁוִּיתִי ה׳ לְנֶגְדִּי תָמִיד", ref:"תהילים טז, ח"},
+ {need:"נשימה", t:"כֹּל הַנְּשָׁמָה תְּהַלֵּל יָהּ", ref:"תהילים קנ, ו"},
+ {need:"שקט", t:"לְךָ דֻמִיָּה תְהִלָּה", ref:"תהילים סה, ב"},
+ {need:"פרנסה", t:"הַשְׁלֵךְ עַל ה׳ יְהָבְךָ וְהוּא יְכַלְכְּלֶךָ", ref:"תהילים נה, כג"},
+ {need:"פרנסה", t:"פּוֹתֵחַ אֶת יָדֶךָ וּמַשְׂבִּיעַ לְכָל חַי רָצוֹן", ref:"תהילים קמה, טז"},
+ {need:"שפע", t:"ה׳ רֹעִי לֹא אֶחְסָר", ref:"תהילים כג, א"},
+ {need:"פחד", t:"גַּם כִּי אֵלֵךְ בְּגֵיא צַלְמָוֶת לֹא אִירָא רָע כִּי אַתָּה עִמָּדִי", ref:"תהילים כג, ד"},
+ {need:"שמחה", t:"זֶה הַיּוֹם עָשָׂה ה׳ נָגִילָה וְנִשְׂמְחָה בוֹ", ref:"תהילים קיח, כד"},
+ {need:"אהבה", t:"וְאָהַבְתָּ אֵת ה׳ אֱלֹהֶיךָ בְּכָל לְבָבְךָ", ref:"דברים ו, ה"},
+ {need:"איחוד", t:"יַחֵד לְבָבִי לְיִרְאָה שְׁמֶךָ", ref:"תהילים פו, יא"},
+ {need:"נפילה וקימה", t:"שֶׁבַע יִפּוֹל צַדִּיק וָקָם", ref:"משלי כד, טז"}
+];
+const NAMES = [
+ {k:"love", md:"אהבה", nm:"יַהֲוָ״ה", txt:"אותיות גדולות, רחבות ושמחות. פותחות את הלב ומרחיבות אותו באהבה. טוב למי שכעס ומבקש להחזיר את האהבה שנפלה."},
+ {k:"awe",  md:"יראה ושמחה", nm:"יִהְוָ״ה", txt:"אותיות מלכותיות ומאירות. יראה של רוממות, לא של פחד, ויש בה שמחה."},
+ {k:"faith",md:"אמונה", nm:"יֱהֹוָ״ה", txt:"אותיות שיושבות יציב וקבוע מעל הראש. מתוכן נוצרים יציבות פנימית וביטחון."}
+];
+function dayVerse(){ const idx=Math.max(1,Math.min(40,dayIndex())); return (state.verse!=null)?state.verse:((idx-1)%VERSES.length); }
+function renderOtiot(){
+  const box=$("#tab-otiot");
+  if(state.src===false){ box.innerHTML=`<div class="card"><h2>פסוקים ואותיות</h2><p>החלק הזה כבוי, כי בהגדרות סומן שלא מתחברים לשפת המקורות. אפשר להדליק אותו בכל רגע.</p><button class="btn ghost small" onclick="openSettings()">להגדרות</button></div>`; return; }
+  const vi=dayVerse(), v=VERSES[vi]; const cnt=state.vcount||0; const nm=NAMES.find(x=>x.k===(state.nameK||"love"))||NAMES[0];
+  box.innerHTML=`<h1 class="page">פסוקים ואותיות</h1>
+  <div class="card"><span class="label">פסוק לניגון</span>
+    <div class="ashuri verse-big">${v.t}</div><div class="verse-ref">${v.ref}</div>
+    <p>אומרים את הפסוק בקול רך, בניגון ובמתינות, שמונה עשרה עד עשרים ואחת פעמים ברצף, עד שהמילים כבר לא נאמרות רק מהשכל ומתחילות לנגן מעצמן. אחר כך ממשיכים לשמוע אותו בניגון פנימי לאורך היום.</p>
+    <div class="counter"><button class="btn ghost small" onclick="vc(-1)">פחות</button><div><div class="c">${cnt}</div><div class="of">מתוך 21</div></div><button class="btn gold" onclick="vc(1)">עוד פעם</button></div>
+    <p class="note" style="text-align:center">${cnt>=18?"אפשר לשבת רגע בשקט ולשים לב מה השתנה בנשימה ובלב.":"כל לחיצה היא אמירה אחת."}</p>
+  </div>
+  <div class="card"><span class="label">לבחור פסוק לפי מה שצריך</span><div class="vlist">
+    ${VERSES.map((x,i)=>`<div class="v ${i===vi?"on":""}" onclick="pickVerse(${i})"><span class="vt">${x.t}</span><span class="need">${x.need}</span></div>`).join("")}
+  </div><p class="note" style="margin-top:8px">${state.verse!=null?`<a href="#" onclick="pickVerse(null);return false" style="color:var(--forest)">לחזור לפסוק שמתחלף כל יום</a>`:"בלי בחירה, הפסוק מתחלף כל יום."}</p></div>
+  <div class="card"><span class="label">ראיית האותיות</span>
+    <p>רואים בעיני הרוח את אותיות השם מעל הראש, בגובה מקום התפילין, בכתב אשורי, גדולות ומאירות. לא מנתחים, רק מסתכלים, ונושמים לאט. הניקוד מכוון את המידה שרוצים לעורר.</p>
+    <div class="seg">${NAMES.map(x=>`<button class="${x.k===nm.k?"on":""}" onclick="state.nameK='${x.k}';save();renderOtiot()">${x.md}</button>`).join("")}</div>
+    <div class="name-panel"><div class="nm">${nm.nm}</div><div class="md">${nm.md}</div></div>
+    <p style="margin-top:12px">${nm.txt}</p>
+    <p class="note">כשעולה בלבול או דמיון שמושך למקום לא טוב, חוזרים לתמונה הזו ואומרים: ״שִׁוִּיתִי ה׳ לְנֶגְדִּי תָמִיד״.</p>
+    ${exHTML(["tool-hashkata:40","tool-hashkata:39","tool-neshima:47","tool-omek:30"])}
+  </div>`;
+}
+function vc(d){ state.vcount=Math.max(0,(state.vcount||0)+d); save(); renderOtiot(); }
+function pickVerse(i){ state.verse=i; state.vcount=0; save(); renderOtiot(); }
+window.__exReady=function(){ if(state.start) renderAll(); };
+
+function renderAdmin(){
+  if(!ADMIN || !state.start) return;
+  let bar=$("#adminBar"); if(!bar){ bar=document.createElement("div"); bar.id="adminBar"; $(".wrap").prepend(bar); }
+  const v=dayIndex();
+  bar.innerHTML=`<div class="card" style="border:1px dashed var(--gold);background:#FFFBF2;animation:none">
+    <span class="label">מצב בדיקה · רק בכתובת עם ?admin · הסימונים כאן נשמרים בנפרד</span>
+    <div class="row" style="justify-content:space-between"><button class="btn ghost small" onclick="sim(${v-1})">יום קודם</button>
+    <b style="font-family:'Frank Ruhl Libre',serif;font-size:1.2rem;color:#16332D">${v<1?"לפני ההתחלה":v>40?"אחרי יום 40":"יום "+v}${v>=1&&v<=40&&isShabbat(v)?" · שבת":""}</b>
+    <button class="btn ghost small" onclick="sim(${v+1})">יום הבא</button></div>
+    <input type="range" min="0" max="41" value="${Math.max(0,Math.min(41,v))}" oninput="sim(+this.value)" style="width:100%;margin-top:10px;accent-color:#2F6358">
+    <div class="row" style="margin-top:6px"><button class="btn ghost small" onclick="SIM=null;viewDay=null;renderAll()">חזרה לתאריך האמיתי</button></div></div>`;
+}
+function sim(n){ SIM=Math.max(0,Math.min(41,n)); viewDay=null; renderAll(); }
+function renderAll(){ renderAdmin(); renderProg(); renderToday(); renderDays(); renderTools(); renderOtiot(); renderAbout(); }
+function boot(){
+  if(!state.start){
+    const t=today0(); t.setDate(t.getDate()+1);
+    $("#startInput").value=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+    $("#setup").classList.remove("hidden"); return;
+  }
+  $("#setup").classList.add("hidden"); $("#app").classList.remove("hidden");
+  $("#sos").classList.remove("hidden"); $("#settingsBtn").classList.remove("hidden"); $("#tabs").classList.remove("hidden"); $("#hprog").classList.remove("hidden");
+  viewDay=null; renderAll(); showTab("today");
+}
+window.addEventListener("scroll",()=>{const h=$("#hdr"); if(scrollY>120) h.classList.add("compact"); else if(scrollY<8) h.classList.remove("compact");},{passive:true});
+const FS=[1,1.15,1.3], FS_LBL=["טקסט רגיל","טקסט גדול","טקסט גדול מאוד"];
+function getFs(){ try{ return +localStorage.getItem("arbaim-yom-fs")||0; }catch(e){ return 0; } }
+function applyFs(i){ document.documentElement.style.setProperty("--fs",FS[i]); document.querySelectorAll("#fsBtn .lv i").forEach((d,k)=>d.classList.toggle("on",k<=i)); $("#fsBtn").setAttribute("aria-label","גודל הטקסט: "+FS_LBL[i]+". לחיצה מחליפה גודל"); $("#fsBtn").title=FS_LBL[i]; }
+$("#fsBtn").addEventListener("click",()=>{ const i=(getFs()+1)%FS.length; try{ localStorage.setItem("arbaim-yom-fs",i); }catch(e){} applyFs(i); });
+applyFs(Math.min(2,Math.max(0,getFs())));
+boot();
+</script>
+</body>
+</html>
