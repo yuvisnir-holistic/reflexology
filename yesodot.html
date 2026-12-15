@@ -451,6 +451,17 @@ html body .tabnav button{border-radius:6px!important}
   html body .ysj-path h3{font-size:23px}
 }
 </style>
+<style id="bk-order">
+.bk-hide{display:none !important}
+details.acc.day > summary{pointer-events:none}
+details.acc.day > summary .pm{display:none !important}
+.bk-daynav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.dchip.sel .c{transform:scale(1.15);box-shadow:0 0 0 3px var(--bk-bg,#fff),0 0 0 5px var(--bk-gold,#B89A5E) !important}
+.bk-in{animation:bk-rise .4s cubic-bezier(.22,.61,.36,1) both}
+.bk-wlead{margin:16px 0 6px}
+.bk-about{margin-top:4px}
+html body .tabnav button{flex:1 1 0;min-width:0;padding-inline:6px !important;font-size:15px !important;white-space:nowrap}
+</style>
 <link rel="stylesheet" href="boker.css">
 <script src="boker.js"></script>
 </head>
@@ -466,6 +477,7 @@ html body .tabnav button{border-radius:6px!important}
     <button data-go="home" class="active">בית</button>
     <button data-go="yesodot">היסודות</button>
     <button data-go="journal">היומן שלי</button>
+    <button data-go="about">על התהליך</button>
   </nav>
 </div>
 
@@ -477,32 +489,7 @@ html body .tabnav button{border-radius:6px!important}
 
     <div id="mineBox"></div>
 
-    <div class="gates">
-      <div class="gate" data-go="yesodot" role="button" tabindex="0">
-        <h3>ארבעת היסודות</h3>
-        <p>אש, רוח, מים ועפר, החומרים שמהם אנחנו בנויים. יסוד אחד לכל שבוע.</p>
-        <div class="strip">
-          <button class="tag t-fire" data-go="week:esh"><span class="dot"></span>אש</button>
-          <button class="tag t-water" data-go="week:mayim"><span class="dot"></span>מים</button>
-          <button class="tag t-air" data-go="week:ruach"><span class="dot"></span>רוח</button>
-          <button class="tag t-earth" data-go="week:afar"><span class="dot"></span>עפר</button>
-        </div>
-      </div>
-          </div>
-
-    <h3 class="sec">מה זו עבודה פנימית</h3>
-    <div class="prose">
-      <p>רוב מה שמביא אותנו לטיפול לא התחיל בגוף. כאב, עייפות או חוסר שקט הם לרוב הסימן האחרון של תהליך שהתחיל הרבה קודם, ברצון, במחשבה או ברגש. הטיפול יכול להקל ולשחרר, אבל אם הדפוס שבפנים נשאר אותו דפוס, הגוף נוטה לחזור לאותו מקום.</p>
-      <p>לכן העבודה בין המפגשים היא לא תוספת לטיפול, היא חלק ממנו. הגוף יודע לרפא את עצמו, וכשמשהו בו כואב, הוא מנסה לספר לנו משהו. אני יכול לכוון ולתת כלים, אבל רק מי שחי את החיים האלה יכול לשנות את הדרך שבה הוא חי אותם. במובן הזה, אתם הרופאים של עצמכם.</p>
-      <p>עבודה פנימית היא להכיר את הכוחות שפועלים בנו, ולאט לאט ללמוד לעבוד איתם. היא לא קורית רק במדיטציה או ברגעים של שקט. היא קורית בחיים עצמם, בבית, בעבודה, עם המשפחה ועם האנשים שסביבנו. שם הכוחות שלנו פוגשים את המציאות, ושם אפשר לראות אותם ולשנות אותם.</p>
-      <p>אפשר לחשוב על האדם כמו על בניין של קומות. בקומות העליונות נמצאים כוחות הנפש, הרצון, המחשבה והרגש. בקומות התחתונות נמצאים הדיבור, המעשה והגוף. כל הקומות מחוברות ומשפיעות זו על זו, מלמעלה למטה ומלמטה למעלה.</p>
-      <p>בטיפול עצמו אני עובד מלמטה למעלה. מתחילים מהגוף, דרך המגע והנשימה, וכשהגוף נרגע ומשתחרר, משהו משתחרר גם ברובד של המחשבה והרגש. גם העבודה בין המפגשים הולכת באותו כיוון, ורק עולה עוד קצת. מתחילים ממה שקל לראות, מהמעשים, מהדיבור ומהתגובות שלנו, ומשם לומדים לשים לב גם למה שעומד מאחוריהם, לרגש, למחשבה ולרצון. מי שלומד לשים לב לכעס ולבחור תגובה אחרת, משנה לא רק את המילים ואת התגובות שלו, אלא משפיע לטובה גם על הגוף.</p>
-      <p>הכיוון ההפוך, מלמעלה למטה, הוא כבר לא העבודה שלנו. הכוח, הבהירות והשקט שמגיעים בעקבות העבודה יורדים מלמעלה. במסורת היהודית אומרים שהתעוררות מלמטה מעוררת שפע מלמעלה. החלק שלנו הוא לעשות את הצעד, ולפתוח לשפע הזה את הדרך.</p>
-      <p>חסימה או חוסר איזון יושבים לרוב בין הקומות, במקום שבו הקשר ביניהן נחלש. הטיפול משחרר את מה שנתקע בגוף, והעבודה בין המפגשים מחזקת את הקשר בין הקומות. כך השינוי לא נשאר רק ברמה של הסימפטום, אלא מגיע עד השורש של החסימה, ויכול להחזיק לאורך זמן.</p>
-      <h4 class="pgroup">איך זה נראה בפועל</h4>
-      <p>מתחילים כבר ביום הטיפול. לכל יום בשבוע יש תרגיל אחד ושאלה שלוקחים איתכם לאורך היום. בבוקר קוראים אותם, ובמשך היום עושים את התרגיל ומתבוננים בשאלה. בערב, אחרי שהיום עבר, עונים בקצרה על אותן שאלות פשוטות, מה הבנתי היום, ומה היה קל או קשה. יום שפוספס לא משלימים, פשוט ממשיכים.</p>
-      <p>הכי פשוט לכתוב את התשובות במחברת שמיועדת רק לזה. מי שמעדיף לכתוב כאן באתר, כדאי שיבחר מכשיר אחד, טלפון או מחשב, ויכתוב רק בו. מה שכותבים כאן נשמר באותו מכשיר בלבד ולא עובר למכשיר אחר. לקראת המפגש עונים על השאלה לסיום השבוע, ואותה בלבד שולחים לי בוואטסאפ או מביאים במחברת. אם עלו שאלות במהלך השבוע, נדבר עליהן במפגש.</p>
-    </div>
+    <button class="ysj-wk bk-about" data-go="about" style="--el:var(--gold);--elbg:var(--cream-2)"><span class="ysj-num">?</span><span class="ysj-head"><span class="ysj-name">על התהליך<small>מה זו עבודה פנימית ואיך זה עובד</small></span></span></button>
   </section>
 
   <!-- יסודות -->
@@ -517,6 +504,29 @@ html body .tabnav button{border-radius:6px!important}
   </section>
 
   
+
+  <!-- על התהליך -->
+  <section class="view" id="v-about">
+    <h2 class="page">על התהליך</h2>
+    <h3 class="sec">מה זו עבודה פנימית</h3>
+    <div class="prose">
+      <p>רוב מה שמביא אותנו לטיפול לא התחיל בגוף. כאב, עייפות או חוסר שקט הם לרוב הסימן האחרון של תהליך שהתחיל הרבה קודם, ברצון, במחשבה או ברגש. הטיפול יכול להקל ולשחרר, אבל אם הדפוס שבפנים נשאר אותו דפוס, הגוף נוטה לחזור לאותו מקום.</p>
+      <p>לכן העבודה בין המפגשים היא לא תוספת לטיפול, היא חלק ממנו. הגוף יודע לרפא את עצמו, וכשמשהו בו כואב, הוא מנסה לספר לנו משהו. אני יכול לכוון ולתת כלים, אבל רק מי שחי את החיים האלה יכול לשנות את הדרך שבה הוא חי אותם. במובן הזה, אתם הרופאים של עצמכם.</p>
+      <p>עבודה פנימית היא להכיר את הכוחות שפועלים בנו, ולאט לאט ללמוד לעבוד איתם. היא לא קורית רק במדיטציה או ברגעים של שקט. היא קורית בחיים עצמם, בבית, בעבודה, עם המשפחה ועם האנשים שסביבנו. שם הכוחות שלנו פוגשים את המציאות, ושם אפשר לראות אותם ולשנות אותם.</p>
+      <p>אפשר לחשוב על האדם כמו על בניין של קומות. בקומות העליונות נמצאים כוחות הנפש, הרצון, המחשבה והרגש. בקומות התחתונות נמצאים הדיבור, המעשה והגוף. כל הקומות מחוברות ומשפיעות זו על זו, מלמעלה למטה ומלמטה למעלה.</p>
+      <p>בטיפול עצמו אני עובד מלמטה למעלה. מתחילים מהגוף, דרך המגע והנשימה, וכשהגוף נרגע ומשתחרר, משהו משתחרר גם ברובד של המחשבה והרגש. גם העבודה בין המפגשים הולכת באותו כיוון, ורק עולה עוד קצת. מתחילים ממה שקל לראות, מהמעשים, מהדיבור ומהתגובות שלנו, ומשם לומדים לשים לב גם למה שעומד מאחוריהם, לרגש, למחשבה ולרצון. מי שלומד לשים לב לכעס ולבחור תגובה אחרת, משנה לא רק את המילים ואת התגובות שלו, אלא משפיע לטובה גם על הגוף.</p>
+      <p>הכיוון ההפוך, מלמעלה למטה, הוא כבר לא העבודה שלנו. הכוח, הבהירות והשקט שמגיעים בעקבות העבודה יורדים מלמעלה. במסורת היהודית אומרים שהתעוררות מלמטה מעוררת שפע מלמעלה. החלק שלנו הוא לעשות את הצעד, ולפתוח לשפע הזה את הדרך.</p>
+      <p>חסימה או חוסר איזון יושבים לרוב בין הקומות, במקום שבו הקשר ביניהן נחלש. הטיפול משחרר את מה שנתקע בגוף, והעבודה בין המפגשים מחזקת את הקשר בין הקומות. כך השינוי לא נשאר רק ברמה של הסימפטום, אלא מגיע עד השורש של החסימה, ויכול להחזיק לאורך זמן.</p>
+      <h4 class="pgroup">איך זה נראה בפועל</h4>
+      <p>מתחילים כבר ביום הטיפול. לכל יום בשבוע יש תרגיל אחד ושאלה שלוקחים איתכם לאורך היום. בבוקר קוראים אותם, ובמשך היום עושים את התרגיל ומתבוננים בשאלה. בערב, אחרי שהיום עבר, עונים בקצרה על אותן שאלות פשוטות, מה הבנתי היום, ומה היה קל או קשה. יום שפוספס לא משלימים, פשוט ממשיכים.</p>
+      <p>הכי פשוט לכתוב את התשובות במחברת שמיועדת רק לזה. מי שמעדיף לכתוב כאן באתר, כדאי שיבחר מכשיר אחד, טלפון או מחשב, ויכתוב רק בו. מה שכותבים כאן נשמר באותו מכשיר בלבד ולא עובר למכשיר אחר. לקראת המפגש עונים על השאלה לסיום השבוע, ואותה בלבד שולחים לי בוואטסאפ או מביאים במחברת. אם עלו שאלות במהלך השבוע, נדבר עליהן במפגש.</p>
+    </div>
+    <h3 class="sec">איך עובדים כל יום</h3>
+    <div class="prose"><p>כל יום בנוי משני חלקים. בבוקר קוראים את ההסבר ואת התרגיל של היום, יחד עם שאלה אחת שלוקחים איתכם לאורך היום. בערב עונים בקצרה על אותן שאלות פשוטות בכל יום.</p>
+    <p>בסוף השבוע, ביום השביעי, מחכה שאלה לסיום השבוע. את הסיכום הזה אפשר לשלוח לי בוואטסאפ.</p>
+    <p>הכול נשמר אוטומטית בטלפון או במחשב שבו כותבים. כדי שלא יהיה בלבול, מומלץ לכתוב במחברת, או לבחור מכשיר אחד ולכתוב רק בו.</p></div>
+    <div class="btnrow"><button class="btn" data-go="home">לדף הבית</button></div>
+  </section>
 
   <!-- שבוע -->
   <section class="view" id="v-week"></section>
@@ -1242,6 +1252,7 @@ function go(route, push=true, restore=null){
   let view;
   if(v==='week' && WEEKS[arg]){ renderWeek(arg); view=$('#v-week'); }
   else if(v==='journal'){ renderJournal(); view=$('#v-journal'); }
+  else if(v==='about'){ view=$('#v-about'); }
   else if((v==='yesodot'||v==='middot') && $('#v-'+v)){ renderLists(); view=$('#v-'+v); }
   else { renderHome(); view=$('#v-home'); }
   view.classList.add('active');
@@ -1308,6 +1319,7 @@ function renderLists(){
 function renderWeek(id){
   const w=WEEKS[id], st=W(id);
   const started=!!st.start, i=dayIndex(st.start);
+  let sel = (window.__selDay!=null) ? window.__selDay : (started ? i : 0); window.__selDay=null; renderWeek._sel=sel;
   const tagHtml = w.tags.map(t=>`<span class="tag ${t[0]}">${t[2]?'<span class="dot"></span>':''}${t[1]}</span>`).join('');
 
   const topStatus = started
@@ -1337,13 +1349,13 @@ function renderWeek(id){
 
   const strip = w.days.map((d,k)=>{
     const done = st.days[k] && st.days[k].done;
-    return `<button class="dchip ${done?'done':''} ${started&&k===i?'today':''}" data-day="${k}" aria-label="${DAYNAMES[k]}"><span class="c">${k+1}</span></button>`;
+    return `<button class="dchip ${done?'done':''} ${started&&k===i?'today':''} ${k===sel?'sel':''}" data-day="${k}" aria-label="${DAYNAMES[k]}"><span class="c">${k+1}</span></button>`;
   }).join('');
 
   const days = w.days.map((d,k)=>{
     const dd = st.days[k] || {};
     const isToday = started && k===i;
-    return `<details class="acc day" id="day-${k}" data-k="d${k}" ${isToday||(!started&&k===0)?'open':''}>
+    return `<details class="acc day ${k===sel?'':'bk-hide'}" id="day-${k}" data-k="d${k}" open>
       <summary><h4>${DAYNAMES[k]}, ${d.l} <span class="dlens">${d.lens}</span></h4>${isToday?'<span class="today-badge">היום</span>':''}${CHEV}</summary>
       <div class="body">
         ${daily ? `
@@ -1361,6 +1373,7 @@ function renderWeek(id){
         <textarea data-ans="${k}" placeholder="מה עלה היום...">${esc(dd.a)}</textarea>`}
         ${(isEl||daily) ? '' : `<div class="dprac"><span class="lbl">התרגיל שעשיתי היום</span>${w.practices.map((p,n)=>`<button data-dp="${k}" data-pi="${n}" class="${(dd.p!=null?dd.p:st.practice)===n?'on':''}">${p.t}</button>`).join('')}</div>`}
         <label class="check"><input type="checkbox" data-done="${k}" ${dd.done?'checked':''}> ${(isEl&&!daily)?'עשיתי היום את התרגילים':'עשיתי היום את התרגיל'}</label>
+        <div class="bk-daynav no-print">${k>0?`<button class="btn small ghost" data-goday="${k-1}">היום הקודם</button>`:'<span></span>'}${k<6?`<button class="btn small" data-goday="${k+1}">ליום הבא</button>`:`<button class="btn small" data-goday="end">לסיכום השבוע</button>`}</div>
       </div></details>`;
   }).join('');
 
@@ -1369,8 +1382,7 @@ function renderWeek(id){
     <div class="tags">${tagHtml}</div>
     ${topStatus}
     <div style="margin-top:14px">${secs}</div>
-    ${daily ? `<h3 class="sec">איך עובדים השבוע</h3>
-    <div class="prose"><p>${w.daily}</p><p>כל יום בנוי משני חלקים. בבוקר קוראים את ההסבר ואת התרגיל של היום, יחד עם שאלה אחת שלוקחים איתכם לאורך היום. בערב עונים בקצרה על אותן שאלות פשוטות בכל יום.</p></div>
+    ${daily ? `<p class="lead bk-wlead">${w.daily}</p>
     ${startBox}
     <div class="days-strip no-print">${strip}</div>` : `
     <h3 class="sec">במהלך היום, ${isEl?'התרגילים':'התרגיל'}</h3>
@@ -1381,24 +1393,25 @@ function renderWeek(id){
     <p class="muted" style="margin-top:-4px">${isEl ? `התרגילים הם מה שעושים במהלך היום. השאלה היא מה שבודקים בערב, על כל מה שקרה ביום. בכל יסוד כלולים כל ארבעת היסודות, ולכן בארבעת הימים הראשונים מסתכלים על ה${w.name} דרך כל אחד מהם. בימים שאחריהם פוגשים את היסוד שמולו, את המידה שמתקנת, ובסוף את היסוד כולו.` : `התרגיל הוא מה שעושים במהלך היום. השאלה היא מה שבודקים בערב, על כל מה שקרה ביום, לא רק על התרגיל. התרגיל נשאר אותו תרגיל, והשאלה מתחלפת כל ערב. בכל מידה כלולות כל שבע המידות, ולכן בכל יום מסתכלים על ה${w.name} דרך מידה אחרת.`}</p>
     <div class="days-strip no-print">${strip}</div>`}
     ${days}
-    <div class="card end-q">
+    <div class="card end-q ${sel===6?'':'bk-hide'}" id="endQ">
       <h4>שאלה לסיום השבוע</h4>
       <div class="q" style="line-height:1.75;margin-bottom:10px">${w.endQ}</div>
       <div class="eve">כותבים בערב האחרון לפני המפגש הבא. את הסיכום הזה אפשר לשלוח לי בוואטסאפ.</div>
       <textarea data-end="1" placeholder="התשובה שלי...">${esc(st.end)}</textarea>
       <div class="btnrow no-print"><button class="btn small" id="waEnd">שליחת הסיכום בוואטסאפ</button></div>
     </div>
-    ${restartBox}
-    <div class="saved-note no-print">הכול נשמר אוטומטית בטלפון או במחשב הזה. כדי שלא יהיה בלבול, מומלץ לכתוב במחברת, או לבחור מכשיר אחד ולכתוב רק בו. אם מנקים את נתוני הדפדפן או עוברים למכשיר אחר, התשובות לא עוברות איתכם.</div>`;
+    ${restartBox}`;
 
   const v=$('#v-week');
   const sb=v.querySelector('#startWeek'); if(sb) sb.onclick=()=>{ st.start=todayStr(); S.current=id; save('השבוע התחיל'); renderWeek(id); };
-  const tt=v.querySelector('#toToday'); if(tt) tt.onclick=()=>{ const d=v.querySelector('#day-'+i); d.open=true; setTimeout(()=>{ const top=$('#tabbar').offsetHeight; window.scrollTo({top:d.getBoundingClientRect().top+window.scrollY-top-10, behavior:'smooth'}); },60); };
+  const tt=v.querySelector('#toToday'); if(tt) tt.onclick=()=>{ const b=v.querySelector('.dchip[data-day="'+i+'"]'); if(b) b.click(); };
   const rw=v.querySelector('#resetWeek'); if(rw) rw.onclick=()=>{ if(confirm('לאפס את השבוע? כל התשובות, התרגילים והסימונים של השבוע הזה יימחקו.')){ delete S.weeks[id]; if(S.current===id) S.current=null; save('השבוע אופס'); renderWeek(id); window.scrollTo({top:0}); } };
   const rs=v.querySelector('#restart'); if(rs) rs.onclick=()=>{ if(confirm('להתחיל את השבוע מחדש מהיום? התשובות שכתבתם יישארו.')){ st.start=todayStr(); S.current=id; save('השבוע התחיל מחדש'); renderWeek(id);} };
   v.querySelectorAll('[data-prac]').forEach(b=>b.onclick=()=>{ const key=b.dataset.key; st[key] = (st[key]===+b.dataset.prac) ? null : +b.dataset.prac; save('נשמר'); v.querySelectorAll(`[data-key="${key}"]`).forEach(x=>{const on=+x.dataset.prac===st[key]; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on);});
     v.querySelectorAll('[data-dp]').forEach(x=>{ const dd=st.days[x.dataset.dp]||{}; if(dd.p==null) x.classList.toggle('on', +x.dataset.pi===st.practice); }); });
-  v.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{ const d=v.querySelector('#day-'+b.dataset.day); d.open=true; setTimeout(()=>{ const top=$('#tabbar').offsetHeight; window.scrollTo({top:d.getBoundingClientRect().top+window.scrollY-top-10, behavior:'smooth'}); },30); });
+  const selectDay=(k,scroll)=>{ renderWeek._sel=k; v.querySelectorAll('.day').forEach(d=>d.classList.toggle('bk-hide', d.id!=='day-'+k)); v.querySelectorAll('.dchip').forEach(c=>c.classList.toggle('sel', +c.dataset.day===k)); const e=v.querySelector('#endQ'); if(e) e.classList.toggle('bk-hide', k!==6); const d=v.querySelector('#day-'+k); if(d){ d.open=true; d.classList.remove('bk-in'); void d.offsetWidth; d.classList.add('bk-in'); if(scroll!==false) setTimeout(()=>{ const top=$('#tabbar').offsetHeight; const r=v.querySelector('.days-strip')||d; window.scrollTo({top:r.getBoundingClientRect().top+window.scrollY-top-10, behavior:'smooth'}); },30); } };
+  v.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>selectDay(+b.dataset.day));
+  v.querySelectorAll('[data-goday]').forEach(b=>b.onclick=()=>{ if(b.dataset.goday==='end'){ const e=v.querySelector('#endQ'); if(e){ const top=$('#tabbar').offsetHeight; window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-top-10, behavior:'smooth'}); } return; } selectDay(+b.dataset.goday); });
   v.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{ const k=b.dataset.dp, n=+b.dataset.pi; const dd=st.days[k]||{};
     const cur = dd.p!=null ? dd.p : st.practice; const nv = cur===n ? -1 : n;
     st.days[k]=Object.assign(dd, {p:nv}); save('נשמר');
@@ -1494,7 +1507,7 @@ Object.keys(WEEKS).forEach(k=>{ if(WEEKS[k].kind!=='element') delete WEEKS[k]; }
 if('scrollRestoration' in history) history.scrollRestoration='manual';
 (function init(){
   const h=location.hash.slice(1);
-  const route = h && (['home','yesodot','journal'].includes(h) || (h.startsWith('week:') && WEEKS[h.split(':')[1]])) ? h : 'home';
+  const route = h && (['home','yesodot','journal','about'].includes(h) || (h.startsWith('week:') && WEEKS[h.split(':')[1]])) ? h : 'home';
   history.replaceState({route}, '', '#'+route);
   go(route, false);
   window.scrollTo(0,0); setTimeout(()=>window.scrollTo(0,0),50);
@@ -1524,7 +1537,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     ORDER.forEach((id,n)=>{const s=add(j.start,7*n);if(diff(s)>=0&&WEEKS[id]){const st=W(id);if(!st.start){st.start=s;ch=true;}}});
     const p=pos();if(p&&p.w!=null&&S.current!==ORDER[p.w]){S.current=ORDER[p.w];ch=true;}
     if(ch)save();}
-  function openDay(id,i){go('week:'+id);setTimeout(()=>{const el=document.getElementById('day-'+i);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});}},60);}
+  function openDay(id,i){window.__selDay=i;go('week:'+id);setTimeout(()=>{const el=document.querySelector('#v-week .days-strip')||document.getElementById('day-'+i);if(el){const top=(document.getElementById('tabbar')||{}).offsetHeight||0;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-top-10,behavior:'smooth'});}},80);}
   function startForm(again){const j=getJ(),t=todayStr(),sg=!again&&j.suggest;
     const chip=(v,l)=>`<button type="button" class="ysj-chip" data-d="${v}">${l}</button>`;
     const chips=sg?`<div class="ysj-chips">${j.suggest<t?chip(j.suggest,'מיום הטיפול, '+nice(j.suggest)):''}${chip(t,'מהיום')}${chip(add(t,1),'ממחר')}${chip(add(t,2),'בעוד יומיים')}</div>`:'';
