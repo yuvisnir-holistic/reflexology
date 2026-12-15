@@ -140,3 +140,53 @@ html[data-theme="night"] body .day .ex,html[data-theme="night"] body .dpart,html
 html[data-theme="night"] body .t-body,html[data-theme="night"] body .t-sef,html[data-theme="night"] body .t-practice{background:var(--bk-secondary) !important;color:var(--bk-fg) !important}
 html[data-theme="night"] body .ysj-dot{background:#2E4F47 !important}
 html[data-theme="night"] body .ysj-do{background:#21403A !important}
+
+/* ===== צבע היסוד: כל שבוע צובע את הדף בצבע שלו ===== */
+html[data-el="esh"]{--bk-bg:#FFF5EE;--bk-primary:#B24A2B;--bk-on-primary:#FFF8F3;--bk-secondary:#F8DFD3;--bk-muted:#F7E6DC;--bk-muted-fg:#7A5A4E;--bk-accent:#FBE2C6;--bk-accent-fg:#7A3B12;--bk-border:#F0D6C8;--bk-gold:#E0894A;--bk-el:#B24A2B;--bk-el2:#F2A65A}
+html[data-el="ruach"]{--bk-bg:#FFFAEB;--bk-primary:#94700F;--bk-on-primary:#FFFCF2;--bk-secondary:#F5EAC4;--bk-muted:#F5EDD6;--bk-muted-fg:#76693F;--bk-accent:#FAEDBD;--bk-accent-fg:#66500E;--bk-border:#EDE0B8;--bk-gold:#D9AB2B;--bk-el:#B88A14;--bk-el2:#F0D47A}
+html[data-el="mayim"]{--bk-bg:#F2F8FC;--bk-primary:#2F6690;--bk-on-primary:#F5FAFE;--bk-secondary:#D9E9F5;--bk-muted:#E4EEF6;--bk-muted-fg:#4E6577;--bk-accent:#D5E7F4;--bk-accent-fg:#1E4A6C;--bk-border:#D2E1EC;--bk-gold:#5B9BD0;--bk-el:#2F6690;--bk-el2:#8EC3E8}
+html[data-el="afar"]{--bk-bg:#F6F7EC;--bk-primary:#56663A;--bk-on-primary:#F8FAF1;--bk-secondary:#E2E8CF;--bk-muted:#EBEEDD;--bk-muted-fg:#5E6650;--bk-accent:#ECE3C9;--bk-accent-fg:#5A4A24;--bk-border:#DCE2C8;--bk-gold:#A68B4E;--bk-el:#56663A;--bk-el2:#B5C27C}
+html[data-theme="night"][data-el="esh"]{--bk-bg:#21140F;--bk-card:#31201A;--bk-primary:#F0A07E;--bk-on-primary:#21140F;--bk-secondary:#43291F;--bk-muted:#2B1A14;--bk-muted-fg:#C7AFA4;--bk-accent:#47301E;--bk-accent-fg:#F3C9A0;--bk-border:#4A2E23;--bk-gold:#E89A60;--bk-fg:#F5E9E1;--bk-el:#F0A07E;--bk-el2:#F2A65A}
+html[data-theme="night"][data-el="ruach"]{--bk-bg:#1E1A0E;--bk-card:#2D2715;--bk-primary:#E8C766;--bk-on-primary:#1E1A0E;--bk-secondary:#3D341A;--bk-muted:#272112;--bk-muted-fg:#C4B98F;--bk-accent:#40361A;--bk-accent-fg:#F0DA8E;--bk-border:#463B1E;--bk-gold:#E0BC4E;--bk-fg:#F4EEDC;--bk-el:#E8C766;--bk-el2:#F0D47A}
+html[data-theme="night"][data-el="mayim"]{--bk-bg:#0E1A24;--bk-card:#162836;--bk-primary:#8DB9DE;--bk-on-primary:#0E1A24;--bk-secondary:#1D3448;--bk-muted:#132330;--bk-muted-fg:#A4B8C7;--bk-accent:#1B3346;--bk-accent-fg:#B7D6EE;--bk-border:#22394C;--bk-gold:#6FAEDC;--bk-fg:#E8F0F6;--bk-el:#8DB9DE;--bk-el2:#8EC3E8}
+html[data-theme="night"][data-el="afar"]{--bk-bg:#161A10;--bk-card:#222919;--bk-primary:#B5C58B;--bk-on-primary:#161A10;--bk-secondary:#2D3620;--bk-muted:#1D2315;--bk-muted-fg:#B2B99E;--bk-accent:#363121;--bk-accent-fg:#DCCB98;--bk-border:#33402A;--bk-gold:#C2A766;--bk-fg:#EEF0E3;--bk-el:#B5C58B;--bk-el2:#B5C27C}
+html[data-el] body .ysj-today{border-top-color:var(--bk-el,var(--bk-gold)) !important}
+
+/* סצנה מונפשת בכותרת לפי היסוד */
+.bk-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.55}
+html body header > *:not(.bk-scene){position:relative;z-index:1}
+html body header #bkTheme{position:absolute !important}
+.bk-scene svg{position:absolute;bottom:-6px;left:0;width:100%;height:100%}
+.bk-scene .fl{transform-origin:50% 100%;transform-box:fill-box;animation:bk-flicker 2.4s ease-in-out infinite}
+.bk-scene .fl:nth-child(2){animation-delay:.5s;animation-duration:2.9s}.bk-scene .fl:nth-child(3){animation-delay:1s;animation-duration:2.1s}.bk-scene .fl:nth-child(4){animation-delay:.2s;animation-duration:3.2s}
+.bk-scene .wv{animation:bk-drift 9s linear infinite}.bk-scene .wv.b{animation-duration:14s;animation-direction:reverse;opacity:.6}
+.bk-scene .wd{stroke-dasharray:60 140;animation:bk-wind 6s linear infinite}.bk-scene .wd:nth-child(2){animation-delay:-2s}.bk-scene .wd:nth-child(3){animation-delay:-4s}
+.bk-scene .lf{transform-origin:50% 100%;transform-box:fill-box;animation:bk-sway 5s ease-in-out infinite}.bk-scene .lf:nth-child(2){animation-delay:-1.6s}.bk-scene .lf:nth-child(3){animation-delay:-3.1s}
+.bk-scene .sp{animation:bk-twinkle 3.4s ease-in-out infinite}.bk-scene .sp:nth-child(2n){animation-delay:-1.2s}.bk-scene .sp:nth-child(3n){animation-delay:-2.3s}
+@keyframes bk-flicker{0%,100%{transform:scaleY(1) skewX(0)}30%{transform:scaleY(1.12) skewX(3deg)}60%{transform:scaleY(.92) skewX(-3deg)}}
+@keyframes bk-drift{to{transform:translateX(-200px)}}
+@keyframes bk-wind{to{stroke-dashoffset:-400}}
+@keyframes bk-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes bk-twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+
+/* מספר השבוע מרחף, וכרטיס היום עם סמל היסוד */
+html body .week-head .num{animation:bk-float 4s ease-in-out infinite;background:var(--bk-secondary) !important;color:var(--bk-el,var(--bk-primary)) !important}
+@keyframes bk-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+html body .ysj-wk.cur .ysj-num{background:var(--el) !important;color:#fff !important}
+html body .dchip .c{transition:transform .25s cubic-bezier(.34,1.56,.64,1),background-color .25s ease !important}
+html body .dchip:active .c{transform:scale(.88)}
+
+/* איך זה עובד: שלושה צעדים בראש דף הבית */
+.bk-how{background:var(--bk-card);border-radius:26px;box-shadow:var(--bk-shadow);padding:16px 18px;margin:0 0 18px}
+.bk-how h3{margin:0 0 10px;font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.15rem;color:var(--bk-fg)}
+.bk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bk-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 4px;border-radius:18px;background:var(--bk-muted)}
+.bk-step i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bk-card);color:var(--bk-primary);font-style:normal;animation:bk-float 4s ease-in-out infinite}
+.bk-step:nth-child(2) i{animation-delay:-1.3s}.bk-step:nth-child(3) i{animation-delay:-2.6s}
+.bk-step i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bk-step b{font-size:.9rem;color:var(--bk-fg)}
+.bk-step span{font-size:.78rem;color:var(--bk-muted-fg);line-height:1.4}
+.bk-how .bk-more{display:inline-block;margin-top:10px;background:none;border:0;color:var(--bk-primary);font-weight:700;font-size:.92rem;cursor:pointer;padding:4px 0;text-decoration:underline;text-decoration-color:var(--bk-gold);text-underline-offset:4px}
+
+/* קונפטי */
+.bk-confetti{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:9999;will-change:transform,opacity}
