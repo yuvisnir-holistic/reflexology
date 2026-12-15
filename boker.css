@@ -32,9 +32,9 @@ html body header,html body header#hdr{background:var(--bk-bg) !important;color:v
 html body header h1{font-family:'Frank Ruhl Libre',serif !important;font-weight:500 !important;color:var(--bk-fg) !important;font-size:34px !important;letter-spacing:0 !important}
 html body header .sub{color:var(--bk-muted-fg) !important;font-family:'Assistant',sans-serif !important;font-size:16px !important}
 /* לוגו בצבע אחיד, ממורכז מעל הכותרת */
-html body header .ys-logo{position:static !important;display:block !important;width:150px;margin:0 auto 8px !important}
-html body header .ys-logo img{content:url(logo-mono-dark.png);width:100%;height:auto;display:block}
-html[data-theme="night"] body header .ys-logo img{content:url(logo-mono-light.png)}
+html body header .ys-logo{position:static !important;display:block !important;width:46px;margin:0 auto 4px !important}
+html body header .ys-logo img{content:url(tree-mono-dark.png);width:100%;height:auto;display:block}
+html[data-theme="night"] body header .ys-logo img{content:url(tree-mono-light.png)}
 
 /* לשוניות כגלולה */
 html body .tabbar{background:color-mix(in srgb,var(--bk-bg) 90%,transparent) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:0 !important;box-shadow:none !important;padding:8px 14px 12px !important}
@@ -118,9 +118,9 @@ html[data-theme="night"] body .floaters button,html[data-theme="night"] body #ys
 html[data-theme="night"] body table.map td,html[data-theme="night"] body table.map th{border-color:var(--bk-border) !important;color:var(--bk-fg)}
 
 /* כפתור ערב ויום */
-#bkTheme{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:5;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bk-card);color:var(--bk-primary);border:0;box-shadow:var(--bk-shadow);cursor:pointer;transition:transform .2s var(--bk-ease)}
+#bkTheme{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:5;height:40px;padding:0 12px;border-radius:999px;display:flex;align-items:center;gap:6px;font:700 13px/1 Assistant,sans-serif;background:var(--bk-card);color:var(--bk-primary);border:0;box-shadow:var(--bk-shadow);cursor:pointer;transition:transform .2s var(--bk-ease)}
 #bkTheme:active{transform:scale(.94)}
-#bkTheme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bkTheme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html body header{position:relative}
 
 /* תנועה רכה */
