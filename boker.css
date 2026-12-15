@@ -1,0 +1,142 @@
+/* שכבת עיצוב "אור בוקר" לדפי המטופלים (יסודות, מידות). נטענת אחרונה ב־head.
+   אותו סגנון כמו ארבעים יום: קרם רך, כרטיסים לבנים מעוגלים, ירוק וזהב, אנימציות רגועות, וגרסת ערב. */
+html{
+  --bk-bg:#FBF8F1; --bk-fg:#16332D; --bk-card:#FFFFFF;
+  --bk-primary:#2F6358; --bk-on-primary:#FBF8F1;
+  --bk-secondary:#E3EDE8; --bk-muted:#F1EBDD; --bk-muted-fg:#566962;
+  --bk-accent:#F3EAD3; --bk-accent-fg:#6B5526; --bk-border:#E9E1CF;
+  --bk-gold:#B89A5E;
+  --bk-shadow:0 10px 28px -16px rgba(22,51,45,.26),0 1px 2px rgba(22,51,45,.05);
+  --bk-ease:cubic-bezier(.22,.61,.36,1);
+  --forest:#2F6358; --forest-dark:#16332D; --cream:#FBF8F1; --cream-soft:#FFFFFF; --cream-2:#F1EBDD;
+  --ink:#16332D; --muted:#566962; --line:#E9E1CF; --card-border:transparent; --header:#FBF8F1;
+  --shadow:var(--bk-shadow); --radius:26px;
+}
+html[data-theme="night"]{
+  --bk-bg:#0F221E; --bk-fg:#EDE6D6; --bk-card:#17302A;
+  --bk-primary:#86B8A8; --bk-on-primary:#0F221E;
+  --bk-secondary:#21403A; --bk-muted:#1B342F; --bk-muted-fg:#A7B7B0;
+  --bk-accent:#3A3322; --bk-accent-fg:#E6CE95; --bk-border:#2A463F; --bk-gold:#C9AB6B;
+  --bk-shadow:0 12px 30px -16px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.3);
+  --forest:#86B8A8; --forest-dark:#EDE6D6; --cream:#0F221E; --cream-soft:#17302A; --cream-2:#21403A;
+  --ink:#EDE6D6; --muted:#A7B7B0; --line:#2A463F; --header:#0F221E;
+  --fire:#E39077; --fire-bg:#3B2620; --water:#8DB3D6; --water-bg:#1C3143;
+  --air:#D8B65A; --air-bg:#3A3322; --earth:#AEBF84; --earth-bg:#253221;
+  --sefirah:#E6CE95; --sefirah-bg:#3A3322; --practice:#E6CE95; --practice-bg:#3A3322;
+  color-scheme:dark;
+}
+html body{background:var(--bk-bg) !important;color:var(--bk-fg);transition:background-color .5s ease,color .5s ease}
+
+/* כותרת בהירה */
+html body header,html body header#hdr{background:var(--bk-bg) !important;color:var(--bk-fg) !important;padding:22px 16px 4px !important;box-shadow:none !important}
+html body header h1{font-family:'Frank Ruhl Libre',serif !important;font-weight:500 !important;color:var(--bk-fg) !important;font-size:34px !important;letter-spacing:0 !important}
+html body header .sub{color:var(--bk-muted-fg) !important;font-family:'Assistant',sans-serif !important;font-size:16px !important}
+html body .ys-logo img{content:url(logo-color.png)}
+html[data-theme="night"] body .ys-logo img{content:url(logo-white.png)}
+
+/* לשוניות כגלולה */
+html body .tabbar{background:color-mix(in srgb,var(--bk-bg) 90%,transparent) !important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:0 !important;box-shadow:none !important;padding:8px 14px 12px !important}
+html body .tabnav{background:var(--bk-muted) !important;border:0 !important;border-radius:999px !important;padding:4px !important;max-width:520px}
+html body .tabnav button{border-radius:999px !important;color:var(--bk-muted-fg) !important;font-weight:700 !important;font-family:'Assistant',sans-serif !important;transition:background-color .3s ease,color .3s ease !important}
+html body .tabnav button.active{background:var(--bk-card) !important;color:var(--bk-primary) !important;box-shadow:0 2px 8px -4px rgba(22,51,45,.3) !important}
+
+/* טקסט */
+html body main{color:var(--bk-fg)}
+html body h2.page,html body .week-head h2{font-family:'Frank Ruhl Libre',serif;font-weight:500 !important;color:var(--bk-fg) !important}
+html body h3.sec{font-weight:500 !important;color:var(--bk-fg) !important;border-bottom:0 !important;padding-bottom:0 !important;display:flex;align-items:center;gap:8px}
+html body h3.sec::after{display:none !important}
+html body h3.sec::before{content:"";width:18px;height:1.5px;background:var(--bk-gold);flex:none}
+html body .prose p,html body .lead,html body main p{color:var(--bk-fg)}
+html body .muted,html body .hint,html body .small{color:var(--bk-muted-fg) !important}
+html body h4,html body h5{color:var(--bk-fg)}
+
+/* כרטיסים */
+html body .card,html body .gate,html body .mine,html body .ysj-today,html body .start-box,html body .end-q,html body .ys-sync,html body .status{background:var(--bk-card) !important;border:0 !important;border-radius:26px !important;box-shadow:var(--bk-shadow) !important;transition:background-color .5s ease}
+html body .ysj-today::before{display:none}
+html body .ysj-today{border-top:4px solid var(--el,var(--bk-gold)) !important}
+html body .gate h3,html body .mine h3,html body .ysj-start h3,html body .ysj-title{font-family:'Frank Ruhl Libre',serif;font-weight:500 !important;color:var(--bk-fg) !important}
+html body .ysj-do{background:var(--bk-muted) !important;border-radius:18px !important}
+html body .quote,html body .why{background:var(--bk-accent) !important;color:var(--bk-accent-fg) !important;border:0 !important;border-radius:18px !important}
+
+/* שבועות במסלול כאריחים */
+html body .ysj-wk{background:var(--bk-card) !important;border:0 !important;border-radius:22px !important;box-shadow:var(--bk-shadow) !important;transition:transform .2s var(--bk-ease),box-shadow .2s ease !important}
+html body .ysj-wk:active{transform:scale(.98)}
+html body .ysj-wk.cur{box-shadow:0 0 0 2px var(--el,var(--bk-gold)),var(--bk-shadow) !important}
+html body .ysj-wk.cur .ysj-num{animation:bk-pulse 2.8s ease-in-out infinite}
+html body .ysj-name{font-family:'Frank Ruhl Libre',serif;font-weight:500 !important;color:var(--bk-fg) !important}
+html body .ysj-dot{background:var(--bk-muted) !important;height:7px !important}
+html body .ysj-dot.done{background:var(--el) !important}
+html body .ysj-dot.today{box-shadow:0 0 0 2px var(--bk-card),0 0 0 4px var(--bk-gold) !important}
+html body .ysj-tag{background:var(--bk-accent) !important;color:var(--bk-accent-fg) !important}
+
+/* כפתורים */
+html body .btn{background:var(--bk-primary) !important;color:var(--bk-on-primary) !important;border:0 !important;border-radius:999px !important;min-height:48px;font-weight:700 !important;transition:transform .2s var(--bk-ease),background-color .2s ease !important}
+html body .btn:active{transform:scale(.97)}
+html body .btn.ghost,html body .btn.small.ghost{background:var(--bk-secondary) !important;color:var(--bk-primary) !important}
+html body .btn.small{min-height:40px}
+html body .ysj-done{border:1.5px solid var(--bk-border) !important;background:var(--bk-card) !important;color:var(--bk-fg) !important}
+html body .ysj-done.on{background:var(--bk-primary) !important;border-color:var(--bk-primary) !important;color:var(--bk-on-primary) !important}
+html body .ysj-done.on .box{animation:bk-pop .36s var(--bk-ease)}
+html body .ysj-chip,html body .ysj-cal button{background:var(--bk-card) !important;border:1.5px solid var(--bk-border) !important;color:var(--bk-fg) !important}
+html body .ysj-chip.on,html body .ysj-cal button.on{background:var(--bk-primary) !important;border-color:var(--bk-primary) !important;color:var(--bk-on-primary) !important}
+html body .ysj-link{color:var(--bk-accent-fg) !important}
+
+/* תגיות */
+html body .tag{border-radius:999px !important;border:0 !important;font-weight:700 !important}
+
+/* שבעת הימים בשבוע: עיגולים כמו בשביל */
+html body .dchip .c{background:var(--bk-card) !important;border:1.5px solid var(--bk-border) !important;color:var(--bk-muted-fg) !important;font-family:'Frank Ruhl Libre',serif}
+html body .dchip.done .c{background:var(--bk-primary) !important;border-color:var(--bk-primary) !important;color:var(--bk-on-primary) !important}
+html body .dchip.today .c{border:3px solid var(--bk-gold) !important;color:var(--bk-primary) !important;font-weight:700;animation:bk-pulse 2.8s ease-in-out infinite}
+html body .dchip.done.today .c{background:var(--bk-primary) !important;color:var(--bk-on-primary) !important}
+
+/* אקורדיון הימים והסברים */
+html body details.acc{background:var(--bk-card);border:0 !important;border-radius:22px !important;box-shadow:var(--bk-shadow);margin:0 0 12px !important;overflow:hidden}
+html body details.acc details.acc{box-shadow:none;background:transparent;border-radius:0 !important;border-top:1px solid var(--bk-border) !important;margin:0 !important}
+html body details.acc > summary{padding:16px 18px !important;border:0 !important;background:transparent !important}
+html body details.acc > summary h4{font-family:'Frank Ruhl Libre',serif;font-weight:500 !important;color:var(--bk-fg) !important}
+html body details.acc > .body{padding:0 18px 16px !important;animation:bk-fade .35s ease both}
+html body details.acc > summary .pm{background:var(--bk-secondary) !important;color:var(--bk-primary) !important;border:0 !important;border-radius:50% !important;transition:transform .32s var(--bk-ease)}
+html body details.acc[open] > summary .pm{transform:rotate(45deg)}
+html body details.acc.intro-wrap{background:var(--bk-accent) !important}
+html body details.acc.intro-wrap > summary,html body details.acc.intro-wrap[open] > summary{background:transparent !important;border:0 !important}
+html body details.acc.intro-wrap > summary h4{color:var(--bk-accent-fg) !important}
+
+/* שדות כתיבה */
+html body textarea,html body input[type=text],html body input[type=date],html body select{background:var(--bk-bg) !important;color:var(--bk-fg) !important;border:1.5px solid var(--bk-border) !important;border-radius:16px !important}
+html body textarea:focus,html body input:focus{outline:0;border-color:var(--bk-gold) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--bk-gold) 30%,transparent) !important}
+
+/* חתימה */
+html body .ys-sign{border-top-color:var(--bk-border) !important;color:var(--bk-muted-fg) !important}
+html body .ys-sign-name{color:var(--bk-fg) !important}
+html body .ys-sign-site{color:var(--bk-accent-fg) !important}
+html body .ys-sign-ic{color:var(--bk-accent-fg) !important;border-color:var(--bk-border) !important}
+html[data-theme="night"] body #toast,html[data-theme="night"] body #pop .box{background:var(--bk-card) !important;color:var(--bk-fg) !important}
+html[data-theme="night"] body .floaters button,html[data-theme="night"] body #ysFontBtn{background:var(--bk-card) !important;color:var(--bk-fg) !important;border-color:var(--bk-border) !important}
+html[data-theme="night"] body table.map td,html[data-theme="night"] body table.map th{border-color:var(--bk-border) !important;color:var(--bk-fg)}
+
+/* כפתור ערב ויום */
+#bkTheme{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:5;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bk-card);color:var(--bk-primary);border:0;box-shadow:var(--bk-shadow);cursor:pointer;transition:transform .2s var(--bk-ease)}
+#bkTheme:active{transform:scale(.94)}
+#bkTheme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body header{position:relative}
+
+/* תנועה רכה */
+html body .view.active > *{animation:bk-rise .42s var(--bk-ease) both}
+html body .view.active > *:nth-child(2){animation-delay:60ms}
+html body .view.active > *:nth-child(3){animation-delay:120ms}
+html body .view.active > *:nth-child(4){animation-delay:180ms}
+html body .view.active > *:nth-child(n+5){animation-delay:240ms}
+@keyframes bk-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes bk-fade{from{opacity:0}}
+@keyframes bk-pop{0%{transform:scale(.8)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes bk-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bk-gold) 45%,transparent)}50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--bk-gold) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{animation:none !important;transition:none !important}}
+@media print{#bkTheme{display:none}html body{background:#fff !important}}
+
+/* גרסת ערב: טקסטים שהיו בצבע קבוע */
+html[data-theme="night"] body .gate p,html[data-theme="night"] body .day .look,html[data-theme="night"] body .day .lens,html[data-theme="night"] body .day .q,html[data-theme="night"] body .eve,html[data-theme="night"] body .dsub,html[data-theme="night"] body .mine .when,html[data-theme="night"] body .week .what,html[data-theme="night"] body .ysj-start p,html[data-theme="night"] body .endnote,html[data-theme="night"] body .saved-note,html[data-theme="night"] body .check{color:var(--bk-muted-fg) !important}
+html[data-theme="night"] body .day .ex,html[data-theme="night"] body .dpart,html[data-theme="night"] body .end-q h4,html[data-theme="night"] body .mine h3,html[data-theme="night"] body .week h4{color:var(--bk-fg) !important}
+html[data-theme="night"] body .t-body,html[data-theme="night"] body .t-sef,html[data-theme="night"] body .t-practice{background:var(--bk-secondary) !important;color:var(--bk-fg) !important}
+html[data-theme="night"] body .ysj-dot{background:#2E4F47 !important}
+html[data-theme="night"] body .ysj-do{background:#21403A !important}
