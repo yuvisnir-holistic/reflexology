@@ -1666,3 +1666,176 @@ function exArchived(id){ return EX_ARCHIVE.has(id); }
         i: (f[3]||'').split(',').filter(Boolean).map(idDec), m: f.slice(4).join('|')}; }catch(e){ return null; } }
   };
 })();
+
+/* ===================================================================
+   ספירות ויסודות: כיוון התרגיל ותיוג מצבים (דצמבר 2026)
+   s = לחיזוק, כשהמידה או היסוד חלשים וחסרים
+   b = לאיזון עודף, כשהמידה או היסוד מוגזמים
+   both = מאזן, מתאים לשני הכיוונים
+   המצבים מתווספים למה שכבר זוהה, ולא מחליפים אותו
+   =================================================================== */
+(function(){
+  const D = `
+el:earth:guf:0 s worry,scatter
+el:earth:guf:1 s scatter,worry
+el:earth:guf:2 s scatter,worry
+el:earth:guf:3 s scatter,tired
+el:earth:regesh:0 s worry
+el:earth:regesh:1 both scatter,worry
+el:earth:machshava:0 s self
+el:earth:machshava:1 b sad
+el:earth:machshava:2 b sad,tired
+el:earth:ratzon:0 s scatter
+el:earth:ratzon:1 b worry
+el:water:guf:0 s tired,sad
+el:water:guf:1 s tired
+el:water:guf:2 s craving
+el:water:regesh:0 s sad,worry
+el:water:regesh:1 s relation,self
+el:water:machshava:0 both worry,anger
+el:water:machshava:1 both worry
+el:water:machshava:2 b relation,self
+el:water:ratzon:0 b craving
+el:water:ratzon:1 s relation,worry
+el:water:ratzon:2 b craving
+el:air:guf:0 s worry,sad
+el:air:guf:1 s tired,scatter
+el:air:guf:2 b scatter
+el:air:regesh:0 b scatter,relation
+el:air:regesh:1 both relation,anger
+el:air:regesh:2 b scatter,relation
+el:air:machshava:0 b worry
+el:air:machshava:1 b scatter,worry
+el:air:ratzon:0 b scatter
+el:fire:guf:0 b anger,pain
+el:fire:guf:1 both anger,tired
+el:fire:guf:2 both anger
+el:fire:guf:3 b anger
+el:fire:guf:4 b anger
+el:fire:regesh:0 b anger
+el:fire:regesh:1 b self
+el:fire:regesh:2 b anger
+el:fire:machshava:0 b anger,relation
+el:fire:machshava:1 b anger
+el:fire:ratzon:0 b craving
+el:fire:ratzon:1 s tired,sad
+el:fire:ratzon:2 s tired
+sf:חסד:guf:0 s relation
+sf:חסד:guf:1 s relation,sad
+sf:חסד:guf:2 s sad,self
+sf:חסד:regesh:0 s relation
+sf:חסד:regesh:1 b relation,self
+sf:חסד:regesh:2 s relation,anger
+sf:חסד:machshava:0 b worry,relation
+sf:חסד:machshava:1 s sad,self
+sf:חסד:ratzon:0 s relation
+sf:חסד:ratzon:1 b relation,tired
+sf:חסד:ratzon:2 s relation,sad
+sf:גבורה:guf:0 s craving
+sf:גבורה:guf:1 s craving,scatter
+sf:גבורה:guf:2 s sleep,tired,self
+sf:גבורה:regesh:0 s relation,tired
+sf:גבורה:regesh:1 b relation
+sf:גבורה:regesh:2 s relation,tired,self
+sf:גבורה:machshava:0 b anger,relation
+sf:גבורה:machshava:1 s craving,anger
+sf:גבורה:machshava:2 s craving,anger
+sf:גבורה:ratzon:0 s relation,anger
+sf:גבורה:ratzon:1 b self,relation
+sf:תפארת:guf:0 both worry,scatter
+sf:תפארת:guf:1 both worry
+sf:תפארת:guf:2 both scatter,worry
+sf:תפארת:regesh:0 s anger,relation
+sf:תפארת:regesh:1 s self
+sf:תפארת:regesh:2 s relation,sad
+sf:תפארת:machshava:0 both relation,tired
+sf:תפארת:machshava:1 s sad
+sf:תפארת:machshava:2 both sad,scatter
+sf:תפארת:ratzon:0 both scatter,tired
+sf:תפארת:ratzon:1 both relation,anger
+sf:נצח:guf:0 s tired
+sf:נצח:guf:1 s worry,tired
+sf:נצח:guf:2 s tired,craving
+sf:נצח:regesh:0 s tired,self
+sf:נצח:regesh:1 s tired
+sf:נצח:machshava:0 s scatter
+sf:נצח:machshava:1 s worry,self
+sf:נצח:machshava:2 b anger,tired,relation
+sf:נצח:ratzon:0 s craving,tired
+sf:נצח:ratzon:1 b anger,relation
+sf:נצח:ratzon:2 s worry
+sf:הוד:guf:0 s craving
+sf:הוד:guf:1 s anger
+sf:הוד:guf:2 both tired,pain
+sf:הוד:regesh:0 s relation
+sf:הוד:regesh:1 s relation,sad
+sf:הוד:regesh:2 s self,anger
+sf:הוד:machshava:0 s self
+sf:הוד:machshava:1 s worry,relation
+sf:הוד:machshava:2 s relation,anger
+sf:הוד:ratzon:0 s anger
+sf:הוד:ratzon:1 s self
+sf:יסוד:guf:0 s pain,tired
+sf:יסוד:guf:1 s pain
+sf:יסוד:guf:2 b craving
+sf:יסוד:regesh:0 s relation
+sf:יסוד:regesh:1 s relation
+sf:יסוד:regesh:2 s relation
+sf:יסוד:machshava:0 s scatter,pain
+sf:יסוד:machshava:1 s self
+sf:יסוד:machshava:2 s scatter
+sf:יסוד:ratzon:0 s tired
+sf:יסוד:ratzon:1 b craving
+sf:מלכות:guf:0 s scatter,worry
+sf:מלכות:guf:1 s worry,scatter
+sf:מלכות:regesh:0 s scatter
+sf:מלכות:regesh:1 s self
+sf:מלכות:machshava:0 s scatter,sad
+sf:מלכות:machshava:1 s self,sad
+sf:מלכות:ratzon:0 b relation
+sf:מלכות:ratzon:1 b relation,anger,worry
+sf:כתר:guf:0 s craving,tired
+sf:כתר:guf:1 s tired,self
+sf:כתר:regesh:0 both craving
+sf:כתר:regesh:1 b craving
+sf:כתר:machshava:0 s worry
+sf:כתר:machshava:1 s worry
+sf:כתר:ratzon:0 s scatter
+sf:כתר:ratzon:1 both craving
+sf:חכמה:guf:0 b scatter,worry
+sf:חכמה:guf:1 s scatter
+sf:חכמה:regesh:0 b relation
+sf:חכמה:regesh:1 b relation
+sf:חכמה:machshava:0 s scatter
+sf:חכמה:machshava:1 s worry
+sf:חכמה:ratzon:0 s tired
+sf:חכמה:ratzon:1 s tired
+sf:בינה:guf:0 s scatter
+sf:בינה:guf:1 s pain
+sf:בינה:regesh:0 s relation
+sf:בינה:regesh:1 s sad
+sf:בינה:machshava:0 s scatter,worry
+sf:בינה:machshava:1 s worry
+sf:בינה:ratzon:0 s sad,self
+sf:בינה:ratzon:1 s scatter
+sf:דעת:guf:0 s worry
+sf:דעת:guf:1 s worry,pain
+sf:דעת:regesh:0 s worry
+sf:דעת:regesh:1 s relation
+sf:דעת:machshava:0 s anger,worry,relation
+sf:דעת:machshava:1 s craving
+sf:דעת:ratzon:0 s scatter,worry
+sf:דעת:ratzon:1 s scatter`;
+  window.EX_DIR = window.EX_DIR || {};
+  window.EX_DIR_LABEL = {s:'לחיזוק', b:'לאיזון עודף', both:'מאזן'};
+  D.trim().split('\n').forEach(line=>{
+    const [id, dir, sits] = line.trim().split(/\s+/); if(!EXR[id]) return;
+    EX_DIR[id] = dir;
+    const e = EXR[id], o = EX_TAG_OVERRIDE[id] || {};
+    const head = `${e.title} ${e.why||''} ${e.fit||''}`, all = `${head} ${e.text}`;
+    const auto = EX_SITS.filter(([k,l,re])=>re.test(e.fit||e.why ? head : all)).map(x=>x[0]);
+    const sit = [...new Set([].concat(o.sit||[], auto, (sits||'').split(',').filter(Boolean)))];
+    EX_TAG_OVERRIDE[id] = Object.assign({}, o, {sit});
+    delete _exTagCache[id];
+  });
+})();
