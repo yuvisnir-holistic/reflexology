@@ -209,6 +209,16 @@
 .iq-tri.iq-stmt1 button.iq-stmtb .ck{flex-shrink:0;width:18px;height:18px;border:2px solid rgba(44,95,91,0.45);border-radius:5px;margin-top:3px;background:#fff}
 .iq-tri.iq-stmt1 button.iq-stmtb.on{background:rgba(44,95,91,0.08);border-color:#2C5F5B;color:inherit}
 .iq-tri.iq-stmt1 button.iq-stmtb.on .ck{background:#2C5F5B;border-color:#2C5F5B;box-shadow:inset 0 0 0 3px #fff}
+
+    /* החלק של הבית */
+    .iq-home-intro{margin:0 0 18px}
+    .iq-home-t{font-size:1.02rem;margin:0 0 12px;background:#EEF4F1;border-radius:10px;padding:10px 14px}
+    .iq-done{border:1px solid #E3DFD5;border-radius:12px;padding:10px 14px;background:#FDFCFA}
+    .iq-done>summary{cursor:pointer;color:#1C3A33}
+    .iq-done-sec{margin:12px 0 0}
+    .iq-done-sec b{font-weight:500;display:block;margin-bottom:4px;color:#1C3A33}
+    .iq-done-sec p{margin:2px 0;font-size:.93rem;line-height:1.55}
+    .iq-done-sec p span{color:#6E7C75}
 </style>
 <style>
 /* ===== מעטפת לפי מדריך העיצוב ===== */
@@ -801,10 +811,89 @@ function store(){ try { localStorage.setItem(PKEY, JSON.stringify(S)); } catch(e
 iqTag = function(){ return ""; };
 let tt; function bmToast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2400); }
 
+/* ===== שאלון בשני חלקים (דצמבר 2026): במפגש, גוף ואורח חיים. בבית, רגש ומחשבה =====
+   אותו קוד בדיוק בקליניקה ובדף שנשלח למטופל (intake.html), כדי שהשאלות יהיו זהות */
+var IQ_PART_CLINIC = ['פרטים','התלונה העיקרית','תלונות נוספות','רקע רפואי ותרופות','אורח חיים'];
+var IQ_HOME_EMO = ['e_anger','e_burst','e_control','e_fear','e_flood','e_please','e_mind','e_analyze','e_anx','e_sad','e_habits','e_worry'];
+var IQ_HOME_STMTS = ['s7','s6','s4','s2','s20','s1','s12','s22'];
+var IQ_HOME_NATURE = ['n2','n3','n5','n7'];
+function iqSecName(s){ var h = s.querySelector('h3'); return h ? h.textContent.trim() : ''; }
+function iqPartHTML(html, part, A){
+  A = A || {};
+  var t = document.createElement('template'); t.innerHTML = html; var r = t.content;
+  var secs = [].slice.call(r.querySelectorAll('section.iq-q'));
+  /* משקל, גובה, לחץ דם ודופק יורדים */
+  var w = r.querySelector('#iq_f_weight'); if(w){ var row = w.closest('.iq-details'); if(row) row.remove(); }
+  /* "איך אתם מתייחסים" ו"מאיפה מגיע הלחץ" עוברים לחלק של הבית */
+  var emo = secs.filter(function(s){ return iqSecName(s)==='רגש ומחשבה'; })[0];
+  if(emo){
+    var en = emo.querySelector('#iq_e_notes'), anchor = en ? en.closest('.iq-item') : null;
+    var mv = r.querySelector('input[data-r="m_view"]'), st = r.querySelector('input[data-c="st_work"]'), so = r.querySelector('[data-other="st_other"]');
+    [st && st.closest('.iq-item'), so, mv && mv.closest('.iq-item')].forEach(function(x){ if(!x) return; if(anchor) anchor.parentNode.insertBefore(x, anchor); else emo.appendChild(x); });
+  }
+  /* רשימות ארוכות מתקצרות. מה שכבר סומן נשאר גלוי */
+  r.querySelectorAll('input[data-c^="e_"]').forEach(function(el){ var id = el.getAttribute('data-c'); if(IQ_HOME_EMO.indexOf(id)<0 && !A[id]){ var o = el.closest('.iq-opt'); (o||el).remove(); } });
+  r.querySelectorAll('[data-tri]').forEach(function(el){ var id = el.getAttribute('data-tri'); if(/^s\d+$/.test(id) && IQ_HOME_STMTS.indexOf(id)<0 && !A[id]) el.remove(); });
+  r.querySelectorAll('.iq-nature').forEach(function(el){ var i = el.querySelector('input[data-r]'), id = i && i.getAttribute('data-r'); if(id && IQ_HOME_NATURE.indexOf(id)<0 && !A[id]) el.remove(); });
+  if(part){ secs.forEach(function(s){ var c = IQ_PART_CLINIC.indexOf(iqSecName(s))>=0; if((part==='clinic') !== c) s.remove(); }); }
+  var d = document.createElement('div'); d.appendChild(r.cloneNode(true)); return d.innerHTML;
+}
+/* מפתחות התשובות של כל חלק, לספירה */
+var IQ_PART_KEYS = {};
+function iqPartKeys(part, html){
+  if(IQ_PART_KEYS[part]) return IQ_PART_KEYS[part];
+  var t = document.createElement('template'); t.innerHTML = iqPartHTML(html, part, {}); var s = {};
+  t.content.querySelectorAll('[data-k],[data-c],[data-r],[data-tri],[data-scale],[data-bi]').forEach(function(el){
+    ['data-k','data-c','data-r','data-tri','data-scale','data-bi'].forEach(function(a){ var v = el.getAttribute(a); if(v) s[v] = 1; }); });
+  return (IQ_PART_KEYS[part] = Object.keys(s));
+}
+function iqPartCount(part, html, A){ A = A || {}; return iqPartKeys(part, html).filter(function(k){ var v = A[k]; return v!==undefined && v!=='' && v!==false; }).length; }
+/* סיכום קריא של מה שמולא בחלק אחד: שורה לכל שאלה שיש לה תשובה */
+function iqPartSummary(part, html, A){
+  A = A || {};
+  var t = document.createElement('template'); t.innerHTML = iqPartHTML(html, part, A); var out = [];
+  t.content.querySelectorAll('.iq-tg').forEach(function(x){ x.remove(); });
+  var txt = function(el){ return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; };
+  t.content.querySelectorAll('section.iq-q').forEach(function(sec){
+    var lines = [];
+    sec.querySelectorAll('.iq-item:not(.iq-grid2), .iq-details > div, .iq-item.iq-grid2 > div').forEach(function(it){
+      if(it.querySelector('.iq-item')) return;
+      var lb = txt(it.querySelector('.iq-lbl, label')), vals = [];
+      it.querySelectorAll('[data-k]').forEach(function(el){ var v = A[el.getAttribute('data-k')]; if(v) vals.push(String(v)); });
+      it.querySelectorAll('input[data-c]').forEach(function(el){ if(A[el.getAttribute('data-c')]) vals.push(txt(el.parentNode)); });
+      it.querySelectorAll('input[data-r]').forEach(function(el){ if(A[el.getAttribute('data-r')]===el.value) vals.push(txt(el.parentNode)); });
+      it.querySelectorAll('[data-scale]').forEach(function(el){ var v = A[el.getAttribute('data-scale')]; if(v!==undefined && v!=='') vals.push(v+' מתוך 10'); });
+      if(vals.length) lines.push({q: lb, a: vals.join(', ')});
+    });
+    var bi = []; sec.querySelectorAll('.iq-bi').forEach(function(el){ var id = el.getAttribute('data-bi'); if(A[id]) bi.push(txt(el.querySelector('.iq-opt span')) + (A[id+'_d'] ? ' ('+A[id+'_d']+')' : '')); });
+    if(bi.length) lines.unshift({q: 'מה סומן', a: bi.join(', ')});
+    if(lines.length) out.push({sec: iqSecName(sec), lines: lines});
+  });
+  return out;
+}
+try{ window.iqPartHTML = iqPartHTML; window.iqPartKeys = iqPartKeys; window.iqPartCount = iqPartCount; window.iqPartSummary = iqPartSummary; window.IQ_PART_CLINIC = IQ_PART_CLINIC; }catch(e){}
+
+/* איזה חלק פתוח: ?part=home מהקישור שנשלח מהקליניקה, ונשמר לביקורים הבאים באותו מכשיר */
+var IQ_PART = (function(){ var q = ''; try{ q = new URLSearchParams(location.search).get('part') || ''; }catch(e){}
+  try{ if(q) localStorage.setItem('iq-part', q); else q = localStorage.getItem('iq-part') || ''; }catch(e){}
+  return q==='home' ? 'home' : ''; })();
+function iqHomeIntro(full){
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var sum = iqPartSummary('clinic', full, S);
+  var body = sum.length ? sum.map(function(s){ return '<div class="iq-done-sec"><b>'+esc(s.sec)+'</b>'+s.lines.map(function(l){ return '<p><span>'+esc(l.q)+'</span> '+esc(l.a)+'</p>'; }).join('')+'</div>'; }).join('') : '<p class="iq-hint">עוד לא נרשמו כאן תשובות מהמפגש.</p>';
+  return '<div class="iq-home-intro"><p class="iq-home-t">החלק הזה של השאלון הוא על רגש ומחשבה. זה לוקח בערך 10 דקות, ואפשר לעצור ולחזור.</p>'
+    + (S.f_name ? '' : '<div class="iq-item"><label class="iq-lbl" for="iq_f_name">שם</label><input type="text" id="iq_f_name" data-k="f_name" autocomplete="name"></div>')
+    + '<details class="iq-done"><summary>מה מילאנו במפגש</summary>' + body
+    + '<div class="iq-item"><label class="iq-lbl" for="iq_pre_add">רוצים להוסיף או לתקן משהו ממה שמילאנו? (לא חובה)</label><textarea id="iq_pre_add" data-k="pre_add" rows="2"></textarea></div></details></div>';
+}
 function formHTML(){
   let h = iqFormHTML({name:""});
   h = h.replace(/<div><label>שם<\/label><input type="text" value="" readonly tabindex="-1"><\/div>/, '<div><label for="iq_f_name">שם</label><input type="text" id="iq_f_name" data-k="f_name" autocomplete="name"></div>');
-  return h;
+  if(IQ_PART==='home'){
+    const out = iqPartHTML(h, 'home', S), i = out.indexOf('<section');
+    return i>=0 ? out.slice(0,i) + iqHomeIntro(h) + out.slice(i) : iqHomeIntro(h) + out;
+  }
+  return iqPartHTML(h, '', S);
 }
 function kindClass(){ const w=document.getElementById('iqForm'); w.classList.remove('iq-k-body','iq-k-soul','iq-k-both'); if(S.m_kind) w.classList.add('iq-k-'+S.m_kind); }
 function refresh(){
@@ -963,14 +1052,14 @@ function iqPrefillFromHash(){
   let added = 0; Object.keys(a).forEach(k=>{ if(S[k]===undefined || S[k]===''){ S[k]=a[k]; added++; } });
   store(); try{ localStorage.setItem('iq-prefilled','1'); }catch(e){}
   render();
-  bmToast(added ? 'חלק מהשאלון כבר מולא במפגש. אפשר להשלים את השאר' : 'השאלון נפתח');
+  bmToast(typeof IQ_PART!=='undefined' && IQ_PART==='home' ? 'השאלון נפתח' : added ? 'חלק מהשאלון כבר מולא במפגש. אפשר להשלים את השאר' : 'השאלון נפתח');
   if(typeof iqPreNote==='function') iqPreNote();
 }
 iqPrefillFromHash();
 window.addEventListener('hashchange', iqPrefillFromHash);
 function iqPreNote(){
   let pre=false; try{ pre = localStorage.getItem('iq-prefilled')==='1'; }catch(e){}
-  if(!pre || window.__preNote) return; window.__preNote = true;
+  if(!pre || window.__preNote || (typeof IQ_PART!=='undefined' && IQ_PART==='home')) return; window.__preNote = true;
   const _r = render;
   const note = () => { const f=document.getElementById('iqForm'); if(f && !document.getElementById('preNote')) f.insertAdjacentHTML('afterbegin','<p id="preNote" class="iq-hint" style="background:#EEF4F1;border-radius:10px;padding:10px 12px;margin:0 0 12px">חלק מהשאלון כבר מולא יחד במפגש. החלקים שבהם כבר יש תשובות מסומנים במספר התשובות. אפשר לעבור עליהם, לתקן אם צריך, ולהשלים את השאר.</p>'); };
   render = function(){ _r.apply(this, arguments); note(); };
