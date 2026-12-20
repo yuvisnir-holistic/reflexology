@@ -7,9 +7,8 @@
 <title>ארבעים יום, תוכנית לשחרור מהרגל</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Assistant:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Assistant:wght@300&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"TaameyFrank";src:url(TaameyFrankCLM-Bold.ttf) format("truetype");font-display:swap}
 /* ===== צבעים: אור בוקר (יום) וגרסת ערב ===== */
 :root{
   --background:#FBF8F1; --foreground:#16332D; --card:#FFFFFF;
@@ -24,7 +23,7 @@
   --shadow-float:0 14px 34px -14px rgba(22,51,45,.34);
   --ease-soft:cubic-bezier(.22,.61,.36,1);
   --fs:1;
-  --serif:'Assistant',system-ui,sans-serif; --stam:'TaameyFrank','Assistant',serif;
+  --serif:'Assistant',system-ui,sans-serif; --stam:'Frank Ruhl Libre','Assistant',serif;
   --sans:'Assistant',system-ui,sans-serif;
 }
 html[data-theme="night"]{
@@ -57,7 +56,7 @@ svg.ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;str
 .ty-body{font-size:1.03rem;line-height:1.65}
 .ty-small{font-size:.875rem;line-height:1.55}
 .ty-tiny{font-size:.78rem;line-height:1.45;letter-spacing:.02em}
-.ty-verse{font-family:var(--stam);font-weight:400;font-size:2.3rem;line-height:1.7}
+.ty-verse{font-family:var(--stam);font-weight:500;font-size:2.1rem;line-height:1.75}
 .ty-strong{font-weight:700}
 .is-muted{color:var(--muted-foreground)}
 
@@ -223,7 +222,7 @@ svg.ic{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;str
 .tap-idle{position:absolute;inset:26px;border-radius:50%;border:1.5px solid var(--gold);pointer-events:none;animation:idle-ring 4s ease-in-out infinite}
 .vlist{width:100%;text-align:start}
 .v{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 4px;border-top:1px solid var(--border);cursor:pointer;width:100%;text-align:start}
-.v .vt{font-family:var(--stam);font-size:1.35rem;line-height:1.6}
+.v .vt{font-family:var(--stam);font-weight:500;font-size:1.25rem;line-height:1.6}
 .v .need{flex:none;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--accent-foreground)}
 .v.on .vt{color:var(--primary);font-weight:700}
 
@@ -461,7 +460,7 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-crisis>h3{color:var(--tone)}
 .ay-crisis>.ty-small{max-width:20em}
 .ay-crisis-orb{flex:1;min-height:300px;display:grid;place-items:center}
-.ay-pace{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:-4px}
+.ay-pace{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:2px}
 .ay-pace button{min-width:64px;height:44px;padding:0 14px;border-radius:999px;display:grid;place-items:center;background:var(--tone-soft,var(--muted));color:var(--tone,var(--primary));font-size:.95rem;font-weight:700;transition:transform .35s var(--ease-spring)}
 .ay-pace button:active{transform:scale(.88)}
 .ay-pace button:disabled{opacity:.35}
@@ -475,12 +474,14 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-crisis .ay-more{width:100%;text-align:start}
 
 /* כדור נשימה: 4 שניות שאיפה, 6 נשיפה */
-.ay-orb{position:relative;width:min(78vw,310px);aspect-ratio:1;display:grid;place-items:center}
-.ay-orb i{position:absolute;border-radius:50%;background:var(--tone,var(--primary));animation:ay-breathe var(--bt,12s) infinite}
+.ay-orb{position:relative;width:min(86vw,360px);aspect-ratio:1;display:grid;place-items:center}
+.ay-orb i{position:absolute;border-radius:50%;background:var(--tone,var(--primary));transform:scale(.6);will-change:transform}
 .ay-orb i:nth-child(1){inset:0;opacity:.1;--min:.5}
 .ay-orb i:nth-child(2){inset:12%;opacity:.2;--min:.56}
 .ay-orb i:nth-child(3){inset:24%;--min:.64}
-.ay-orb-label{position:relative;display:grid;color:var(--primary-foreground);font-size:2rem;font-weight:700;letter-spacing:.02em}
+.ay-orb-label{position:relative;display:flex;flex-direction:column;align-items:center;color:var(--primary-foreground);font-size:1.35rem;font-weight:700;line-height:1.2}
+.ay-orb-label>span{opacity:1 !important;grid-area:auto !important;animation:none !important}
+.ay-orb-n{font-size:1.9rem;font-weight:400;font-variant-numeric:tabular-nums;min-height:1.2em}
 .ay-orb-label>span{grid-area:1/1;opacity:0}
 .ay-orb-in{animation:ay-label-in var(--bt,12s) infinite}
 .ay-orb-out{animation:ay-label-out var(--bt,12s) infinite}
@@ -530,7 +531,7 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 }
 
 /* ===== סבב 3 ===== */
-.ay-top-side{min-width:52px}
+.ay-top-side{min-width:92px}
 .ay-verse-chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;margin-bottom:2px;border-radius:999px;background:var(--accent);color:var(--accent-foreground);font-weight:700;font-size:.85rem;transition:transform .35s var(--ease-spring);animation:ay-rise .5s var(--ease-soft) both}
 .ay-verse-chip:active{transform:scale(.92)}
 .ay-verse-chip svg.ic{width:16px;height:16px}
@@ -549,7 +550,7 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 
 /* מסך פסוק מלא */
 .ay-verseview{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:10px 0 20px;animation:ay-rise .5s var(--ease-soft) both}
-.ay-verseview .ty-verse{font-size:2.9rem;line-height:1.75;text-wrap:balance;animation:ay-verse-in 1.4s var(--ease-soft) both}
+.ay-verseview .ty-verse{font-size:2.5rem;line-height:1.75;text-wrap:balance;animation:ay-verse-in 1.4s var(--ease-soft) both}
 .ay-verseview .ay-glow{position:relative;padding:30px 6px}
 .ay-verseview .ay-glow::before{content:"";position:absolute;inset:-10% 0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklab,var(--gold) 22%,transparent),transparent);animation:glow-halo 6s ease-in-out infinite;z-index:-1}
 @keyframes ay-verse-in{from{opacity:0;filter:blur(6px);transform:scale(.97)}}
@@ -561,7 +562,7 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-reasons{display:flex;flex-direction:column;gap:10px;width:100%}
 .ay-reason{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:var(--card);box-shadow:var(--shadow-card);text-align:start;animation:ay-rise .5s var(--ease-soft) both;animation-delay:calc(var(--i) * 90ms)}
 .ay-reason b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-foreground);font-weight:700}
-.ay-reason span{font-size:1.15rem;font-weight:600;line-height:1.45}
+.ay-reason span{font-size:1rem;font-weight:600;line-height:1.5}
 .ay-reason button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--muted-foreground)}
 .ay-add{display:flex;gap:8px;width:100%}
 .ay-add input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:12px 16px;border-radius:999px;border:1.5px solid var(--border);background:var(--card);color:var(--foreground)}
@@ -584,7 +585,9 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-prog{display:flex;flex-direction:column;gap:26px;padding-top:6px}
 .ay-hero40{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
 .ay-hero40 .big{font-weight:300;font-size:5.5rem;line-height:1;color:var(--primary)}
-.ay-sec{display:flex;flex-direction:column;gap:12px}
+.ay-sec{display:flex;flex-direction:column;gap:12px;padding:20px 18px;border-radius:26px;background:var(--card);box-shadow:var(--shadow-card)}
+.ay-sec .ay-anchor-row{background:var(--muted)}
+.ay-sec .ay-stage{background:var(--muted)}
 .ay-sec>h2{display:flex;align-items:center;gap:10px}
 .ay-sec>h2 svg.ic{color:var(--gold);width:22px;height:22px}
 .ay-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -601,7 +604,7 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-check[aria-pressed="true"] i svg.ic{opacity:1}
 .ay-anchor-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border-radius:20px;background:var(--muted)}
 .ay-anchor-row>span:first-child{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--gold)}
-.ay-callout{padding:18px;border-radius:22px;display:flex;flex-direction:column;gap:6px;background:var(--accent);color:var(--accent-foreground)}
+.ay-callout{padding:20px 18px;border-radius:22px;display:flex;flex-direction:column;gap:6px;background:var(--accent);color:var(--accent-foreground)}
 .ay-callout.warn{background:var(--fire-soft);color:var(--foreground)}
 .ay-callout.warn h3{color:var(--fire)}
 .ay-sub{color:var(--muted-foreground);font-size:.95rem}
@@ -628,22 +631,31 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-chiprow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .ay-breath-chip{background:var(--secondary);color:var(--primary)}
 .ay-sheet[data-kind="breath"]{--tone:var(--primary);--tone-soft:var(--secondary)}
-.ay-breath .ay-orb{width:min(88vw,380px)}
+.ay-breath .ay-orb{width:min(94vw,430px)}
 .ay-breath .ay-crisis-orb{min-height:min(92vw,400px)}
 .ay-sound{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--border);color:var(--muted-foreground);font-weight:700;font-size:.92rem;transition:transform .35s var(--ease-spring),background-color .25s ease,color .25s ease}
 .ay-sound:active{transform:scale(.92)}
 .ay-sound[aria-pressed="true"]{background:var(--secondary);border-color:transparent;color:var(--primary)}
-.ay-clock{position:relative;width:min(86vw,370px);aspect-ratio:1;display:grid;place-items:center}
+.ay-clock{position:relative;width:min(88vw,380px);aspect-ratio:1;display:grid;place-items:center}
 .ay-clock-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ck-ex{fill:none;stroke:var(--secondary);stroke-width:14}
-.ck-in{fill:none;stroke:color-mix(in oklab,var(--gold) 70%,transparent);stroke-width:14;stroke-linecap:round}
-.ck-ticks line{stroke:var(--muted-foreground);stroke-width:2.2;stroke-linecap:round;opacity:.55}
-.ck-hand{stroke:var(--primary);stroke-width:3.5;stroke-linecap:round}
-.ck-tip{fill:var(--primary)}
-.ck-hub{fill:var(--primary)}
-.ay-clock-mid{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:46%}
-.ay-clock-mid .ty-h1{color:var(--primary);font-size:1.6rem}
-.ay-clock-sec{font-weight:400;font-size:3rem;line-height:1;color:var(--primary);font-variant-numeric:tabular-nums}
+.ck-face{fill:var(--card);stroke:var(--border);stroke-width:2}
+.ck-ticks line{stroke:var(--muted-foreground);stroke-width:1.4;stroke-linecap:round;opacity:.5}
+.ck-ticks line.big{stroke-width:3;opacity:.9}
+.ck-nums text{font-family:var(--serif);font-size:19px;font-weight:600;fill:var(--foreground)}
+.ck-h{stroke:var(--foreground);stroke-width:6;stroke-linecap:round}
+.ck-m{stroke:var(--foreground);stroke-width:4;stroke-linecap:round}
+.ck-s{stroke:var(--gold);stroke-width:2;stroke-linecap:round}
+.ck-s-hub{fill:var(--gold)}
+.ay-clock-mid{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:44%;color:var(--primary)}
+#ckLbl{font-size:1.15rem;font-weight:700}
+.ay-clock-sec{font-weight:400;font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
+
+.ay-shembox{width:100%;padding:48px 18px 40px;border-radius:26px;background:#000;display:grid;place-items:center;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
+.ay-shem{width:100%;max-width:340px;height:auto;overflow:visible;animation:ay-vglow 5s ease-in-out infinite}
+@keyframes ay-vglow{0%,100%{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px rgba(255,255,255,.55)) drop-shadow(0 0 28px rgba(200,200,255,.28))}50%{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 15px rgba(255,255,255,.65)) drop-shadow(0 0 42px rgba(200,200,255,.36))}}
+
+.ay-onb-icons{display:flex;gap:26px;color:var(--primary)}
+.ay-onb-art .ay-urge,.ay-onb-art .ay-anchors{animation:none;transform:scale(1.15)}
 
 </style>
 </head>
@@ -652,6 +664,7 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
   <div class="ay-top-side"><button class="ay-icon" id="backBtn" aria-label="התוכנית וההגדרות"></button></div>
   <p class="ty-h2 ay-top-title" id="tTitle"></p>
   <div class="ay-top-side end">
+    <button class="ay-icon ay-size" id="fsBtn" aria-label="גודל הטקסט">א+<span class="ay-size-dots"><i></i><i></i><i></i><i></i></span></button>
     <button class="ay-icon" id="setBtn" aria-label="הגדרות"></button>
   </div>
 </header>
@@ -842,8 +855,9 @@ function isDone(n){ const r=(state.days||{})[n]; if(isShabbat(n)) return n<=dayI
 function grown(){ let c=0; const idx=Math.min(40,dayIndex()); for(let d=1;d<=idx;d++) if(isDone(d)) c++; return c; }
 
 /* ===== גופן וערב ===== */
-const FS=[1.1,1.22,1.36], FS_LBL=["טקסט קטן","טקסט רגיל","טקסט גדול"];
-function applyFs(){ const i=Math.min(2,Math.max(0,+pref("arbaim-yom-fs2",1))); document.documentElement.style.setProperty("--fs",FS[i]); }
+const FS=[1.08,1.18,1.3,1.44];
+function applyFs(){ const i=Math.min(3,Math.max(0,+pref("arbaim-yom-fs3",0)||0)); document.documentElement.style.setProperty("--fs",FS[i]); document.querySelectorAll("#fsBtn .ay-size-dots i").forEach((d,k)=>d.classList.toggle("on",k<=i)); }
+$("#fsBtn").onclick=()=>{ setPref("arbaim-yom-fs3",((+pref("arbaim-yom-fs3",0)||0)+1)%4); applyFs(); };
 function themePref(){ return pref("arbaim-yom-theme","auto"); }
 function themeNow(){ const t=themePref(); if(t==="day"||t==="night") return t; const h=new Date().getHours(); return (h>=18||h<6)?"night":"day"; }
 function applyTheme(){ const t=themeNow(); document.documentElement.dataset.theme=t; $('meta[name="theme-color"]').setAttribute("content",t==="night"?"#0F221E":"#FBF8F1"); }
@@ -881,7 +895,7 @@ function exListHTML(ids,scope){
   if(!hasEX()) return `<p class="ty-small is-muted">התרגילים נטענים ממאגר הכלים. אם הם לא מופיעים, כדאי לבדוק שיש חיבור לאינטרנט.</p>`;
   return `<ul class="ay-exlist">${ids.map(id=>[id,exOk(id)]).filter(x=>x[1]).map(([id,E])=>{ const k=scope+"|"+id, open=openEx===k; return `<li class="ay-ex${open?" open":""}" data-k="${esc(k)}">
     <button type="button" class="ay-ex-head" aria-expanded="${open}" onclick="toggleEx(this.parentNode)">
-      <span><span class="ay-tiny ay-gold">${esc(E.srcLabel||"")}</span><span class="ty-h2">${esc(TITLE_FIX[id]||E.title)}</span></span>
+      <span><span class="ty-h2">${esc(TITLE_FIX[id]||E.title)}</span></span>
       <span class="ay-ex-plus">${ic("plus",18)}</span></button>
     <div class="ay-ex-body"><div><p class="ty-body">${esc(E.text)}</p>${E.why?`<div class="ay-why"><span class="ay-tiny ay-gold">למה זה עובד</span><p class="ty-small">${esc(E.why)}</p></div>`:""}</div></div></li>`; }).join("")}</ul>`;
 }
@@ -909,14 +923,57 @@ function plantSVG(steps,label){
     <ellipse class="ay-soil" cx="70" cy="187" rx="30" ry="5"/>${steps===0?`<ellipse class="ay-seed" cx="70" cy="181" rx="5" ry="3.5"/>`:""}
     <path class="ay-stem" d="${STEM}" pathLength="40" style="stroke-dasharray:${steps} 41;opacity:${steps>0?1:0}"/>${leaves}${top}</g></svg>`;
 }
+/* ===== מנוע הנשימה: שאיפה, השהייה, נשיפה ===== */
 const PACES=[8,10,12,14,16,18,20,24];
 function paceT(){ const v=+pref("arbaim-yom-breath",12)||12; return PACES.includes(v)?v:12; }
-function paceTxt(t){ const a=Math.round(t*.4), b=t-a; return `שאיפה ${a} · נשיפה ${b}`; }
-function setPace(d){ const i=PACES.indexOf(paceT()), n=PACES[Math.max(0,Math.min(PACES.length-1,i+d))]; setPref("arbaim-yom-breath",n);
-  document.querySelectorAll(".ay-orb").forEach(o=>{ o.style.setProperty("--bt",n+"s"); o.querySelectorAll("i,.ay-orb-label>span").forEach(x=>{ x.style.animation="none"; void x.offsetWidth; x.style.animation=""; }); });
-  breathRestart(); const t=$("#paceTxt"); if(t) t.textContent=paceTxt(n); const a=$("#paceSlow"), b=$("#paceFast"); if(a) a.disabled=n===PACES[PACES.length-1]; if(b) b.disabled=n===PACES[0]; }
-function paceHTML(){ const t=paceT(); return `<div class="ay-pace" role="group" aria-label="קצב הנשימה"><button type="button" id="paceFast" aria-label="מהר יותר" onclick="setPace(-1)" ${t===PACES[0]?"disabled":""}>מהר</button><span id="paceTxt" aria-live="polite">${paceTxt(t)}</span><button type="button" id="paceSlow" aria-label="לאט יותר" onclick="setPace(1)" ${t===PACES[PACES.length-1]?"disabled":""}>לאט</button></div>`; }
-function orbHTML(labels){ return `<div class="ay-orb" style="--bt:${paceT()}s"><i></i><i></i><i></i>${labels?`<span class="ay-orb-label ty-h2"><span class="ay-orb-in">שאיפה</span><span class="ay-orb-out">נשיפה</span><span class="ay-orb-static">לאט</span></span>`:""}</div>`; }
+function holdT(){ return Math.max(0,Math.min(10,+pref("arbaim-yom-hold",0)||0)); }
+function bTimes(){ const T=paceT(), a=Math.round(T*.4), b=T-a, h=holdT(); return {a,h,b,T:a+h+b}; }
+function paceTxt(){ const {a,b}=bTimes(); return `שאיפה ${a} · נשיפה ${b}`; }
+function holdTxt(){ const h=holdT(); return h?`השהייה ${h} שניות`:"בלי השהייה"; }
+let bT0=performance.now(), bRAF=0;
+const easeIO=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function bPhase(){
+  const {a,h,b,T}=bTimes(), t=((performance.now()-bT0)/1000)%T;
+  if(t<a) return {p:"שאיפה",k:easeIO(t/a),left:Math.ceil(a-t)};
+  if(t<a+h) return {p:"השהייה",k:1,left:Math.ceil(a+h-t)};
+  return {p:"נשיפה",k:1-easeIO((t-a-h)/b),left:Math.ceil(T-t)};
+}
+function bLoop(){
+  const orbs=document.querySelectorAll(".ay-orb"), hand=$("#ckSecHand");
+  if(!orbs.length && !hand){ bRAF=0; return; }
+  const ph=bPhase();
+  orbs.forEach(o=>{ o.querySelectorAll("i").forEach((r,ix)=>{ const mn=[.5,.56,.64][ix]; r.style.transform=`scale(${(mn+(1-mn)*ph.k).toFixed(4)})`; });
+    const l=o.querySelector(".ay-orb-p"); if(l&&l.textContent!==ph.p) l.textContent=ph.p; const n=o.querySelector(".ay-orb-n"); if(n&&n.textContent!==String(ph.left)) n.textContent=ph.left; });
+  if(hand) clockTick(ph);
+  bRAF=requestAnimationFrame(bLoop);
+}
+function bStart(){ if(!bRAF) bRAF=requestAnimationFrame(bLoop); }
+function breathRestart(){ bT0=performance.now(); if(SND) SND.resync(); bStart(); }
+function setPace(d){ const i=PACES.indexOf(paceT()), n=PACES[Math.max(0,Math.min(PACES.length-1,i+d))]; setPref("arbaim-yom-breath",n); breathRestart(); updPace(); }
+function setHold(d){ setPref("arbaim-yom-hold",Math.max(0,Math.min(10,holdT()+d))); breathRestart(); updPace(); }
+function updPace(){ const t=$("#paceTxt"); if(t) t.textContent=paceTxt(); const h=$("#holdTxt"); if(h) h.textContent=holdTxt();
+  const p=paceT(), a=$("#paceSlow"), b=$("#paceFast"), c=$("#holdLess"), e=$("#holdMore");
+  if(a) a.disabled=p===PACES[PACES.length-1]; if(b) b.disabled=p===PACES[0]; if(c) c.disabled=holdT()===0; if(e) e.disabled=holdT()===10; }
+function paceHTML(){ const p=paceT(), h=holdT();
+  return `<div class="ay-pace" role="group" aria-label="קצב הנשימה"><button type="button" id="paceFast" aria-label="מהר יותר" onclick="setPace(-1)" ${p===PACES[0]?"disabled":""}>מהר</button><span id="paceTxt" aria-live="polite">${paceTxt()}</span><button type="button" id="paceSlow" aria-label="לאט יותר" onclick="setPace(1)" ${p===PACES[PACES.length-1]?"disabled":""}>לאט</button></div>
+  <div class="ay-pace" role="group" aria-label="השהייה אחרי שאיפה"><button type="button" id="holdLess" aria-label="השהייה קצרה יותר" onclick="setHold(-1)" ${h===0?"disabled":""}>−</button><span id="holdTxt" aria-live="polite">${holdTxt()}</span><button type="button" id="holdMore" aria-label="השהייה ארוכה יותר" onclick="setHold(1)" ${h===10?"disabled":""}>+</button></div>`; }
+function orbHTML(labels){ return `<div class="ay-orb"><i></i><i></i><i></i>${labels?`<span class="ay-orb-label"><span class="ay-orb-p">שאיפה</span><span class="ay-orb-n"></span></span>`:""}</div>`; }
+
+/* שעון אמיתי: שעה, דקה ומחוג שניות שזז לאט */
+function clockInner(){
+  let t=""; for(let k=0;k<60;k++){ const big=k%5===0, ang=k*6*Math.PI/180, r1=big?122:128, r2=136; t+=`<line x1="${(150+r1*Math.sin(ang)).toFixed(1)}" y1="${(150-r1*Math.cos(ang)).toFixed(1)}" x2="${(150+r2*Math.sin(ang)).toFixed(1)}" y2="${(150-r2*Math.cos(ang)).toFixed(1)}" class="${big?"big":""}"/>`; }
+  let nums=""; for(let h=1;h<=12;h++){ const ang=h*30*Math.PI/180; nums+=`<text x="${(150+104*Math.sin(ang)).toFixed(1)}" y="${(150-104*Math.cos(ang)+7).toFixed(1)}" text-anchor="middle">${h}</text>`; }
+  return `<svg viewBox="0 0 300 300" class="ay-clock-svg" aria-hidden="true"><circle cx="150" cy="150" r="144" class="ck-face"/><g class="ck-ticks">${t}</g><g class="ck-nums">${nums}</g>
+    <line id="ckHour" x1="150" y1="158" x2="150" y2="86" class="ck-h"/><line id="ckMin" x1="150" y1="162" x2="150" y2="44" class="ck-m"/>
+    <g id="ckSecHand"><line x1="150" y1="172" x2="150" y2="22" class="ck-s"/><circle cx="150" cy="150" r="5" class="ck-s-hub"/></g></svg>
+    <div class="ay-clock-mid"><span id="ckLbl">שאיפה</span><span id="ckSec" class="ay-clock-sec"></span></div>`;
+}
+function clockTick(ph){
+  const d=new Date(), ms=d.getMilliseconds(), s=d.getSeconds()+ms/1000, m=d.getMinutes()+s/60, h=(d.getHours()%12)+m/60;
+  $("#ckSecHand").setAttribute("transform",`rotate(${(s*6).toFixed(2)} 150 150)`); $("#ckMin").setAttribute("transform",`rotate(${(m*6).toFixed(2)} 150 150)`); $("#ckHour").setAttribute("transform",`rotate(${(h*30).toFixed(2)} 150 150)`);
+  const l=$("#ckLbl"); if(l.textContent!==ph.p) l.textContent=ph.p; const n=$("#ckSec"); if(n.textContent!==String(ph.left)) n.textContent=ph.left;
+}
+
 
 /* ===== היום ===== */
 const BURST=Array.from({length:14},(_,i)=>({a:i*(360/14)+(i%2?9:-6), d:74+(i%3)*22, dl:(i%4)*30}));
@@ -1101,12 +1158,29 @@ function setVmode(k){ state.vmode=k; if(k==="fixed"&&state.verse==null) state.ve
 function vc(){ const c=state.vcount||0; state.vcount=c>=21?0:c+1; save(); $("#main").innerHTML=wrap(verseHTML(state.vcount>0),true); }
 function pickVerse(i){ state.verse=i; state.vmode="fixed"; state.vcount=0; save(); render(true); toTop(); }
 
+/* ===== שם הוי״ה בכתב סת״ם, מתוך נשמה ונשימה ===== */
+const STAM_D={4:"M3871.5 601V600H3750.5V565.4Q3732.6 551.1 3717.5 531Q3729.5 611 3729.5 706Q3729.5 802 3710.5 950H4501.5L4600.5 1674Q4687.5 1618 4749 1542.5Q4810.5 1467 4810.5 1402Q4810.5 1320 4781.5 1246.5Q4752.5 1173 4702 1088Q4651.5 1003 4630.5 950H4759.5V601ZM3821.5 1120Q3792.5 1154 3782.5 1167Q3772.5 1180 3754 1211Q3735.5 1242 3729 1269Q3722.5 1296 3716.5 1341Q3710.5 1386 3710.5 1444Q3710.5 1487 3714 1518Q3717.5 1549 3727.5 1579Q3737.5 1609 3758 1627Q3778.5 1645 3809.5 1650H4031.5Q4005.5 1543 4005.5 1439Q4005.5 1374 4018.5 1298H3821.5Z",5:"M2947.5 499Q2991.5 570 3039.5 600H3227.5Q3294.5 600 3294.5 698Q3294.5 778 3296.5 897.5Q3298.5 1017 3298.5 1093Q3298.5 1222 3290 1306.5Q3281.5 1391 3255.5 1503Q3243.5 1552 3219 1592Q3194.5 1632 3165.5 1650V951H2944.5Q2961.5 852 2961.5 730Q2961.5 623 2947.5 499Z",9:"M8766 3957Q8776 3931 8793.5 3892Q8811 3853 8820 3830Q8829 3807 8837 3770.5Q8845 3734 8845 3694Q8845 3677 8834 3663.5Q8823 3650 8807 3650H8685Q8676 3650 8666.5 3656.5Q8657 3663 8647.5 3676Q8638 3689 8630.5 3700.5Q8623 3712 8612.5 3730Q8602 3748 8597 3755L8619 3650Q8632 3582 8632 3511Q8632 3406 8606 3300L8565 3153L8592 3157Q8618 3265 8660 3300H8856Q8887 3305 8907.5 3323Q8928 3341 8938 3371Q8948 3401 8951.5 3432Q8955 3463 8955 3506Q8955 3666 8896.5 3788Q8838 3910 8766 3957Z"};
+const STAM_B={4:[3711, 531, 1100, 1143],5:[2945, 499, 354, 1151],9:[8565, 3153, 390, 804]};
+const SHEM_N={love:['patach','chatafPatach','kamatz',null], awe:['chirik','shva','kamatz',null], faith:['chatafSegol',null,'shuruk','kamatz']};
+function nikudShapes(type,cx,y){ const r=55,T=86,L=470,out=[]; const dot=(x,yy)=>out.push(`<circle cx="${x}" cy="${yy}" r="${r}"/>`); const bar=(x,len)=>out.push(`<rect x="${x-len/2}" y="${y}" width="${len}" height="${T}" rx="14"/>`);
+  const shva=x=>{dot(x,y+r);dot(x,y+r+190);}; const segol=x=>{dot(x-125,y+r);dot(x+125,y+r);dot(x,y+r+190);};
+  switch(type){ case 'patach': bar(cx,L); break; case 'kamatz': bar(cx,L); out.push(`<rect x="${cx-T/2}" y="${y+T-4}" width="${T}" height="150" rx="12"/>`); break;
+    case 'chirik': dot(cx,y+r); break; case 'shva': shva(cx); break; case 'segol': segol(cx); break;
+    case 'chatafPatach': bar(cx+150,380); shva(cx-200); break; case 'chatafSegol': segol(cx+160); shva(cx-230); break; }
+  return out.join(""); }
+function shemSVG(key){
+  const n=SHEM_N[key]||SHEM_N.love, G=240, NY=1830, order=[{i:4,slot:3},{i:5,slot:2},{i:4,slot:1},{i:9,slot:0}];
+  let x=0, parts=[], nik=[];
+  order.forEach(o=>{ const [bx,by,bw]=STAM_B[o.i], dy=o.i===9?-2630:0; parts.push(`<path transform="translate(${x-bx},${dy})" d="${STAM_D[o.i]}"/>`);
+    const t=n[o.slot]; if(t==='shuruk') nik.push(`<circle cx="${x-170}" cy="1120" r="55"/>`); else if(t==='cholam') nik.push(`<circle cx="${x-60}" cy="330" r="55"/>`); else if(t) nik.push(nikudShapes(t,x+bw/2,NY)); x+=bw+G; });
+  const W=x-G, top=300; return `<svg class="ay-shem" viewBox="-260 ${top} ${W+520} ${2350-top}" aria-label="שם הוי״ה"><g fill="#eeeeee">${parts.join("")}${nik.join("")}</g></svg>`;
+}
 /* ===== אותיות ===== */
 function lettersHTML(){
   const nm=NAMES.find(x=>x.k===(state.nameK||"love"))||NAMES[0];
   const parts=nm.nm.match(/[\u05D0-\u05EA][\u0591-\u05C7\u05F4"]*/g)||[nm.nm];
   return `<div class="ay-inner"><div class="letters"><p class="ty-body is-muted">רואים בעיני הרוח את אותיות השם מעל הראש, בגובה מקום התפילין, בכתב אשורי, גדולות ומאירות. לא מנתחים, רק מסתכלים, ונושמים לאט.</p>
-    <div class="glowbox" data-mode="${nm.k}"><span class="glow-halo" aria-hidden="true"></span><p class="name" lang="he">${parts.map(p=>`<span>${p}</span>`).join("")}</p></div>
+    <div class="ay-shembox">${shemSVG(nm.k)}</div>
     <div class="seg" role="group" aria-label="כוונה">${NAMES.map(x=>`<button type="button" aria-pressed="${x.k===nm.k}" onclick="state.nameK='${x.k}';save();render(true)">${x.md}</button>`).join("")}</div>
     <div class="swap"><h3 class="ty-h2">${nm.md}</h3><p class="ty-body">${nm.txt}</p></div>
     <p class="ty-small is-muted">כשעולה בלבול או דמיון שמושך למקום לא טוב, חוזרים לתמונה הזו ואומרים: ״שִׁוִּיתִי יְהוָ׳ה לְנֶגְדִּי תָמִיד״.</p></div>
@@ -1126,7 +1200,7 @@ const PREP=[
 function programHTML(){
   const pr=state.prep||{}, st=STAGES[progStage], [a,b]=STAGE_RANGE[progStage];
   return `<div class="ay-prog">
-  <div class="ay-hero40"><span class="big">40</span><h2 class="ty-h1">למה דווקא ארבעים</h2>
+  <button class="ay-link on" style="align-self:center" onclick="go('tour')">${ic("info",18)}הסבר קצר על האפליקציה</button><div class="ay-hero40"><span class="big">40</span><h2 class="ty-h1">למה דווקא ארבעים</h2>
     <p class="ty-body is-muted" style="max-width:21em">בקבלה ארבעים הם מספר של לידה מחדש. ארבעים סאה של מים במקווה, ארבעים יום של משה בהר, והעובר מקבל את צורתו אחרי ארבעים יום. האות מ׳ שערכה ארבעים היא אות המים, משהו שזורם ומנקה.</p></div>
   <section class="ay-sec"><h2 class="ty-h2">${ic("sprout")}שלושה שלבים</h2>
     <div class="ay-stages">${[1,2,3].map(s=>`<button type="button" class="ay-stage" aria-pressed="${s===progStage}" onclick="progStage=${s};render(true)">${plantSVG(s===1?6:s===2?18:40,"")}<b>${STAGES[s].name}</b><span class="ay-tiny is-muted">${STAGE_RANGE[s][0]}-${STAGE_RANGE[s][1]}</span></button>`).join("")}</div>
@@ -1144,12 +1218,12 @@ function programHTML(){
 }
 function togglePrep(el,i){ state.prep=state.prep||{}; state.prep[i]=!state.prep[i]; save(); el.setAttribute("aria-pressed",state.prep[i]); }
 function settingsHTML(){
-  const t=themePref(), fi=Math.min(2,Math.max(0,+pref("arbaim-yom-fs2",1)));
+  const t=themePref(), fi=Math.min(3,Math.max(0,+pref("arbaim-yom-fs3",0)||0));
   return `<div class="ay-set">
   <section><h3 class="ty-h2">תצוגה</h3>
     <div class="themes" style="margin:0">${[["auto","אוטומטי"],["day","יום"],["night","ערב"]].map(([k,l])=>`<button type="button" aria-pressed="${t===k}" onclick="setTheme('${k}')">${l}</button>`).join("")}</div>
     <p class="ty-tiny is-muted">במצב אוטומטי גרסת הערב נדלקת משש בערב עד שש בבוקר.</p>
-    <div class="themes" style="margin:0">${["א־","א","א+"].map((l,k)=>`<button type="button" aria-pressed="${fi===k}" style="font-size:${[.9,1.05,1.2][k]}rem" onclick="setFs(${k})">${l}</button>`).join("")}</div></section>
+    <div class="themes" style="margin:0;grid-template-columns:repeat(4,1fr)">${["א","א+","א++","א+++"].map((l,k)=>`<button type="button" aria-pressed="${fi===k}" style="font-size:${[.9,1,1.1,1.2][k]}rem" onclick="setFs(${k})">${l}</button>`).join("")}</div></section>
   <section><h3 class="ty-h2">הפרטים שלי</h3>
     <div class="field"><label for="habitInput">ממה אני משתחרר או משתחררת?</label><input type="text" id="habitInput" value="${esc(state.habit||"")}"></div>
     <div class="field"><label for="startInput">יום 1</label><input type="date" id="startInput" value="${state.start}"><span class="ty-tiny is-muted">שינוי התאריך מוחק את הסימונים שנעשו עד עכשיו.</span></div>
@@ -1167,7 +1241,7 @@ function settingsHTML(){
     <div id="resetBox"><button class="btn small line" style="color:var(--fire)" onclick="askReset()">איפוס התוכנית</button></div></section>
   </div>`;
 }
-function setFs(k){ setPref("arbaim-yom-fs2",k); applyFs(); render(true); }
+function setFs(k){ setPref("arbaim-yom-fs3",k); applyFs(); render(true); }
 function saveDetails(btn){
   const v=$("#startInput").value; if(!v){ $("#startInput").focus(); return; }
   if(state.start!==v) state.days={};
@@ -1202,19 +1276,24 @@ function downloadAnchors(){
 
 /* ===== פתיחה והגדרות ===== */
 const ONB=[
-  {t:"ארבעים יום, צעד אחד בכל יום", x:"כל יום שעובר מצמיח עוד קצת. בלי לחץ ובלי ציונים."},
-  {t:"משימה אחת קצרה", x:"פותחים בבוקר, קוראים משפט אחד, ובסוף היום לוחצים על ״עשיתי״."},
-  {t:"וכשמגיע רגע קשה", x:"כפתור אחד, ״צריך עזרה עכשיו״, ונושמים יחד עד שהגל עובר."}];
+  {t:"ארבעים יום, צעד אחד בכל יום", x:"תוכנית לשחרור מהרגל או מדפוס שמעכב אותי: עישון, גלילה, דחיינות, כל דבר שחוזר בלי שבחרתי בו. כל יום שעובר מצמיח עוד עלה.", art:()=>plantSVG(14,"צמח צעיר")},
+  {t:"משימה אחת קצרה בכל יום", x:"פותחים בבוקר וקוראים משפט אחד. בסוף היום לוחצים על ״עשיתי״, והצמח גדל.", art:()=>`<span class="ay-do ay-onb-do" aria-hidden="true">${ic("check")}עשיתי</span>`},
+  {t:"בוקר וערב", x:"שני עוגנים קטנים: כמה דקות של גוף ושקט בבוקר, וכמה דקות של סיכום בערב. מסמנים אותם מתחת למשימה.", art:()=>`<div class="ay-anchors" aria-hidden="true"><span class="ay-toggle" aria-pressed="true">${ic("sunrise")}בוקר<span class="ay-toggle-dot"></span></span><span class="ay-toggle">${ic("sunset")}ערב<span class="ay-toggle-dot"></span></span></div>`},
+  {t:"כשבא לחזור להרגל", x:"במסך היום יש כפתור אחד לרגע הזה. הוא מזכיר לי למה התחלתי, ונושם איתי עד שהגל עובר.", art:()=>`<span class="ay-urge" aria-hidden="true">${ic("waves")}בא לי לחזור להרגל עכשיו</span>`},
+  {t:"לנשום", x:"הכפתור ״נשימה״ פותח כדור נשימה. אפשר לכוון את הקצב, להוסיף השהייה ולהדליק צליל.", art:()=>orbHTML(false)},
+  {t:"המסע והכלים", x:"ב״מסע״ רואים את כל ארבעים הימים. ב״כלים״ יש תרגילים קצרים לפי מה שקורה עכשיו. וכפתור ⓘ למעלה מסביר את התוכנית בכל רגע.", art:()=>`<div class="ay-onb-icons" aria-hidden="true">${ic("map",44)}${ic("wind",44)}${ic("info",44)}</div>`},
+  {t:"מוכנים?", x:"עכשיו כותבים ממה משתחררים, למה, ומתי מתחיל יום 1.", art:()=>plantSVG(40,"פרח")}];
 function onbHTML(){
   return `<div class="ay-onb"><button type="button" class="ay-link ay-onb-skip" onclick="endOnb()">דילוג</button>
-    <div class="ay-pager" id="pager" onscroll="onOnb()">${ONB.map((s,i)=>`<section class="ay-page ay-onb-page"><div class="ay-onb-art">${i===0?plantSVG(14,"צמח צעיר"):i===1?`<span class="ay-do ay-onb-do" aria-hidden="true">${ic("check")}עשיתי</span>`:orbHTML(false)}</div>
+    <div class="ay-pager" id="pager" onscroll="onOnb()">${ONB.map((s,i)=>`<section class="ay-page ay-onb-page"><div class="ay-onb-art">${s.art()}</div>
       <h2 class="ty-h1">${s.t}</h2><p class="ty-body is-muted">${s.x}</p></section>`).join("")}</div>
     <div class="ay-dots" id="onbDots" aria-hidden="true">${ONB.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>
     <button type="button" class="ay-btn ay-onb-next" id="onbNext" onclick="nextOnb()">הבא</button></div>`;
 }
-function onOnb(){ const i=pagerIdx(); document.querySelectorAll("#onbDots i").forEach((d,k)=>d.classList.toggle("on",k===i)); $("#onbNext").textContent=i===2?"מתחילים":"הבא"; }
-function nextOnb(){ const i=pagerIdx(); if(i>=2) endOnb(); else pageTo(i+1); }
-function endOnb(){ state.onb=1; save(); render(); toTop(); }
+function pagerIdxN(n){ const el=$("#pager"); return el?Math.max(0,Math.min(n-1,Math.round(Math.abs(el.scrollLeft)/el.clientWidth))):0; }
+function onOnb(){ const i=pagerIdxN(ONB.length); document.querySelectorAll("#onbDots i").forEach((d,k)=>d.classList.toggle("on",k===i)); $("#onbNext").textContent=i===ONB.length-1?(state.start?"חזרה לאפליקציה":"מתחילים"):"הבא"; }
+function nextOnb(){ const i=pagerIdxN(ONB.length); if(i>=ONB.length-1) endOnb(); else pageTo(i+1); }
+function endOnb(){ state.onb=1; save(); if(screen==="tour"){ if(NAV.length) goBack(); else tab("today"); return; } render(); toTop(); }
 function setupHTML(){
   const t=today0(); t.setDate(t.getDate()+1);
   const def=state.start||(t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"));
@@ -1240,35 +1319,8 @@ function startProgram(){
 
 /* ===== צריך עזרה עכשיו ===== */
 /* ===== תרגיל נשימה מהיר: כדור או שעון, עם צליל ===== */
-let bT0=0, bRAF=0;
 function bView(){ return pref("arbaim-yom-bview","orb"); }
 function bSound(){ return pref("arbaim-yom-bsound","0")==="1"; }
-function breathRestart(){
-  bT0=performance.now();
-  document.querySelectorAll(".ay-orb").forEach(o=>{ o.style.setProperty("--bt",paceT()+"s"); o.querySelectorAll("i,.ay-orb-label>span").forEach(x=>{ x.style.animation="none"; void x.offsetWidth; x.style.animation=""; }); });
-  if(SND) SND.resync();
-  const c=$("#bClock"); if(c) c.innerHTML=clockInner();
-}
-function clockInner(){
-  const T=paceT(), a=Math.round(T*.4), R=128, C=2*Math.PI*R, inF=a/T;
-  let ticks=""; for(let k=0;k<T;k++){ const ang=k/T*2*Math.PI-Math.PI/2, x1=150+(R+14)*Math.cos(ang), y1=150+(R+14)*Math.sin(ang), x2=150+(R+24)*Math.cos(ang), y2=150+(R+24)*Math.sin(ang); ticks+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }
-  return `<svg viewBox="0 0 300 300" class="ay-clock-svg" aria-hidden="true">
-    <circle cx="150" cy="150" r="${R}" class="ck-ex" style="stroke-dasharray:${C} ${C}"/>
-    <circle cx="150" cy="150" r="${R}" class="ck-in" style="stroke-dasharray:${(C*inF).toFixed(1)} ${C}" transform="rotate(-90 150 150)"/>
-    <g class="ck-ticks">${ticks}</g>
-    <g id="ckHand"><line x1="150" y1="150" x2="150" y2="${150-R-6}" class="ck-hand"/><circle cx="150" cy="${150-R}" r="11" class="ck-tip"/></g>
-    <circle cx="150" cy="150" r="7" class="ck-hub"/></svg>
-    <div class="ay-clock-mid"><span id="ckLbl" class="ty-h1">שאיפה</span><span id="ckSec" class="ay-clock-sec">1</span></div>`;
-}
-function clockTick(){
-  const h=$("#ckHand"); if(!h){ bRAF=0; return; }
-  const T=paceT(), a=Math.round(T*.4), t=((performance.now()-bT0)/1000)%T;
-  h.setAttribute("transform",`rotate(${(t/T*360).toFixed(2)} 150 150)`);
-  const inh=t<a, sec=inh?Math.floor(t)+1:Math.floor(t-a)+1;
-  const l=$("#ckLbl"); if(l.textContent!==(inh?"שאיפה":"נשיפה")) l.textContent=inh?"שאיפה":"נשיפה";
-  const sc=$("#ckSec"); if(sc.textContent!==String(sec)) sc.textContent=sec;
-  bRAF=requestAnimationFrame(clockTick);
-}
 function breathBody(){
   const v=bView(), snd=bSound();
   return `<div class="ay-crisis ay-breath"><h3 class="ty-h1">לנשום</h3>
@@ -1280,10 +1332,10 @@ function breathBody(){
 }
 function setBView(k){ setPref("arbaim-yom-bview",k); const st=$("#bStage"); if(!st) return;
   document.querySelectorAll('.ay-breath .ay-vmode button').forEach(b=>b.setAttribute("aria-pressed",b.getAttribute("onclick").includes("'"+k+"'")));
-  st.innerHTML=k==="clock"?`<div class="ay-clock" id="bClock">${clockInner()}</div>`:orbHTML(true); breathRestart(); if(k==="clock"&&!bRAF) bRAF=requestAnimationFrame(clockTick); }
+  st.innerHTML=k==="clock"?`<div class="ay-clock" id="bClock">${clockInner()}</div>`:orbHTML(true); bStart(); }
 function toggleSound(b){ const on=!bSound(); setPref("arbaim-yom-bsound",on?"1":"0"); b.setAttribute("aria-pressed",on); b.innerHTML=ic(on?"vol":"mute",20)+`<span>${on?"צליל פועל":"צליל כבוי"}</span>`; if(on) soundStart(); else soundStop(); }
 
-/* צליל: צליל רקע רך שמתנפח בשאיפה ונרגע בנשיפה, ופעמון עדין במעבר */
+/* צליל: צליל רקע רך שמתנפח בשאיפה, נשאר בהשהייה ונרגע בנשיפה, ופעמון עדין במעבר */
 let SND=null, AC=null;
 function soundStart(){
   try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); }catch(e){ return; }
@@ -1294,17 +1346,19 @@ function soundStart(){
   const buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate), d=buf.getChannelData(0); let last=0; for(let i=0;i<d.length;i++){ last=(last+.02*(Math.random()*2-1))/1.02; d[i]=last*3.5; }
   const nz=AC.createBufferSource(); nz.buffer=buf; nz.loop=true; const lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=400; const bg=AC.createGain(); bg.gain.value=.02;
   nz.connect(lp); lp.connect(bg); bg.connect(m); nz.start();
-  let next=AC.currentTime, timer=0;
-  const bell=(t,f,v)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+2.6); o.connect(g); g.connect(m); o.start(t); o.stop(t+2.7); };
-  const plan=()=>{ const T=paceT(), a=Math.round(T*.4); while(next<AC.currentTime+T*2){ const s=next;
-      bg.gain.setValueAtTime(.02,s); bg.gain.linearRampToValueAtTime(.22,s+a); bg.gain.linearRampToValueAtTime(.02,s+T);
-      lp.frequency.setValueAtTime(380,s); lp.frequency.linearRampToValueAtTime(1300,s+a); lp.frequency.linearRampToValueAtTime(380,s+T);
-      bell(s,528,.07); bell(s+a,396,.05); next+=T; } };
+  const off=((performance.now()-bT0)/1000)%bTimes().T; let next=AC.currentTime-off, timer=0;
+  const bell=(t,f,v)=>{ if(t<AC.currentTime) return; const o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+2.6); o.connect(g); g.connect(m); o.start(t); o.stop(t+2.7); };
+  const plan=()=>{ const {a,h,T}=bTimes(); while(next<AC.currentTime+T*2){ const s=Math.max(next,AC.currentTime);
+      if(next>=AC.currentTime){ bg.gain.setValueAtTime(.02,s); lp.frequency.setValueAtTime(380,s); }
+      bg.gain.linearRampToValueAtTime(.22,next+a); bg.gain.setValueAtTime(.22,next+a+h); bg.gain.linearRampToValueAtTime(.02,next+T);
+      lp.frequency.linearRampToValueAtTime(1300,next+a); lp.frequency.setValueAtTime(1300,next+a+h); lp.frequency.linearRampToValueAtTime(380,next+T);
+      bell(next,528,.07); bell(next+a+h,396,.05); next+=T; } };
   plan(); timer=setInterval(plan,1000);
   SND={ stop(fast){ clearInterval(timer); const t=AC.currentTime; m.gain.cancelScheduledValues(t); m.gain.setValueAtTime(m.gain.value,t); m.gain.linearRampToValueAtTime(0,t+(fast?.05:.6)); setTimeout(()=>{ os.forEach(o=>{try{o.stop()}catch(e){}}); try{nz.stop()}catch(e){} m.disconnect(); },fast?100:700); },
-        resync(){ const t=AC.currentTime; [bg.gain,lp.frequency].forEach(p=>{ p.cancelScheduledValues(t); }); bg.gain.setValueAtTime(.02,t); lp.frequency.setValueAtTime(380,t); next=t; plan(); } };
+        resync(){ const t=AC.currentTime; [bg.gain,lp.frequency].forEach(p=>p.cancelScheduledValues(t)); bg.gain.setValueAtTime(.02,t); lp.frequency.setValueAtTime(380,t); next=t; plan(); } };
 }
 function soundStop(fast){ if(SND){ SND.stop(fast); SND=null; } }
+
 
 const SOS_DONE={wave:"הגל עבר",red:"נרגעתי, אפשר להמשיך",worry:"בחרתי צעד אחד"};
 const SOS_ORDER=["wave","red","worry"];
@@ -1312,7 +1366,7 @@ $("#helpBtn").innerHTML=ic("life")+"צריך עזרה עכשיו";
 $("#helpBtn").onclick=()=>nav(()=>showSheet("menu"));
 function showSheet(k){
   soundStop(); cancelAnimationFrame(bRAF); bRAF=0;
-  if(k==="breath"){ openSheet=k; $("#sheetHost").innerHTML=`<div class="ay-backdrop" onclick="closeSheet()"></div><section class="ay-sheet" data-full="true" data-kind="breath" role="dialog" aria-label="לנשום"><div class="ay-sheet-top"><span></span><button type="button" class="ay-icon" aria-label="סגירה" onclick="closeSheet()">${ic("x",20)}</button></div>${breathBody()}</section>`; document.body.style.overflow="hidden"; breathRestart(); if(bView()==="clock") bRAF=requestAnimationFrame(clockTick); if(bSound()) soundStart(); return; }
+  if(k==="breath"){ openSheet=k; $("#sheetHost").innerHTML=`<div class="ay-backdrop" onclick="closeSheet()"></div><section class="ay-sheet" data-full="true" data-kind="breath" role="dialog" aria-label="לנשום"><div class="ay-sheet-top"><span></span><button type="button" class="ay-icon" aria-label="סגירה" onclick="closeSheet()">${ic("x",20)}</button></div>${breathBody()}</section>`; document.body.style.overflow="hidden"; breathRestart(); if(bSound()) soundStart(); return; }
   openSheet=k; sheetStep=0; const full=k!=="menu";
   const top=`<div class="ay-sheet-top">${full?`<button type="button" class="ay-icon" aria-label="חזרה לאפשרויות" onclick="showSheet('menu')">${ic("right",22)}</button>`:`<span class="ay-sheet-grip"></span>`}<button type="button" class="ay-icon" aria-label="סגירה" onclick="closeSheet()">${ic("x",20)}</button></div>`;
   let body;
@@ -1329,7 +1383,7 @@ function showSheet(k){
         <button type="button" class="ay-btn" onclick="sheetDone('${k}')">${SOS_DONE[k]}</button></div>
       ${hasEX()&&(SOS_EX[k]||[]).some(exOk)?`<div class="ay-more"><button class="ay-link on" style="align-self:center" onclick="this.nextElementSibling.hidden=false;this.remove()">עוד כלים לרגע הזה ${ic("plus",16)}</button><div hidden>${exListHTML(SOS_EX[k],"s")}</div></div>`:""}</div>`;
   }
-  $("#sheetHost").innerHTML=`<div class="ay-backdrop" onclick="closeSheet()"></div><section class="ay-sheet" data-full="${full}" ${full?`data-kind="${k}"`:""} role="dialog" aria-label="${full?SOS[k].title:"צריך עזרה עכשיו"}">${top}${body}</section>`;
+  $("#sheetHost").innerHTML=`<div class="ay-backdrop" onclick="closeSheet()"></div><section class="ay-sheet" data-full="${full}" ${full?`data-kind="${k}"`:""} role="dialog" aria-label="${full?SOS[k].title:"צריך עזרה עכשיו"}">${top}${body}</section>`; bStart();
   document.body.style.overflow="hidden";
 }
 function stepHTML(k){ const s=SOS[k]; return `<span class="ay-tiny ay-tone">צעד ${sheetStep+1} מתוך ${s.steps.length}</span><p class="ty-body">${s.steps[sheetStep]}</p>`; }
@@ -1351,7 +1405,9 @@ function render(calm,fromTab){
   const nb=$("#bottom");
   if(!state.start || screen==="setup"){
     $("#tTitle").textContent=state.start?"ההגדרות":""; nb.classList.add("hidden");
-    $("#main").innerHTML=wrap((!state.start&&!state.onb)?onbHTML():setupHTML(),calm); return;
+    $("#main").innerHTML=wrap((!state.start&&!state.onb)?onbHTML():setupHTML(),calm); bStart(); return;
+  }
+  if(screen==="tour"){ $("#tTitle").textContent=""; nb.classList.add("hidden"); $("#main").innerHTML=wrap(onbHTML(),calm); bStart(); return;
   }
   nb.classList.remove("hidden");
   if(state.src===false && (screen==="verse"||screen==="letters")) screen="tools";
@@ -1365,6 +1421,7 @@ function render(calm,fromTab){
   if(screen==="today"){ const el=$("#dayNum"); if(el) countUp(+el.dataset.n,!calm); }
   if(screen==="journey"){ const el=$("#pager"), i=journeyPage!=null?journeyPage:(dayIndex()<1?0:stageOf(Math.min(40,dayIndex()))-1); if(el){ el.style.scrollBehavior="auto"; el.scrollLeft=-i*el.clientWidth; el.style.scrollBehavior=""; } }
   if(screen==="settings"&&setFocus==="cal"){ setFocus=null; setTimeout(()=>{ const c=$("#calSec"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); },250); }
+  bStart();
   if(openEx){ const o=document.querySelector(`.ay-ex[data-k="${CSS.escape(openEx)}"]`); if(o) o.classList.add("open"); }
 }
 function signHTML(){ return $("#signTpl").innerHTML; }

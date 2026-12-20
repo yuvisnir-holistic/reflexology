@@ -1,7 +1,0 @@
-Taamey Frank CLM (TaameyFrankCLM-Bold.ttf), unmodified, from the Culmus project (culmus.sourceforge.io),
-as distributed with Sefaria (github.com/Sefaria/Sefaria-Project, static/fonts/Taamey-Frank).
-Licensed under the GNU General Public License version 2, with the Culmus font exception:
-"As a special exception, if you create a document which uses this font, and embed this font or unaltered
-portions of this font into the document, this font does not by itself cause the resulting document to be
-covered by the GNU General Public License."
-Source files are available from the Culmus project at sourceforge.net/projects/culmus.
