@@ -449,6 +449,7 @@ html body .ys-prog-fill{background:var(--v3-acc)!important}
 html body main{padding-bottom:8px!important}
 html body .paper{background:var(--v3-card)!important;border:1px solid var(--v3-line)!important;border-radius:20px!important;box-shadow:0 2px 14px -10px rgba(38,59,54,.25)!important}
 html body .iq-intro{font-size:17px;line-height:1.65;color:var(--v3-ink)}
+html body .iq-intro.small{font-size:13.5px!important;color:var(--v3-muted)!important;margin:6px 0 16px!important;line-height:1.5!important}
 html body .iq-home-t{background:var(--v3-sel)!important;font-size:16px!important;line-height:1.55!important}
 html body .iq-done>summary{font-size:16px!important}
 html body .iq-done{background:var(--v3-sel)!important;border-color:var(--v3-line)!important}
@@ -814,7 +815,7 @@ function iqScale(id,lo,hi){ let h=`<div class="iq-scale" data-scale="${id}"><spa
 function iqFormHTML(p){
   let h = "";
   h += `<div class="paper-h"><h2>שאלון היכרות</h2><span class="paper-brand">יובל שניר, רפלקסולוג ומטפל הוליסטי</span></div>`;
-  h += `<p class="iq-intro">השאלון עוזר לי לדייק את הטיפול, כך שיתאים בדיוק לכם. אין תשובות נכונות או לא נכונות, ואפשר לדלג על כל שאלה. התשובות נשמרות במכשיר, כך שאפשר לעצור ולחזור אחר כך.</p>`;
+  h += `<p class="iq-intro">השאלון יעזור לנו לדייק את הטיפול, כך שיתאים בדיוק לכם. אין תשובות נכונות או לא נכונות, ואפשר לדלג על כל שאלה. התשובות נשמרות במכשיר, כך שאפשר לעצור ולחזור אחר כך.</p>`;
   h += `<p class="iq-intro small">השאלון לא מחליף אבחון או מעקב רפואי.</p>`;
   h += `<section class="iq-q"><h3>פרטים</h3><div class="iq-details" style="grid-template-columns:2fr 1fr 2fr 1.4fr">
     <div><label>שם</label><input type="text" value="${iqBlank?"":iqEsc(p.name)}" readonly tabindex="-1"></div>
