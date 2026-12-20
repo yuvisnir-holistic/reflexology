@@ -436,6 +436,11 @@ html body header.top:not(.compact){padding-bottom:24px!important}
 html body{background:var(--v3-page)!important;color:var(--v3-ink)}
 html body header.top{background:linear-gradient(180deg,#EBDFC6 0%,#E3D3B4 100%)!important;color:var(--v3-ink)!important;box-shadow:0 1px 0 #D3C09C!important}
 html body header.top .ys-prog{display:none!important}
+html body header.top .sub{display:none!important}
+html body header.top:not(.compact){padding:30px 16px!important;display:flex;align-items:center;justify-content:center;min-height:96px}
+html body header.top:not(.compact) h1{margin:0!important}
+html body header.top .ys-logo{top:50%!important;transform:translateY(-50%)}
+@media (max-width:640px){html body header.top:not(.compact){padding:22px 12px!important;min-height:76px}}
 html body header.top.compact{padding-top:calc(10px + env(safe-area-inset-top,0px))!important;padding-bottom:10px!important}
 html body header.top::before,html body header.top .ys-mark{display:none!important}
 html body header.top h1{color:var(--v3-ink)!important;font-weight:500!important;font-size:34px}
