@@ -210,6 +210,12 @@
 .iq-tri.iq-stmt1 button.iq-stmtb.on{background:rgba(44,95,91,0.08);border-color:#2C5F5B;color:inherit}
 .iq-tri.iq-stmt1 button.iq-stmtb.on .ck{background:#2C5F5B;border-color:#2C5F5B;box-shadow:inset 0 0 0 3px #fff}
 
+    .iq-note{margin:4px 0 0}
+    .iq-note>summary{display:inline-block;cursor:pointer;font-size:.82rem;color:#6E7C75;list-style:none;padding:2px 0}
+    .iq-note>summary::-webkit-details-marker{display:none}
+    .iq-note>summary::before{content:"+ "}
+    .iq-note[open]>summary::before{content:""}
+    .iq-note input{margin-top:4px;width:100%}
     /* החלק של הבית */
     .iq-home-intro{margin:0 0 18px}
     .iq-home-t{font-size:1.02rem;margin:0 0 12px;background:#EEF4F1;border-radius:10px;padding:10px 14px}
@@ -835,6 +841,17 @@ function iqPartHTML(html, part, A){
   r.querySelectorAll('input[data-c^="e_"]').forEach(function(el){ var id = el.getAttribute('data-c'); if(IQ_HOME_EMO.indexOf(id)<0 && !A[id]){ var o = el.closest('.iq-opt'); (o||el).remove(); } });
   r.querySelectorAll('[data-tri]').forEach(function(el){ var id = el.getAttribute('data-tri'); if(/^s\d+$/.test(id) && IQ_HOME_STMTS.indexOf(id)<0 && !A[id]) el.remove(); });
   r.querySelectorAll('.iq-nature').forEach(function(el){ var i = el.querySelector('input[data-r]'), id = i && i.getAttribute('data-r'); if(id && IQ_HOME_NATURE.indexOf(id)<0 && !A[id]) el.remove(); });
+  /* "שניהם" ירד: מי שבוחר "בנפש" נשאל גם איפה זה מורגש בגוף */
+  var both = r.querySelector('input[data-r="m_kind"][value="both"]'); if(both && A.m_kind!=='both'){ var bo = both.closest('.iq-opt'); (bo||both).remove(); }
+  /* אורח חיים: "הערה" קטנה ליד כל שאלה, נפתחת בלחיצה */
+  var life = secs.filter(function(s){ return iqSecName(s)==='אורח חיים'; })[0];
+  if(life){ [].slice.call(life.querySelectorAll('.iq-item')).forEach(function(it){
+      if(it.querySelector('textarea') || it.querySelector('input[type=text][data-k]') || it.closest('.iq-other')) return;
+      var f = it.querySelector('[data-r],[data-c],[data-scale]'); if(!f) return;
+      var key = (f.getAttribute('data-r') || f.getAttribute('data-scale') || ('lc_'+f.getAttribute('data-c'))) + '_n';
+      var d = document.createElement('details'); d.className = 'iq-note'; if(A[key]) d.setAttribute('open','');
+      d.innerHTML = '<summary>הערה</summary><input type="text" id="iq_'+key+'" data-k="'+key+'" aria-label="הערה">';
+      it.appendChild(d); }); }
   if(part){ secs.forEach(function(s){ var c = IQ_PART_CLINIC.indexOf(iqSecName(s))>=0; if((part==='clinic') !== c) s.remove(); }); }
   var d = document.createElement('div'); d.appendChild(r.cloneNode(true)); return d.innerHTML;
 }
@@ -859,12 +876,13 @@ function iqPartSummary(part, html, A){
     sec.querySelectorAll('.iq-item:not(.iq-grid2), .iq-details > div, .iq-item.iq-grid2 > div').forEach(function(it){
       if(it.querySelector('.iq-item')) return;
       var lb = txt(it.querySelector('.iq-lbl, label')), vals = [];
-      it.querySelectorAll('[data-k]').forEach(function(el){ var v = A[el.getAttribute('data-k')]; if(v) vals.push(String(v)); });
+      it.querySelectorAll('[data-k]').forEach(function(el){ if(el.closest('.iq-note')) return; var v = A[el.getAttribute('data-k')]; if(v) vals.push(String(v)); });
       it.querySelectorAll('input[data-c]').forEach(function(el){ if(A[el.getAttribute('data-c')]) vals.push(txt(el.parentNode)); });
       it.querySelectorAll('input[data-r]').forEach(function(el){ if(A[el.getAttribute('data-r')]===el.value) vals.push(txt(el.parentNode)); });
       it.querySelectorAll('[data-scale]').forEach(function(el){ var v = A[el.getAttribute('data-scale')]; if(v!==undefined && v!=='') vals.push(v+' מתוך 10'); });
       if(vals.length) lines.push({q: lb, a: vals.join(', ')});
     });
+    sec.querySelectorAll('.iq-note input[data-k]').forEach(function(el){ var v = A[el.getAttribute('data-k')]; if(!v) return; var it = el.closest('.iq-item'); lines.push({q: 'הערה על ' + txt(it && it.querySelector('.iq-lbl')), a: String(v)}); });
     var bi = []; sec.querySelectorAll('.iq-bi').forEach(function(el){ var id = el.getAttribute('data-bi'); if(A[id]) bi.push(txt(el.querySelector('.iq-opt span')) + (A[id+'_d'] ? ' ('+A[id+'_d']+')' : '')); });
     if(bi.length) lines.unshift({q: 'מה סומן', a: bi.join(', ')});
     if(lines.length) out.push({sec: iqSecName(sec), lines: lines});
@@ -947,8 +965,8 @@ function sendWA(){
 function copyMsg(){
   if(!Object.keys(S).length){ bmToast("השאלון עוד ריק"); return; }
   const txt=message();
-  const fb=()=>{ const ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,txt.length); try{document.execCommand('copy'); bmToast('הועתק. אפשר להדביק בהודעה, או במייל אל yuvalsnir1@gmail.com');}catch(e){bmToast('לא הצלחתי להעתיק');} ta.remove(); };
-  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(()=>bmToast('הועתק. אפשר להדביק בהודעה, או במייל אל yuvalsnir1@gmail.com'), fb); else fb();
+  const fb=()=>{ const ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,txt.length); try{document.execCommand('copy'); bmToast('הועתק. אפשר להדביק בהודעה, או במייל אל yuval@yuvalsnir.co.il');}catch(e){bmToast('לא הצלחתי להעתיק');} ta.remove(); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(()=>bmToast('הועתק. אפשר להדביק בהודעה, או במייל אל yuval@yuvalsnir.co.il'), fb); else fb();
 }
 function wipe(){ if(!confirm("למחוק את התשובות מהמכשיר הזה?")) return; S={}; store(); render(); window.scrollTo(0,0); bmToast("התשובות נמחקו מהמכשיר"); }
 function render(){
@@ -956,7 +974,7 @@ function render(){
     <div class="paper iq-paper" id="iqForm">${formHTML()}
       <div class="send">
         <h3>שליחה</h3>
-        <p>כשסיימתם, לחצו על השליחה. תיפתח הודעת וואטסאפ אליי עם התשובות, וכל מה שנשאר הוא ללחוץ שלח. אם נוח לכם יותר במייל, אפשר להעתיק את התשובות, להדביק ולשלוח אל <a href="mailto:yuvalsnir1@gmail.com?subject=%D7%A9%D7%90%D7%9C%D7%95%D7%9F%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA" dir="ltr" style="color:var(--forest);font-weight:400">yuvalsnir1@gmail.com</a>.</p>
+        <p>כשסיימתם, לחצו על השליחה. תיפתח הודעת וואטסאפ אליי עם התשובות, וכל מה שנשאר הוא ללחוץ שלח. אם נוח לכם יותר במייל, אפשר להעתיק את התשובות, להדביק ולשלוח אל <a href="mailto:yuval@yuvalsnir.co.il?subject=%D7%A9%D7%90%D7%9C%D7%95%D7%9F%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA" dir="ltr" style="color:var(--forest);font-weight:400">yuval@yuvalsnir.co.il</a>.</p>
         <div class="row">
           <button class="bm-btn" onclick="sendWA()">שליחה בוואטסאפ</button>
           <button class="bm-btn ghost" onclick="copyMsg()">העתקת התשובות</button>
@@ -1044,9 +1062,15 @@ iqDateDefault();
 
 <script>
 /* שאלון שנשלח מהקליניקה עם תשובות שכבר מולאו */
-function iqPrefillFromHash(){
-  const m = location.hash.match(/#pre=([^&]+)/); if(!m) return;
-  let a = null; try{ a = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))).a; }catch(e){ a = null; }
+async function iqUnz(z){
+  const b = atob(z.replace(/-/g,'+').replace(/_/g,'/')); const u = new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i] = b.charCodeAt(i);
+  const st = new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return JSON.parse(await new Response(st).text());
+}
+async function iqPrefillFromHash(){
+  const m = location.hash.match(/#(pre|z)=([^&]+)/); if(!m) return;
+  let a = null;
+  if(m[1]==='z'){ try{ a = (await iqUnz(m[2])).a; }catch(e){ a = null; } }
+  else { try{ a = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[2]))))).a; }catch(e){ a = null; } }
   try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
   if(!a) return;
   let added = 0; Object.keys(a).forEach(k=>{ if(S[k]===undefined || S[k]===''){ S[k]=a[k]; added++; } });
