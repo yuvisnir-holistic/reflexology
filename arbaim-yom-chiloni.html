@@ -340,7 +340,7 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-flower-heart{fill:var(--gold)}
 .ay-flower{animation:ay-leaf-in .8s var(--ease-spring) both}
 .ay-day{display:flex;flex-direction:column;align-items:center;margin-top:6px}
-.ay-num{display:block;height:1.1em;overflow:hidden;perspective:400px;font-family:var(--serif);font-weight:300;font-size:6.5rem;line-height:1.1;color:var(--primary);font-variant-numeric:tabular-nums}
+.ay-num{display:block;height:1.1em;overflow:hidden;perspective:400px;font-family:var(--serif);font-weight:400;font-size:8rem;line-height:1.1;color:var(--primary);font-variant-numeric:tabular-nums}
 .ay-num>span{display:block;transform-origin:50% 80%;animation:ay-flip .26s var(--ease-soft) both}
 .ay-day.is-cheer .ay-num{animation:ay-bump .6s var(--ease-spring)}
 .ay-task{margin:16px 0 20px;max-width:17em;text-wrap:balance;animation:ay-rise .5s .15s var(--ease-soft) both}
@@ -613,6 +613,16 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-twin{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ay-twin .field label{font-size:.82rem}
 
+/* סבב 4: גדלים */
+.ay-node text{font-size:20px !important}
+.ay-node.is-today text{font-size:21px !important}
+.ay-seg{grid-template-columns:repeat(3,96px)}
+.ay-seg-thumb{width:96px}
+.ay-seg button{font-size:1.02rem;min-height:42px}
+.ay-page .ay-tiny{font-size:.9rem}
+.ay-info-box .ty-body{font-size:1.05rem}
+.ay-task{font-size:1.6rem}
+
 </style>
 </head>
 <body class="ay">
@@ -792,12 +802,12 @@ function isDone(n){ const r=(state.days||{})[n]; if(isShabbat(n)) return n<=dayI
 function grown(){ let c=0; const idx=Math.min(40,dayIndex()); for(let d=1;d<=idx;d++) if(isDone(d)) c++; return c; }
 
 /* ===== גופן וערב ===== */
-const FS=[1,1.12,1.25], FS_LBL=["טקסט רגיל","טקסט גדול","טקסט גדול מאוד"];
-function applyFs(){ const i=Math.min(2,Math.max(0,+pref("arbaim-yom-fs",0)||0)); document.documentElement.style.setProperty("--fs",FS[i]); }
+const FS=[1.1,1.22,1.36], FS_LBL=["טקסט קטן","טקסט רגיל","טקסט גדול"];
+function applyFs(){ const i=Math.min(2,Math.max(0,+pref("arbaim-yom-fs2",1))); document.documentElement.style.setProperty("--fs",FS[i]); }
 function themePref(){ return pref("arbaim-yom-theme","auto"); }
 function themeNow(){ const t=themePref(); if(t==="day"||t==="night") return t; const h=new Date().getHours(); return (h>=18||h<6)?"night":"day"; }
 function applyTheme(){ const t=themeNow(); document.documentElement.dataset.theme=t; $('meta[name="theme-color"]').setAttribute("content",t==="night"?"#0F221E":"#FBF8F1"); }
-$("#setBtn").innerHTML=ic("gear",21); $("#setBtn").onclick=()=>{ if(screen!=="settings") go("settings"); };
+$("#setBtn").innerHTML=ic("gear",21); $("#setBtn").onclick=()=>{ if(screen!=="settings") go("settings"); else if(NAV.length) goBack(); else tab("today"); };
 function setTheme(t){ setPref("arbaim-yom-theme",t); applyTheme(); render(true); }
 setInterval(()=>{ if(themePref()==="auto") applyTheme(); },60000);
 
@@ -883,10 +893,8 @@ function countUp(target,animate){
   tick();
 }
 /* הסבר נוסף למשימות שצריכות יותר מהמשפט עצמו */
-const NIGUNIM=[];
 const DAY_INFO={
- 5:{btn:"איך בוחרים שיר", html:()=>`<p class="ty-small">שיר שמלווה הוא מנגינה אחת שחוזרים אליה כל יום: בבוקר, ברגע של דחף, בדרך. עדיף שיר שקט ופשוט שאפשר לזמזם גם בלי מילים, ושמרגיש כמו בית. לא צריך לבחור את המושלם. בוחרים את זה שהלב נפתח אליו, ונותנים לו את הימים שנשארו.</p>
-   <p class="ty-tiny is-muted">אפשר גם מנגינה בלי מילים. העיקר שיהיה אחד, ושיחזור.</p>`}
+ 5:{btn:"איך בוחרים", html:()=>`<p class="ty-body">לבחור שיר שאני מתחבר או מתחברת אליו, כזה שמרומם אותי. אפשר לזמזם אותו גם בלי מילים. אותו אחד, כל יום.</p>`}
 };
 function verseChip(){ return (false && VERSES.length && VERSES[0].t)?`<button type="button" class="ay-verse-chip" onclick="go('verseview')">${ic("book")}הפסוק שלי</button>`:""; }
 function todayHTML(){
@@ -919,7 +927,7 @@ function todayHTML(){
   } else {
     h+=`<p class="ty-h1 ay-task">${DAYS[n]}</p>`;
     if(info) h+=info.go?`<button class="ay-link on" style="margin:-8px 0 12px" onclick="go('${info.go}')">${info.btn} ${ic("left",16)}</button>`
-      :`<div class="ay-info" style="margin:-8px 0 14px"><button class="ay-link on" style="margin:0 auto;display:flex" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">${info.btn} ${ic("plus",16)}</button><div class="ay-info-box" hidden>${info.html()}</div></div>`;
+      :`<div class="ay-info" style="margin:-8px 0 14px"><button class="ay-link on" style="margin:0 auto;display:flex" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">${ic("info",18)}${info.btn}</button><div class="ay-info-box" hidden>${info.html()}</div></div>`;
     h+=`<div class="ay-do-wrap" id="doWrap"><button type="button" class="ay-do" id="doBtn" aria-pressed="${done}" onclick="pressDo(${n})">${done?ic("check"):""}עשיתי</button></div>
     <p class="ty-small is-muted ay-cheer-text" id="cheerText" aria-live="polite">${done?"<span>יפה מאוד. עוד צעד בדרך.</span>":""}</p>`;
   }
@@ -954,7 +962,7 @@ function shareDay(n){
 let jSel=null;
 function vineHTML(s){
   const [from,to]=STAGE_RANGE[s], n=to-from+1, idx=dayIndex();
-  const H=n>10?560:420, pts=Array.from({length:n},(_,i)=>({x:130+12*Math.sin(i*1.15), y:(H-24)-i*((H-56)/(n-1))}));
+  const H=n>10?640:470, pts=Array.from({length:n},(_,i)=>({x:130+12*Math.sin(i*1.15), y:30+i*((H-60)/(n-1))}));
   let d=""; pts.forEach((p,i)=>{ const nx=pts[i+1]; if(i===0) d+=`M${p.x.toFixed(1)} ${p.y.toFixed(1)}`; else if(!nx) d+=` L${p.x.toFixed(1)} ${p.y.toFixed(1)}`; else d+=` Q${p.x.toFixed(1)} ${p.y.toFixed(1)} ${((p.x+nx.x)/2).toFixed(1)} ${((p.y+nx.y)/2).toFixed(1)}`; });
   let litTo=0; for(let k=from;k<=Math.min(to,idx);k++) litTo=k-from+1;
   const nodes=pts.map((p,i)=>{ const num=from+i, side=i%2?1:-1, rest=isShabbat(num), today=num===idx, lit=isDone(num), sel=num===jSel;
@@ -1053,12 +1061,12 @@ function programHTML(){
 }
 function togglePrep(el,i){ state.prep=state.prep||{}; state.prep[i]=!state.prep[i]; save(); el.setAttribute("aria-pressed",state.prep[i]); }
 function settingsHTML(){
-  const t=themePref(), fi=Math.min(2,Math.max(0,+pref("arbaim-yom-fs",0)||0));
+  const t=themePref(), fi=Math.min(2,Math.max(0,+pref("arbaim-yom-fs2",1)));
   return `<div class="ay-set">
   <section><h3 class="ty-h2">תצוגה</h3>
     <div class="themes" style="margin:0">${[["auto","אוטומטי"],["day","יום"],["night","ערב"]].map(([k,l])=>`<button type="button" aria-pressed="${t===k}" onclick="setTheme('${k}')">${l}</button>`).join("")}</div>
     <p class="ty-tiny is-muted">במצב אוטומטי גרסת הערב נדלקת משש בערב עד שש בבוקר.</p>
-    <div class="themes" style="margin:0">${["א","א+","א++"].map((l,k)=>`<button type="button" aria-pressed="${fi===k}" style="font-size:${[.9,1.05,1.2][k]}rem" onclick="setFs(${k})">${l}</button>`).join("")}</div></section>
+    <div class="themes" style="margin:0">${["א־","א","א+"].map((l,k)=>`<button type="button" aria-pressed="${fi===k}" style="font-size:${[.9,1.05,1.2][k]}rem" onclick="setFs(${k})">${l}</button>`).join("")}</div></section>
   <section><h3 class="ty-h2">הפרטים שלי</h3>
     <div class="field"><label for="habitInput">ממה אני משתחרר או משתחררת?</label><input type="text" id="habitInput" value="${esc(state.habit||"")}"></div>
     <div class="field"><label for="startInput">יום 1</label><input type="date" id="startInput" value="${state.start}"><span class="ty-tiny is-muted">שינוי התאריך מוחק את הסימונים שנעשו עד עכשיו.</span></div>
@@ -1075,7 +1083,7 @@ function settingsHTML(){
     <div id="resetBox"><button class="btn small line" style="color:var(--fire)" onclick="askReset()">איפוס התוכנית</button></div></section>
   </div>`;
 }
-function setFs(k){ setPref("arbaim-yom-fs",k); applyFs(); render(true); }
+function setFs(k){ setPref("arbaim-yom-fs2",k); applyFs(); render(true); }
 function saveDetails(btn){
   const v=$("#startInput").value; if(!v){ $("#startInput").focus(); return; }
   if(state.start!==v) state.days={};
