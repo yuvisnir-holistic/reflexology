@@ -842,6 +842,7 @@ function iqPartHTML(html, part, A){
   r.querySelectorAll('[data-tri]').forEach(function(el){ var id = el.getAttribute('data-tri'); if(/^s\d+$/.test(id) && IQ_HOME_STMTS.indexOf(id)<0 && !A[id]) el.remove(); });
   r.querySelectorAll('.iq-nature').forEach(function(el){ var i = el.querySelector('input[data-r]'), id = i && i.getAttribute('data-r'); if(id && IQ_HOME_NATURE.indexOf(id)<0 && !A[id]) el.remove(); });
   /* "שניהם" ירד: מי שבוחר "בנפש" נשאל גם איפה זה מורגש בגוף */
+  var cw = r.querySelector('textarea[data-k="c_world"]'); if(cw && !(A.c_world||'').trim()){ var ci = cw.closest('.iq-item'); (ci||cw).remove(); }
   var both = r.querySelector('input[data-r="m_kind"][value="both"]'); if(both && A.m_kind!=='both'){ var bo = both.closest('.iq-opt'); (bo||both).remove(); }
   /* אורח חיים: "הערה" קטנה ליד כל שאלה, נפתחת בלחיצה */
   var life = secs.filter(function(s){ return iqSecName(s)==='אורח חיים'; })[0];
