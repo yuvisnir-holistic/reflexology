@@ -429,6 +429,102 @@ html body header.top:not(.compact){padding-bottom:24px!important}
 @media print{.iq-opts.ys-closed{display:grid!important}.iq-group.ys-gate{border:0;background:none;padding:0}.iq-group.ys-gate::before,.iq-group.ys-gate::after{display:none}.ys-gate-hint{display:none}}
 </style>
 <style id="ys-logo-css">.ys-logo{position:absolute;top:10px;right:14px;margin:0!important;z-index:5;display:block;width:max-content;line-height:0;text-decoration:none}.ys-logo img{height:22px;width:auto;display:block}@media(min-width:900px){.ys-logo{right:clamp(24px,8vw,190px)}.ys-logo img{height:52px}}header.compact .ys-logo,.compact .ys-logo{display:none!important}</style>
+<style id="ys-v3">
+/* ===== עיצוב 2026-12: קרם וחול, פרקים אחד אחרי השני (לפי ההצעה מ-Lovable) — מסך בלבד ===== */
+@media screen{
+:root{--v3-page:#FAF8F3;--v3-head:#EFE7D6;--v3-card:#FFFFFF;--v3-ink:#263B36;--v3-muted:#5F6E69;--v3-line:#E5E1D5;--v3-sel:#EEF3EC;--v3-acc:#2F5A50;--v3-btn:#B6613A;--v3-btnh:#9F5230}
+html body{background:var(--v3-page)!important;color:var(--v3-ink)}
+html body header.top{background:var(--v3-head)!important;color:var(--v3-ink)!important;box-shadow:0 1px 0 #E2D8C3!important}
+html body header.top::before,html body header.top .ys-mark{display:none!important}
+html body header.top h1{color:var(--v3-ink)!important;font-weight:500!important;font-size:34px}
+html body header.top .sub{color:var(--v3-muted)!important}
+html body header.top.compact h1{font-size:20px!important}
+html body .ys-prog-top{color:var(--v3-ink)!important}
+html body .ys-prog-lab{font-weight:500!important}
+html body .ys-prog-name{color:var(--v3-muted)!important;opacity:1!important}
+html body .ys-prog-track{background:#E2D8C3!important;height:4px!important}
+html body .ys-prog-fill{background:var(--v3-acc)!important}
+html body main{padding-bottom:110px}
+html body .paper{background:var(--v3-card)!important;border:1px solid var(--v3-line)!important;border-radius:20px!important;box-shadow:0 2px 14px -10px rgba(38,59,54,.25)!important}
+html body .iq-intro{font-size:17px;line-height:1.65;color:var(--v3-ink)}
+html body .iq-home-t{background:var(--v3-sel)!important}
+html body .iq-done{background:var(--v3-sel)!important;border-color:var(--v3-line)!important}
+html body .iq-lbl{font-weight:500!important;font-size:19px!important;line-height:1.45}
+html body .iq-hint{font-size:14.5px!important;color:var(--v3-muted)!important}
+html body .iq-paper input[type=text],html body .iq-paper textarea{border:1px solid var(--v3-line)!important;border-radius:12px!important;font-size:17px!important;background:#fff}
+html body .iq-paper textarea:focus,html body .iq-paper input[type=text]:focus{border-color:var(--v3-acc)!important;box-shadow:0 0 0 3px rgba(47,90,80,.12)!important}
+/* תשובות ארוכות: שורות ברוחב מלא */
+html body .iq-opts.col,html body .iq-opts.iq-grid2{display:grid!important;gap:8px!important}
+html body .iq-opts.col .iq-opt,html body .iq-opts.iq-grid2 .iq-opt{border:1px solid var(--v3-line);border-radius:12px;padding:13px 12px!important;font-size:17px!important;line-height:1.5;background:#fff;min-height:52px;align-items:flex-start;gap:12px;transition:background .15s,border-color .15s}
+html body .iq-opts.col .iq-opt.on,html body .iq-opts.iq-grid2 .iq-opt.on{background:var(--v3-sel);border-color:var(--v3-acc)}
+html body .iq-opt input{width:20px!important;height:20px!important;margin-top:3px!important;accent-color:var(--v3-acc)!important}
+html body .iq-opts:not(.col):not(.iq-grid2) .iq-opt{border:1px solid var(--v3-line)!important;font-size:16px!important;background:#fff;box-shadow:none!important;transform:none!important}
+html body .iq-opts:not(.col):not(.iq-grid2) .iq-opt.on{background:var(--v3-sel)!important;border-color:var(--v3-acc)!important}
+html body .iq-tri.iq-stmt1 button.iq-stmtb{border:1px solid var(--v3-line)!important;border-radius:12px!important;padding:13px 12px!important;font-size:17px!important;line-height:1.5;background:#fff!important}
+html body .iq-tri.iq-stmt1 button.iq-stmtb.on{background:var(--v3-sel)!important;border-color:var(--v3-acc)!important}
+html body .iq-tri.iq-stmt1 button.iq-stmtb.on .ck{background:var(--v3-acc)!important;border-color:var(--v3-acc)!important}
+html body .iq-stmt1{margin:0 0 8px!important}
+html body .iq-nature{margin:22px 0!important}
+/* סולם 0 עד 10: 0 מימין */
+.ys-sc-row{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;width:100%}
+html body .ys-sc-row .iq-sc{width:auto!important;height:46px!important;border-radius:10px!important;font-size:18px!important;font-weight:500!important;border:1px solid var(--v3-line)!important;background:#fff!important;box-shadow:none!important;transform:none!important}
+html body .ys-sc-row .iq-sc.on{background:var(--v3-acc)!important;color:#fff!important;border-color:var(--v3-acc)!important}
+.ys-sc-ends{display:flex;justify-content:space-between;gap:12px;width:100%;margin-top:8px;font-size:13px;color:var(--v3-muted)}
+html body .iq-scale.ys-sc{display:block!important}
+/* פרקים */
+.ys-ch #iqForm > section.iq-acc:not(.open){display:none!important}
+.ys-ch #iqForm > section.iq-acc{margin-top:6px!important}
+.ys-ch #iqForm > section.iq-acc > .iq-acc-h{pointer-events:none;border:0!important;background:none!important;padding:6px 0 4px!important;font-size:28px!important;font-weight:500!important;color:var(--v3-ink)!important}
+.ys-ch #iqForm > section.iq-acc > .iq-acc-h .ch,.ys-ch #iqForm > section.iq-acc > .iq-acc-h .c,.ys-ch #iqForm > section.iq-acc > .iq-acc-h .ys-n,.ys-ch #iqForm > section.iq-acc > .iq-acc-h .ys-tick{display:none!important}
+.ys-ch .iq-acc-next{display:none!important}
+.ys-ch .ys-pre-hide{display:none!important}
+.ys-ch.ys-rev #iqForm > section.iq-acc{display:none!important}
+.ys-ch:not(.ys-rev) #iqForm .send{display:none!important}
+.ys-steps{display:flex;justify-content:space-between;gap:6px;margin:18px 0 22px}
+.ys-steps button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;cursor:pointer;font:inherit;font-size:12.5px;color:var(--v3-muted);min-height:44px;padding:0}
+.ys-steps button i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--v3-line);background:#fff;font-size:14px;color:var(--v3-ink)}
+.ys-steps button.done i{border-color:var(--v3-acc);color:var(--v3-acc)}
+.ys-steps button[aria-current] i{background:var(--v3-acc);border-color:var(--v3-acc);color:#fff}
+.ys-steps button[aria-current]{color:var(--v3-ink)}
+.ys-steps button span{line-height:1.25;text-align:center}
+.ys-xnote{margin:26px 0 0;border-top:1px solid var(--v3-line);padding-top:12px}
+.ys-xnote>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:8px;color:var(--v3-muted);font-size:16px}
+.ys-xnote>summary::-webkit-details-marker{display:none}
+.ys-xnote>summary small{font-size:13px;opacity:.8}
+.ys-xnote>summary::after{content:"";width:7px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin-inline-start:auto}
+.ys-xnote[open]>summary::after{transform:rotate(135deg)}
+.ys-xnote .iq-item{margin-top:4px!important}
+.ys-xnote .iq-lbl{display:none!important}
+#ysNav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(250,248,243,.96);backdrop-filter:blur(6px);border-top:1px solid var(--v3-line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+#ysNav .in{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#ysNav button{font:inherit;font-size:16px;min-height:48px;border-radius:12px;padding:0 20px;cursor:pointer}
+#ysNav .prev{background:none;border:0;color:var(--v3-ink)}
+#ysNav .prev[disabled]{opacity:.35;cursor:default}
+#ysNav .next{background:var(--v3-btn);color:#fff;border:0;min-width:150px}
+#ysNav .next:hover{background:var(--v3-btnh)}
+.ys-rev #ysNav{display:none}
+.ys-review h2{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:26px;margin:0 0 4px;color:var(--v3-ink)}
+.ys-review>p{color:var(--v3-muted);font-size:15px;margin:0 0 10px}
+.ys-review .r{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--v3-line);padding:10px 0;font-size:16px}
+.ys-review .r span small{color:var(--v3-muted);font-size:13.5px;margin-inline-start:6px}
+.ys-review .r button{background:none;border:0;color:var(--v3-btn);font:inherit;font-size:15px;cursor:pointer;min-height:44px;padding:0 6px}
+html body .send{border-top:0!important;margin-top:22px!important;padding-top:0!important}
+html body .send .bm-btn{background:var(--v3-btn)!important;border-radius:12px!important;font-weight:500!important;min-height:50px;font-size:17px}
+html body .send .bm-btn.ghost{background:transparent!important;color:var(--v3-ink)!important;border:1px solid var(--v3-line)!important}
+html body .send .row{display:grid!important;gap:8px}
+.send h3{margin-top:22px!important;font-weight:500!important}
+.send > p{font-size:16px!important}
+.ys-mail{display:block;text-align:center;margin:10px 0 0;color:var(--v3-ink);font-size:15px}
+.ys-backq{background:none;border:0;color:var(--v3-muted);font:inherit;font-size:15px;cursor:pointer;min-height:44px;padding:0}
+}
+@media screen and (max-width:640px){
+  html body header.top h1{font-size:28px}
+  .ys-sc-row{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ys-steps button span{display:none}
+  .ys-ch #iqForm > section.iq-acc > .iq-acc-h{font-size:25px!important}
+  html body .paper{padding:20px 16px!important}
+}
+</style>
 </head>
 <body>
 <header class="top"><a class="ys-logo" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><img src="logo-white.png" alt="יובל שניר"></a><h1>שאלון היכרות</h1><div class="sub">כדי שנדע במה חשוב להתמקד</div></header>
@@ -707,7 +803,7 @@ function iqScale(id,lo,hi){ let h=`<div class="iq-scale" data-scale="${id}"><spa
 function iqFormHTML(p){
   let h = "";
   h += `<div class="paper-h"><h2>שאלון היכרות</h2><span class="paper-brand">יובל שניר, רפלקסולוג ומטפל הוליסטי</span></div>`;
-  h += `<p class="iq-intro">השאלון הזה נועד לדייק את הטיפול, כך שיתאים בדיוק לכם. הוא לא בודק אם משהו נכון או לא, אלא עוזר לנו לראות יחד איפה הכוחות שלכם זורמים, ואיפה משהו נתקע. ענו בכנות ובקצרה, ואין צורך לחשוב יותר מדי. אפשר לדלג על כל שאלה שלא מתאימה. התשובות נשמרות במכשיר, כך שאפשר לעצור באמצע ולחזור אחר כך.</p>`;
+  h += `<p class="iq-intro">השאלון עוזר לי לדייק את הטיפול, כך שיתאים בדיוק לכם. אין תשובות נכונות או לא נכונות, ואפשר לדלג על כל שאלה. התשובות נשמרות במכשיר, כך שאפשר לעצור ולחזור אחר כך.</p>`;
   h += `<p class="iq-intro small">השאלון לא מחליף אבחון או מעקב רפואי.</p>`;
   h += `<section class="iq-q"><h3>פרטים</h3><div class="iq-details" style="grid-template-columns:2fr 1fr 2fr 1.4fr">
     <div><label>שם</label><input type="text" value="${iqBlank?"":iqEsc(p.name)}" readonly tabindex="-1"></div>
@@ -900,7 +996,7 @@ function iqHomeIntro(full){
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var sum = iqPartSummary('clinic', full, S);
   var body = sum.length ? sum.map(function(s){ return '<div class="iq-done-sec"><b>'+esc(s.sec)+'</b>'+s.lines.map(function(l){ return '<p><span>'+esc(l.q)+'</span> '+esc(l.a)+'</p>'; }).join('')+'</div>'; }).join('') : '<p class="iq-hint">עוד לא נרשמו כאן תשובות מהמפגש.</p>';
-  return '<div class="iq-home-intro"><p class="iq-home-t">החלק הזה של השאלון הוא על רגש ומחשבה. זה לוקח בערך 10 דקות, ואפשר לעצור ולחזור.</p>'
+  return '<div class="iq-home-intro"><p class="iq-home-t">החלק הזה הוא על רגש ומחשבה, ולוקח בערך 10 דקות.</p>'
     + (S.f_name ? '' : '<div class="iq-item"><label class="iq-lbl" for="iq_f_name">שם</label><input type="text" id="iq_f_name" data-k="f_name" autocomplete="name"></div>')
     + '<details class="iq-done"><summary>מה מילאנו במפגש</summary>' + body
     + '<div class="iq-item"><label class="iq-lbl" for="iq_pre_add">רוצים להוסיף או לתקן משהו ממה שמילאנו? (לא חובה)</label><textarea id="iq_pre_add" data-k="pre_add" rows="2"></textarea></div></details></div>';
@@ -975,7 +1071,7 @@ function render(){
     <div class="paper iq-paper" id="iqForm">${formHTML()}
       <div class="send">
         <h3>שליחה</h3>
-        <p>כשסיימתם, לחצו על השליחה. תיפתח הודעת וואטסאפ אליי עם התשובות, וכל מה שנשאר הוא ללחוץ שלח. אם נוח לכם יותר במייל, אפשר להעתיק את התשובות, להדביק ולשלוח אל <a href="mailto:yuval@yuvalsnir.co.il?subject=%D7%A9%D7%90%D7%9C%D7%95%D7%9F%20%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA" dir="ltr" style="color:var(--forest);font-weight:400">yuval@yuvalsnir.co.il</a>.</p>
+        <p>כשסיימתם, לחצו על השליחה. תיפתח הודעת וואטסאפ אליי עם התשובות, וכל מה שנשאר הוא ללחוץ שלח.</p>
         <div class="row">
           <button class="bm-btn" onclick="sendWA()">שליחה בוואטסאפ</button>
           <button class="bm-btn ghost" onclick="copyMsg()">העתקת התשובות</button>
@@ -1207,7 +1303,7 @@ iqPreNote();
 /* ===== שאלון מתקדם מקוצר (נובמבר 2026) =====
    השדות שירדו לא נמחקו מהקוד: הם מוסתרים, כדי שתשובות ישנות ימשיכו להופיע ושהמזהים לא ישתנו. */
 (function(){
-  const HIDE_ITEMS = ['iq_m_why','iq_h_injury','iq_h_scars','iq_l_dreams','iq_l_food','iq_l_sens','iq_c_wish','iq_c_hobby','iq_c_hard','iq_l_stress_other','iq_e_notes','iq_s_notes','iq_sf_notes','iq_n_notes'];
+  const HIDE_ITEMS = ['iq_m_why','iq_h_injury','iq_h_scars','iq_l_dreams','iq_l_food','iq_l_sens','iq_c_wish','iq_c_hobby','iq_c_hard','iq_l_stress_other'];
   const HIDE_RADIOS = ['iq_l_bed','iq_l_wakes','iq_l_plate','iq_l_veg'];
   const RELABEL = {
     iq_h_surg: 'ניתוחים, אשפוזים, תאונות, פציעות וצלקות, ואיפה בגוף',
@@ -1304,6 +1400,94 @@ try{ render(); }catch(e){}
 })();
 </script>
 <script id="ys-logo-js">(function(){function go(){var l=document.querySelector('.ys-logo');if(!l)return;var c=l.closest('header,.header,.top');if(!c)return;if(l.parentNode!==c)c.insertBefore(l,c.firstChild);var busy=false;function txtRect(e){var r=document.createRange();r.selectNodeContents(e);var a=r.getClientRects(),o=null;for(var i=0;i<a.length;i++){var q=a[i];if(!q.width||!q.height)continue;if(!o)o={left:q.left,right:q.right,top:q.top,bottom:q.bottom};else{o.left=Math.min(o.left,q.left);o.right=Math.max(o.right,q.right);o.top=Math.min(o.top,q.top);o.bottom=Math.max(o.bottom,q.bottom)}}if(o)o.height=o.bottom-o.top;return o}function place(){if(busy)return;busy=true;if(getComputedStyle(c).position==='static')c.style.position='relative';if(c.dataset.ysPad==null)c.dataset.ysPad=c.style.paddingTop||'';c.style.paddingTop=c.dataset.ysPad;var cr=c.getBoundingClientRect(),W=document.documentElement.clientWidth;if(innerWidth<900){l.style.top='10px';l.style.right=(14-(W-cr.right))+'px';var lr=l.getBoundingClientRect(),need=0;[].forEach.call(c.querySelectorAll('*'),function(e){if(l.contains(e))return;var has=false;for(var k=e.firstChild;k;k=k.nextSibling){if(k.nodeType===3&&k.nodeValue.trim()){has=true;break}}if(!has&&!/^(INPUT|BUTTON|SELECT)$/i.test(e.tagName))return;var q=has?txtRect(e):e.getBoundingClientRect();if(!q||!q.height)return;if(q.left<lr.right+6&&q.right>lr.left-6&&q.top<lr.bottom+6)need=Math.max(need,lr.bottom+6-q.top)});if(need>0)c.style.paddingTop=(parseFloat(getComputedStyle(c).paddingTop)+need)+'px'}else{var bt=cr.bottom;[].forEach.call(c.querySelectorAll('nav,.tabnav,.tabs,.tabbar,.search-wrap'),function(e){var q=e.getBoundingClientRect();if(q.height&&q.top>cr.top+20&&q.top<bt)bt=q.top});l.style.top=Math.max(8,(bt-cr.top)/2-l.offsetHeight/2)+'px';var d=Math.min(190,Math.max(24,innerWidth*.08));l.style.right=(d-(W-cr.right))+'px'}busy=false}place();setTimeout(place,300);setTimeout(place,1500);addEventListener("resize",place);addEventListener('load',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);var im=l.querySelector('img');if(im&&!im.complete)im.addEventListener('load',place);new MutationObserver(function(){if(!busy)place()}).observe(c,{attributes:true,attributeFilter:['class']})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
+<script id="ys-chapters">
+/* ===== שאלון בפרקים (דצמבר 2026): פרק אחד בכל פעם, ניווט קבוע למטה, מסך בדיקה לפני שליחה ===== */
+(function(){
+  const KEY = 'pt';
+  const B = document.body; B.classList.add('ys-ch');
+  const logo = document.querySelector('header.top .ys-logo img'); if(logo) logo.src = 'logo-color.png';
+  const nav = document.createElement('div'); nav.id = 'ysNav';
+  nav.innerHTML = '<div class="in"><button type="button" class="prev">→ הקודם</button><button type="button" class="next">המשך ←</button></div>';
+  document.body.appendChild(nav);
+  const root = () => document.getElementById('iqForm');
+  const secs = () => { const r = root(); return r ? [...r.querySelectorAll(':scope > section.iq-acc')] : []; };
+  const open = () => (window.IQ_ACC||IQ_ACC)[KEY] || new Set([0]);
+  const cur = () => { const s = open(); return s.size ? [...s][0] : -1; };
+  const nameOf = sec => { const t = sec.querySelector(':scope > .iq-acc-h .t'); return t ? t.textContent.trim() : ''; };
+  const answered = sec => { let n = 0; sec.querySelectorAll('[data-k]').forEach(el => { if(el.value && String(el.value).trim()) n++; }); return n + sec.querySelectorAll('input[data-c]:checked, input[data-r]:checked, .iq-sc.on, .iq-tri button.on').length; };
+  function go(i){
+    const s = open(); s.clear(); if(i>=0) s.add(i);
+    iqAccApply(root(), KEY); paint();
+    const r = root(); if(r){ const h = document.querySelector('header.top'); const y = r.getBoundingClientRect().top + window.scrollY - (h ? 70 : 0); window.scrollTo({top: Math.max(0, i<=0 ? 0 : y), behavior:'auto'}); }
+  }
+  window.ysGo = go;
+  function prep(){
+    const r = root(); if(!r || r.dataset.ysPrep) return; r.dataset.ysPrep = '1';
+    const list = secs();
+    /* כל מה שלפני הפרק הראשון: מוצג רק בפרק הראשון ובמסך הבדיקה */
+    const first = list[0];
+    [...r.children].forEach(el => { if(first && el.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING) el.classList.add('ys-pre'); });
+    /* שורת השלבים */
+    const st = document.createElement('div'); st.className = 'ys-steps'; st.setAttribute('aria-label','חלקי השאלון');
+    st.innerHTML = list.map((s,i) => `<button type="button" data-i="${i}"><i>${i+1}</i><span>${nameOf(s)}</span></button>`).join('');
+    st.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if(b) go(+b.dataset.i); });
+    if(first) r.insertBefore(st, first);
+    /* הערה חופשית בסוף כל פרק, מקופלת */
+    list.forEach(sec => {
+      const body = sec.querySelector(':scope > .iq-acc-b') || sec;
+      const ta = body.querySelector('textarea[data-k$="_notes"]:not([data-k="m_notes"]), textarea[data-k="c_more"]');
+      if(!ta || ta.closest('.ys-xnote')) return;
+      const item = ta.closest('.iq-item'); if(!item) return;
+      const d = document.createElement('details'); d.className = 'ys-xnote'; if(ta.value.trim()) d.open = true;
+      d.innerHTML = '<summary>' + (ta.dataset.k==='c_more' ? 'עוד משהו שחשוב לכם שאדע?' : 'משהו שלא הופיע כאן ותרצו להוסיף?') + ' <small>לבחירתכם</small></summary>';
+      ta.setAttribute('aria-label', ta.dataset.k==='c_more' ? 'עוד משהו שחשוב לכם שאדע' : 'משהו שלא הופיע כאן');
+      item.parentNode.insertBefore(d, item); d.appendChild(item);
+      const nx = body.querySelector(':scope > .iq-acc-next'); if(nx) body.appendChild(nx);
+    });
+    /* סולם: שורת כפתורים, ומתחתיה המילים של הקצוות */
+    r.querySelectorAll('.iq-scale:not(.ys-sc)').forEach(w => {
+      w.classList.add('ys-sc');
+      const ends = [...w.querySelectorAll(':scope > .end')], btns = [...w.querySelectorAll(':scope > .iq-sc')];
+      const row = document.createElement('div'); row.className = 'ys-sc-row'; btns.forEach(b => row.appendChild(b));
+      const en = document.createElement('div'); en.className = 'ys-sc-ends';
+      if(ends[0]) en.innerHTML = '<span>0 · ' + ends[0].textContent + '</span><span>10 · ' + (ends[1] ? ends[1].textContent : '') + '</span>';
+      ends.forEach(e => e.remove()); w.appendChild(row); w.appendChild(en);
+    });
+    /* מסך בדיקה ושליחה */
+    const send = r.querySelector('.send');
+    if(send && !send.querySelector('.ys-review')){
+      const rv = document.createElement('div'); rv.className = 'ys-review';
+      send.insertBefore(rv, send.firstChild);
+      const h3 = send.querySelector(':scope > h3'); if(h3) h3.textContent = 'שליחה ליובל';
+      const row = send.querySelector('.row');
+      if(row && !send.querySelector('.ys-mail')){ const m = document.createElement('a'); m.className = 'ys-mail'; m.href = '#'; m.textContent = 'או לשלוח במייל';
+        m.addEventListener('click', e => { e.preventDefault(); if(!Object.keys(S).length){ bmToast('השאלון עוד ריק'); return; } if(!(S.f_name||'').trim()){ bmToast('כתבו שם בראש השאלון'); go(0); setTimeout(()=>{ const n=document.getElementById('iq_f_name'); if(n) n.focus(); }, 50); return; }
+          location.href = 'mailto:yuval@yuvalsnir.co.il?subject=' + encodeURIComponent('שאלון היכרות' + (S.f_name ? ', ' + S.f_name.trim() : '')) + '&body=' + encodeURIComponent(message()); });
+        row.insertAdjacentElement('afterend', m); }
+    }
+    r.addEventListener('input', paintSoon); r.addEventListener('change', paintSoon); r.addEventListener('click', paintSoon);
+  }
+  let raf = 0; function paintSoon(){ if(!raf) raf = requestAnimationFrame(()=>{ raf = 0; paint(); }); }
+  function paint(){
+    const r = root(); if(!r) return; const list = secs(), i = cur(), rev = i<0;
+    B.classList.toggle('ys-rev', rev);
+    r.querySelectorAll('.ys-pre').forEach(el => el.classList.toggle('ys-pre-hide', !(i===0 || rev)));
+    r.querySelectorAll('.ys-pre.iq-intro, .ys-pre.iq-hint, .ys-pre .iq-home-t').forEach(el => { if(rev) el.classList.add('ys-pre-hide'); else if(i===0) el.classList.remove('ys-pre-hide'); });
+    r.querySelectorAll('.ys-steps button').forEach((b,k) => { if(k===i) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); b.classList.toggle('done', !!list[k] && answered(list[k])>0); });
+    const prev = nav.querySelector('.prev'), next = nav.querySelector('.next');
+    prev.disabled = i<=0; next.textContent = i===list.length-1 ? 'בדיקה לפני שליחה ←' : 'המשך ←';
+    const rv = r.querySelector('.ys-review');
+    if(rv && rev){
+      rv.innerHTML = '<h2>לפני השליחה</h2><p>אפשר לעבור על החלקים ולחזור לכל אחד מהם לשינוי.</p>' + list.map((s,k) => { const n = answered(s); return `<div class="r"><span>${nameOf(s)}<small>${n ? (n===1?'תשובה אחת':n+' תשובות') : 'עוד לא מולא'}</small></span><button type="button" onclick="ysGo(${k})">עריכה</button></div>`; }).join('');
+    }
+  }
+  nav.querySelector('.prev').addEventListener('click', () => { const i = cur(); if(i>0) go(i-1); });
+  nav.querySelector('.next').addEventListener('click', () => { const i = cur(), n = secs().length; go(i < n-1 ? i+1 : -1); });
+  const _r = render;
+  render = function(){ _r.apply(this, arguments); prep(); paint(); };
+  prep(); paint();
+})();
+</script>
 <script src="fontsize.js"></script>
 </body>
 </html>
