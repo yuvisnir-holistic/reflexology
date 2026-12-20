@@ -432,9 +432,11 @@ html body header.top:not(.compact){padding-bottom:24px!important}
 <style id="ys-v3">
 /* ===== עיצוב 2026-12: קרם וחול, פרקים אחד אחרי השני (לפי ההצעה מ-Lovable) — מסך בלבד ===== */
 @media screen{
-:root{--v3-page:#FAF8F3;--v3-head:#EFE7D6;--v3-card:#FFFFFF;--v3-ink:#263B36;--v3-muted:#5F6E69;--v3-line:#E5E1D5;--v3-sel:#EEF3EC;--v3-acc:#2F5A50;--v3-btn:#B6613A;--v3-btnh:#9F5230}
+:root{--v3-page:#FAF8F3;--v3-head:#E3ECE0;--v3-card:#FFFFFF;--v3-ink:#263B36;--v3-muted:#5F6E69;--v3-line:#E5E1D5;--v3-sel:#EEF3EC;--v3-acc:#2F5A50;--v3-btn:#B6613A;--v3-btnh:#9F5230}
 html body{background:var(--v3-page)!important;color:var(--v3-ink)}
-html body header.top{background:var(--v3-head)!important;color:var(--v3-ink)!important;box-shadow:0 1px 0 #E2D8C3!important}
+html body header.top{background:var(--v3-head)!important;color:var(--v3-ink)!important;box-shadow:0 1px 0 #CFDBCB!important}
+html body header.top .ys-prog{display:none!important}
+html body header.top.compact{padding-top:calc(10px + env(safe-area-inset-top,0px))!important;padding-bottom:10px!important}
 html body header.top::before,html body header.top .ys-mark{display:none!important}
 html body header.top h1{color:var(--v3-ink)!important;font-weight:500!important;font-size:34px}
 html body header.top .sub{color:var(--v3-muted)!important}
@@ -480,7 +482,12 @@ html body .iq-scale.ys-sc{display:block!important}
 .ys-ch .ys-pre-hide{display:none!important}
 .ys-ch.ys-rev #iqForm > section.iq-acc{display:none!important}
 .ys-ch:not(.ys-rev) #iqForm .send{display:none!important}
-.ys-steps{display:flex;justify-content:space-between;gap:6px;margin:18px 0 22px}
+.ys-fprog{margin:18px 0 0}
+.ys-fprog .t{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--v3-ink)}
+.ys-fprog .t span+span{color:var(--v3-muted)}
+.ys-fprog .k{height:4px;border-radius:4px;background:var(--v3-line);margin-top:8px;overflow:hidden}
+.ys-fprog .k i{display:block;height:100%;background:var(--v3-acc);transition:width .3s}
+.ys-steps{display:flex;justify-content:space-between;gap:6px;margin:12px 0 22px}
 .ys-steps button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;cursor:pointer;font:inherit;font-size:12.5px;color:var(--v3-muted);min-height:44px;padding:0}
 .ys-steps button i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--v3-line);background:#fff;font-size:14px;color:var(--v3-ink)}
 .ys-steps button.done i{border-color:var(--v3-acc);color:var(--v3-acc)}
@@ -938,6 +945,7 @@ function iqPartHTML(html, part, A){
   r.querySelectorAll('[data-tri]').forEach(function(el){ var id = el.getAttribute('data-tri'); if(/^s\d+$/.test(id) && IQ_HOME_STMTS.indexOf(id)<0 && !A[id]) el.remove(); });
   r.querySelectorAll('.iq-nature').forEach(function(el){ var i = el.querySelector('input[data-r]'), id = i && i.getAttribute('data-r'); if(id && IQ_HOME_NATURE.indexOf(id)<0 && !A[id]) el.remove(); });
   /* "שניהם" ירד: מי שבוחר "בנפש" נשאל גם איפה זה מורגש בגוף */
+  var cev = r.querySelector('textarea[data-k="c_events"]'); if(cev){ var cevI = cev.closest('.iq-item'); var fin = [].slice.call(r.querySelectorAll('section.iq-q')).filter(function(s){ return iqSecName(s)==='לסיום'; })[0]; var h3f = fin && fin.querySelector('h3'); if(cevI && h3f && h3f.nextSibling!==cevI) fin.insertBefore(cevI, h3f.nextSibling); }
   var cw = r.querySelector('textarea[data-k="c_world"]'); if(cw && !(A.c_world||'').trim()){ var ci = cw.closest('.iq-item'); (ci||cw).remove(); }
   var both = r.querySelector('input[data-r="m_kind"][value="both"]'); if(both && A.m_kind!=='both'){ var bo = both.closest('.iq-opt'); (bo||both).remove(); }
   /* אורח חיים: "הערה" קטנה ליד כל שאלה, נפתחת בלחיצה */
@@ -1431,7 +1439,8 @@ try{ render(); }catch(e){}
     const st = document.createElement('div'); st.className = 'ys-steps'; st.setAttribute('aria-label','חלקי השאלון');
     st.innerHTML = list.map((s,i) => `<button type="button" data-i="${i}"><i>${i+1}</i><span>${nameOf(s)}</span></button>`).join('');
     st.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if(b) go(+b.dataset.i); });
-    if(first) r.insertBefore(st, first);
+    const fp = document.createElement('div'); fp.className = 'ys-fprog'; fp.innerHTML = '<div class="t"><span class="a"></span><span class="b"></span></div><div class="k"><i></i></div>';
+    if(first){ r.insertBefore(fp, first); r.insertBefore(st, first); }
     /* הערה חופשית בסוף כל פרק, מקופלת */
     list.forEach(sec => {
       const body = sec.querySelector(':scope > .iq-acc-b') || sec;
@@ -1474,6 +1483,7 @@ try{ render(); }catch(e){}
     r.querySelectorAll('.ys-pre').forEach(el => el.classList.toggle('ys-pre-hide', !(i===0 || rev)));
     r.querySelectorAll('.ys-pre.iq-intro, .ys-pre.iq-hint, .ys-pre .iq-home-t').forEach(el => { if(rev) el.classList.add('ys-pre-hide'); else if(i===0) el.classList.remove('ys-pre-hide'); });
     r.querySelectorAll('.ys-steps button').forEach((b,k) => { if(k===i) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); b.classList.toggle('done', !!list[k] && answered(list[k])>0); });
+    const fp = r.querySelector('.ys-fprog'); if(fp){ fp.querySelector('.a').textContent = rev ? 'בדיקה לפני שליחה' : 'חלק '+(i+1)+' מתוך '+list.length; fp.querySelector('.b').textContent = rev ? '' : nameOf(list[i]||document.body); fp.querySelector('i').style.width = (rev ? 100 : Math.round((i+1)/list.length*100))+'%'; }
     const prev = nav.querySelector('.prev'), next = nav.querySelector('.next');
     prev.disabled = i<=0; next.textContent = i===list.length-1 ? 'בדיקה לפני שליחה ←' : 'המשך ←';
     const rv = r.querySelector('.ys-review');
