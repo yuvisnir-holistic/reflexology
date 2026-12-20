@@ -293,18 +293,253 @@ input[type=range]{width:100%;accent-color:var(--primary)}
   .breath-in,.breath-out{display:none}.breath-static{display:block}
   .breath-orb{transform:scale(.8)}.tap-pulse,.ripple{display:none}
 }
+/* ===== גרסה 2: מינימלית ומונפשת (לפי Lovable /v2) ===== */
+:root{--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.ay-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:calc(10px + env(safe-area-inset-top)) 14px 4px;background:var(--background);transition:background-color .5s ease}
+.ay-top-side{display:flex;gap:4px;align-items:center;min-width:92px}
+.ay-top-side.end{justify-content:flex-end}
+.ay-top-title{flex:1;text-align:center;min-height:1.4em}
+.ay-icon{width:44px;height:44px;flex:none;border-radius:999px;display:grid;place-items:center;color:var(--muted-foreground);transition:transform .35s var(--ease-spring),background-color .2s ease}
+.ay-icon:active{transform:scale(.86)}
+.ay-icon.ghost{visibility:hidden}
+.ay-icon-spin{display:grid;animation:ay-spin-in .5s var(--ease-spring) both}
+.ay-size{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center}
+.ay-size-dots{display:flex;gap:3px}
+.ay-size-dots i{width:4px;height:4px;border-radius:50%;background:var(--border);transition:background-color .2s ease}
+.ay-size-dots i.on{background:var(--gold)}
+.ay-main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:4px 26px calc(150px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.ay-screen{flex:1;display:flex;flex-direction:column;animation:ay-screen-in .38s var(--ease-soft) both}
+.ay-screen.calm{animation:none}
+.ay-screen.calm *{animation-delay:0s !important}
+.ay-tiny{font-size:.78rem;line-height:1.4;letter-spacing:.02em;font-weight:700}
+.ay-gold{color:var(--gold)}
+
+/* כפתורים */
+.ay-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--tone,var(--primary));color:var(--primary-foreground);font-weight:700;font-size:1.06rem;transition:transform .4s var(--ease-spring)}
+.ay-btn:active{transform:scale(.94)}
+.ay-link{min-height:44px;padding:0 14px;border-radius:999px;color:var(--muted-foreground);font-weight:600;font-size:.9rem;transition:transform .35s var(--ease-spring);display:inline-flex;align-items:center;gap:6px}
+.ay-link:active{transform:scale(.92)}
+.ay-link.on{color:var(--primary)}
+
+/* היום */
+.ay-home{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ay-plant-wrap{position:relative;height:min(30vh,210px);min-height:130px;width:100%;display:flex;justify-content:center}
+.ay-plant-wrap.is-cheer::after{content:"";position:absolute;bottom:-10px;left:50%;width:130px;height:130px;margin-left:-65px;border-radius:50%;border:2px solid var(--gold);opacity:0;pointer-events:none;animation:ay-ring-out .9s var(--ease-soft)}
+.ay-plant{height:100%;width:auto;display:block;overflow:visible;transform-origin:50% 100%;animation:ay-rise .6s var(--ease-soft) both}
+.ay-plant-wrap.is-cheer .ay-plant{animation:ay-sway .9s var(--ease-spring)}
+.ay-plant-zoom{transform-origin:70px 192px;transition:transform .9s var(--ease-soft)}
+.ay-soil{fill:var(--muted)}
+.ay-seed{fill:var(--gold)}
+.ay-stem{fill:none;stroke:var(--primary);stroke-width:2.6;stroke-linecap:round;transition:stroke-dasharray .9s var(--ease-soft)}
+.ay-leaf-size{transition:transform .9s var(--ease-spring)}
+.ay-leaf{animation:ay-leaf-in .6s var(--ease-spring) both;animation-delay:calc(var(--i) * 45ms)}
+.ay-leaf path,.ay-sprout{fill:var(--primary)}
+.ay-tip{transition:transform .9s var(--ease-soft)}
+.ay-petal{fill:var(--gold-soft)}
+.ay-flower-heart{fill:var(--gold)}
+.ay-flower{animation:ay-leaf-in .8s var(--ease-spring) both}
+.ay-day{display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.ay-num{display:block;height:1.1em;overflow:hidden;perspective:400px;font-family:var(--serif);font-weight:500;font-size:6.5rem;line-height:1.1;color:var(--primary);font-variant-numeric:tabular-nums}
+.ay-num>span{display:block;transform-origin:50% 80%;animation:ay-flip .26s var(--ease-soft) both}
+.ay-day.is-cheer .ay-num{animation:ay-bump .6s var(--ease-spring)}
+.ay-task{margin:16px 0 20px;max-width:17em;text-wrap:balance;animation:ay-rise .5s .15s var(--ease-soft) both}
+.ay-rest{display:flex;flex-direction:column;gap:10px;margin:20px 0 10px;max-width:18em;animation:ay-rise .5s .15s var(--ease-soft) both}
+.ay-do-wrap{position:relative;width:100%;max-width:280px;animation:ay-rise .5s .25s var(--ease-soft) both}
+.ay-do{width:100%;min-height:64px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--primary);background:var(--primary);color:var(--primary-foreground);font-weight:700;font-size:1.25rem;transition:transform .4s var(--ease-spring),background-color .3s ease,color .3s ease}
+.ay-do[aria-pressed="false"]{animation:ay-invite 3.2s ease-in-out 1.2s infinite}
+.ay-do:active{transform:scale(.93)}
+.ay-do[aria-pressed="true"]{background:transparent;color:var(--primary);animation:ay-press .6s var(--ease-spring)}
+.ay-do svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:ay-pop .45s var(--ease-spring) both}
+.ay-burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.ay-burst i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:0 100% 0 100%;background:var(--gold);opacity:0;animation:ay-burst .85s var(--ease-soft) both;animation-delay:var(--dl)}
+.ay-burst i:nth-child(even){background:var(--gold-soft);border-radius:50%;width:6px;height:6px}
+.ay-cheer-text{min-height:1.5em;margin-top:10px}
+.ay-cheer-text span{display:block;animation:ay-rise .45s .2s var(--ease-soft) both}
+.ay-anchors{display:flex;gap:10px;margin-top:6px;animation:ay-rise .5s .35s var(--ease-soft) both}
+.ay-toggle{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--border);color:var(--muted-foreground);font-weight:600;font-size:.9rem;transition:transform .35s var(--ease-spring),background-color .25s ease,color .25s ease,border-color .25s ease}
+.ay-toggle:active{transform:scale(.9)}
+.ay-toggle[aria-pressed="true"]{background:var(--secondary);border-color:transparent;color:var(--primary);animation:ay-pop .45s var(--ease-spring)}
+.ay-toggle-dot{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--border);transition:background-color .25s ease,border-color .25s ease,transform .4s var(--ease-spring)}
+.ay-toggle[aria-pressed="true"] .ay-toggle-dot{background:var(--gold);border-color:var(--gold);transform:scale(1.25)}
+.ay-toggle svg.ic{width:16px;height:16px}
+.ay-extra{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:14px;animation:ay-rise .5s .45s var(--ease-soft) both}
+.ay-dayex{width:100%;text-align:start;margin-top:6px}
+.ay-viewing{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px}
+.ay-waves{color:var(--water);font-weight:700}
+
+/* ניווט ועזרה */
+.ay-bottom{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--background);transition:background-color .5s ease;display:flex;flex-direction:column;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
+.ay-help{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 18px;margin:2px 0 2px;border-radius:999px;color:var(--muted-foreground);font-weight:600;font-size:.9rem;transition:transform .35s var(--ease-spring),color .2s ease}
+.ay-help:active{transform:scale(.94)}
+.ay-help svg.ic{width:16px;height:16px}
+.ay-nav{position:relative;width:100%;max-width:560px;display:grid;grid-template-columns:repeat(3,1fr);padding:0 20px 10px;border-top:1px solid var(--border)}
+.ay-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;padding-top:10px;color:var(--muted-foreground);font-weight:600;font-size:.82rem;transition:color .25s ease,transform .35s var(--ease-spring)}
+.ay-nav button svg.ic{width:21px;height:21px}
+.ay-nav button:active{transform:scale(.9)}
+.ay-nav button[aria-current="page"]{color:var(--primary)}
+.ay-nav button[aria-current="page"] svg{animation:ay-pop .45s var(--ease-spring)}
+.ay-nav-ind{position:absolute;top:-2px;inset-inline-start:20px;width:calc((100% - 40px) / 3);height:3px;display:grid;place-items:center;transform:translateX(calc(var(--i) * -100%));transition:transform .45s var(--ease-spring)}
+.ay-nav-ind::after{content:"";width:28px;height:3px;border-radius:3px;background:var(--gold)}
+
+/* דפדוף */
+.ay-pager{flex:1;min-height:0;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;margin-inline:-26px}
+.ay-pager::-webkit-scrollbar,.ay-chips::-webkit-scrollbar{display:none}
+.ay-page{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 26px}
+.ay-dots{display:flex;justify-content:center;gap:6px}
+.ay-dots i{width:7px;height:7px;border-radius:999px;background:var(--border);transition:width .4s var(--ease-spring),background-color .3s ease}
+.ay-dots i.on{width:24px;background:var(--gold)}
+
+/* המסע */
+.ay-journey{flex:1;display:flex;flex-direction:column;gap:12px}
+.ay-seg{position:relative;align-self:center;display:grid;grid-template-columns:repeat(3,80px);padding:4px;border-radius:999px;background:var(--muted)}
+.ay-seg-thumb{position:absolute;top:4px;bottom:4px;inset-inline-start:4px;width:80px;border-radius:999px;background:var(--background);transform:translateX(calc(var(--i) * -100%));transition:transform .45s var(--ease-spring)}
+.ay-seg button{position:relative;min-height:36px;border-radius:999px;color:var(--muted-foreground);font-weight:700;font-size:.88rem;transition:color .25s ease}
+.ay-seg button[aria-pressed="true"]{color:var(--primary)}
+.ay-page>.ty-small{max-width:20em;margin-top:4px}
+.ay-vine{width:100%;max-width:340px;margin-top:6px;overflow:visible}
+.ay-vine-track{fill:none;stroke:var(--border);stroke-width:2.5;stroke-linecap:round}
+.ay-vine-fill{fill:none;stroke:var(--primary);stroke-width:3;stroke-linecap:round;animation:ay-vine-draw 1.2s var(--ease-soft) both}
+.ay-node{cursor:pointer}
+.ay-node text{font-family:var(--sans);font-weight:600;font-size:13px;fill:var(--muted-foreground)}
+.ay-node-hit{fill:transparent}
+.ay-node-dot{fill:var(--border)}
+.ay-node-mark{fill:var(--background);stroke:var(--border);stroke-width:1.6}
+.ay-node.is-lit .ay-node-dot{fill:var(--primary)}
+.ay-node.is-lit .ay-node-mark{fill:var(--primary);stroke:var(--primary);animation:ay-light .55s var(--ease-spring) both;animation-delay:calc(var(--i) * 70ms)}
+.ay-node.is-lit text{fill:var(--foreground)}
+.ay-node.is-rest .ay-node-mark{stroke:var(--gold-soft)}
+.ay-node.is-rest.is-lit .ay-node-mark{fill:var(--gold-soft);stroke:var(--gold-soft)}
+.ay-node.is-rest text{fill:var(--gold)}
+.ay-node.is-today text{fill:var(--primary);font-weight:700;font-size:14.5px}
+.ay-node.is-today:not(.is-lit) .ay-node-mark{stroke:var(--primary)}
+.ay-node.is-today .ay-node-dot{fill:var(--gold)}
+.ay-node-halo{fill:var(--gold);opacity:.3;transform-box:fill-box;transform-origin:center;animation:ay-halo 2.8s ease-in-out infinite}
+
+/* כלים */
+.ay-tools{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+.ay-chips{display:flex;gap:8px;overflow:auto hidden;scrollbar-width:none;margin-inline:-26px;padding:2px 26px}
+.ay-chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--border);color:var(--muted-foreground);font-weight:600;font-size:.9rem;transition:transform .35s var(--ease-spring),background-color .25s ease,color .25s ease,border-color .25s ease}
+.ay-chip:active{transform:scale(.92)}
+.ay-chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground);animation:ay-pop .45s var(--ease-spring)}
+.ay-exlist{animation:ay-rise .4s var(--ease-soft) both}
+.ay-ex{border-bottom:1px solid var(--border)}
+.ay-ex-head{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px 0;text-align:start}
+.ay-ex-head>span:first-child{display:flex;flex-direction:column}
+.ay-ex-plus{color:var(--gold);transition:transform .4s var(--ease-spring)}
+.ay-ex.open .ay-ex-plus{transform:rotate(45deg)}
+.ay-ex-body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s var(--ease-soft),opacity .3s ease}
+.ay-ex-body>div{overflow:hidden;min-height:0}
+.ay-ex.open .ay-ex-body{grid-template-rows:1fr;opacity:1}
+.ay-ex-body p.ty-body{white-space:pre-line}
+.ay-ex-body>div>:last-child{margin-bottom:18px}
+.ay-why{margin-top:12px;padding-inline-start:14px;border-inline-start:2px solid var(--gold);display:flex;flex-direction:column;gap:4px}
+.ay-more{display:flex;flex-direction:column;margin-top:10px}
+.ay-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:62px;text-align:start;border-top:1px solid var(--border);transition:transform .35s var(--ease-spring)}
+.ay-row:active{transform:scale(.97)}
+.ay-row svg.ic{color:var(--gold);width:20px;height:20px}
+.ay-row .chev{color:var(--muted-foreground)}
+
+/* גיליון עזרה */
+.ay-backdrop{position:fixed;inset:0;z-index:60;background:color-mix(in oklab,var(--deep) 40%,transparent);animation:ay-fade .3s ease both}
+.ay-sheet{position:fixed;inset-inline:0;bottom:0;z-index:61;max-width:600px;margin:0 auto;max-height:100%;overflow:hidden auto;scrollbar-width:none;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 24px calc(26px + env(safe-area-inset-bottom));border-radius:32px 32px 0 0;background:var(--background);animation:ay-sheet-up .42s var(--ease-soft) both;transition:min-height .5s var(--ease-soft),border-radius .5s var(--ease-soft)}
+.ay-sheet[data-full="true"]{min-height:100%;border-radius:0}
+.ay-sheet[data-kind="wave"]{--tone:var(--water);--tone-soft:var(--water-soft)}
+.ay-sheet[data-kind="red"],.ay-opt[data-kind="red"]{--tone:var(--fire);--tone-soft:var(--fire-soft)}
+.ay-sheet[data-kind="worry"],.ay-opt[data-kind="worry"]{--tone:var(--earth);--tone-soft:var(--earth-soft)}
+.ay-opt[data-kind="wave"]{--tone:var(--water)}
+.ay-sheet-top{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-inline:-8px}
+.ay-sheet-grip{width:44px;height:4px;margin-inline-start:calc(50% - 22px);border-radius:4px;background:var(--border)}
+.ay-opts{display:flex;flex-direction:column;animation:ay-rise .4s var(--ease-soft) both}
+.ay-opts>h3{margin-bottom:8px}
+.ay-opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;min-height:68px;text-align:start;border-top:1px solid var(--border);color:var(--foreground);transition:transform .35s var(--ease-spring)}
+.ay-opt:active{transform:scale(.97)}
+.ay-opt i{width:14px;height:14px;border-radius:50%;background:var(--tone)}
+.ay-opt .chev{color:var(--muted-foreground)}
+.ay-crisis{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;animation:ay-rise .45s .1s var(--ease-soft) both}
+.ay-crisis>h3{color:var(--tone)}
+.ay-crisis>.ty-small{max-width:20em}
+.ay-crisis-orb{flex:1;min-height:230px;display:grid;place-items:center}
+.ay-step{display:flex;flex-direction:column;gap:4px;min-height:5.6em;max-width:20em;margin-top:8px}
+.ay-step p{animation:ay-rise .4s var(--ease-soft) both}
+.ay-tone{color:var(--tone)}
+.ay-crisis-actions{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.ay-crisis-actions .ay-btn{width:100%;max-width:280px}
+.ay-crisis .ay-more{width:100%;text-align:start}
+
+/* כדור נשימה: 4 שניות שאיפה, 6 נשיפה */
+.ay-orb{position:relative;width:220px;aspect-ratio:1;display:grid;place-items:center}
+.ay-orb i{position:absolute;border-radius:50%;background:var(--tone,var(--primary));animation:ay-breathe 10s infinite}
+.ay-orb i:nth-child(1){inset:0;opacity:.1;--min:.5}
+.ay-orb i:nth-child(2){inset:12%;opacity:.2;--min:.56}
+.ay-orb i:nth-child(3){inset:24%;--min:.64}
+.ay-orb-label{position:relative;display:grid;color:var(--primary-foreground)}
+.ay-orb-label>span{grid-area:1/1;opacity:0}
+.ay-orb-in{animation:ay-label-in 10s infinite}
+.ay-orb-out{animation:ay-label-out 10s infinite}
+
+/* פתיחה */
+.ay-onb{flex:1;display:flex;flex-direction:column;padding-bottom:20px;animation:ay-fade .4s ease both}
+.ay-onb-skip{align-self:flex-end}
+.ay-onb-page{gap:10px;padding-bottom:22px}
+.ay-onb-page>.ty-body{max-width:18em}
+.ay-onb-art{min-height:240px;width:100%;display:grid;place-items:center}
+.ay-onb-art .ay-plant{height:210px}
+.ay-onb-art .ay-orb{width:190px}
+.ay-onb-do{width:200px;animation:ay-invite 3.2s ease-in-out infinite}
+.ay-onb-next{align-self:center;min-width:200px;margin-top:20px}
+
+/* מסכים פנימיים (פסוק, אותיות, התוכנית): בלי כרטיסים כבדים */
+.ay-inner{display:flex;flex-direction:column;gap:18px;padding-top:4px}
+.ay-inner .card{background:transparent;box-shadow:none;border-radius:0;padding:16px 0 4px;border-top:1px solid var(--border)}
+.ay-inner .glowbox{background:var(--card);border-radius:26px;box-shadow:var(--shadow-card)}
+.ay-admin{position:fixed;top:calc(64px + env(safe-area-inset-top));inset-inline:12px;z-index:25;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1.5px dashed var(--gold);background:var(--accent);color:var(--accent-foreground);font-size:.8rem;font-weight:700}
+.ay-admin input{flex:1}
+.ay-admin button{min-width:30px;min-height:30px;border-radius:50%;background:var(--card)}
+
+@keyframes ay-screen-in{from{opacity:0;transform:translateX(var(--dx,0px))}}
+@keyframes ay-fade{from{opacity:0}}
+@keyframes ay-rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes ay-flip{from{opacity:0;transform:translateY(45%) rotateX(-70deg)}}
+@keyframes ay-pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes ay-press{0%{transform:scale(.9)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes ay-bump{0%{transform:scale(1)}30%{transform:scale(.93)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes ay-sway{0%{transform:scale(1,1)}30%{transform:scale(1.04,.94)}60%{transform:scale(.97,1.07)}100%{transform:scale(1,1)}}
+@keyframes ay-invite{0%,100%{box-shadow:0 0 0 0 color-mix(in oklab,var(--primary) 30%,transparent)}50%{box-shadow:0 0 0 12px color-mix(in oklab,var(--primary) 0%,transparent)}}
+@keyframes ay-burst{0%{opacity:0;transform:rotate(var(--a)) translateY(-24px) scale(.3)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1)}}
+@keyframes ay-ring-out{0%{opacity:.7;transform:scale(.3)}100%{opacity:0;transform:scale(1.5)}}
+@keyframes ay-leaf-in{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes ay-spin-in{from{opacity:0;transform:rotate(-90deg) scale(.5)}}
+@keyframes ay-vine-draw{from{stroke-dasharray:0 99}}
+@keyframes ay-light{from{opacity:.2;transform:scale(.5)}}
+@keyframes ay-halo{0%,100%{transform:scale(.8);opacity:.35}50%{transform:scale(1.25);opacity:.12}}
+@keyframes ay-sheet-up{from{transform:translateY(100%)}}
+@keyframes ay-breathe{0%{transform:scale(var(--min));animation-timing-function:ease-in-out}40%{transform:scale(1);animation-timing-function:ease-in-out}100%{transform:scale(var(--min))}}
+@keyframes ay-label-in{0%{opacity:0}5%,35%{opacity:1}40%,100%{opacity:0}}
+@keyframes ay-label-out{0%,40%{opacity:0}45%,95%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .ay-orb i{transform:scale(.85)}
+  .ay-orb-label>.ay-orb-static{opacity:1}
+}
+
 </style>
 </head>
-<body>
-<header class="topbar" id="topbar">
-  <div class="topbar-side"><button class="round ghost" id="backBtn" aria-label="חזרה למקום הקודם"></button></div>
-  <div class="topbar-title"><p class="ty-h2" id="tTitle">ארבעים יום</p><p class="ty-tiny is-muted" id="tSub">תוכנית לשחרור מהרגל</p></div>
-  <div class="topbar-side">
-    <button class="round" id="themeBtn" aria-label="מצב ערב"></button>
-    <button class="round size-btn" id="fsBtn" aria-label="הגדלת הטקסט">א+<span class="size-dots"><i></i><i></i><i></i></span></button>
+<body class="ay">
+<header class="ay-top" id="topbar">
+  <div class="ay-top-side"><button class="ay-icon" id="backBtn" aria-label="התוכנית וההגדרות"></button></div>
+  <p class="ty-h2 ay-top-title" id="tTitle"></p>
+  <div class="ay-top-side end">
+    <button class="ay-icon" id="themeBtn" aria-label="מצב ערב"></button>
+    <button class="ay-icon ay-size" id="fsBtn" aria-label="הגדלת הטקסט">א+<span class="ay-size-dots"><i></i><i></i><i></i></span></button>
   </div>
 </header>
-<div class="wrap"><main id="main"></main>
+<main class="ay-main" id="main"></main>
+<div class="ay-bottom hidden" id="bottom">
+  <button type="button" class="ay-help" id="helpBtn"></button>
+  <nav class="ay-nav" id="nav" aria-label="ניווט ראשי"></nav>
+</div>
+<div id="sheetHost"></div>
+<template id="signTpl">
   <footer class="ys-sign">
     <span class="ys-sign-name">יובל שניר</span><span class="ys-sign-dot">·</span><span>מטפל הוליסטי</span><span class="ys-sign-dot">·</span>
     <a class="ys-sign-site" href="https://www.yuvalsnir.co.il" target="_blank" rel="noopener" dir="ltr">yuvalsnir.co.il</a>
@@ -313,14 +548,7 @@ input[type=range]{width:100%;accent-color:var(--primary)}
       <a class="ys-sign-ic" href="https://www.facebook.com/yuvalsnir.holistic" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
     </span>
   </footer>
-</div>
-<nav class="bottom hidden" id="bottom" aria-label="רגעי חירום">
-  <button class="em" data-kind="wave" data-sos="wave"></button>
-  <button class="em" data-kind="red" data-sos="red"></button>
-  <button class="em" data-kind="worry" data-sos="worry"></button>
-</nav>
-<div id="sheetHost"></div>
-
+</template>
 <script src="exercises.js" onerror="(function(){var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/gh/yuvisnir-holistic/reflexology@main/exercises.js';x.onload=function(){window.__exReady&&window.__exReady()};document.head.appendChild(x);})()"></script>
 <script>
 const STAGES = {
@@ -428,16 +656,19 @@ const IC={
  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
  map:'<path d="M14.1 5.55a2 2 0 0 0 1.8 0l3.66-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.56 2.27a2 2 0 0 1-1.78 0l-4.22-2.1a2 2 0 0 0-1.78 0l-3.66 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9l4.56-2.27a2 2 0 0 1 1.78 0zM15 5.76v15M9 3.24v15"/>',
- leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+ sprout:'<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+ wind:'<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
+ life:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/>',
+ sunrise:'<path d="M12 2v8M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M8 6l4-4 4 4M16 18a4 4 0 0 0-8 0"/>',
+ sunset:'<path d="M12 10V2M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M16 6l-4 4-4-4M16 18a4 4 0 0 0-8 0"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',
  book:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
  sparkles:'<path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/>',
- waves:'<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
- flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
- cloud:'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
  x:'<path d="M18 6 6 18M6 6l12 12"/>',
  right:'<path d="m9 18 6-6-6-6"/>',
- down:'<path d="m6 9 6 6 6-6"/>',
- info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'
+ left:'<path d="m15 18-6-6 6-6"/>'
 };
 const ic=(n,s)=>`<svg class="ic" viewBox="0 0 24 24"${s?` style="width:${s}px;height:${s}px"`:""} aria-hidden="true">${IC[n]}</svg>`;
 
@@ -445,7 +676,7 @@ const ic=(n,s)=>`<svg class="ic" viewBox="0 0 24 24"${s?` style="width:${s}px;he
 const ADMIN = /[?&#]admin\b/.test(location.search+location.hash);
 const KEY = ADMIN ? "arbaim-yom-chiloni-admin" : "arbaim-yom-chiloni-v1";
 let SIM=null;
-let state=load(), viewDay=null, screen="home", toolState="urge", selDay=null, openSheet=null;
+let state=load(), viewDay=null, screen="today", toolState="urge", openSheet=null, sheetStep=0, openEx=null, journeyPage=null;
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ return {}; } }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
 function pref(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:v; }catch(e){ return d; } }
@@ -462,38 +693,40 @@ const STAGE_RANGE={1:[1,10],2:[11,25],3:[26,40]};
 const ORD={1:"שלב ראשון",2:"שלב שני",3:"שלב שלישי"};
 function isShabbat(n){ return state.shabbat!==false && dateOf(n).getDay()===6; }
 function rec(n){ state.days=state.days||{}; state.days[n]=state.days[n]||{m:false,e:false,waves:0}; return state.days[n]; }
-function isDone(n){ const r=(state.days||{})[n]; if(!r) return false; if(isShabbat(n)) return !!(r.m||r.e); return !!(r.m&&r.e); }
-function curDay(){ const i=dayIndex(); return Math.max(1,Math.min(40,viewDay||i)); }
+function isDone(n){ const r=(state.days||{})[n]; if(isShabbat(n)) return n<=dayIndex(); return !!(r&&r.d); }
+function grown(){ let c=0; const idx=Math.min(40,dayIndex()); for(let d=1;d<=idx;d++) if(isDone(d)) c++; return c; }
 
 /* ===== גופן וערב ===== */
 const FS=[1,1.12,1.25], FS_LBL=["טקסט רגיל","טקסט גדול","טקסט גדול מאוד"];
-function applyFs(){ const i=Math.min(2,Math.max(0,+pref("arbaim-yom-fs",0)||0)); document.documentElement.style.setProperty("--fs",FS[i]); document.querySelectorAll("#fsBtn .size-dots i").forEach((d,k)=>d.classList.toggle("on",k<=i)); $("#fsBtn").setAttribute("aria-label","גודל הטקסט: "+FS_LBL[i]+". לחיצה מחליפה גודל"); }
+function applyFs(){ const i=Math.min(2,Math.max(0,+pref("arbaim-yom-fs",0)||0)); document.documentElement.style.setProperty("--fs",FS[i]); document.querySelectorAll("#fsBtn .ay-size-dots i").forEach((d,k)=>d.classList.toggle("on",k<=i)); $("#fsBtn").setAttribute("aria-label","גודל הטקסט: "+FS_LBL[i]+". לחיצה מחליפה גודל"); }
 $("#fsBtn").onclick=()=>{ setPref("arbaim-yom-fs",((+pref("arbaim-yom-fs",0)||0)+1)%3); applyFs(); };
 function themePref(){ return pref("arbaim-yom-theme","auto"); }
 function themeNow(){ const t=themePref(); if(t==="day"||t==="night") return t; const h=new Date().getHours(); return (h>=18||h<6)?"night":"day"; }
-function applyTheme(){ const t=themeNow(); document.documentElement.dataset.theme=t; $('meta[name="theme-color"]').setAttribute("content",t==="night"?"#0F221E":"#FBF8F1"); $("#themeBtn").innerHTML=ic(t==="night"?"sun":"moon",20); $("#themeBtn").setAttribute("aria-label",t==="night"?"מעבר לגרסת יום":"מעבר לגרסת ערב"); }
+function applyTheme(){ const t=themeNow(); document.documentElement.dataset.theme=t; $('meta[name="theme-color"]').setAttribute("content",t==="night"?"#0F221E":"#FBF8F1"); $("#themeBtn").innerHTML=`<span class="ay-icon-spin">${ic(t==="night"?"sun":"moon",20)}</span>`; $("#themeBtn").setAttribute("aria-label",t==="night"?"מעבר לגרסת יום":"מעבר לגרסת ערב"); }
 $("#themeBtn").onclick=()=>{ setPref("arbaim-yom-theme",themeNow()==="night"?"day":"night"); applyTheme(); if(screen==="program") render(true); };
 function setTheme(t){ setPref("arbaim-yom-theme",t); applyTheme(); render(true); }
 setInterval(()=>{ if(themePref()==="auto") applyTheme(); },60000);
-function greet(){ const h=new Date().getHours(); return h<5?"לילה טוב":h<12?"בוקר טוב":h<17?"צהריים טובים":h<21?"ערב טוב":"לילה טוב"; }
 
-/* ===== היסטוריה וכפתור אחורה ===== */
+/* ===== ניווט ===== */
+const TABS=[["today","היום","sprout"],["journey","המסע","map"],["tools","כלים","wind"]];
+const TITLES={today:"",journey:"המסע",tools:"כלים",program:"התוכנית",setup:"ההגדרות"};
 const NAV=[]; try{ history.scrollRestoration="manual"; }catch(e){}
-function snap(){ return {screen, viewDay, toolState, selDay, y:window.scrollY, open:[...document.querySelectorAll(".tool.open")].map(e=>e.dataset.id), sheet:openSheet}; }
+function snap(){ return {screen, viewDay, toolState, openEx, y:window.scrollY, sheet:openSheet}; }
 function nav(fn){ NAV.push(snap()); try{ history.pushState({ay:NAV.length},""); }catch(e){} fn(); updBack(); }
-function go(s,extra){ nav(()=>{ screen=s; if(extra) extra(); render(); toTop(); }); }
+function go(s,extra){ nav(()=>{ const from=tabIdx(screen); screen=s; if(extra) extra(); render(false,from); toTop(); }); }
+function tab(s){ if(s===screen && !viewDay){ toTop(); return; } const from=tabIdx(screen); NAV.length=0; updBack(); viewDay=null; screen=s; openEx=null; journeyPage=null; render(false,from); toTop(); }
+function tabIdx(s){ const i=TABS.findIndex(t=>t[0]===s); return i<0?null:i; }
 function goBack(){ if(!NAV.length) return; try{ history.back(); }catch(e){ restore(NAV.pop()); } }
 window.addEventListener("popstate",()=>{ if(NAV.length) restore(NAV.pop()); });
 function restore(s){
   closeSheet(true);
-  screen=s.screen; viewDay=s.viewDay; toolState=s.toolState; selDay=s.selDay; render(true);
-  (s.open||[]).forEach(id=>{ const el=document.querySelector(`.tool[data-id="${id}"]`); if(el) el.classList.add("open"); });
+  screen=s.screen; viewDay=s.viewDay; toolState=s.toolState; openEx=s.openEx; render(true);
   if(s.sheet) showSheet(s.sheet);
   requestAnimationFrame(()=>{ window.scrollTo(0,s.y); setTimeout(()=>window.scrollTo(0,s.y),60); });
   updBack();
 }
-function updBack(){ const b=$("#backBtn"); const on=NAV.length>0; b.classList.toggle("ghost",!on); b.innerHTML=on?ic("right",22):""; }
-$("#backBtn").onclick=goBack;
+function updBack(){ const b=$("#backBtn"); const on=NAV.length>0; b.classList.toggle("ghost",!on&&!state.start); b.innerHTML=on?ic("right",22):ic("info",21); b.setAttribute("aria-label",on?"חזרה למקום הקודם":"התוכנית וההגדרות"); }
+$("#backBtn").onclick=()=>{ if(NAV.length) goBack(); else if(state.start) go("program"); };
 function toTop(){ window.scrollTo({top:0,left:0,behavior:"auto"}); document.documentElement.scrollTop=0; requestAnimationFrame(()=>window.scrollTo(0,0)); }
 
 /* ===== תרגילים ממאגר הקליניקה ===== */
@@ -502,145 +735,150 @@ const RELIG=/פסוק|היהודית|יהדות|תהיל|איכה ג|הבעל ש
 function clean(t){ if(!t) return t; return t.split("\n").map(l=>l.split(/(?<=[.!?])\s+/).filter(x=>!RELIG.test(x)).join(" ")).filter(l=>l.trim()).join("\n"); }
 const EXC={};
 function exOk(id){ const E=hasEX()&&EXR[id]; if(!E) return null; if(E.aud==="src") return null; if(RELIG.test(E.title||"")) return null; if(!EXC[id]) EXC[id]=Object.assign({},E,{text:clean(E.text),why:clean(E.why)}); return EXC[id]; }
-function toolsHTML(ids){
+function exListHTML(ids,scope){
   if(!hasEX()) return `<p class="ty-small is-muted">התרגילים נטענים ממאגר הכלים. אם הם לא מופיעים, כדאי לבדוק שיש חיבור לאינטרנט.</p>`;
-  return ids.map(id=>[id,exOk(id)]).filter(x=>x[1]).map(([id,E])=>`<article class="card tool" data-id="${esc(id)}">
-    <button type="button" class="tool-head" onclick="toggleTool(this.parentNode)" aria-expanded="false">
-      <span><span class="ty-tiny" style="color:var(--accent-foreground);font-weight:700">${esc((E.srcLabel||"").replace("נשמה ונשימה","נשימה").replace("כללי ההשקטה","השקטה"))}</span><span class="ty-h2">${esc(TITLE_FIX[id]||E.title)}</span></span>
-      <span class="tool-chev">${ic("down",18)}</span></button>
-    <div class="tool-body"><div class="tool-inner"><div class="tool-content"><p class="ty-body">${esc(E.text)}</p>${E.why?`<div class="why"><span class="ty-tiny ty-strong">למה זה עובד</span><p class="ty-small">${esc(E.why)}</p></div>`:""}</div></div></div>
-  </article>`).join("");
+  return `<ul class="ay-exlist">${ids.map(id=>[id,exOk(id)]).filter(x=>x[1]).map(([id,E])=>{ const k=scope+"|"+id, open=openEx===k; return `<li class="ay-ex${open?" open":""}" data-k="${esc(k)}">
+    <button type="button" class="ay-ex-head" aria-expanded="${open}" onclick="toggleEx(this.parentNode)">
+      <span><span class="ay-tiny ay-gold">${esc((E.srcLabel||"").replace("נשמה ונשימה","נשימה").replace("כללי ההשקטה","השקטה"))}</span><span class="ty-h2">${esc(TITLE_FIX[id]||E.title)}</span></span>
+      <span class="ay-ex-plus">${ic("plus",18)}</span></button>
+    <div class="ay-ex-body"><div><p class="ty-body">${esc(E.text)}</p>${E.why?`<div class="ay-why"><span class="ay-tiny ay-gold">למה זה עובד</span><p class="ty-small">${esc(E.why)}</p></div>`:""}</div></div></li>`; }).join("")}</ul>`;
 }
-function toggleTool(el){
+function toggleEx(el){
   const was=el.classList.contains("open");
-  document.querySelectorAll(".tool.open").forEach(x=>{ x.classList.remove("open"); x.querySelector(".tool-head").setAttribute("aria-expanded","false"); });
-  if(!was){ el.classList.add("open"); el.querySelector(".tool-head").setAttribute("aria-expanded","true");
-    setTimeout(()=>{ const r=el.getBoundingClientRect(), hh=$("#topbar").getBoundingClientRect().bottom; if(r.top<hh+8) window.scrollBy({top:r.top-hh-8,behavior:"smooth"}); },340); }
+  document.querySelectorAll(".ay-ex.open").forEach(x=>{ x.classList.remove("open"); x.querySelector(".ay-ex-head").setAttribute("aria-expanded","false"); });
+  openEx=null;
+  if(!was){ el.classList.add("open"); el.querySelector(".ay-ex-head").setAttribute("aria-expanded","true"); openEx=el.dataset.k;
+    setTimeout(()=>{ const r=el.getBoundingClientRect(), hh=$("#topbar").getBoundingClientRect().bottom; if(r.top<hh+8) window.scrollBy({top:r.top-hh-8,behavior:"smooth"}); },380); }
 }
 
-/* ===== טבעת ===== */
-function ringSVG(value,total,marks,head,cls){
-  const size=240,r=102,c=2*Math.PI*r,mid=size/2;
-  const pt=n=>{ const t=2*Math.PI*n/total; return {x:mid-r*Math.sin(t), y:mid-r*Math.cos(t)}; };
-  const at=pt(value);
-  return `<div class="ring ${cls||""}"><svg viewBox="0 0 ${size} ${size}" aria-hidden="true">
-    <circle class="ring-track" cx="${mid}" cy="${mid}" r="${r}"/>
-    <circle class="ring-fill" cx="${mid}" cy="${mid}" r="${r}" style="stroke-dasharray:${c};stroke-dashoffset:${c*(1-value/total)};opacity:${value>0?1:0};--ring-c:${c}" transform="translate(${size} 0) scale(-1 1) rotate(-90 ${mid} ${mid})"/>
-    ${(marks||[]).map(m=>`<circle class="ring-mark" cx="${pt(m).x}" cy="${pt(m).y}" r="3"/>`).join("")}
-    ${head?`<circle class="ring-halo" cx="${at.x}" cy="${at.y}" r="10"/><circle class="ring-head" cx="${at.x}" cy="${at.y}" r="9"/>`:""}
-  </svg></div>`;
+/* ===== הצמח ===== */
+function stemPoint(s){ return {x:70+7*Math.sin(s*.33), y:182-s*3.9}; }
+const LEAF="M0 0 C5 -9 17 -11 24 -3 C17 5 6 6 0 0Z";
+const STEM=Array.from({length:41},(_,i)=>{ const p=stemPoint(i); return (i?"L":"M")+p.x.toFixed(1)+" "+p.y.toFixed(1); }).join(" ");
+function plantSVG(steps,label){
+  const tip=stemPoint(steps), zoom=200/Math.max(60,steps*3.9+40);
+  let leaves=""; let i=0;
+  for(let d=2; d<=Math.min(steps,38); d+=2){ const p=stemPoint(d), size=Math.min(.9,.42+(steps-d)*.07);
+    leaves+=`<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${i%2?1:-1} 1)"><g class="ay-leaf-size" style="transform:scale(${size.toFixed(2)})"><g class="ay-leaf" style="--i:${Math.min(i,8)}"><path d="${LEAF}" transform="rotate(-22)"/></g></g></g>`; i++; }
+  const top= steps<=0?"": steps>=40
+    ? `<g class="ay-tip" style="transform:translate(${tip.x.toFixed(1)}px,${tip.y.toFixed(1)}px)"><g class="ay-flower" transform="translate(0 -6)">${[0,60,120,180,240,300].map(a=>`<circle class="ay-petal" cx="0" cy="-6.5" r="4.6" transform="rotate(${a})"/>`).join("")}<circle class="ay-flower-heart" r="4"/></g></g>`
+    : `<g class="ay-tip" style="transform:translate(${tip.x.toFixed(1)}px,${tip.y.toFixed(1)}px)"><path class="ay-sprout" d="M0 0 C-2 -6 -8 -8 -11 -7 C-10 -2 -5 1 0 0Z"/><path class="ay-sprout" d="M0 0 C2 -6 8 -8 11 -7 C10 -2 5 1 0 0Z"/></g>`;
+  return `<svg class="ay-plant" viewBox="0 0 140 200" role="img" aria-label="${esc(label)}"><g class="ay-plant-zoom" style="transform:scale(${zoom.toFixed(3)})">
+    <ellipse class="ay-soil" cx="70" cy="187" rx="30" ry="5"/>${steps===0?`<ellipse class="ay-seed" cx="70" cy="181" rx="5" ry="3.5"/>`:""}
+    <path class="ay-stem" d="${STEM}" pathLength="40" style="stroke-dasharray:${steps} 41;opacity:${steps>0?1:0}"/>${leaves}${top}</g></svg>`;
 }
+function orbHTML(labels){ return `<div class="ay-orb"><i></i><i></i><i></i>${labels?`<span class="ay-orb-label ty-h2"><span class="ay-orb-in">שאיפה</span><span class="ay-orb-out">נשיפה</span><span class="ay-orb-static">לאט</span></span>`:""}</div>`; }
 
-/* ===== מסך הבית ===== */
-const SCREEN_TITLES={home:"ארבעים יום",journey:"המסע",tools:"כלים לפי מצב",program:"התוכנית"};
-const WAVE_G='<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M1 8 Q6 0 11 6 T21 5"/></svg>';
-function adminHTML(){
-  if(!ADMIN) return "";
-  const v=dayIndex();
-  return `<section class="card admin"><span class="label ty-tiny">מצב בדיקה · נשמר בנפרד</span>
-    <div class="row" style="justify-content:space-between;margin-top:8px"><button class="btn small line" onclick="sim(${v-1})">יום קודם</button>
-    <b class="ty-h2">${v<1?"לפני ההתחלה":v>40?"אחרי יום 40":"יום "+v}${v>=1&&v<=40&&isShabbat(v)?" · שבת":""}</b>
-    <button class="btn small line" onclick="sim(${v+1})">יום הבא</button></div>
-    <input type="range" min="0" max="41" value="${Math.max(0,Math.min(41,v))}" oninput="sim(+this.value)" style="margin-top:10px">
-    <button class="btn small line" style="margin-top:8px" onclick="SIM=null;viewDay=null;render(true)">חזרה לתאריך האמיתי</button></section>`;
+/* ===== היום ===== */
+const BURST=Array.from({length:14},(_,i)=>({a:i*(360/14)+(i%2?9:-6), d:74+(i%3)*22, dl:(i%4)*30}));
+let countTimer=null;
+function countUp(target,animate){
+  clearTimeout(countTimer); const el=$("#dayNum"); if(!el) return;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!animate||reduce||target<=1){ el.innerHTML=`<span>${target}</span>`; return; }
+  let n=1; const step=Math.max(40,Math.min(110,800/target));
+  const tick=()=>{ el.innerHTML=`<span>${n}</span>`; if(n<target){ n++; countTimer=setTimeout(tick,step); } };
+  tick();
 }
-function sim(n){ SIM=Math.max(0,Math.min(41,n)); viewDay=null; render(true); }
-function homeHTML(){
-  const idx=dayIndex(); let h=adminHTML();
-  const habit=state.habit?`<span class="habit">${esc(state.habit)}</span>`:"";
-  h+=`<div class="hello"><h2 class="ty-h1">${greet()}</h2><span class="ty-small is-muted">${idx>=1&&idx<=40?fmt(today0()):""} ${habit}</span></div>`;
+function todayHTML(){
+  const idx=dayIndex();
   if(idx<1){
     const left=1-idx;
-    h+=`<section class="progress"><div class="ring-wrap">${ringSVG(0,40,[10,25],false)}<div class="ring-center"><span class="ty-small is-muted">עוד</span><span class="ring-num">${left}</span><span class="ty-small is-muted">${left===1?"יום להתחלה":"ימים להתחלה"}</span></div></div>
-      <p class="stage-pill ty-small">יום 1 מתחיל ב${fmt(parseDate(state.start))}</p></section>
-      <section class="card task"><span class="label ty-tiny">עכשיו</span><p class="ty-h2">זה הזמן להכנות. לקבוע מה עושים ברגע הדחף, לבחור שיר, ולספר לבית.</p>
-      <button class="btn primary" style="margin-top:6px" onclick="go('program')">מה עושים לפני יום 1</button></section>`;
-    return h+tilesHTML();
+    return `<div class="ay-home"><div class="ay-plant-wrap">${plantSVG(0,"זרע שמחכה ליום 1")}</div>
+      <div class="ay-day"><span class="ty-small is-muted">עוד</span><span class="ay-num" id="dayNum" data-n="${left}"><span>${left}</span></span><span class="ty-small is-muted">${left===1?"יום להתחלה":"ימים להתחלה"}</span></div>
+      <p class="ty-h1 ay-task">זה הזמן להכנות. לקבוע מה עושים ברגע הדחף, לבחור שיר, ולספר לבית.</p>
+      <button class="ay-btn" onclick="go('program')">מה עושים לפני יום 1</button></div>`;
   }
   if(idx>40 && !viewDay){
     const done=[...Array(40)].filter((_,i)=>isDone(i+1)).length;
-    h+=`<section class="progress"><div class="ring-wrap">${ringSVG(40,40,[10,25],false)}<div class="ring-center"><span class="ring-num">40</span><span class="ty-small is-muted">ימים</span></div></div><p class="stage-pill ty-small">הושלם</p></section>
-      <section class="card task"><span class="label ty-tiny">ארבעים יום</span><p class="ty-h2">ארבעים יום עברו. משהו חדש קיבל צורה.</p><p class="ty-small is-muted">${done} ימים סומנו כמושלמים. העוגנים שבחרת ביום 39 כבר לא תוכנית, הם חלק מהיום.</p></section>`;
-    return h+tilesHTML();
+    return `<div class="ay-home"><div class="ay-plant-wrap">${plantSVG(40,"הצמח פרח")}</div>
+      <div class="ay-day"><span class="ty-small is-muted">הושלם</span><span class="ay-num" id="dayNum" data-n="40"><span>40</span></span><span class="ty-small is-muted">ימים</span></div>
+      <p class="ty-h1 ay-task">ארבעים יום עברו. משהו חדש קיבל צורה.</p>
+      <p class="ty-small is-muted">${done} ימים סומנו. העוגנים שבחרת ביום 39 כבר לא תוכנית, הם חלק מהיום.</p></div>`;
   }
-  const n=curDay(), st=stageOf(n), r=rec(n), sh=isShabbat(n);
-  if(viewDay && viewDay!==idx) h+=`<div class="viewing"><span class="ty-small ty-strong">צופים ביום ${n} · ${fmt(dateOf(n))}</span><button class="btn small line" onclick="go('home',()=>{viewDay=null})">חזרה להיום</button></div>`;
-  h+=`<section class="progress"><div class="ring-wrap">${ringSVG(Math.min(n,40),40,[10,25],true)}<div class="ring-center"><span class="ty-small is-muted">יום</span><span class="ring-num">${n}</span><span class="ty-small is-muted">מתוך 40</span></div></div>
-    <p class="stage-pill ty-small">${ORD[st]} · ${STAGES[st].name}</p>
-    <div class="stagebar">${[1,2,3].map(s=>{ const [a,b]=STAGE_RANGE[s], span=b-a+1, d=Math.max(0,Math.min(span,n-a+1)); return `<div class="stagebar-seg ty-tiny ${s===st?"is-current":"is-muted"}"><span class="stagebar-track"><span class="stagebar-fill" style="width:${d/span*100}%"></span></span>${STAGES[s].name}</div>`; }).join("")}</div></section>`;
+  const n=Math.max(1,Math.min(40,viewDay||idx)), r=rec(n), sh=isShabbat(n), done=isDone(n);
+  const steps=grown();
+  let h=`<div class="ay-home">`;
+  if(viewDay && viewDay!==idx) h+=`<div class="ay-viewing"><span class="ty-small is-muted">${fmt(dateOf(n))}</span><button class="ay-link on" onclick="viewDay=null;render()">חזרה להיום</button></div>`;
+  h+=`<div class="ay-plant-wrap" id="plantWrap">${plantSVG(steps,"הצמח אחרי "+steps+" ימים")}</div>
+    <div class="ay-day" id="dayBox" role="group" aria-label="יום ${n} מתוך 40"><span class="ty-small is-muted">יום</span><span class="ay-num" id="dayNum" data-n="${n}" aria-hidden="true"><span>${n}</span></span>
+    <span class="ty-small is-muted">מתוך 40 · ${sh?"שבת":STAGES[stageOf(n)].name}</span></div>`;
   if(sh){
-    h+=`<section class="card task"><span class="label ty-tiny">יום מנוחה</span><p class="ty-h2">שבת היא יום מנוחה. בלי משימות, רק להיות.</p><p class="ty-small is-muted">העוגן של היום הזה הוא המנוחה עצמה: ארוחה משותפת, זמן עם הבית, שקט. ברגעי הפנאי הגוף עלול לחפש את ההרגל, אז כדאי לדעת מראש מה עושים: הליכה, קריאה או שירה.</p></section>`;
+    h+=`<div class="ay-rest"><p class="ty-h1">יום מנוחה, בלי משימות</p><p class="ty-body is-muted">העוגן של היום הזה הוא המנוחה עצמה: ארוחה משותפת, זמן עם הבית, שקט. ברגעי הפנאי כדאי לדעת מראש מה עושים: הליכה, קריאה או שירה.</p></div>`;
   } else {
-    const dx=(DAY_EX[n]||[]).filter(exOk);
-    h+=`<section class="card task"><span class="label ty-tiny">המשימה של היום</span><p class="ty-h2">${DAYS[n]}</p>${dx.length?`<div class="flat" style="margin-top:4px">${toolsHTML(dx)}</div>`:""}</section>`;
+    h+=`<p class="ty-h1 ay-task">${DAYS[n]}</p>
+    <div class="ay-do-wrap" id="doWrap"><button type="button" class="ay-do" id="doBtn" aria-pressed="${done}" onclick="pressDo(${n})">${done?ic("check"):""}עשיתי</button></div>
+    <p class="ty-small is-muted ay-cheer-text" id="cheerText" aria-live="polite">${done?"<span>יפה מאוד. עוד צעד בדרך.</span>":""}</p>`;
   }
-  h+=`<section class="anchors">
-    ${[["m","עוגן הבוקר","יוגה, מדיטציה ושיר","sun"],["e","עוגן הערב","מדיטציה ושתי שורות","moon"]].map(([k,t,s,i])=>`<button type="button" class="anchor" aria-pressed="${!!r[k]}" onclick="toggleA(this,${n},'${k}')">
-      <span class="anchor-icon">${ic(i,19)}</span><span class="anchor-text"><span class="ty-body ty-strong">${t}</span><span class="ty-tiny is-muted">${s}</span></span>
-      <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>`).join("")}
-  </section>
-  <section class="card waves"><div class="waves-top"><div><p class="ty-small is-muted">גלים שעברו היום</p><p class="ty-display"><span class="waves-count" id="wCount">${r.waves||0}</span></p></div>
-    <div class="wave-marks" id="wMarks">${WAVE_G.repeat(Math.min(r.waves||0,12))}</div></div>
-    <button type="button" class="btn soft block wave-btn" id="wBtn" onclick="addWave(${n})">עוד גל עבר</button>
-    <p class="ty-tiny is-muted" id="wMsg" aria-live="polite" style="text-align:center">כל גל שעובר הוא עוד ראיה שאפשר.</p></section>`;
-  return h+tilesHTML();
+  h+=`<div class="ay-anchors" role="group" aria-label="העוגנים של היום">
+    ${[["m","בוקר","עוגן הבוקר","sunrise"],["e","ערב","עוגן הערב","sunset"]].map(([k,l,nm,i])=>`<button type="button" class="ay-toggle" aria-label="${nm}" aria-pressed="${!!r[k]}" onclick="toggleA(this,${n},'${k}')">${ic(i)}${l}<span class="ay-toggle-dot"></span></button>`).join("")}</div>`;
+  const dx=(DAY_EX[n]||[]).filter(exOk);
+  h+=`<div class="ay-extra">${r.waves?`<span class="ty-small ay-waves">${r.waves===1?"גל אחד עבר היום":r.waves+" גלים עברו היום"}</span>`:""}
+    ${!sh&&dx.length?`<button class="ay-link on" onclick="this.remove();document.getElementById('dayEx').hidden=false">התרגיל של היום ${ic("plus",16)}</button><div class="ay-dayex" id="dayEx" hidden>${exListHTML(dx,"day")}</div>`:""}</div>`;
+  return h+`</div>`;
 }
-function tilesHTML(){
-  const t=[["journey","המסע","ארבעים ימים על שביל אחד","map"],["tools","כלים לפי מצב","מה עוזר לי עכשיו","leaf"]];
-  return `<nav class="tiles" aria-label="עוד בתוכנית">${t.map(([s,a,b,i])=>`<button type="button" class="tile" onclick="go('${s}')">${ic(i,22)}<span class="tile-text"><span class="ty-body ty-strong">${a}</span><span class="ty-tiny is-muted">${b}</span></span></button>`).join("")}
-    <button type="button" class="tile wide" onclick="go('program')">${ic("info",22)}<span class="tile-text"><span class="ty-body ty-strong">התוכנית וההגדרות</span><span class="ty-tiny is-muted">לפני יום 1, העוגנים, יומן ואיפוס</span></span></button></nav>`;
+function pressDo(n){
+  const r=rec(n); r.d=!r.d; save();
+  const b=$("#doBtn"); b.setAttribute("aria-pressed",r.d); b.innerHTML=(r.d?ic("check"):"")+"עשיתי";
+  $("#cheerText").innerHTML=r.d?"<span>יפה מאוד. עוד צעד בדרך.</span>":"";
+  const steps=grown(); $("#plantWrap").innerHTML=plantSVG(steps,"הצמח אחרי "+steps+" ימים");
+  const w=$("#plantWrap"), d=$("#dayBox"), dw=$("#doWrap");
+  [w,d].forEach(e=>e.classList.remove("is-cheer")); dw.querySelectorAll(".ay-burst").forEach(x=>x.remove());
+  if(r.d){ void w.offsetWidth; w.classList.add("is-cheer"); d.classList.add("is-cheer");
+    dw.insertAdjacentHTML("afterbegin",`<span class="ay-burst" aria-hidden="true">${BURST.map(b=>`<i style="--a:${b.a}deg;--d:${b.d}px;--dl:${b.dl}ms"></i>`).join("")}</span>`);
+    try{ if(navigator.vibrate) navigator.vibrate(15); }catch(e){} }
 }
-function toggleA(el,n,k){ const r=rec(n); r[k]=!r[k]; save(); el.setAttribute("aria-pressed",r[k]); const c=el.querySelector(".check"); c.classList.remove("pop"); void c.offsetWidth; if(r[k]) c.classList.add("pop"); }
-function addWave(n){
-  const r=rec(n); r.waves=(r.waves||0)+1; save();
-  const c=$("#wCount"); if(!c) return;
-  c.textContent=r.waves; c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
-  if(r.waves<=12) $("#wMarks").insertAdjacentHTML("beforeend",WAVE_G);
-  const b=$("#wBtn"); b.querySelectorAll(".ripple").forEach(x=>x.remove()); b.insertAdjacentHTML("afterbegin",'<span class="ripple"></span><span class="ripple b"></span>');
-  $("#wMsg").textContent="יפה. עוד גל עלה, הגיע לשיא ועבר.";
-}
+function toggleA(el,n,k){ const r=rec(n); r[k]=!r[k]; save(); el.setAttribute("aria-pressed",r[k]); }
 
 /* ===== המסע ===== */
-const COLS=[45,110,175,240,305], ROW_H=74;
-function nodeCls(d){ const idx=dayIndex(); return [isShabbat(d)?"is-shabbat":"", isDone(d)?"is-done":"", d===idx?"is-today":"", d===selDay?"is-selected":""].filter(Boolean).join(" "); }
-function pathStage(s){
-  const [from,to]=STAGE_RANGE[s], first=Math.floor((from-1)/5), rows=Math.floor((to-1)/5)-first+1, H=rows*ROW_H, idx=dayIndex();
-  const pos=d=>{ const row=Math.floor((d-1)/5), col=(d-1)%5; return {x: row%2===0?COLS[4-col]:COLS[col], y: ROW_H/2+(row-first)*ROW_H}; };
-  const line=upto=>{ let p=""; for(let d=from; d<=upto; d++){ const q=pos(d); if(d===from) p+=`M${q.x} ${q.y}`; else if((d-1)%5===0) p+=` A${ROW_H/2} ${ROW_H/2} 0 0 ${q.x>175?1:0} ${q.x} ${q.y}`; else p+=` L${q.x} ${q.y}`; } return p; };
-  const doneTo=Math.min(to,idx);
-  let nodes=""; for(let d=from; d<=to; d++){ const q=pos(d); nodes+=`<button type="button" class="node ${nodeCls(d)}" style="left:${q.x/350*100}%;top:${q.y/H*100}%" aria-label="יום ${d}${isShabbat(d)?", שבת":""}" onclick="pickDay(${d})">${isShabbat(d)?"שבת":d}</button>`; }
-  return `<section><div class="stagehead"><h3 class="ty-h2">${STAGES[s].name}</h3><span class="ty-tiny is-muted">ימים ${from} עד ${to}</span></div>
-    <p class="ty-small is-muted" style="margin:4px 0 6px">${STAGES[s].intro}</p>
-    <div class="path" style="aspect-ratio:350/${H}"><svg viewBox="0 0 350 ${H}" aria-hidden="true"><path class="path-line" d="${line(to)}"/>${doneTo>from?`<path class="path-done" d="${line(doneTo)}"/>`:""}</svg>${nodes}</div></section>`;
+function vineHTML(s){
+  const [from,to]=STAGE_RANGE[s], n=to-from+1, idx=dayIndex();
+  const pts=Array.from({length:n},(_,i)=>({x:150+14*Math.sin(i*1.15), y:436-i*(404/(n-1))}));
+  let d=""; pts.forEach((p,i)=>{ const nx=pts[i+1]; if(i===0) d+=`M${p.x.toFixed(1)} ${p.y.toFixed(1)}`; else if(!nx) d+=` L${p.x.toFixed(1)} ${p.y.toFixed(1)}`; else d+=` Q${p.x.toFixed(1)} ${p.y.toFixed(1)} ${((p.x+nx.x)/2).toFixed(1)} ${((p.y+nx.y)/2).toFixed(1)}`; });
+  let litTo=0; for(let k=from;k<=Math.min(to,idx);k++) litTo=k-from+1;
+  const leaf=n>10?.82:1;
+  const nodes=pts.map((p,i)=>{ const num=from+i, side=i%2?1:-1, rest=isShabbat(num), today=num===idx, lit=isDone(num);
+    return `<g class="ay-node${lit?" is-lit":""}${today?" is-today":""}${rest?" is-rest":""}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})" style="--i:${i}" role="button" tabindex="0" aria-label="יום ${num}${rest?", שבת":""}${lit?", הושלם":""}" onclick="openDay(${num})" onkeydown="if(event.key==='Enter')openDay(${num})">
+      <rect class="ay-node-hit" x="-70" y="-12" width="140" height="24"/>${today?`<circle class="ay-node-halo" r="15"/>`:""}
+      <g transform="scale(${side} 1)"><g class="ay-node-mark">${rest?`<circle cx="12" cy="-3" r="6.5"/>`:`<path d="${LEAF}" transform="rotate(-18) scale(${leaf})"/>`}</g></g>
+      <circle class="ay-node-dot" r="3"/><text x="${side*52}" y="4" text-anchor="middle">${rest?"שבת":today?"יום "+num:num}</text></g>`; }).join("");
+  return `<svg class="ay-vine" viewBox="0 0 300 460" role="img" aria-label="${STAGES[s].name}"><path class="ay-vine-track" d="${d}"/>
+    <path class="ay-vine-fill" d="${d}" pathLength="${n-1}" style="stroke-dasharray:${Math.max(0,litTo-1)} ${n};opacity:${litTo>0?1:0}"/>${nodes}</svg>`;
 }
 function journeyHTML(){
-  const idx=dayIndex(); if(selDay==null) selDay=Math.max(1,Math.min(40,idx));
-  const d=selDay, sh=isShabbat(d);
-  const note=`<section class="card daynote" id="dayNote"><span class="label ty-tiny">יום ${d} · ${fmt(dateOf(d))} · ${STAGES[stageOf(d)].name}</span>
-    <p class="ty-body">${sh?"שבת, יום מנוחה. בלי משימות, רק להיות.":DAYS[d]}</p>
-    ${isDone(d)?`<p class="ty-small" style="color:var(--primary);font-weight:700">היום הזה הושלם</p>`:""}
-    <button class="btn small line" onclick="go('home',()=>{viewDay=${d}===dayIndex()?null:${d}})">לפתוח את היום</button></section>`;
-  return `<div class="legend ty-tiny is-muted"><span><i class="is-done"></i>הושלם</span><span><i class="is-today"></i>היום</span><span><i></i>בהמשך</span><span><i class="is-shabbat"></i>שבת, יום מנוחה</span></div>
-    ${note}${[1,2,3].map(pathStage).join("")}`;
+  const idx=dayIndex(), cur=journeyPage!=null?journeyPage:(idx<1?0:stageOf(Math.min(40,idx))-1);
+  return `<div class="ay-journey"><div class="ay-seg" id="seg" role="group" aria-label="שלבי המסע" style="--i:${cur}"><span class="ay-seg-thumb"></span>
+    ${[1,2,3].map((s,i)=>`<button type="button" aria-pressed="${i===cur}" onclick="pageTo(${i})">${STAGE_RANGE[s][0]}-${STAGE_RANGE[s][1]}</button>`).join("")}</div>
+    <div class="ay-pager" id="pager" onscroll="onPager()">${[1,2,3].map(s=>`<section class="ay-page"><p class="ay-tiny ay-gold">${ORD[s]}</p><h2 class="ty-h1">${STAGES[s].name}</h2>
+      <p class="ty-small is-muted">${STAGES[s].intro}</p>${vineHTML(s)}</section>`).join("")}</div>
+    <p class="ty-tiny is-muted" style="text-align:center">נגיעה ביום פותחת אותו</p></div>`;
 }
-function pickDay(d){ selDay=d; document.querySelectorAll(".node.is-selected").forEach(x=>x.classList.remove("is-selected")); render(true); const n=$("#dayNote"); if(n){ const r=n.getBoundingClientRect(), hh=$("#topbar").getBoundingClientRect().bottom; window.scrollBy({top:r.top-hh-10,behavior:"smooth"}); } }
+function pagerIdx(){ const el=$("#pager"); return el?Math.max(0,Math.min(2,Math.round(Math.abs(el.scrollLeft)/el.clientWidth))):0; }
+function onPager(){ const i=pagerIdx(); journeyPage=i; const sg=$("#seg"); if(!sg) return; sg.style.setProperty("--i",i); sg.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i)); }
+function pageTo(i){ const el=$("#pager"); if(el) el.scrollTo({left:-i*el.clientWidth}); }
+function openDay(d){ go("today",()=>{ viewDay=d===dayIndex()?null:d; }); }
 
 /* ===== כלים ===== */
-function toolsScreenHTML(){
+function toolsHTML(){
   const st=STATES.find(x=>x.k===toolState)||STATES[0];
-  return `<p class="ty-body is-muted">מה קורה אצלך עכשיו? בוחרים מצב, ומקבלים תרגילים קצרים מתוך מאגר הקליניקה.</p>
-   <div class="chips" role="group" aria-label="מצבים">${STATES.map(x=>`<button type="button" class="chip" aria-pressed="${x.k===st.k}" onclick="nav(()=>{toolState='${x.k}';render(true)})">${x.name}</button>`).join("")}</div>
-   <p class="ty-small is-muted">${st.lead}</p>${toolsHTML(st.ids)}`;
+  const more=[]; if(false){ more.push(["verse","פסוק לחזרה","book"],["letters","אותיות מאירות","sparkles"]); } more.push(["program","התוכנית וההגדרות","info"]);
+  return `<div class="ay-tools"><h2 class="ty-h1">מה עוזר לי עכשיו?</h2>
+    <div class="ay-chips" role="group" aria-label="מצבים">${STATES.map(x=>`<button type="button" class="ay-chip" aria-pressed="${x.k===st.k}" onclick="pickState('${x.k}')">${x.name}</button>`).join("")}</div>
+    <p class="ty-small is-muted">${st.lead}</p><div id="exBox">${exListHTML(st.ids,"t")}</div>
+    <div class="ay-more">${more.map(([s,l,i])=>`<button type="button" class="ay-row" onclick="go('${s}')">${ic(i)}<span class="ty-h2">${l}</span><span class="chev">${ic("left",20)}</span></button>`).join("")}</div></div>`;
 }
+function pickState(k){ toolState=k; openEx=null; document.querySelectorAll(".ay-chip").forEach(b=>b.setAttribute("aria-pressed",b.getAttribute("onclick").includes("'"+k+"'")));
+  const st=STATES.find(x=>x.k===k); $("#exBox").innerHTML=exListHTML(st.ids,"t"); $("#exBox").previousElementSibling.textContent=st.lead; }
 
 function verseHTML(){return "";}
 function lettersHTML(){return "";}
+function dayVerse(){return 0;}
 /* ===== התוכנית וההגדרות ===== */
 function programHTML(){
   const t=themePref();
-  return `<section class="card prose"><h3 class="ty-h2">למה ארבעים יום</h3>
+  return `<div class="ay-inner"><section class="card prose"><h3 class="ty-h2">למה ארבעים יום</h3>
     <p>ארבעים יום הם מספיק זמן כדי לעבור את הימים הקשים של הגוף, לפגוש את הריקנות שאחריהם, ולהתחיל לבנות שגרה חדשה. לא מבקשים מעצמנו לתמיד, רק ארבעים יום, יום אחרי יום.</p>
-    <p>התוכנית בנויה משלושה שלבים: הגוף משתחרר, הריקנות והצמצום, ובניין.</p></section>
+    <p>התוכנית בנויה משלושה שלבים: הגוף משתחרר, הריקנות והמקום שמתפנה, ובניין.</p></section>
   <section class="card prose"><h3 class="ty-h2">לפני יום 1</h3>
     <p>לקבוע תאריך ולסמן אותו ביומן. יום שאין בו לחץ חריג, ועדיף שיהיו לפניו יום או יומיים רגועים יחסית.</p>
     <p>אם יש ליווי מקצועי או תחליף בדרך, לבנות יחד תוכנית מעבר עם תאריך סיום. תחליף הוא גשר ולא יעד. בלי תאריך סיום הוא הופך בשקט להרגל החדש.</p>
@@ -649,21 +887,21 @@ function programHTML(){
     <p>לבחור שיר אחד שילווה את כל ארבעים הימים, ולספר לבית שאולי אהיה קצר או קצרת רוח בשבוע הראשון.</p></section>
   <section class="card prose"><h3 class="ty-h2">שלושת העוגנים</h3>
     <p><b>עוגן הבוקר.</b> ${ANCHORS[0].d}</p>
-    <p><b>עוגן הגל.</b> בלי שעה קבועה. ברגע שמגיע הדחף, הלחץ או הריקנות: שלוש נשימות שבהן הנשיפה ארוכה מהשאיפה, ואז חמש דקות של גוף. הכפתור "מגיע גל" למטה פותח אותו בכל רגע.</p>
+    <p><b>עוגן הגל.</b> בלי שעה קבועה. ברגע שמגיע הדחף, הלחץ או הריקנות: שלוש נשימות שבהן הנשיפה ארוכה מהשאיפה, ואז חמש דקות של גוף. הכפתור "צריך עזרה עכשיו" למטה פותח אותו בכל רגע.</p>
     <p><b>עוגן הערב.</b> ${ANCHORS[1].d}</p></section>
-  <section class="card prose"><h3 class="ty-h2">אם מעדתי</h3><p>מעידה היא לא נפילה. "שבע יפול צדיק וקם". לא מתחילים מאפס ולא מוחקים את מה שנבנה. כותבים בערב מה הוביל לזה, ולמחרת חוזרים בדיוק ליום שבו הייתי.</p></section>
+  <section class="card prose"><h3 class="ty-h2">אם מעדתי</h3><p>מעידה היא לא נפילה. לא מתחילים מאפס ולא מוחקים את מה שנבנה. כותבים בערב מה הוביל לזה, ולמחרת חוזרים בדיוק ליום שבו הייתי.</p></section>
   <section class="card prose"><h3 class="ty-h2">מתי לפנות לעזרה</h3><p>אם מצב הרוח יורד מאוד, אם השינה לא חוזרת אחרי שבועיים, או אם יש תחושה שקשה להחזיק, לא מחכים. זה הזמן לפנות לרופא, לרופאה או למי שמלווה ולספר. התוכנית תומכת בתהליך ואינה מחליפה ליווי רפואי.</p></section>
-  <section class="card"><span class="label ty-tiny">מראה</span><p class="ty-small is-muted" style="margin-top:6px">גרסת ערב כהה ורכה לעיניים. במצב אוטומטי היא נדלקת מעצמה משש בערב עד שש בבוקר.</p>
+  <section class="card"><span class="ay-tiny ay-gold">מראה</span><p class="ty-small is-muted" style="margin-top:6px">גרסת ערב כהה ורכה לעיניים. במצב אוטומטי היא נדלקת מעצמה משש בערב עד שש בבוקר.</p>
     <div class="themes">${[["auto","אוטומטי"],["day","יום"],["night","ערב"]].map(([k,l])=>`<button type="button" aria-pressed="${t===k}" onclick="setTheme('${k}')">${l}</button>`).join("")}</div></section>
-  <section class="card"><span class="label ty-tiny">הגדרות</span><p class="ty-small" style="margin-top:6px">יום 1: ${fmt(parseDate(state.start))}${state.habit?` · ${esc(state.habit)}`:""}</p>
-    <button class="btn small line" style="margin-top:10px" onclick="openSetup()">שינוי ההגדרות</button></section>
-  <section class="card"><span class="label ty-tiny">הוספה ליומן</span><p class="ty-small" style="margin-top:6px">כל יום יופיע ביומן כאירוע בשעה שתבחר, עם המשימה של אותו יום.${state.shabbat!==false?" בשבתות לא נוצרים אירועים.":""}</p>
+  <section class="card"><span class="ay-tiny ay-gold">הגדרות</span><p class="ty-small" style="margin-top:6px">יום 1: ${fmt(parseDate(state.start))}${state.habit?` · ${esc(state.habit)}`:""}</p>
+    <button class="btn small line" style="margin-top:10px" onclick="go('setup')">שינוי ההגדרות</button></section>
+  <section class="card"><span class="ay-tiny ay-gold">הוספה ליומן</span><p class="ty-small" style="margin-top:6px">כל יום יופיע ביומן כאירוע בשעה שתבחר, עם המשימה של אותו יום.${state.shabbat!==false?" בשבתות לא נוצרים אירועים.":""}</p>
     <div class="row field" style="flex-direction:row"><input type="time" id="icsTime" value="${state.icsTime||"06:00"}"><button class="btn small primary" onclick="downloadICS()">הורדה ליומן</button></div></section>
-  <section class="card"><span class="label ty-tiny">איפוס</span><p class="ty-small is-muted" style="margin-top:6px">מוחק את כל הסימונים, הגלים וההגדרות במכשיר הזה, ומתחיל מחדש.</p>
-    <div id="resetBox" style="margin-top:10px"><button class="btn small line" style="color:var(--fire)" onclick="askReset()">איפוס התוכנית</button></div></section>`;
+  <section class="card"><span class="ay-tiny ay-gold">איפוס</span><p class="ty-small is-muted" style="margin-top:6px">מוחק את כל הסימונים, הגלים וההגדרות במכשיר הזה, ומתחיל מחדש.</p>
+    <div id="resetBox" style="margin-top:10px"><button class="btn small line" style="color:var(--fire)" onclick="askReset()">איפוס התוכנית</button></div></section></div>`;
 }
 function askReset(){ $("#resetBox").innerHTML=`<p class="ty-small" style="margin-bottom:8px">בטוח? כל מה שסומן יימחק ואי אפשר להחזיר אותו.</p><div class="row"><button class="btn small primary" style="--tone:var(--fire)" onclick="doReset()">כן, לאפס</button><button class="btn small line" onclick="render(true)">ביטול</button></div>`; }
-function doReset(){ try{ localStorage.removeItem(KEY); }catch(e){} state={}; SIM=null; viewDay=null; screen="home"; NAV.length=0; updBack(); boot(); }
+function doReset(){ try{ localStorage.removeItem(KEY); }catch(e){} state={}; SIM=null; viewDay=null; screen="today"; NAV.length=0; updBack(); boot(); }
 function icsEsc(t){ return String(t).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
 function fold(l){ const out=[], u=new TextEncoder(); let cur=""; for(const ch of l){ if(u.encode(cur+ch).length>73){ out.push(cur); cur=" "+ch; } else cur+=ch; } out.push(cur); return out.join("\r\n"); }
 function downloadICS(){
@@ -681,60 +919,102 @@ function downloadICS(){
   const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar;charset=utf-8"})); a.download="arbaim-yom.ics"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
 }
 
-/* ===== פתיחה ===== */
+/* ===== פתיחה והגדרות ===== */
+const ONB=[
+  {t:"ארבעים יום, צעד אחד בכל יום", x:"כל יום שעובר מצמיח עוד קצת. בלי לחץ ובלי ציונים."},
+  {t:"משימה אחת קצרה", x:"פותחים בבוקר, קוראים משפט אחד, ובסוף היום לוחצים על ״עשיתי״."},
+  {t:"וכשמגיע רגע קשה", x:"כפתור אחד, ״צריך עזרה עכשיו״, ונושמים יחד עד שהגל עובר."}];
+function onbHTML(){
+  return `<div class="ay-onb"><button type="button" class="ay-link ay-onb-skip" onclick="endOnb()">דילוג</button>
+    <div class="ay-pager" id="pager" onscroll="onOnb()">${ONB.map((s,i)=>`<section class="ay-page ay-onb-page"><div class="ay-onb-art">${i===0?plantSVG(14,"צמח צעיר"):i===1?`<span class="ay-do ay-onb-do" aria-hidden="true">${ic("check")}עשיתי</span>`:orbHTML(false)}</div>
+      <h2 class="ty-h1">${s.t}</h2><p class="ty-body is-muted">${s.x}</p></section>`).join("")}</div>
+    <div class="ay-dots" id="onbDots" aria-hidden="true">${ONB.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>
+    <button type="button" class="ay-btn ay-onb-next" id="onbNext" onclick="nextOnb()">הבא</button></div>`;
+}
+function onOnb(){ const i=pagerIdx(); document.querySelectorAll("#onbDots i").forEach((d,k)=>d.classList.toggle("on",k===i)); $("#onbNext").textContent=i===2?"מתחילים":"הבא"; }
+function nextOnb(){ const i=pagerIdx(); if(i>=2) endOnb(); else pageTo(i+1); }
+function endOnb(){ state.onb=1; save(); render(); toTop(); }
 function setupHTML(){
   const t=today0(); t.setDate(t.getDate()+1);
   const def=state.start||(t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"));
-  return `<section class="hero"><div class="ring-wrap">${ringSVG(6,40,[10,25],true,"")}<div class="ring-center"><span class="ring-num" style="font-size:3.2rem">40</span><span class="ty-small is-muted">ימים</span></div></div><h1 class="ty-display">ארבעים יום של שחרור</h1>
-    <p class="ty-body is-muted">יש הרגלים שנכנסו לחיים בשקט ונשארו. עישון, מסך, מתוק, משהו שעושים בלי לשים לב. התוכנית הזאת מלווה את הרגע שבו משהו שהיה תמיד שם מפסיק להיות שם, ונותנת למקום שמתפנה להתמלא בדברים ששייכים באמת: תנועה, שירה, נשימה, מדיטציה וקריאה.</p></section>
+  return `<div class="ay-inner"><div class="ay-home" style="flex:none"><div class="ay-plant-wrap" style="height:150px;min-height:0">${plantSVG(state.start?grown():0,"זרע")}</div>
+    <h1 class="ty-h1">ארבעים יום של שחרור</h1>
+    <p class="ty-body is-muted" style="margin-top:8px">יש הרגלים שנכנסו לחיים בשקט ונשארו. עישון, מסך, מתוק, משהו שעושים בלי לשים לב. התוכנית הזאת מלווה את הרגע שבו משהו שהיה תמיד שם מפסיק להיות שם, ונותנת למקום שמתפנה להתמלא בדברים ששייכים באמת: תנועה, שירה, נשימה, מדיטציה וקריאה.</p></div>
   <section class="card">
     <div class="field"><label for="habitInput">ממה אני משתחרר או משתחררת?</label><input type="text" id="habitInput" value="${esc(state.habit||"")}" placeholder="למשל: עישון, הגלילה בטלפון בלילה"></div>
     <div class="field"><label for="startInput">מתי מתחיל יום 1?</label><input type="date" id="startInput" value="${def}"><span class="ty-tiny is-muted">אפשר לבחור תאריך עתידי. עד אז יופיעו ההכנות.</span></div>
     <label class="toggle"><input type="checkbox" id="shabbatInput" ${state.shabbat!==false?"checked":""}> שבת היא יום מנוחה, בלי משימות</label>
-    <button class="btn primary block" style="margin-top:18px" onclick="startProgram()">מתחילים</button></section>
-  <p class="ty-tiny is-muted" style="text-align:center">ההתקדמות נשמרת במכשיר שבו מסמנים. כדאי לפתוח תמיד מאותו טלפון.</p>`;
+    <div style="display:flex;justify-content:center;margin-top:20px"><button class="ay-btn" style="min-width:220px" onclick="startProgram()">מתחילים</button></div></section>
+  <p class="ty-tiny is-muted" style="text-align:center">ההתקדמות נשמרת במכשיר שבו מסמנים. כדאי לפתוח תמיד מאותו טלפון.</p></div>`;
 }
-function openSetup(){ go("setup"); }
 function startProgram(){
   const v=$("#startInput").value; if(!v){ $("#startInput").focus(); return; }
   if(state.start && state.start!==v) state.days={};
-  state.start=v; state.habit=$("#habitInput").value.trim(); state.shabbat=$("#shabbatInput").checked;  save();
-  NAV.length=0; updBack(); screen="home"; render(); toTop();
+  state.start=v; state.habit=$("#habitInput").value.trim(); state.shabbat=$("#shabbatInput").checked;  state.onb=1; save();
+  NAV.length=0; updBack(); screen="today"; viewDay=null; render(); toTop();
 }
 
-/* ===== גיליון חירום ===== */
+/* ===== צריך עזרה עכשיו ===== */
 const SOS_DONE={wave:"הגל עבר",red:"נרגעתי, אפשר להמשיך",worry:"בחרתי צעד אחד"};
-const SOS_ICON={wave:"waves",red:"flame",worry:"cloud"};
-document.querySelectorAll("[data-sos]").forEach(b=>{ const k=b.dataset.sos; b.innerHTML=ic(SOS_ICON[k],17)+SOS[k].title.replace("דאגה שחוזרת","דאגה"); b.onclick=()=>nav(()=>showSheet(k)); });
+const SOS_ORDER=["wave","red","worry"];
+$("#helpBtn").innerHTML=ic("life")+"צריך עזרה עכשיו";
+$("#helpBtn").onclick=()=>nav(()=>showSheet("menu"));
 function showSheet(k){
-  openSheet=k; const s=SOS[k];
-  $("#sheetHost").innerHTML=`<div class="backdrop" onclick="closeSheet()"></div>
-  <section class="sheet" data-kind="${k}" role="dialog" aria-label="${s.title}"><span class="sheet-grip"></span>
-    <div class="sheet-head"><div><h3 class="ty-h1">${s.title}</h3><p class="ty-small">${s.lead}</p></div><button type="button" class="round" aria-label="סגירה" onclick="closeSheet()">${ic("x",20)}</button></div>
-    <div class="breath"><span class="breath-ring"></span><span class="breath-orb"></span><span class="breath-labels ty-h2"><span class="breath-in">שאיפה</span><span class="breath-out">נשיפה</span><span class="breath-static">נושמים לאט</span></span></div>
-    <p class="ty-tiny" style="text-align:center">שאיפה 4 שניות · נשיפה 6 שניות</p>
-    <ol class="steps">${s.steps.map(t=>`<li class="ty-small"><span>${t}</span></li>`).join("")}</ol>
-    <button type="button" class="btn primary block" onclick="sheetDone('${k}')">${SOS_DONE[k]}</button>
-    ${hasEX()?`<div class="more flat"><span class="label ty-tiny">עוד כלים לרגע הזה</span>${toolsHTML(SOS_EX[k]||[])}</div>`:""}
-  </section>`;
+  openSheet=k; sheetStep=0; const full=k!=="menu";
+  const top=`<div class="ay-sheet-top">${full?`<button type="button" class="ay-icon" aria-label="חזרה לאפשרויות" onclick="showSheet('menu')">${ic("right",22)}</button>`:`<span class="ay-sheet-grip"></span>`}<button type="button" class="ay-icon" aria-label="סגירה" onclick="closeSheet()">${ic("x",20)}</button></div>`;
+  let body;
+  if(!full){
+    body=`<div class="ay-opts"><h3 class="ty-h1">מה קורה עכשיו?</h3>${SOS_ORDER.map(x=>`<button type="button" class="ay-opt" data-kind="${x}" onclick="showSheet('${x}')"><i></i><span class="ty-h2">${SOS[x].title}</span><span class="chev">${ic("left",20)}</span></button>`).join("")}</div>`;
+  } else {
+    const s=SOS[k];
+    body=`<div class="ay-crisis"><h3 class="ty-h1">${s.title}</h3><p class="ty-small is-muted">${s.lead}</p>
+      <div class="ay-crisis-orb">${orbHTML(true)}</div><p class="ay-tiny is-muted">שאיפה 4 שניות · נשיפה 6 שניות</p>
+      <div class="ay-step" id="stepBox" aria-live="polite">${stepHTML(k)}</div>
+      <div class="ay-crisis-actions"><button type="button" class="ay-link" id="nextStep" onclick="nextStep('${k}')"${s.steps.length<2?" hidden":""}>הצעד הבא</button>
+        <button type="button" class="ay-btn" onclick="sheetDone('${k}')">${SOS_DONE[k]}</button></div>
+      ${hasEX()&&(SOS_EX[k]||[]).some(exOk)?`<div class="ay-more"><button class="ay-link on" style="align-self:center" onclick="this.nextElementSibling.hidden=false;this.remove()">עוד כלים לרגע הזה ${ic("plus",16)}</button><div hidden>${exListHTML(SOS_EX[k],"s")}</div></div>`:""}</div>`;
+  }
+  $("#sheetHost").innerHTML=`<div class="ay-backdrop" onclick="closeSheet()"></div><section class="ay-sheet" data-full="${full}" ${full?`data-kind="${k}"`:""} role="dialog" aria-label="${full?SOS[k].title:"צריך עזרה עכשיו"}">${top}${body}</section>`;
   document.body.style.overflow="hidden";
 }
+function stepHTML(k){ const s=SOS[k]; return `<span class="ay-tiny ay-tone">צעד ${sheetStep+1} מתוך ${s.steps.length}</span><p class="ty-body">${s.steps[sheetStep]}</p>`; }
+function nextStep(k){ const s=SOS[k]; sheetStep=Math.min(s.steps.length-1,sheetStep+1); $("#stepBox").innerHTML=stepHTML(k); if(sheetStep>=s.steps.length-1) $("#nextStep").hidden=true; }
 function closeSheet(silent){ if(!openSheet&&silent) return; const was=openSheet; openSheet=null; $("#sheetHost").innerHTML=""; document.body.style.overflow=""; if(!silent && was) goBack(); }
-function sheetDone(k){ const i=dayIndex(); if(k==="wave" && i>=1 && i<=40){ const r=rec(i); r.waves=(r.waves||0)+1; save(); } closeSheet(); }
+function sheetDone(k){ const i=dayIndex(); if(k==="wave" && i>=1 && i<=40){ const r=rec(i); r.waves=(r.waves||0)+1; save(); } closeSheet(); setTimeout(()=>{ if(screen==="today") render(true); },80); }
+
+/* ===== מצב בדיקה ===== */
+function sim(n){ SIM=Math.max(0,Math.min(41,n)); viewDay=null; render(true); adminBar(); }
+function adminBar(){
+  if(!ADMIN||!state.start){ const a=$("#adminBar"); if(a) a.remove(); return; }
+  const v=dayIndex(); let a=$("#adminBar"); if(!a){ a=document.createElement("div"); a.id="adminBar"; a.className="ay-admin"; document.body.appendChild(a); }
+  a.innerHTML=`<button onclick="sim(${v-1})" aria-label="יום קודם">${ic("right",16)}</button><span>${v<1?"לפני":v>40?"אחרי":"יום "+v}</span><input type="range" min="0" max="41" value="${Math.max(0,Math.min(41,v))}" oninput="sim(+this.value)"><button onclick="sim(${v+1})" aria-label="יום הבא">${ic("left",16)}</button><button onclick="SIM=null;render(true);adminBar()" aria-label="היום האמיתי">●</button>`;
+}
 
 /* ===== ציור ===== */
-function wrapStack(html,calm){ return `<div class="stack${calm?" calm":""}">${html}</div>`; }
-function render(calm){
-  if(!state.start || screen==="setup"){ $("#tTitle").textContent="ארבעים יום"; $("#tSub").textContent="תוכנית לשחרור מהרגל"; $("#tSub").classList.remove("hidden"); $("#bottom").classList.add("hidden"); $("#main").innerHTML=wrapStack(setupHTML(),calm); return; }
-  $("#bottom").classList.remove("hidden");
-  if(true && (screen==="verse"||screen==="letters")) screen="home";
-  $("#tTitle").textContent=SCREEN_TITLES[screen]||"ארבעים יום";
-  $("#tSub").classList.toggle("hidden",screen!=="home");
-  const html= screen==="journey"?journeyHTML(): screen==="tools"?toolsScreenHTML(): screen==="verse"?verseHTML(false): screen==="letters"?lettersHTML(): screen==="program"?programHTML(): homeHTML();
-  $("#main").innerHTML=wrapStack(html,calm);
+function wrap(html,calm,dx){ return `<div class="ay-screen${calm?" calm":""}" style="--dx:${dx||0}px">${html}</div>`; }
+function render(calm,fromTab){
+  const nb=$("#bottom");
+  if(!state.start || screen==="setup"){
+    $("#tTitle").textContent=state.start?"ההגדרות":""; nb.classList.add("hidden");
+    $("#main").innerHTML=wrap((!state.start&&!state.onb)?onbHTML():setupHTML(),calm); return;
+  }
+  nb.classList.remove("hidden");
+  if(true && (screen==="verse"||screen==="letters")) screen="tools";
+  $("#tTitle").textContent=TITLES[screen]||"";
+  const ti=tabIdx(screen); $("#nav").style.setProperty("--i",ti==null?0:ti);
+  document.querySelectorAll("#nav button").forEach((b,k)=>{ if(k===ti) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  $("#navInd").style.visibility=ti==null?"hidden":"visible";
+  const dx=(fromTab!=null&&ti!=null&&fromTab!==ti)?(ti>fromTab?-18:18):0;
+  const html= screen==="journey"?journeyHTML(): screen==="tools"?toolsHTML(): screen==="verse"?verseHTML(false): screen==="letters"?lettersHTML(): screen==="program"?programHTML()+signHTML(): todayHTML();
+  $("#main").innerHTML=wrap(html,calm,dx);
+  if(screen==="today"){ const el=$("#dayNum"); if(el) countUp(+el.dataset.n,!calm); }
+  if(screen==="journey"){ const el=$("#pager"), i=journeyPage!=null?journeyPage:(dayIndex()<1?0:stageOf(Math.min(40,dayIndex()))-1); if(el){ el.style.scrollBehavior="auto"; el.scrollLeft=-i*el.clientWidth; el.style.scrollBehavior=""; } }
+  if(openEx){ const o=document.querySelector(`.ay-ex[data-k="${CSS.escape(openEx)}"]`); if(o) o.classList.add("open"); }
 }
+function signHTML(){ return $("#signTpl").innerHTML; }
+$("#nav").innerHTML=`<span class="ay-nav-ind" id="navInd"></span>`+TABS.map(([k,l,i])=>`<button type="button" onclick="tab('${k}')">${ic(i)}${l}</button>`).join("");
 window.__exReady=function(){ render(true); };
-function boot(){ applyFs(); applyTheme(); updBack(); render(); }
+function boot(){ applyFs(); applyTheme(); updBack(); render(); adminBar(); }
 boot();
 </script>
 </body>
