@@ -624,6 +624,27 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-info-box .ty-body{font-size:1.05rem}
 .ay-task{font-size:1.6rem}
 
+/* נשימה מהירה */
+.ay-chiprow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ay-breath-chip{background:var(--secondary);color:var(--primary)}
+.ay-sheet[data-kind="breath"]{--tone:var(--primary);--tone-soft:var(--secondary)}
+.ay-breath .ay-orb{width:min(88vw,380px)}
+.ay-breath .ay-crisis-orb{min-height:min(92vw,400px)}
+.ay-sound{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--border);color:var(--muted-foreground);font-weight:700;font-size:.92rem;transition:transform .35s var(--ease-spring),background-color .25s ease,color .25s ease}
+.ay-sound:active{transform:scale(.92)}
+.ay-sound[aria-pressed="true"]{background:var(--secondary);border-color:transparent;color:var(--primary)}
+.ay-clock{position:relative;width:min(86vw,370px);aspect-ratio:1;display:grid;place-items:center}
+.ay-clock-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ck-ex{fill:none;stroke:var(--secondary);stroke-width:14}
+.ck-in{fill:none;stroke:color-mix(in oklab,var(--gold) 70%,transparent);stroke-width:14;stroke-linecap:round}
+.ck-ticks line{stroke:var(--muted-foreground);stroke-width:2.2;stroke-linecap:round;opacity:.55}
+.ck-hand{stroke:var(--primary);stroke-width:3.5;stroke-linecap:round}
+.ck-tip{fill:var(--primary)}
+.ck-hub{fill:var(--primary)}
+.ay-clock-mid{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:46%}
+.ay-clock-mid .ty-h1{color:var(--primary);font-size:1.6rem}
+.ay-clock-sec{font-weight:400;font-size:3rem;line-height:1;color:var(--primary);font-variant-numeric:tabular-nums}
+
 </style>
 </head>
 <body class="ay">
@@ -785,6 +806,8 @@ const IC={
  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
  x:'<path d="M18 6 6 18M6 6l12 12"/>',
  right:'<path d="m9 18 6-6-6-6"/>',
+ vol:'<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.8"/>',
+ mute:'<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="m22 9-6 6M16 9l6 6"/>',
  heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/>',
@@ -888,10 +911,10 @@ function plantSVG(steps,label){
 }
 const PACES=[8,10,12,14,16,18,20,24];
 function paceT(){ const v=+pref("arbaim-yom-breath",12)||12; return PACES.includes(v)?v:12; }
-function paceTxt(t){ const a=Math.round(t*.4), b=t-a; return `שאיפה ${a} · נשיפה ${b} שניות`; }
+function paceTxt(t){ const a=Math.round(t*.4), b=t-a; return `שאיפה ${a} · נשיפה ${b}`; }
 function setPace(d){ const i=PACES.indexOf(paceT()), n=PACES[Math.max(0,Math.min(PACES.length-1,i+d))]; setPref("arbaim-yom-breath",n);
   document.querySelectorAll(".ay-orb").forEach(o=>{ o.style.setProperty("--bt",n+"s"); o.querySelectorAll("i,.ay-orb-label>span").forEach(x=>{ x.style.animation="none"; void x.offsetWidth; x.style.animation=""; }); });
-  const t=$("#paceTxt"); if(t) t.textContent=paceTxt(n); const a=$("#paceSlow"), b=$("#paceFast"); if(a) a.disabled=n===PACES[PACES.length-1]; if(b) b.disabled=n===PACES[0]; }
+  breathRestart(); const t=$("#paceTxt"); if(t) t.textContent=paceTxt(n); const a=$("#paceSlow"), b=$("#paceFast"); if(a) a.disabled=n===PACES[PACES.length-1]; if(b) b.disabled=n===PACES[0]; }
 function paceHTML(){ const t=paceT(); return `<div class="ay-pace" role="group" aria-label="קצב הנשימה"><button type="button" id="paceFast" aria-label="מהר יותר" onclick="setPace(-1)" ${t===PACES[0]?"disabled":""}>מהר</button><span id="paceTxt" aria-live="polite">${paceTxt(t)}</span><button type="button" id="paceSlow" aria-label="לאט יותר" onclick="setPace(1)" ${t===PACES[PACES.length-1]?"disabled":""}>לאט</button></div>`; }
 function orbHTML(labels){ return `<div class="ay-orb" style="--bt:${paceT()}s"><i></i><i></i><i></i>${labels?`<span class="ay-orb-label ty-h2"><span class="ay-orb-in">שאיפה</span><span class="ay-orb-out">נשיפה</span><span class="ay-orb-static">לאט</span></span>`:""}</div>`; }
 
@@ -933,7 +956,7 @@ function todayHTML(){
   const steps=grown(), info=!sh&&DAY_INFO[n];
   let h=`<div class="ay-home">`;
   if(viewDay && viewDay!==idx) h+=`<div class="ay-viewing"><span class="ty-small is-muted">${fmt(dateOf(n))}</span><button class="ay-link on" onclick="viewDay=null;render()">חזרה להיום</button></div>`;
-  else h+=verseChip();
+  else h+=`<div class="ay-chiprow"><button type="button" class="ay-verse-chip ay-breath-chip" onclick="nav(()=>showSheet('breath'))">${ic("wind")}נשימה</button>${verseChip()}</div>`;
   h+=`<div class="ay-plant-wrap" id="plantWrap">${plantSVG(steps,"הצמח אחרי "+steps+" ימים")}</div>
     <div class="ay-day" id="dayBox" role="group" aria-label="יום ${n} מתוך 40"><span class="ty-small is-muted">יום</span><span class="ay-num" id="dayNum" data-n="${n}" aria-hidden="true"><span>${n}</span></span>
     <span class="ty-small is-muted">מתוך 40 · ${sh?"שבת":STAGES[stageOf(n)].name}</span></div>`;
@@ -1216,16 +1239,85 @@ function startProgram(){
 }
 
 /* ===== צריך עזרה עכשיו ===== */
+/* ===== תרגיל נשימה מהיר: כדור או שעון, עם צליל ===== */
+let bT0=0, bRAF=0;
+function bView(){ return pref("arbaim-yom-bview","orb"); }
+function bSound(){ return pref("arbaim-yom-bsound","0")==="1"; }
+function breathRestart(){
+  bT0=performance.now();
+  document.querySelectorAll(".ay-orb").forEach(o=>{ o.style.setProperty("--bt",paceT()+"s"); o.querySelectorAll("i,.ay-orb-label>span").forEach(x=>{ x.style.animation="none"; void x.offsetWidth; x.style.animation=""; }); });
+  if(SND) SND.resync();
+  const c=$("#bClock"); if(c) c.innerHTML=clockInner();
+}
+function clockInner(){
+  const T=paceT(), a=Math.round(T*.4), R=128, C=2*Math.PI*R, inF=a/T;
+  let ticks=""; for(let k=0;k<T;k++){ const ang=k/T*2*Math.PI-Math.PI/2, x1=150+(R+14)*Math.cos(ang), y1=150+(R+14)*Math.sin(ang), x2=150+(R+24)*Math.cos(ang), y2=150+(R+24)*Math.sin(ang); ticks+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; }
+  return `<svg viewBox="0 0 300 300" class="ay-clock-svg" aria-hidden="true">
+    <circle cx="150" cy="150" r="${R}" class="ck-ex" style="stroke-dasharray:${C} ${C}"/>
+    <circle cx="150" cy="150" r="${R}" class="ck-in" style="stroke-dasharray:${(C*inF).toFixed(1)} ${C}" transform="rotate(-90 150 150)"/>
+    <g class="ck-ticks">${ticks}</g>
+    <g id="ckHand"><line x1="150" y1="150" x2="150" y2="${150-R-6}" class="ck-hand"/><circle cx="150" cy="${150-R}" r="11" class="ck-tip"/></g>
+    <circle cx="150" cy="150" r="7" class="ck-hub"/></svg>
+    <div class="ay-clock-mid"><span id="ckLbl" class="ty-h1">שאיפה</span><span id="ckSec" class="ay-clock-sec">1</span></div>`;
+}
+function clockTick(){
+  const h=$("#ckHand"); if(!h){ bRAF=0; return; }
+  const T=paceT(), a=Math.round(T*.4), t=((performance.now()-bT0)/1000)%T;
+  h.setAttribute("transform",`rotate(${(t/T*360).toFixed(2)} 150 150)`);
+  const inh=t<a, sec=inh?Math.floor(t)+1:Math.floor(t-a)+1;
+  const l=$("#ckLbl"); if(l.textContent!==(inh?"שאיפה":"נשיפה")) l.textContent=inh?"שאיפה":"נשיפה";
+  const sc=$("#ckSec"); if(sc.textContent!==String(sec)) sc.textContent=sec;
+  bRAF=requestAnimationFrame(clockTick);
+}
+function breathBody(){
+  const v=bView(), snd=bSound();
+  return `<div class="ay-crisis ay-breath"><h3 class="ty-h1">לנשום</h3>
+    <div class="ay-vmode" style="max-width:260px;grid-template-columns:1fr 1fr" role="group" aria-label="תצוגה">${[["orb","כדור"],["clock","שעון"]].map(([k,l])=>`<button type="button" aria-pressed="${v===k}" onclick="setBView('${k}')">${l}</button>`).join("")}</div>
+    <div class="ay-crisis-orb" id="bStage">${v==="clock"?`<div class="ay-clock" id="bClock">${clockInner()}</div>`:orbHTML(true)}</div>
+    ${paceHTML()}
+    <button type="button" class="ay-sound" aria-pressed="${snd}" onclick="toggleSound(this)">${ic(snd?"vol":"mute",20)}<span>${snd?"צליל פועל":"צליל כבוי"}</span></button>
+    <div class="ay-crisis-actions"><button type="button" class="ay-btn" onclick="closeSheet()">סיימתי</button></div></div>`;
+}
+function setBView(k){ setPref("arbaim-yom-bview",k); const st=$("#bStage"); if(!st) return;
+  document.querySelectorAll('.ay-breath .ay-vmode button').forEach(b=>b.setAttribute("aria-pressed",b.getAttribute("onclick").includes("'"+k+"'")));
+  st.innerHTML=k==="clock"?`<div class="ay-clock" id="bClock">${clockInner()}</div>`:orbHTML(true); breathRestart(); if(k==="clock"&&!bRAF) bRAF=requestAnimationFrame(clockTick); }
+function toggleSound(b){ const on=!bSound(); setPref("arbaim-yom-bsound",on?"1":"0"); b.setAttribute("aria-pressed",on); b.innerHTML=ic(on?"vol":"mute",20)+`<span>${on?"צליל פועל":"צליל כבוי"}</span>`; if(on) soundStart(); else soundStop(); }
+
+/* צליל: צליל רקע רך שמתנפח בשאיפה ונרגע בנשיפה, ופעמון עדין במעבר */
+let SND=null, AC=null;
+function soundStart(){
+  try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); }catch(e){ return; }
+  soundStop(true);
+  const m=AC.createGain(); m.gain.setValueAtTime(0,AC.currentTime); m.gain.linearRampToValueAtTime(1,AC.currentTime+1.2); m.connect(AC.destination);
+  const dg=AC.createGain(); dg.gain.value=.035; dg.connect(m);
+  const os=[110,164.8,220.5].map(f=>{ const o=AC.createOscillator(); o.type="sine"; o.frequency.value=f; o.connect(dg); o.start(); return o; });
+  const buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate), d=buf.getChannelData(0); let last=0; for(let i=0;i<d.length;i++){ last=(last+.02*(Math.random()*2-1))/1.02; d[i]=last*3.5; }
+  const nz=AC.createBufferSource(); nz.buffer=buf; nz.loop=true; const lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=400; const bg=AC.createGain(); bg.gain.value=.02;
+  nz.connect(lp); lp.connect(bg); bg.connect(m); nz.start();
+  let next=AC.currentTime, timer=0;
+  const bell=(t,f,v)=>{ const o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.02); g.gain.exponentialRampToValueAtTime(.0001,t+2.6); o.connect(g); g.connect(m); o.start(t); o.stop(t+2.7); };
+  const plan=()=>{ const T=paceT(), a=Math.round(T*.4); while(next<AC.currentTime+T*2){ const s=next;
+      bg.gain.setValueAtTime(.02,s); bg.gain.linearRampToValueAtTime(.22,s+a); bg.gain.linearRampToValueAtTime(.02,s+T);
+      lp.frequency.setValueAtTime(380,s); lp.frequency.linearRampToValueAtTime(1300,s+a); lp.frequency.linearRampToValueAtTime(380,s+T);
+      bell(s,528,.07); bell(s+a,396,.05); next+=T; } };
+  plan(); timer=setInterval(plan,1000);
+  SND={ stop(fast){ clearInterval(timer); const t=AC.currentTime; m.gain.cancelScheduledValues(t); m.gain.setValueAtTime(m.gain.value,t); m.gain.linearRampToValueAtTime(0,t+(fast?.05:.6)); setTimeout(()=>{ os.forEach(o=>{try{o.stop()}catch(e){}}); try{nz.stop()}catch(e){} m.disconnect(); },fast?100:700); },
+        resync(){ const t=AC.currentTime; [bg.gain,lp.frequency].forEach(p=>{ p.cancelScheduledValues(t); }); bg.gain.setValueAtTime(.02,t); lp.frequency.setValueAtTime(380,t); next=t; plan(); } };
+}
+function soundStop(fast){ if(SND){ SND.stop(fast); SND=null; } }
+
 const SOS_DONE={wave:"הגל עבר",red:"נרגעתי, אפשר להמשיך",worry:"בחרתי צעד אחד"};
 const SOS_ORDER=["wave","red","worry"];
 $("#helpBtn").innerHTML=ic("life")+"צריך עזרה עכשיו";
 $("#helpBtn").onclick=()=>nav(()=>showSheet("menu"));
 function showSheet(k){
+  soundStop(); cancelAnimationFrame(bRAF); bRAF=0;
+  if(k==="breath"){ openSheet=k; $("#sheetHost").innerHTML=`<div class="ay-backdrop" onclick="closeSheet()"></div><section class="ay-sheet" data-full="true" data-kind="breath" role="dialog" aria-label="לנשום"><div class="ay-sheet-top"><span></span><button type="button" class="ay-icon" aria-label="סגירה" onclick="closeSheet()">${ic("x",20)}</button></div>${breathBody()}</section>`; document.body.style.overflow="hidden"; breathRestart(); if(bView()==="clock") bRAF=requestAnimationFrame(clockTick); if(bSound()) soundStart(); return; }
   openSheet=k; sheetStep=0; const full=k!=="menu";
   const top=`<div class="ay-sheet-top">${full?`<button type="button" class="ay-icon" aria-label="חזרה לאפשרויות" onclick="showSheet('menu')">${ic("right",22)}</button>`:`<span class="ay-sheet-grip"></span>`}<button type="button" class="ay-icon" aria-label="סגירה" onclick="closeSheet()">${ic("x",20)}</button></div>`;
   let body;
   if(!full){
-    body=`<div class="ay-opts"><h3 class="ty-h1">מה קורה עכשיו?</h3>${SOS_ORDER.map(x=>`<button type="button" class="ay-opt" data-kind="${x}" onclick="showSheet('${x}')"><i></i><span class="ty-h2">${SOS[x].title}</span><span class="chev">${ic("left",20)}</span></button>`).join("")}<button type="button" class="ay-opt" onclick="openSheet=null;$('#sheetHost').innerHTML='';document.body.style.overflow='';screen='reasons';render();toTop();"><i style="background:var(--gold)"></i><span class="ty-h2">הסיבות שלי</span><span class="chev">${ic("left",20)}</span></button></div>`;
+    body=`<div class="ay-opts"><h3 class="ty-h1">מה קורה עכשיו?</h3><button type="button" class="ay-opt" onclick="showSheet('breath')"><i style="background:var(--primary)"></i><span class="ty-h2">רק לנשום</span><span class="chev">${ic("left",20)}</span></button>${SOS_ORDER.map(x=>`<button type="button" class="ay-opt" data-kind="${x}" onclick="showSheet('${x}')"><i></i><span class="ty-h2">${SOS[x].title}</span><span class="chev">${ic("left",20)}</span></button>`).join("")}<button type="button" class="ay-opt" onclick="openSheet=null;$('#sheetHost').innerHTML='';document.body.style.overflow='';screen='reasons';render();toTop();"><i style="background:var(--gold)"></i><span class="ty-h2">הסיבות שלי</span><span class="chev">${ic("left",20)}</span></button></div>`;
   } else {
     const s=SOS[k];
     const RS=(state.reasons||[]);
@@ -1242,7 +1334,7 @@ function showSheet(k){
 }
 function stepHTML(k){ const s=SOS[k]; return `<span class="ay-tiny ay-tone">צעד ${sheetStep+1} מתוך ${s.steps.length}</span><p class="ty-body">${s.steps[sheetStep]}</p>`; }
 function nextStep(k){ const s=SOS[k]; sheetStep=Math.min(s.steps.length-1,sheetStep+1); $("#stepBox").innerHTML=stepHTML(k); if(sheetStep>=s.steps.length-1) $("#nextStep").hidden=true; }
-function closeSheet(silent){ if(!openSheet&&silent) return; const was=openSheet; openSheet=null; $("#sheetHost").innerHTML=""; document.body.style.overflow=""; if(!silent && was) goBack(); }
+function closeSheet(silent){ soundStop(); cancelAnimationFrame(bRAF); bRAF=0; if(!openSheet&&silent) return; const was=openSheet; openSheet=null; $("#sheetHost").innerHTML=""; document.body.style.overflow=""; if(!silent && was) goBack(); }
 function sheetDone(k){ const i=dayIndex(); if(k==="wave" && i>=1 && i<=40){ const r=rec(i); r.waves=(r.waves||0)+1; save(); } closeSheet(); setTimeout(()=>{ if(screen==="today") render(true); },80); }
 
 /* ===== מצב בדיקה ===== */
