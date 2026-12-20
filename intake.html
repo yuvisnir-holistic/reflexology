@@ -446,7 +446,7 @@ html body .ys-prog-lab{font-weight:500!important}
 html body .ys-prog-name{color:var(--v3-muted)!important;opacity:1!important}
 html body .ys-prog-track{background:#E2D8C3!important;height:4px!important}
 html body .ys-prog-fill{background:var(--v3-acc)!important}
-html body main{padding-bottom:110px}
+html body main{padding-bottom:8px!important}
 html body .paper{background:var(--v3-card)!important;border:1px solid var(--v3-line)!important;border-radius:20px!important;box-shadow:0 2px 14px -10px rgba(38,59,54,.25)!important}
 html body .iq-intro{font-size:17px;line-height:1.65;color:var(--v3-ink)}
 html body .iq-home-t{background:var(--v3-sel)!important}
@@ -456,7 +456,7 @@ html body .iq-hint{font-size:14.5px!important;color:var(--v3-muted)!important}
 html body .iq-paper input[type=text],html body .iq-paper textarea{border:1px solid var(--v3-line)!important;border-radius:12px!important;font-size:17px!important;background:#fff}
 html body .iq-paper textarea:focus,html body .iq-paper input[type=text]:focus{border-color:var(--v3-acc)!important;box-shadow:0 0 0 3px rgba(47,90,80,.12)!important}
 /* תשובות ארוכות: שורות ברוחב מלא */
-html body .iq-opts.col,html body .iq-opts.iq-grid2{display:grid!important;gap:8px!important}
+html body .iq-opts.col:not(.ys-closed),html body .iq-opts.iq-grid2:not(.ys-closed){display:grid!important;gap:8px!important}
 html body .iq-opts.col .iq-opt,html body .iq-opts.iq-grid2 .iq-opt{border:1px solid var(--v3-line);border-radius:12px;padding:13px 12px!important;font-size:17px!important;line-height:1.5;background:#fff;min-height:52px;align-items:flex-start;gap:12px;transition:background .15s,border-color .15s}
 html body .iq-opts.col .iq-opt.on,html body .iq-opts.iq-grid2 .iq-opt.on{background:var(--v3-sel);border-color:var(--v3-acc)}
 html body .iq-opt input{width:20px!important;height:20px!important;margin-top:3px!important;accent-color:var(--v3-acc)!important}
@@ -483,6 +483,9 @@ html body .iq-scale.ys-sc{display:block!important}
 .ys-ch.ys-rev #iqForm > section.iq-acc{display:none!important}
 .ys-ch:not(.ys-rev) #iqForm .send{display:none!important}
 .ys-fprog{margin:18px 0 0}
+html body .iq-group.ys-gate{font-weight:500!important;color:var(--v3-ink)!important;background:#fff!important;border:1px solid var(--v3-line)!important;border-radius:12px!important;padding:12px 14px!important;font-size:17px!important;margin-top:8px!important}
+html body .iq-group.ys-gate.ys-open{background:var(--v3-sel)!important;border-radius:12px 12px 0 0!important}
+html body .iq-group.ys-gate + .iq-opts:not(.ys-closed){border-color:var(--v3-line)!important;border-radius:0 0 12px 12px!important;padding:10px!important}
 .ys-fprog .t{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--v3-ink)}
 .ys-fprog .t span+span{color:var(--v3-muted)}
 .ys-fprog .k{height:4px;border-radius:4px;background:var(--v3-line);margin-top:8px;overflow:hidden}
@@ -502,7 +505,7 @@ html body .iq-scale.ys-sc{display:block!important}
 .ys-xnote[open]>summary::after{transform:rotate(135deg)}
 .ys-xnote .iq-item{margin-top:4px!important}
 .ys-xnote .iq-lbl{display:none!important}
-#ysNav{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(250,248,243,.96);backdrop-filter:blur(6px);border-top:1px solid var(--v3-line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+#ysNav{position:sticky;bottom:0;z-index:60;background:rgba(250,248,243,.96);backdrop-filter:blur(6px);border-top:1px solid var(--v3-line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));max-width:900px;margin:0 auto}
 #ysNav .in{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
 #ysNav button{font:inherit;font-size:16px;min-height:48px;border-radius:12px;padding:0 20px;cursor:pointer}
 #ysNav .prev{background:none;border:0;color:var(--v3-ink)}
@@ -698,7 +701,7 @@ const IQ_THOUGHT = [{id:"th_crit",label:"ביקורת, על עצמי או על �
 function iqSefTag(it){ return (typeof IQ_SHOW_ALT!=="undefined" && it.sf) ? `<span class="iq-tg"><i class="sef">${it.sf}</i></span>` : ""; }
 function iqAlt(it){ return (typeof IQ_SHOW_ALT!=="undefined" && it.alt && it.alt.length) ? `<span class="iq-tg iq-alt">או ${it.alt.map(e=>IQ_EL[e].name).join(", ")}</span>` : ""; }
 const IQ_PRESS = [
-  {id:"p_medame",label:"בדמיון: אני מדמיין או מדמיינת שוב ושוב מה עלול לקרות, או חי או חיה בראש חיים אחרים",floor:"מדמה ותענוג",key:"העבודה בכוח המדמה, דמיון מודרך ועבודת ההשתוות"},
+  {id:"p_medame",label:"בדמיון, אני מדמיין או מדמיינת שוב ושוב מה עלול לקרות, או חי או חיה בראש חיים אחרים",floor:"מדמה ותענוג",key:"העבודה בכוח המדמה, דמיון מודרך ועבודת ההשתוות"},
   {id:"p_ratzon",label:"ברצונות שאין להם מוצא, בתחושה שיש בי יותר ממה שיוצא לפועל",floor:"רצון",key:"לחץ נשמתי, העבודה ברצון"},
   {id:"p_mach",label:"במחשבות שחוזרות על עצמן ולא נותנות מנוחה",floor:"מחשבה",key:"העבודה במחשבה, ניתוב והתמרת מחשבות"},
   {id:"p_regesh",label:"ברגש שמחפש מישהו לשמוע ולדבר איתו",floor:"רגש ודיבור",key:"לחץ רוחני, העבודה ברגש ובדיבור"},
@@ -1416,7 +1419,7 @@ try{ render(); }catch(e){}
   const logo = document.querySelector('header.top .ys-logo img'); if(logo) logo.src = 'logo-color.png';
   const nav = document.createElement('div'); nav.id = 'ysNav';
   nav.innerHTML = '<div class="in"><button type="button" class="prev">→ הקודם</button><button type="button" class="next">המשך ←</button></div>';
-  document.body.appendChild(nav);
+  const mainEl = document.getElementById('app'); if(mainEl && mainEl.parentNode) mainEl.parentNode.insertBefore(nav, mainEl.nextSibling); else document.body.appendChild(nav);
   const root = () => document.getElementById('iqForm');
   const secs = () => { const r = root(); return r ? [...r.querySelectorAll(':scope > section.iq-acc')] : []; };
   const open = () => (window.IQ_ACC||IQ_ACC)[KEY] || new Set([0]);
