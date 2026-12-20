@@ -1009,7 +1009,7 @@ try{ window.iqPartHTML = iqPartHTML; window.iqPartKeys = iqPartKeys; window.iqPa
 
 /* איזה חלק פתוח: ?part=home מהקישור שנשלח מהקליניקה, ונשמר לביקורים הבאים באותו מכשיר */
 var IQ_PART = (function(){ var q = ''; try{ q = new URLSearchParams(location.search).get('part') || ''; }catch(e){}
-  try{ if(q) localStorage.setItem('iq-part', q); else q = localStorage.getItem('iq-part') || ''; }catch(e){}
+  try{ if(q==='full'){ localStorage.removeItem('iq-part'); q = ''; } else if(q) localStorage.setItem('iq-part', q); else q = localStorage.getItem('iq-part') || ''; }catch(e){}
   return q==='home' ? 'home' : ''; })();
 function iqHomeIntro(full){
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
