@@ -460,7 +460,13 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-crisis{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;animation:ay-rise .45s .1s var(--ease-soft) both}
 .ay-crisis>h3{color:var(--tone)}
 .ay-crisis>.ty-small{max-width:20em}
-.ay-crisis-orb{flex:1;min-height:230px;display:grid;place-items:center}
+.ay-crisis-orb{flex:1;min-height:300px;display:grid;place-items:center}
+.ay-pace{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:-4px}
+.ay-pace button{min-width:64px;height:44px;padding:0 14px;border-radius:999px;display:grid;place-items:center;background:var(--tone-soft,var(--muted));color:var(--tone,var(--primary));font-size:.95rem;font-weight:700;transition:transform .35s var(--ease-spring)}
+.ay-pace button:active{transform:scale(.88)}
+.ay-pace button:disabled{opacity:.35}
+.ay-pace span{min-width:8.5em;text-align:center;font-weight:700;font-size:.95rem}
+.ay-crisis .ay-step p{font-size:1.15rem}
 .ay-step{display:flex;flex-direction:column;gap:4px;min-height:5.6em;max-width:20em;margin-top:8px}
 .ay-step p{animation:ay-rise .4s var(--ease-soft) both}
 .ay-tone{color:var(--tone)}
@@ -469,15 +475,15 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-crisis .ay-more{width:100%;text-align:start}
 
 /* כדור נשימה: 4 שניות שאיפה, 6 נשיפה */
-.ay-orb{position:relative;width:220px;aspect-ratio:1;display:grid;place-items:center}
-.ay-orb i{position:absolute;border-radius:50%;background:var(--tone,var(--primary));animation:ay-breathe 10s infinite}
+.ay-orb{position:relative;width:min(78vw,310px);aspect-ratio:1;display:grid;place-items:center}
+.ay-orb i{position:absolute;border-radius:50%;background:var(--tone,var(--primary));animation:ay-breathe var(--bt,12s) infinite}
 .ay-orb i:nth-child(1){inset:0;opacity:.1;--min:.5}
 .ay-orb i:nth-child(2){inset:12%;opacity:.2;--min:.56}
 .ay-orb i:nth-child(3){inset:24%;--min:.64}
-.ay-orb-label{position:relative;display:grid;color:var(--primary-foreground)}
+.ay-orb-label{position:relative;display:grid;color:var(--primary-foreground);font-size:2rem;font-weight:700;letter-spacing:.02em}
 .ay-orb-label>span{grid-area:1/1;opacity:0}
-.ay-orb-in{animation:ay-label-in 10s infinite}
-.ay-orb-out{animation:ay-label-out 10s infinite}
+.ay-orb-in{animation:ay-label-in var(--bt,12s) infinite}
+.ay-orb-out{animation:ay-label-out var(--bt,12s) infinite}
 
 /* פתיחה */
 .ay-onb{flex:1;display:flex;flex-direction:column;padding-bottom:20px;animation:ay-fade .4s ease both}
@@ -870,7 +876,14 @@ function plantSVG(steps,label){
     <ellipse class="ay-soil" cx="70" cy="187" rx="30" ry="5"/>${steps===0?`<ellipse class="ay-seed" cx="70" cy="181" rx="5" ry="3.5"/>`:""}
     <path class="ay-stem" d="${STEM}" pathLength="40" style="stroke-dasharray:${steps} 41;opacity:${steps>0?1:0}"/>${leaves}${top}</g></svg>`;
 }
-function orbHTML(labels){ return `<div class="ay-orb"><i></i><i></i><i></i>${labels?`<span class="ay-orb-label ty-h2"><span class="ay-orb-in">שאיפה</span><span class="ay-orb-out">נשיפה</span><span class="ay-orb-static">לאט</span></span>`:""}</div>`; }
+const PACES=[8,10,12,14,16,18,20,24];
+function paceT(){ const v=+pref("arbaim-yom-breath",12)||12; return PACES.includes(v)?v:12; }
+function paceTxt(t){ const a=Math.round(t*.4), b=t-a; return `שאיפה ${a} · נשיפה ${b} שניות`; }
+function setPace(d){ const i=PACES.indexOf(paceT()), n=PACES[Math.max(0,Math.min(PACES.length-1,i+d))]; setPref("arbaim-yom-breath",n);
+  document.querySelectorAll(".ay-orb").forEach(o=>{ o.style.setProperty("--bt",n+"s"); o.querySelectorAll("i,.ay-orb-label>span").forEach(x=>{ x.style.animation="none"; void x.offsetWidth; x.style.animation=""; }); });
+  const t=$("#paceTxt"); if(t) t.textContent=paceTxt(n); const a=$("#paceSlow"), b=$("#paceFast"); if(a) a.disabled=n===PACES[PACES.length-1]; if(b) b.disabled=n===PACES[0]; }
+function paceHTML(){ const t=paceT(); return `<div class="ay-pace" role="group" aria-label="קצב הנשימה"><button type="button" id="paceFast" aria-label="מהר יותר" onclick="setPace(-1)" ${t===PACES[0]?"disabled":""}>מהר</button><span id="paceTxt" aria-live="polite">${paceTxt(t)}</span><button type="button" id="paceSlow" aria-label="לאט יותר" onclick="setPace(1)" ${t===PACES[PACES.length-1]?"disabled":""}>לאט</button></div>`; }
+function orbHTML(labels){ return `<div class="ay-orb" style="--bt:${paceT()}s"><i></i><i></i><i></i>${labels?`<span class="ay-orb-label ty-h2"><span class="ay-orb-in">שאיפה</span><span class="ay-orb-out">נשיפה</span><span class="ay-orb-static">לאט</span></span>`:""}</div>`; }
 
 /* ===== היום ===== */
 const BURST=Array.from({length:14},(_,i)=>({a:i*(360/14)+(i%2?9:-6), d:74+(i%3)*22, dl:(i%4)*30}));
@@ -1210,9 +1223,9 @@ function showSheet(k){
   } else {
     const s=SOS[k];
     const RS=(state.reasons||[]);
-    body=`<div class="ay-crisis"><h3 class="ty-h1">${s.title}</h3><p class="ty-small is-muted">${s.lead}</p>
+    body=`<div class="ay-crisis"><h3 class="ty-h1">${s.title}</h3>
       ${k==="wave"&&RS.length?`<ul class="ay-reasons-mini"><span class="ay-tiny ay-tone">זוכר או זוכרת למה?</span>${RS.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
-      <div class="ay-crisis-orb">${orbHTML(true)}</div><p class="ay-tiny is-muted">שאיפה 4 שניות · נשיפה 6 שניות</p>
+      <div class="ay-crisis-orb">${orbHTML(true)}</div>${paceHTML()}
       <div class="ay-step" id="stepBox" aria-live="polite">${stepHTML(k)}</div>
       <div class="ay-crisis-actions"><button type="button" class="ay-link" id="nextStep" onclick="nextStep('${k}')"${s.steps.length<2?" hidden":""}>הצעד הבא</button>
         <button type="button" class="ay-btn" onclick="sheetDone('${k}')">${SOS_DONE[k]}</button></div>
