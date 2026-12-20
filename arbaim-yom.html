@@ -636,19 +636,24 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-sound{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--border);color:var(--muted-foreground);font-weight:700;font-size:.92rem;transition:transform .35s var(--ease-spring),background-color .25s ease,color .25s ease}
 .ay-sound:active{transform:scale(.92)}
 .ay-sound[aria-pressed="true"]{background:var(--secondary);border-color:transparent;color:var(--primary)}
-.ay-clock{position:relative;width:min(88vw,380px);aspect-ratio:1;display:grid;place-items:center}
+.ay-clock{position:relative;width:min(90vw,400px);aspect-ratio:1;display:grid;place-items:center}
 .ay-clock-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ck-face{fill:var(--card);stroke:var(--border);stroke-width:2}
-.ck-ticks line{stroke:var(--muted-foreground);stroke-width:1.4;stroke-linecap:round;opacity:.5}
-.ck-ticks line.big{stroke-width:3;opacity:.9}
-.ck-nums text{font-family:var(--serif);font-size:19px;font-weight:600;fill:var(--foreground)}
-.ck-h{stroke:var(--foreground);stroke-width:6;stroke-linecap:round}
-.ck-m{stroke:var(--foreground);stroke-width:4;stroke-linecap:round}
-.ck-s{stroke:var(--gold);stroke-width:2;stroke-linecap:round}
-.ck-s-hub{fill:var(--gold)}
-.ay-clock-mid{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:44%;color:var(--primary)}
-#ckLbl{font-size:1.15rem;font-weight:700}
-.ay-clock-sec{font-weight:400;font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.ck-marks rect{fill:#fff}
+#ckHour,#ckMin,#ckSecHand{transform-origin:150px 150px;transform-box:view-box}
+#ckHour rect,#ckMin rect{fill:#fff}
+#ckSecHand{transition:transform .22s cubic-bezier(.34,1.8,.64,1)}
+.ck-hub{fill:#fff}
+.ck-s{stroke:#fff;stroke-width:2;stroke-linecap:round}
+.ck-s-hub{fill:#000}
+.ay-sheet[data-clock="true"]{background:#000;color:#eee;transition:background-color .4s ease}
+.ay-sheet[data-clock="true"] .ty-h1{color:#eee}
+.ay-sheet[data-clock="true"] .ay-vmode{background:#1a1a1a}
+.ay-sheet[data-clock="true"] .ay-vmode button{color:#aaa}
+.ay-sheet[data-clock="true"] .ay-vmode button[aria-pressed="true"]{background:#333;color:#fff}
+.ay-sheet[data-clock="true"] .ay-pace,.ay-sheet[data-clock="true"] .ay-sound{display:none}
+.ay-sheet[data-clock="true"] .ay-icon{color:#aaa}
+.ay-sheet[data-clock="true"] .ay-btn{background:#222;color:#eee}
+.ay-clock-note{font-size:.95rem;color:#999;max-width:18em}
 
 .ay-shembox{width:100%;padding:48px 18px 40px;border-radius:26px;background:#000;display:grid;place-items:center;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
 .ay-shem{width:100%;max-width:340px;height:auto;overflow:visible;animation:ay-vglow 5s ease-in-out infinite}
@@ -661,6 +666,11 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-totop.show{opacity:1;transform:none;pointer-events:auto}
 .ay-totop:active{transform:scale(.88)}
 .ay-totop svg.ic{width:22px;height:22px}
+
+.ay-ex-head .ty-h2{font-weight:500;font-size:1.12rem;line-height:1.45}
+.ay-row .ty-h2,.ay-opt .ty-h2{font-weight:500;font-size:1.08rem}
+.ay-ex-body p.ty-body{font-size:1.03rem}
+.ay-tools>h2.ty-h1{font-weight:600;font-size:1.3rem}
 
 </style>
 </head>
@@ -950,7 +960,7 @@ function bLoop(){
   const ph=bPhase();
   orbs.forEach(o=>{ o.querySelectorAll("i").forEach((r,ix)=>{ const mn=[.5,.56,.64][ix]; r.style.transform=`scale(${(mn+(1-mn)*ph.k).toFixed(4)})`; });
     const l=o.querySelector(".ay-orb-p"); if(l&&l.textContent!==ph.p) l.textContent=ph.p; const n=o.querySelector(".ay-orb-n"); if(n&&n.textContent!==String(ph.left)) n.textContent=ph.left; });
-  if(hand) clockTick(ph);
+  if(hand) clockTick();
   bRAF=requestAnimationFrame(bLoop);
 }
 function bStart(){ if(!bRAF) bRAF=requestAnimationFrame(bLoop); }
@@ -967,17 +977,19 @@ function orbHTML(labels){ return `<div class="ay-orb"><i></i><i></i><i></i>${lab
 
 /* שעון אמיתי: שעה, דקה ומחוג שניות שזז לאט */
 function clockInner(){
-  let t=""; for(let k=0;k<60;k++){ const big=k%5===0, ang=k*6*Math.PI/180, r1=big?122:128, r2=136; t+=`<line x1="${(150+r1*Math.sin(ang)).toFixed(1)}" y1="${(150-r1*Math.cos(ang)).toFixed(1)}" x2="${(150+r2*Math.sin(ang)).toFixed(1)}" y2="${(150-r2*Math.cos(ang)).toFixed(1)}" class="${big?"big":""}"/>`; }
-  let nums=""; for(let h=1;h<=12;h++){ const ang=h*30*Math.PI/180; nums+=`<text x="${(150+104*Math.sin(ang)).toFixed(1)}" y="${(150-104*Math.cos(ang)+7).toFixed(1)}" text-anchor="middle">${h}</text>`; }
-  return `<svg viewBox="0 0 300 300" class="ay-clock-svg" aria-hidden="true"><circle cx="150" cy="150" r="144" class="ck-face"/><g class="ck-ticks">${t}</g><g class="ck-nums">${nums}</g>
-    <line id="ckHour" x1="150" y1="158" x2="150" y2="86" class="ck-h"/><line id="ckMin" x1="150" y1="162" x2="150" y2="44" class="ck-m"/>
-    <g id="ckSecHand"><line x1="150" y1="172" x2="150" y2="22" class="ck-s"/><circle cx="150" cy="150" r="5" class="ck-s-hub"/></g></svg>
-    <div class="ay-clock-mid"><span id="ckLbl">שאיפה</span><span id="ckSec" class="ay-clock-sec"></span></div>`;
+  let t=""; for(let h=0;h<12;h++){ t+=`<rect x="144" y="${h%3===0?10:12}" width="12" height="${h%3===0?30:24}" rx="1" transform="rotate(${h*30} 150 150)"/>`; }
+  return `<svg viewBox="0 0 300 300" class="ay-clock-svg" aria-hidden="true"><g class="ck-marks">${t}</g>
+    <g id="ckHour"><rect x="144" y="78" width="12" height="80" rx="2"/></g>
+    <g id="ckMin"><rect x="145" y="34" width="10" height="124" rx="2"/></g>
+    <circle cx="150" cy="150" r="12" class="ck-hub"/>
+    <g id="ckSecHand"><line x1="150" y1="176" x2="150" y2="26" class="ck-s"/><circle cx="150" cy="150" r="5" class="ck-s-hub"/></g></svg>`;
 }
-function clockTick(ph){
-  const d=new Date(), ms=d.getMilliseconds(), s=d.getSeconds()+ms/1000, m=d.getMinutes()+s/60, h=(d.getHours()%12)+m/60;
-  $("#ckSecHand").setAttribute("transform",`rotate(${(s*6).toFixed(2)} 150 150)`); $("#ckMin").setAttribute("transform",`rotate(${(m*6).toFixed(2)} 150 150)`); $("#ckHour").setAttribute("transform",`rotate(${(h*30).toFixed(2)} 150 150)`);
-  const l=$("#ckLbl"); if(l.textContent!==ph.p) l.textContent=ph.p; const n=$("#ckSec"); if(n.textContent!==String(ph.left)) n.textContent=ph.left;
+let ckBase=null;
+function clockTick(){
+  const d=new Date(), sec=Math.floor(d.getTime()/1000); if(ckBase===null) ckBase=sec-d.getSeconds();
+  const m=d.getMinutes()+d.getSeconds()/60, h=(d.getHours()%12)+m/60, sh=$("#ckSecHand");
+  const deg=(sec-ckBase)*6; if(sh.dataset.deg!==String(deg)){ sh.dataset.deg=deg; sh.style.transform=`rotate(${deg}deg)`; }
+  $("#ckMin").style.transform=`rotate(${(m*6).toFixed(2)}deg)`; $("#ckHour").style.transform=`rotate(${(h*30).toFixed(2)}deg)`;
 }
 
 
@@ -1331,14 +1343,15 @@ function breathBody(){
   const v=bView(), snd=bSound();
   return `<div class="ay-crisis ay-breath"><h3 class="ty-h1">לנשום</h3>
     <div class="ay-vmode" style="max-width:260px;grid-template-columns:1fr 1fr" role="group" aria-label="תצוגה">${[["orb","כדור"],["clock","שעון"]].map(([k,l])=>`<button type="button" aria-pressed="${v===k}" onclick="setBView('${k}')">${l}</button>`).join("")}</div>
-    <div class="ay-crisis-orb" id="bStage">${v==="clock"?`<div class="ay-clock" id="bClock">${clockInner()}</div>`:orbHTML(true)}</div>
+    <div class="ay-crisis-orb" id="bStage">${v==="clock"?clockBlock():orbHTML(true)}</div>
     ${paceHTML()}
     <button type="button" class="ay-sound" aria-pressed="${snd}" onclick="toggleSound(this)">${ic(snd?"vol":"mute",20)}<span>${snd?"צליל פועל":"צליל כבוי"}</span></button>
     <div class="ay-crisis-actions"><button type="button" class="ay-btn" onclick="closeSheet()">סיימתי</button></div></div>`;
 }
 function setBView(k){ setPref("arbaim-yom-bview",k); const st=$("#bStage"); if(!st) return;
   document.querySelectorAll('.ay-breath .ay-vmode button').forEach(b=>b.setAttribute("aria-pressed",b.getAttribute("onclick").includes("'"+k+"'")));
-  st.innerHTML=k==="clock"?`<div class="ay-clock" id="bClock">${clockInner()}</div>`:orbHTML(true); bStart(); }
+  st.innerHTML=k==="clock"?clockBlock():orbHTML(true); const sh=st.closest(".ay-sheet"); if(sh) sh.dataset.clock=k==="clock"; bStart(); }
+function clockBlock(){ return `<div style="display:flex;flex-direction:column;align-items:center;gap:14px"><div class="ay-clock" id="bClock">${clockInner()}</div><p class="ay-clock-note">להתבונן במחוג השניות. שנייה ועוד שנייה, ולנשום לאט.</p></div>`; }
 function toggleSound(b){ const on=!bSound(); setPref("arbaim-yom-bsound",on?"1":"0"); b.setAttribute("aria-pressed",on); b.innerHTML=ic(on?"vol":"mute",20)+`<span>${on?"צליל פועל":"צליל כבוי"}</span>`; if(on) soundStart(); else soundStop(); }
 
 /* צליל: צליל רקע רך שמתנפח בשאיפה, נשאר בהשהייה ונרגע בנשיפה, ופעמון עדין במעבר */
@@ -1372,7 +1385,7 @@ $("#helpBtn").innerHTML=ic("life")+"צריך עזרה עכשיו";
 $("#helpBtn").onclick=()=>nav(()=>showSheet("menu"));
 function showSheet(k){
   soundStop(); cancelAnimationFrame(bRAF); bRAF=0;
-  if(k==="breath"){ openSheet=k; $("#sheetHost").innerHTML=`<div class="ay-backdrop" onclick="closeSheet()"></div><section class="ay-sheet" data-full="true" data-kind="breath" role="dialog" aria-label="לנשום"><div class="ay-sheet-top"><span></span><button type="button" class="ay-icon" aria-label="סגירה" onclick="closeSheet()">${ic("x",20)}</button></div>${breathBody()}</section>`; document.body.style.overflow="hidden"; breathRestart(); if(bSound()) soundStart(); return; }
+  if(k==="breath"){ openSheet=k; $("#sheetHost").innerHTML=`<div class="ay-backdrop" onclick="closeSheet()"></div><section class="ay-sheet" data-full="true" data-kind="breath" data-clock="${bView()==="clock"}" role="dialog" aria-label="לנשום"><div class="ay-sheet-top"><span></span><button type="button" class="ay-icon" aria-label="סגירה" onclick="closeSheet()">${ic("x",20)}</button></div>${breathBody()}</section>`; document.body.style.overflow="hidden"; breathRestart(); if(bSound()) soundStart(); return; }
   openSheet=k; sheetStep=0; const full=k!=="menu";
   const top=`<div class="ay-sheet-top">${full?`<button type="button" class="ay-icon" aria-label="חזרה לאפשרויות" onclick="showSheet('menu')">${ic("right",22)}</button>`:`<span class="ay-sheet-grip"></span>`}<button type="button" class="ay-icon" aria-label="סגירה" onclick="closeSheet()">${ic("x",20)}</button></div>`;
   let body;
