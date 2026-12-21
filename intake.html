@@ -1025,8 +1025,8 @@ function iqHomeIntro(full){
   var body = sum.length ? sum.map(function(s){ return '<div class="iq-done-sec"><b>'+esc(s.sec)+'</b>'+s.lines.map(function(l){ return '<p><span>'+esc(l.q)+'</span> '+esc(l.a)+'</p>'; }).join('')+'</div>'; }).join('') : '<p class="iq-hint">עוד לא נרשמו כאן תשובות מהמפגש.</p>';
   return '<div class="iq-home-intro"><p class="iq-home-t">החלק הזה הוא על רגש ומחשבה, ולוקח בערך 10 דקות.</p>'
     + (S.f_name ? '' : '<div class="iq-item"><label class="iq-lbl" for="iq_f_name">שם</label><input type="text" id="iq_f_name" data-k="f_name" autocomplete="name"></div>')
-    + '<details class="iq-done"><summary>מה מילאנו במפגש</summary>' + body
-    + '<div class="iq-item"><label class="iq-lbl" for="iq_pre_add">רוצים להוסיף או לתקן משהו ממה שמילאנו? (לא חובה)</label><textarea id="iq_pre_add" data-k="pre_add" rows="2"></textarea></div></details></div>';
+    + (sum.some(function(x){ return x.sec!=='פרטים'; }) ? '<details class="iq-done"><summary>מה מילאנו במפגש</summary>' + body
+    + '<div class="iq-item"><label class="iq-lbl" for="iq_pre_add">רוצים להוסיף או לתקן משהו ממה שמילאנו? (לא חובה)</label><textarea id="iq_pre_add" data-k="pre_add" rows="2"></textarea></div></details>' : '') + '</div>';
 }
 function formHTML(){
   let h = iqFormHTML({name:""});
