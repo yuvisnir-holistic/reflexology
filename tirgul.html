@@ -106,7 +106,8 @@
 
   /* הלוגו בצד ימין */
   header.tg-h{position:relative}
-  header.tg-h .ys-logo{display:block;width:max-content;margin:0 0 8px auto;margin-inline:0 auto}
+  header.tg-h .ys-logo{display:block;width:max-content;margin:0 auto 8px}
+  @media (max-width:760px){ header.tg-h .ys-logo img{height:34px} }
   @media (min-width:761px){
     header.tg-h{padding-top:calc(26px + env(safe-area-inset-top,0px))}
     header.tg-h .ys-logo{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));right:max(24px, calc((100% - 1040px) / 2));margin:0}
