@@ -112,10 +112,20 @@
     header.tg-h{padding-top:calc(26px + env(safe-area-inset-top,0px))}
     header.tg-h .ys-logo{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));right:max(24px, calc((100% - 1040px) / 2));margin:0}
   }
+
+  /* כותרת כמו בעבודת המידות: עץ קטן באמצע, כותרת מודגשת, שורת משנה */
+  header.tg-h .ys-tree{display:block;width:max-content;margin:0 auto 6px;line-height:0}
+  header.tg-h .ys-tree span{display:block;width:46px;height:46px;background:#1E4744;-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
+  header.tg-h{padding-top:calc(22px + env(safe-area-inset-top,0px))!important}
+  header.tg-h h1{font-weight:700!important;font-size:2.1rem!important;line-height:1.15!important;color:#16332D!important;margin:2px 0 4px!important}
+  header.tg-h .kick{display:none}
+  header.tg-h .when{font-size:1.02rem;color:#5B6B65;margin:0}
+  @media (min-width:761px){ header.tg-h .ys-tree span{width:52px;height:52px} header.tg-h h1{font-size:2.6rem!important} }
+  @media print{ header.tg-h .ys-tree span{background:#1E4744} }
 </style>
 </head>
 <body>
-<header class="tg-h" id="hdr"><a class="ys-logo" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><img src="logo-color.png" alt="יובל שניר"></a>
+<header class="tg-h" id="hdr"><a class="ys-tree" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><span></span></a>
   <p class="kick" id="kick">התרגילים לשבוע הקרוב</p><h1 id="ttl">התרגול שלי</h1><p class="when" id="when"></p>
 </header>
 <div class="bar" id="bar" aria-hidden="true"><span class="tree"></span><b id="barT">התרגול שלי</b></div>
