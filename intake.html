@@ -1530,5 +1530,21 @@ try{ render(); }catch(e){}
 })();
 </script>
 <script src="fontsize.js"></script>
+<script id="iq-reset-js">
+(function(){
+  window.iqReset = function(){
+    if(!confirm('לאפס את הטופס? כל התשובות שמילאתם במכשיר הזה יימחקו, והשאלון יתחיל מההתחלה.')) return;
+    try{ S = {}; store(); localStorage.removeItem('iq-prefilled'); }catch(e){}
+    try{ if(window.IQ_ACC) window.IQ_ACC.pt = new Set([0]); }catch(e){}
+    render(); window.scrollTo(0,0); if(typeof bmToast==='function') bmToast('הטופס אופס');
+  };
+  function add(){ const f = document.getElementById('iqForm'); if(!f || document.getElementById('iqResetBtn')) return;
+    const intro = f.querySelector('.iq-intro.small'); const b = '<button type="button" id="iqResetBtn" class="iq-reset" onclick="iqReset()">איפוס הטופס</button>';
+    if(intro) intro.insertAdjacentHTML('beforeend', b); else f.insertAdjacentHTML('afterbegin', '<p class="iq-intro small">'+b+'</p>'); }
+  const _r = render; render = function(){ _r.apply(this, arguments); add(); };
+  if(document.readyState !== 'loading') add(); else document.addEventListener('DOMContentLoaded', add);
+})();
+</script>
+<style>html body .iq-reset{border:0;background:none;padding:0;margin-inline-start:10px;font:inherit;font-size:inherit;color:#5B6B65;text-decoration:underline;text-underline-offset:3px;cursor:pointer}html body .iq-reset:hover{color:#1E3B35}@media print{.iq-reset{display:none}}</style>
 </body>
 </html>
