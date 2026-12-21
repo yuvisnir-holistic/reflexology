@@ -1010,11 +1010,11 @@ function iqPartSummary(part, html, A){
     sec.querySelectorAll('.iq-item:not(.iq-grid2), .iq-details > div, .iq-item.iq-grid2 > div').forEach(function(it){
       if(it.querySelector('.iq-item')) return;
       var lb = txt(it.querySelector('.iq-lbl, label')), vals = [];
-      it.querySelectorAll('[data-k]').forEach(function(el){ if(el.closest('.iq-note')) return; var v = A[el.getAttribute('data-k')]; if(v) vals.push(String(v)); });
+      var fv = []; it.querySelectorAll('[data-k]').forEach(function(el){ if(el.closest('.iq-note')) return; var v = A[el.getAttribute('data-k')]; if(v && el.type!=='checkbox' && el.type!=='date' && (el.tagName==='TEXTAREA' || el.type==='text')) fv.push(String(v)); if(v) vals.push(String(v)); });
       it.querySelectorAll('input[data-c]').forEach(function(el){ if(A[el.getAttribute('data-c')]) vals.push(txt(el.parentNode)); });
       it.querySelectorAll('input[data-r]').forEach(function(el){ if(A[el.getAttribute('data-r')]===el.value) vals.push(txt(el.parentNode)); });
       it.querySelectorAll('[data-scale]').forEach(function(el){ var v = A[el.getAttribute('data-scale')]; if(v!==undefined && v!=='') vals.push(v+' מתוך 10'); });
-      if(vals.length) lines.push({q: lb, a: vals.join(', ')});
+      if(vals.length) lines.push({q: lb, a: vals.join(', '), f: fv.join(', ')});
     });
     sec.querySelectorAll('.iq-note input[data-k]').forEach(function(el){ var v = A[el.getAttribute('data-k')]; if(!v) return; var it = el.closest('.iq-item'); lines.push({q: 'הערה על ' + txt(it && it.querySelector('.iq-lbl')), a: String(v)}); });
     var bi = []; sec.querySelectorAll('.iq-bi').forEach(function(el){ var id = el.getAttribute('data-bi'); if(A[id]) bi.push(txt(el.querySelector('.iq-opt span')) + (A[id+'_d'] ? ' ('+A[id+'_d']+')' : '')); });
@@ -1036,7 +1036,8 @@ function iqHomeIntro(full){
   return '<div class="iq-home-intro"><p class="iq-home-t">החלק הזה הוא על רגש ומחשבה, ולוקח בערך 10 דקות.</p>'
     + (S.f_name ? '' : '<div class="iq-item"><label class="iq-lbl" for="iq_f_name">שם</label><input type="text" id="iq_f_name" data-k="f_name" autocomplete="name"></div>')
     + (function(){ var real = sum.filter(function(x){ return x.sec!=='פרטים'; });
-        var peek = real.length ? '<details class="iq-peek"><summary>מה רשמנו במפגש</summary>' + real.map(function(s){ return '<div class="iq-peek-sec"><b>'+esc(s.sec)+'</b>'+s.lines.map(function(l){ return '<p>'+esc(l.a)+'</p>'; }).join('')+'</div>'; }).join('') + '</details>' : '';
+        var fr = real.map(function(s){ return {sec:s.sec, lines:s.lines.filter(function(l){ return l.f; })}; }).filter(function(s){ return s.lines.length; });
+        var peek = fr.length ? '<details class="iq-peek"><summary>מה רשמנו במפגש</summary>' + fr.map(function(s){ return '<div class="iq-peek-sec"><b>'+esc(s.sec)+'</b>'+s.lines.map(function(l){ return '<p>'+esc(l.f)+'</p>'; }).join('')+'</div>'; }).join('') + '</details>' : '';
         return '<div class="iq-item iq-pre"><label class="iq-lbl" for="iq_pre_add">יש משהו שלא הספקנו לדבר עליו במפגש, ותרצו להוסיף? (לא חובה)</label>' + peek + '<textarea id="iq_pre_add" data-k="pre_add" rows="2"></textarea></div>'; })()
     + '</div>';
 }
