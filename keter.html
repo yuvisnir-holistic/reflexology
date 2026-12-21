@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><script>(function(){var p=new URLSearchParams(location.search).get('pal');if(/^(sand|sage|earth|petrol)$/.test(p||''))document.documentElement.setAttribute('data-pal',p);})();</script>
+<head><script>(function(){var p=new URLSearchParams(location.search).get('pal');document.documentElement.setAttribute('data-pal',/^(sand|sage|earth|petrol|forest)$/.test(p||'')?p:'petrol');if(document.documentElement.getAttribute('data-pal')==='forest')document.documentElement.removeAttribute('data-pal');})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -106,7 +106,7 @@ h1{font-size:2.6rem;margin-top:.3rem}
 html[data-pal="sand"]{--hero1:#EFE5D1;--hero2:#E4D6BB;--hfg:#1F3A33;--hmut:#6B5A3C;--t1:#2F5A4D;--t2:#1E3B35;--tfg:#EBD9AE}
 html[data-pal="sage"]{--hero1:#E3ECE1;--hero2:#CFDDCB;--hfg:#1F3A33;--hmut:#4F6B5D;--t1:#4E7A66;--t2:#2F5A4D;--tfg:#F1EAD8}
 html[data-pal="earth"]{--hero1:#5A4636;--hero2:#43342A;--hfg:#F7EFE2;--hmut:#E2C79A;--t1:#7A6048;--t2:#5A4636;--tfg:#F0D9AE}
-html[data-pal="petrol"]{--hero1:#24434B;--hero2:#1A3238;--hfg:#F2F4F1;--hmut:#BFD3CF;--t1:#3C6670;--t2:#24434B;--tfg:#E9D8AE}
+html[data-pal="petrol"]{--hero1:#24434B;--hero2:#1A3238;--hfg:#FFFFFF;--hmut:#EEF4F2;--t1:#3C6670;--t2:#24434B;--tfg:#E9D8AE}
 html[data-pal] .hero{background:radial-gradient(120% 90% at 50% -20%,rgba(255,255,255,.18),transparent 60%),linear-gradient(180deg,var(--hero1),var(--hero2));color:var(--hfg)}
 html[data-pal] .hero .dates,html[data-pal] .hero .motto{color:var(--hmut)}
 html[data-pal] .hero-mark{color:var(--hmut)}
@@ -118,6 +118,12 @@ html[data-pal="sand"] .tabs button[aria-selected="true"],html[data-pal="sage"] .
 html[data-pal="earth"] .tabs button[aria-selected="true"]{color:#43342A}
 html[data-pal="petrol"] .tabs button[aria-selected="true"]{color:#1A3238}
 html[data-pal="sand"] .hero-logo img,html[data-pal="sage"] .hero-logo img{filter:none}
+html[data-pal="petrol"] .hero .dates,html[data-pal="petrol"] .hero .motto{color:#EEF4F2;opacity:1}
+html[data-pal="petrol"] .hero .dates .dot{opacity:.7}
+html[data-pal="petrol"] .hero-mark{color:#9FBDB8}
+html[data-pal="petrol"] .tabs{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+html[data-pal="petrol"] .tabs button{color:#FFFFFF;font-weight:500}
+html[data-pal="petrol"] .tabs button[aria-selected="true"]{background:#FFFFFF;color:#1A3238;font-weight:600}
 </style>
 </head>
 <body>
