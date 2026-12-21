@@ -103,6 +103,14 @@
     .grid{display:block}
     main{padding:12px 0}
   }
+
+  /* הלוגו בצד ימין */
+  header.tg-h{position:relative}
+  header.tg-h .ys-logo{display:block;width:max-content;margin:0 0 8px auto;margin-inline:0 auto}
+  @media (min-width:761px){
+    header.tg-h{padding-top:calc(26px + env(safe-area-inset-top,0px))}
+    header.tg-h .ys-logo{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));right:max(24px, calc((100% - 1040px) / 2));margin:0}
+  }
 </style>
 </head>
 <body>
