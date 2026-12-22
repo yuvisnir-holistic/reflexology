@@ -178,6 +178,16 @@ details.group.small > summary{font-size:1.15rem}
 details.group.small .card{min-height:0}
 @media (min-width:1000px){ .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))!important} }
 @media (min-width:1000px) and (max-width:1279px){ .grid.g3 .card .share{padding-inline:.7rem} .grid.g3 .card .desc{font-size:.85rem} }
+
+/* פס עליון דק כשהכותרת יוצאת מהמסך: הכותרת, ומימינה העץ בקטן */
+.kbar{position:fixed;top:0;inset-inline:0;z-index:40;height:calc(52px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 60px 0;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--hero1,#16332D);color:var(--hfg,#F7F4EA);border-bottom:1px solid var(--border,rgba(255,255,255,.15));box-shadow:0 6px 18px -14px rgba(0,0,0,.4);transform:translateY(-100%);transition:transform .22s ease;pointer-events:none}
+.kbar.on{transform:none;pointer-events:auto}
+.kbar .t{width:26px;height:26px;flex:none;background:currentColor;-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
+.kbar b{font:500 1.2rem 'Frank Ruhl Libre',Georgia,serif;white-space:nowrap}
+.kbar .kg{position:absolute;left:10px;top:calc(4px + env(safe-area-inset-top,0px));width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.kbar .kg svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.kbar{transition:none}}
+@media print{.kbar{display:none}}
 </style>
 </head>
 <body>
@@ -302,5 +312,21 @@ document.getElementById('panel').addEventListener('click', async e => {
 </script>
 
 
+<script>
+/* פס עליון בגלילה: מופיע כל עוד הכותרת מחוץ למסך, למטה ולמעלה */
+(function(){
+  const hero = document.querySelector('.hero'); if(!hero) return;
+  const gear = document.getElementById('kset');
+  const bar = document.createElement('div'); bar.className = 'kbar'; bar.setAttribute('aria-hidden','true');
+  bar.innerHTML = '<span class="t"></span><b>אתרי הקליניקה</b><button type="button" class="kg" aria-label="הגדרות" tabindex="-1">' + (gear ? gear.innerHTML : '') + '</button>';
+  document.body.appendChild(bar);
+  bar.querySelector('.kg').addEventListener('click', e => { e.stopPropagation(); scrollTo({top:0}); setTimeout(()=>gear && gear.click(), 60); });
+  let shown = null;
+  const upd = () => { const out = hero.getBoundingClientRect().bottom < 2; if(out === shown) return; shown = out; bar.classList.toggle('on', out); bar.setAttribute('aria-hidden', String(!out)); bar.querySelector('.kg').tabIndex = out ? 0 : -1; };
+  let q = 0; const on = () => { if(q) return; q = 1; requestAnimationFrame(()=>{ q = 0; upd(); }); };
+  addEventListener('scroll', on, {passive:true}); document.addEventListener('scroll', on, {passive:true, capture:true}); addEventListener('touchmove', on, {passive:true});
+  setInterval(upd, 500); upd();
+})();
+</script>
 </body>
 </html>
