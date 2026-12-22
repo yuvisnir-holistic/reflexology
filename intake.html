@@ -595,8 +595,8 @@ const IQ_SENS = [
   {id:"t_allergy",label:"תגובה אלרגית",tags:["air"],alt:["water"]},
   {id:"t_weak",label:"חולשה או עייפות",tags:["air"],alt:["water","earth"]},
   {id:"t_bleed",label:"דימום",tags:["fire"]},
-  {id:"t_lump",label:"גוש",tags:[]},
-  {id:"t_numb",label:"נימול, חוסר תחושה או אזור רדום",tags:[]}
+  {id:"t_lump",label:"גוש",tags:["earth"],alt:["air"]},
+  {id:"t_numb",label:"נימול, חוסר תחושה או אזור רדום",tags:["earth"]}
 ];
 const IQ_VIEW = [["mirror","משהו שבא ללמד אותי, ומבקש שינוי"],["carry","משהו שצריך ללמוד לחיות איתו"],["hard","משהו מפחיד, שקשה לי לשאת"]];
 const IQ_SOUL = [
@@ -853,7 +853,6 @@ function iqFormHTML(p){
   h += iqTA("m_effect","איך זה משפיע על החיים שלכם?",2);
   h += `<div class="iq-sub">אם זה בגוף</div><div class="iq-bodyc">
     <div class="iq-item"><label class="iq-lbl" for="iq_m_where">איפה בגוף?</label><input type="text" id="iq_m_where" data-k="m_where"></div>
-    <div class="iq-item iq-grid2"><div><span class="iq-lbl">באיזה צד</span>${iqRadios("m_side",IQ_SIDE)}</div><div><span class="iq-lbl">מלפנים או מאחור</span>${iqRadios("m_fb",IQ_FB)}</div></div>
     <div class="iq-item"><span class="iq-lbl">איך זה מרגיש? אפשר לסמן כמה</span>${iqChecks(IQ_SENS)}</div>
     <div class="iq-item"><span class="iq-lbl">אם יש כאב, איך הוא מרגיש?</span>${iqChecks(IQ_PAIN)}</div></div>`;
   h += `<div class="iq-sub">אם זה בנפש</div><div class="iq-soul">
