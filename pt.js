@@ -73,7 +73,7 @@ html[data-pt] body .bar{display:none!important}
     h.appendChild(g); h.appendChild(pn);
     var fab = document.createElement('button'); fab.type = 'button'; fab.className = 'pt-fab'; fab.setAttribute('aria-label', 'הגדרות תצוגה'); fab.tabIndex = -1; fab.innerHTML = g.innerHTML;
     document.body.appendChild(fab);
-    if('IntersectionObserver' in window) new IntersectionObserver(function(en){ var on = !en[0].isIntersecting; fab.classList.toggle('on', on); fab.tabIndex = on ? 0 : -1; if(!on && pn.classList.contains('fixed')) close(); }).observe(g);
+
     var fGet = function(){ return window.ysFontGet ? ysFontGet() : '1'; };
     function seg(lbl, opts, cur, f){ return '<p>' + lbl + '</p><div class="pt-seg" role="group" aria-label="' + lbl + '">' + opts.map(function(o){ return '<button type="button" data-f="' + f + '" data-k="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
     function paint(){ pn.innerHTML = seg('גודל טקסט', window.YS_FONT_SIZES.map(function(x){ return [x[0], x[1]]; }), fGet(), 'font') + seg('תצוגה', [['day','יום'],['night','לילה']], getT(), 'theme'); }
@@ -92,10 +92,16 @@ html[data-pt] body .bar{display:none!important}
     bar.innerHTML = '<span class="pt-tree"></span><b></b>'; document.body.appendChild(bar);
     var bt = bar.querySelector('b'), syncT = function(){ bt.textContent = t ? t.textContent : document.title; };
     syncT(); if(t && window.MutationObserver) new MutationObserver(syncT).observe(t, {childList:true, characterData:true, subtree:true});
-    var lastY = window.scrollY, hdrOut = false;
-    if('IntersectionObserver' in window) new IntersectionObserver(function(en){ hdrOut = !en[0].isIntersecting; if(!hdrOut) bar.classList.remove('on'); }).observe(h);
-    addEventListener('scroll', function(){ var y = window.scrollY, d = y - lastY; if(Math.abs(d) < 6) return;
-      bar.classList.toggle('on', hdrOut && d < 0); lastY = y; }, {passive:true});
+    /* הפס העליון והגלגל הצף מופיעים כשהכותרת יוצאת מהמסך, ונשארים כל עוד גוללים בדף.
+       הבדיקה לפי מיקום הכותרת, בכל גלילה ובבדיקה קבועה, כדי שתעבוד גם באייפון */
+    var shown = null;
+    function upd(){ var out = h.getBoundingClientRect().bottom < 2; if(out === shown) return; shown = out;
+      bar.classList.toggle('on', out); fab.classList.toggle('on', out); fab.tabIndex = out ? 0 : -1;
+      if(!out && pn.classList.contains('fixed')) close(); }
+    var q = 0, onScroll = function(){ if(q) return; q = 1; requestAnimationFrame(function(){ q = 0; upd(); }); };
+    addEventListener('scroll', onScroll, {passive:true}); document.addEventListener('scroll', onScroll, {passive:true, capture:true});
+    addEventListener('touchmove', onScroll, {passive:true}); addEventListener('resize', onScroll);
+    setInterval(upd, 500); upd();
     var bk = document.getElementById('ysBack'); if(bk){ bk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>'; bk.setAttribute('aria-label', 'חזרה'); }
     var nav = document.getElementById('ysNav'); if(nav){ var fit = function(){ de.style.setProperty('--pt-navh', nav.offsetHeight + 'px'); }; fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(nav); }
   }
