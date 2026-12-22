@@ -1509,6 +1509,62 @@ html body .site-link+.site-link{margin-inline-start:.5rem}
 }
 @media screen and (max-width:760px){html body .site-link+.site-link{margin-inline-start:0}}
 </style>
+<style id="ds-ask">
+/* שאלה וחיפוש */
+@media screen{
+.ask-open{display:flex;align-items:center;gap:.5rem;width:100%;min-height:var(--ds-tap);margin:0 0 .5rem;padding:.4rem .9rem;border:1px solid var(--ds-line)!important;border-radius:var(--ds-pill)!important;background:var(--ds-box)!important;color:var(--ds-link)!important;font:600 .95rem/1.4 var(--ds-sans);cursor:pointer}
+.ask-open:hover{background:var(--ds-active)!important}
+.ask-wrap[hidden]{display:none}
+.ask-back{position:fixed;inset:0;z-index:1700;background:rgb(0 0 0/.28)}
+.ask{position:fixed;z-index:1701;top:0;bottom:0;right:var(--nav-w);width:min(30rem,calc(100vw - var(--nav-w)));display:flex;flex-direction:column;background:var(--ds-page);color:var(--ds-ink);border-inline-end:1px solid var(--ds-border);box-shadow:0 0 2rem rgb(0 0 0/.12);font:400 1rem/1.6 var(--ds-sans);text-align:start;animation:askIn .18s ease}
+@keyframes askIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.ask *{box-sizing:border-box}
+.ask button{font-family:var(--ds-sans);cursor:pointer}
+.ask-top{display:flex!important;align-items:center;gap:.5rem;padding:1rem 1.2rem .4rem;background:none!important;position:static!important;border:0!important}
+.ask-top h2{flex:1;margin:0;font:500 1.4rem/1.3 var(--ds-serif)!important;color:var(--ds-ink)!important}
+.ask-x{display:grid;place-items:center;width:var(--ds-tap);height:var(--ds-tap);border:0;border-radius:50%;background:none;color:var(--ds-muted)}
+.ask-x:hover{background:var(--ds-active);color:var(--ds-active-ink)}
+.ask-new{min-height:2.4rem;padding:.2rem .9rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.9rem;font-weight:600}
+.ask-new[hidden],.ask-go[hidden],.ask-hints[hidden]{display:none!important}
+.ask-form{display:grid;gap:.6rem;padding:.4rem 1.2rem 1rem;border-bottom:1px solid var(--ds-border)}
+.ask-field{position:relative}
+.ask-field .ds-ic{position:absolute;right:.9rem;top:.95rem;color:var(--ds-muted)}
+.ask-q{display:block;width:100%;min-height:3.1rem;padding:.7rem 2.8rem .7rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-field);color:var(--ds-ink);font:400 max(16px,1rem)/1.6 var(--ds-sans);resize:none;outline:none}
+.ask-q:focus{border-color:var(--ds-ring)}
+.ask-q::placeholder{color:var(--ds-muted);opacity:1}
+.ask-go{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:var(--ds-tap);padding:.4rem 1.25rem;border:0;border-radius:var(--ds-pill);background:var(--ds-primary);color:var(--ds-primary-ink);font-size:.95rem;font-weight:600}
+.ask-go:hover{background:color-mix(in oklab,var(--ds-primary) 88%,var(--ds-card))}
+.ask-note{margin:0!important;color:var(--ds-muted);font-size:.85rem!important;line-height:1.5!important}
+.ask-note:empty{display:none}
+.ask-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1rem 1.2rem 1.5rem}
+.ask-hints,.ask-src{display:flex;flex-wrap:wrap;gap:.5rem}
+.ask-hint{min-height:2.4rem;padding:.25rem .9rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.9rem;font-weight:600;text-align:start}
+.ask-hint:hover{background:var(--ds-active)}
+.ask-res h3{margin:0 0 .6rem!important;font:500 1.2rem/1.3 var(--ds-serif)!important;color:var(--ds-ink)!important}
+.ask-none{color:var(--ds-muted)}
+.ask-row{display:grid;gap:.1rem;width:100%;margin:0 0 .6rem;padding:.75rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);color:var(--ds-ink);text-align:start}
+.ask-row:hover{background:var(--ds-active)}
+.ask-row strong{font-size:1rem;font-weight:600}
+.ask-kind{color:var(--ds-muted);font-size:.85rem}
+.ask-snip{color:var(--ds-ink);font-size:.9rem;line-height:1.55}
+.ask-me{width:fit-content;max-width:88%;margin:0 0 .7rem!important;padding:.55rem .9rem;border-radius:var(--ds-r);background:var(--ds-active);color:var(--ds-active-ink);white-space:pre-wrap}
+.ask-ans{margin:0 0 1.1rem;padding:.9rem 1rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card)}
+.ask-ans p{margin:0 0 .7rem!important;font-size:1rem!important;line-height:1.7!important;color:var(--ds-ink)!important}
+.ask-ans p:last-child{margin-bottom:0!important}
+.ask-ref{min-width:1.45rem;height:1.45rem;margin:0 .15rem;padding:0 .3rem;border:0;border-radius:.75rem;background:var(--ds-active);color:var(--ds-active-ink);font-size:.78rem;font-weight:600;line-height:1;vertical-align:.1em}
+.ask-src{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--ds-border)}
+}
+@media screen and (max-width:760px){
+.ask-back{display:none}
+.ask{inset:0;width:auto;right:0;border:0;box-shadow:none;padding-top:env(safe-area-inset-top,0px)}
+.ask-body{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
+body.ask-on{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.ask{animation:none}}
+@media print{.ask-wrap,.ask-open{display:none!important}}
+@media screen{.ds-nav .ask-open{min-height:var(--ds-tap);padding:.4rem .9rem;color:var(--ds-link)!important;font-size:.95rem}}
+@media screen and (max-width:760px){.ds-title .ds-gear+.ds-gear{margin-inline-start:0}.ds-inner .ds-title [data-ask]{display:none}}
+</style>
 </head>
 <body>
 
@@ -1535,7 +1591,7 @@ html body .site-link+.site-link{margin-inline-start:.5rem}
 
 <main>
   <div class="ds-head" id="dsHead">
-    <div class="ds-title"><h1 id="dsTitle">מפת הגוף</h1><button type="button" class="ds-icon-btn ds-gear" data-set aria-label="הגדרות" aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="ds-title"><h1 id="dsTitle">מפת הגוף</h1><button type="button" class="ds-icon-btn ds-gear" data-ask aria-label="שאלה וחיפוש"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg></button><button type="button" class="ds-icon-btn ds-gear" data-set aria-label="הגדרות" aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button></div>
     <div class="search-wrap">
     <input id="search" type="text" placeholder="חיפוש איבר, מערכת, יסוד או ספירה...">
     <svg class="ds-ic search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
@@ -1609,7 +1665,7 @@ html body .site-link+.site-link{margin-inline-start:.5rem}
     <div id="sheetBody"></div>
   </div>
 </main>
-<nav class="ds-nav" id="dsNav" aria-label="ניווט ראשי"><p class="ds-nav-brand">מפת הגוף</p><button type="button" data-k="systems"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v6"/><path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21"/><path d="M5 6s3.5 2 7 2 7-2 7-2"/><circle cx="12" cy="4" r="1" fill="currentColor"/></svg><span>מערכות גוף</span></button><button type="button" data-k="nefesh"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>מערכות בנפש</span></button><button type="button" data-k="pathologies"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg><span>פתולוגיות</span></button><button type="button" data-k="tools"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></svg><span>כלים</span></button><button type="button" data-k="background"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg><span>רקע</span></button><div class="ds-nav-end"><a class="ds-nav-link" href="clinic.html" target="_top">הקליניקה</a><a class="ds-nav-link" href="reflexology.html">רפלקסולוגיה</a><button type="button" data-set aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg><span>הגדרות</span></button></div></nav>
+<nav class="ds-nav" id="dsNav" aria-label="ניווט ראשי"><p class="ds-nav-brand">מפת הגוף</p><button type="button" class="ask-open" data-ask><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg><span>שאלה וחיפוש</span></button><button type="button" data-k="systems"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v6"/><path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21"/><path d="M5 6s3.5 2 7 2 7-2 7-2"/><circle cx="12" cy="4" r="1" fill="currentColor"/></svg><span>מערכות גוף</span></button><button type="button" data-k="nefesh"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>מערכות בנפש</span></button><button type="button" data-k="pathologies"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg><span>פתולוגיות</span></button><button type="button" data-k="tools"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></svg><span>כלים</span></button><button type="button" data-k="background"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg><span>רקע</span></button><div class="ds-nav-end"><a class="ds-nav-link" href="clinic.html" target="_top">הקליניקה</a><a class="ds-nav-link" href="reflexology.html">רפלקסולוגיה</a><button type="button" data-set aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg><span>הגדרות</span></button></div></nav>
 <nav class="ds-tabbar" id="dsTabbar" aria-label="ניווט ראשי"><button type="button" data-k="systems"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v6"/><path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21"/><path d="M5 6s3.5 2 7 2 7-2 7-2"/><circle cx="12" cy="4" r="1" fill="currentColor"/></svg><span>גוף</span></button><button type="button" data-k="nefesh"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>נפש</span></button><button type="button" data-k="pathologies"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg><span>פתולוגיות</span></button><button type="button" data-k="tools"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></svg><span>כלים</span></button><button type="button" data-k="background"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg><span>רקע</span></button></nav>
 <button class="sheet-fab" onclick="openSheet()">מטופלים <span id="fabCount"></span></button>
 <div id="pickModal" onclick="if(event.target===this)closePicker()">
@@ -5209,6 +5265,31 @@ document.getElementById('tabnav').addEventListener('click', e=>{ if(e.target.clo
   tone();
 })();
 </script>
+<script>window.ASK_URL="https://claude.ai/artifact/WtLbemktRSeVvDWxaYDiC7";</script>
+<script id="ds-ask-items">
+/* מה שהחיפוש ושאלות לקלוד קוראים במפת הגוף */
+(function(){
+  const tidy = h => String(h||'').replace(/<[^>]+>/g,' '), flat = v => v==null ? '' : typeof v==='string' ? tidy(v) : Array.isArray(v) ? v.map(flat).join(' ') : typeof v==='object' ? Object.values(v).map(flat).join(' ') : '';
+  const L = o => Object.entries(o).map(([k,v]) => v ? k+': '+flat(v)+'.' : '').join(' ');
+  const mark = el => { if(!el) return; setTimeout(() => window.scrollTo({top:Math.max(0, el.getBoundingClientRect().top + scrollY - 16)}), 260); };
+  const EL = k => (ELEMENTS[k]||{}).name || k;
+  window.ASK = { name:'מפת הגוף', url:window.ASK_URL||'', hints:['מה המשמעות של הכבד?','איזה תרגיל מתאים לכעס?','מיגרנות וכאבי ראש','מה זה עודף אש?'],
+    syn:(typeof EX_SYN!=='undefined' ? Object.values(EX_SYN).filter(v => typeof v==='string').map(v => v.split('|').filter(x => /^[\u05D0-\u05EA ]+$/.test(x)).slice(0,10)) : []).concat([['לחץ','סטרס','מתח','חרדה'],['ראש','מיגרנה','מיגרנות'],['עצירות','יציאות']]),
+    items(){ const out = [], add = (t,k,x,go) => out.push({t,k,x,go});
+      SYSTEMS.forEach(s => { add(s.name,'מערכת',s.desc,() => { openSystem(s.id); scrollTo(0,0); });
+        s.organs.forEach(o => add(o.name,'איבר · '+s.name, L({'יסודות':(o.elements||[]).map(EL).join(', '),'ספירה':o.sefirah,'תפקיד פיזי':o.func,'משמעות רוחנית ורגשית':o.meaning,'פתולוגיות אופייניות':o.pathologies,'כיוונים לעבודה':o.practice,'שאלות להתבוננות':o.reflect,'להעמקה':o.extra,'צד ימין':o.sides&&o.sides.right,'צד שמאל':o.sides&&o.sides.left}),
+          () => { openSystem(s.id); const c = [...document.querySelectorAll('#organsList .organ-card')].find(e => e.dataset.name===o.name); if(c){ c.classList.add('open'); mark(c); } })); });
+      PATHOLOGIES.forEach(g => g.items.forEach(p => { const {name, ...r} = p; add(name,'פתולוגיה · '+g.systemName, L({'תסמינים':r.symptoms,'ברמה הפיזית':r.physical,'ברמה הרגשית והרוחנית':r.emotional||r.spiritual,'עוד':Object.entries(r).filter(([k]) => !['symptoms','physical','emotional','spiritual'].includes(k)).map(x => x[1])}), () => openPathology(name)); }));
+      Object.entries(ELEMENTS).forEach(([k,e]) => { [['מהות היסוד',e.essence+' '+(e.tagline||'')],['באיזון',e.balanced+' '+(e.positive||'')],['עודף וחוסר','עודף: '+e.excess+' חוסר: '+e.deficiency],['פתולוגיות ומנגנון הגנה',e.pathologies+' '+(e.defense||'')],['תרגול לאיזון',e.practice]].forEach(([t,x]) => add('יסוד ה'+e.name+': '+t,'יסודות',tidy(x),() => jumpToElement(k)));
+        Object.entries(INVASIONS[k]||{}).forEach(([to,v]) => add(e.name+' פולש לתחום '+EL(to),'יסודות','בגוף: '+v.body+' ברגש: '+v.emotion,() => jumpToElement(k))); });
+      SEFIROT.forEach(s => { const {name, color, colors, line, ...r} = s; add(name,'ספירה',flat(r),() => jumpToSefirah(name)); });
+      Object.entries(WTOOLS).forEach(([id,t]) => { const {name, ...r} = t; add(name,'כלי',flat(r).slice(0,3000),() => jumpToTool(id)); });
+      Object.values(EXR).forEach(e => { if(typeof EX_ARCHIVE!=='undefined' && EX_ARCHIVE.has(e.id)) return; add(e.title,'תרגיל'+(e.srcLabel ? ' · '+tidy(e.srcLabel) : ''),[e.text,e.why,e.fit].filter(Boolean).map(tidy).join(' '),() => { document.querySelector('#tabnav [data-tab="tools"]').click(); const q = document.getElementById('toolsQ'); toolsSearchClear(); q.value = e.title; q.dispatchEvent(new Event('input')); q.blur(); mark(document.getElementById('toolsResults')); }); });
+      document.querySelectorAll('#backgroundView .tg-body .organ-card').forEach(c => { const b = c.querySelector('.organ-body'); add(c.querySelector('h3').textContent,'רקע',b.textContent.slice(0,3500),() => openBg(c.id)); });
+      return out; } };
+})();
+</script>
+<script src="ask.js"></script>
 <script src="fontsize.js"></script>
 </body>
 </html>
