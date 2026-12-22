@@ -843,7 +843,7 @@ function iqFormHTML(p){
   h += `<p class="iq-intro small">השאלון לא מחליף אבחון או מעקב רפואי.</p>`;
   h += `<section class="iq-q"><h3>פרטים</h3><div class="iq-details" style="grid-template-columns:2fr 1fr 2fr 1.4fr">
     <div><label>שם</label><input type="text" value="${iqBlank?"":iqEsc(p.name)}" readonly tabindex="-1"></div>
-    <div><label for="iq_f_age">גיל</label><input type="text" id="iq_f_age" data-k="f_age"></div>
+    <div><label for="iq_f_birth">תאריך לידה</label><input type="date" id="iq_f_birth" data-k="f_birth" max="${new Date().toISOString().slice(0,10)}" oninput="iqBirth(this)" onchange="iqBirth(this)"><input type="hidden" id="iq_f_age" data-k="f_age"><small class="iq-age" id="iqAgeShow"></small></div>
     <div><label for="iq_f_job">עיסוק</label><input type="text" id="iq_f_job" data-k="f_job"></div>
     <div><label for="iq_f_date">תאריך</label><input type="date" id="iq_f_date" data-k="f_date"></div></div></section>`;
 
@@ -1544,6 +1544,11 @@ try{ render(); }catch(e){}
   const _r = render; render = function(){ _r.apply(this, arguments); add(); };
   if(document.readyState !== 'loading') add(); else document.addEventListener('DOMContentLoaded', add);
 })();
+
+/* תאריך לידה: הגיל מחושב ממנו ונשמר גם הוא */
+function iqAgeOf(iso){ if(!iso) return ''; const b = new Date(iso+'T12:00:00'), t = new Date(); if(isNaN(b)) return ''; let a = t.getFullYear()-b.getFullYear(); const m = t.getMonth()-b.getMonth(); if(m<0 || (m===0 && t.getDate()<b.getDate())) a--; return a>=0 && a<130 ? String(a) : ''; }
+function iqBirth(el){ const a = iqAgeOf(el.value), h = document.getElementById('iq_f_age'), s = document.getElementById('iqAgeShow'); if(h){ h.value = a; h.dispatchEvent(new Event('input',{bubbles:true})); h.dispatchEvent(new Event('change',{bubbles:true})); } if(s) s.textContent = a ? 'גיל '+a : ''; }
+document.addEventListener('DOMContentLoaded', ()=>setTimeout(()=>{ const el = document.getElementById('iq_f_birth'); if(el && el.value) iqBirth(el); }, 600));
 </script>
 <style>html body .iq-reset{border:0;background:none;padding:0;margin-inline-start:10px;font:inherit;font-size:inherit;color:#5B6B65;text-decoration:underline;text-underline-offset:3px;cursor:pointer}html body .iq-reset:hover{color:#1E3B35}@media print{.iq-reset{display:none}}
 /* דצמבר 2026: רכיבי התשובה כמו בקליניקה. קופסה מעוגלת שנצבעת בלחיצה, בלי ריבוע סימון, הטקסט במרכז */
@@ -1560,6 +1565,7 @@ try{ render(); }catch(e){}
 .iq-note{display:block;text-align:left;margin:6px 0 0}
 .iq-note[open]{text-align:right}
 .iq-grid2 > .iq-note,.iq-item.iq-grid2 > details.iq-note{grid-column:1 / -1}
+.iq-age{display:block;color:#6E7C75;font-size:.85rem;margin-top:4px}
 </style>
 </body>
 </html>
