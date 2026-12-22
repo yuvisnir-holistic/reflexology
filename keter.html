@@ -132,8 +132,8 @@ html[data-pal="petrol"] .tabs button{color:#FFFFFF;font-weight:500}
 html[data-pal="petrol"] .tabs button[aria-selected="true"]{background:#FFFFFF;color:#1A3238;font-weight:600}
 
 /* ===== שני עיצובים בהירים, כמו אתר הקליניקה ===== */
-html[data-pal="cream"]{--bg:#F8F6F1;--fg:#24352F;--muted:#55625C;--border:#E0DED5;--hero1:#EBE2CE;--hero2:#DDCFB2;--hfg:#1E3B35;--hmut:#55625C;--t1:#2C5148;--t2:#1E3B35;--tfg:#F1E4BF}
-html[data-pal="white"]{--bg:#FFFFFF;--fg:#1F2430;--muted:#566070;--border:#D5D9E0;--forest:#0F5A62;--hero1:#F7FAFB;--hero2:#E3EFF0;--hfg:#0F3D43;--hmut:#566070;--t1:#1C7079;--t2:#0F5A62;--tfg:#FFFFFF}
+html[data-pal="cream"]{--bg:#F1ECE1;--fg:#24352F;--muted:#55625C;--border:#E0DED5;--hero1:#FFFFFF;--hero2:#FFFFFF;--hfg:#1E3B35;--hmut:#55625C;--t1:#2C5148;--t2:#1E3B35;--tfg:#F1E4BF}
+html[data-pal="white"]{--bg:#FFFFFF;--fg:#1F2430;--muted:#566070;--border:#D5D9E0;--forest:#0F5A62;--hero1:#E4EFF0;--hero2:#CBDFE1;--hfg:#0F3D43;--hmut:#566070;--t1:#1C7079;--t2:#0F5A62;--tfg:#FFFFFF}
 html[data-pal="white"] .card{box-shadow:0 0 0 1px #D5D9E0,0 10px 24px -20px rgba(15,90,98,.5)}
 html[data-pal="white"] .gtitle{color:#0F3D43}
 html:is([data-pal="cream"],[data-pal="white"]) .hero{background:linear-gradient(180deg,var(--hero1),var(--hero2));color:var(--hfg);border-bottom:1px solid var(--border)}
@@ -305,7 +305,7 @@ document.getElementById('panel').addEventListener('click', async e => {
 <script>
 (function(){
   const btn = document.getElementById('kset'), pn = document.getElementById('kpanel'), de = document.documentElement;
-  const PALS = [['petrol','כהה'],['cream','קרם'],['white','לבן']];
+  const PALS = [['white','לבן'],['cream','קרם'],['petrol','כהה']];
   const curPal = () => de.getAttribute('data-pal') || 'petrol';
   const curFont = () => (window.ysFontGet ? ysFontGet() : '1');
   const seg = (lbl, opts, cur, fn) => `<p>${lbl}</p><div class="seg" role="group" aria-label="${lbl}">${opts.map(([k,l])=>`<button type="button" aria-pressed="${k===cur}" data-f="${fn}" data-k="${k}">${l}</button>`).join('')}</div>`;
