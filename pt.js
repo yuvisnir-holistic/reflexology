@@ -40,7 +40,7 @@ header.pt-head .in{max-width:720px;margin:0 auto}
 #ysFontBtn,#ysFontMenu{display:none!important}
 @media print{ .pt-gear,.pt-panel{display:none!important} html[data-pt] body{background:#fff!important;color:#000!important} header.pt-head{background:#fff!important;border-bottom:2px solid #1E3B35!important;padding:0 0 10px!important} header.pt-head .pt-tree{background:#1E3B35} header.pt-head h1{color:#1E3B35!important} }
 /* גלגל צף שמופיע בגלילה, וכפתור חזרה מינימלי */
-.pt-fab{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--pt-border);background:color-mix(in oklab,var(--pt-card) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--pt-ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 6px 18px -10px rgba(0,0,0,.35);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .18s,transform .18s}
+.pt-fab{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:10px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--pt-border);background:color-mix(in oklab,var(--pt-card) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--pt-ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 6px 18px -10px rgba(0,0,0,.35);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .18s,transform .18s}
 .pt-fab.on{opacity:1;transform:none;pointer-events:auto}
 .pt-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pt-panel.fixed{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));left:10px}
@@ -48,6 +48,14 @@ html[data-pt] body .ys-back.show{display:grid!important}
 html[data-pt] body .ys-back{position:fixed!important;left:12px!important;right:auto!important;bottom:calc(var(--pt-navh,0px) + 14px + env(safe-area-inset-bottom,0px))!important;z-index:55!important;width:42px!important;height:42px!important;min-height:0!important;padding:0!important;border-radius:50%!important;place-items:center;background:color-mix(in oklab,var(--pt-card) 92%,transparent)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--pt-ink)!important;border:1px solid var(--pt-border)!important;box-shadow:0 6px 18px -10px rgba(0,0,0,.35)!important;font-size:0!important;gap:0!important}
 html[data-pt] body .ys-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media print{ .pt-fab{display:none!important} }
+/* פס עליון דק שמופיע בגלילה למעלה: הכותרת, ומימינה העץ בקטן */
+.pt-bar{position:fixed;top:0;inset-inline:0;z-index:50;height:calc(54px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 60px 0;display:flex;align-items:center;justify-content:center;gap:8px;background:color-mix(in oklab,var(--pt-head) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--pt-border);transform:translateY(-100%);transition:transform .22s ease;pointer-events:none}
+.pt-bar.on{transform:none;pointer-events:auto}
+.pt-bar .pt-tree{width:26px;height:26px;margin:0;flex:none;background:var(--pt-primary);-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
+.pt-bar b{font:500 1.15rem 'Frank Ruhl Libre',Georgia,serif;color:var(--pt-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html[data-pt] body .bar{display:none!important}
+@media (prefers-reduced-motion:reduce){ .pt-bar{transition:none} }
+@media print{ .pt-bar{display:none!important} }
 `;
   var st = document.createElement('style'); st.id = 'pt-css'; st.textContent = css;
   (document.head || de).appendChild(st);
@@ -79,6 +87,15 @@ html[data-pt] body .ys-back svg{width:20px;height:20px;fill:none;stroke:currentC
     document.addEventListener('click', close);
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
     setT(getT());
+    /* פס עליון בגלילה למעלה */
+    var bar = document.createElement('div'); bar.className = 'pt-bar'; bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<span class="pt-tree"></span><b></b>'; document.body.appendChild(bar);
+    var bt = bar.querySelector('b'), syncT = function(){ bt.textContent = t ? t.textContent : document.title; };
+    syncT(); if(t && window.MutationObserver) new MutationObserver(syncT).observe(t, {childList:true, characterData:true, subtree:true});
+    var lastY = window.scrollY, hdrOut = false;
+    if('IntersectionObserver' in window) new IntersectionObserver(function(en){ hdrOut = !en[0].isIntersecting; if(!hdrOut) bar.classList.remove('on'); }).observe(h);
+    addEventListener('scroll', function(){ var y = window.scrollY, d = y - lastY; if(Math.abs(d) < 6) return;
+      bar.classList.toggle('on', hdrOut && d < 0); lastY = y; }, {passive:true});
     var bk = document.getElementById('ysBack'); if(bk){ bk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>'; bk.setAttribute('aria-label', 'חזרה'); }
     var nav = document.getElementById('ysNav'); if(nav){ var fit = function(){ de.style.setProperty('--pt-navh', nav.offsetHeight + 'px'); }; fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(nav); }
   }
