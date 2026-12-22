@@ -1545,6 +1545,21 @@ try{ render(); }catch(e){}
   if(document.readyState !== 'loading') add(); else document.addEventListener('DOMContentLoaded', add);
 })();
 </script>
-<style>html body .iq-reset{border:0;background:none;padding:0;margin-inline-start:10px;font:inherit;font-size:inherit;color:#5B6B65;text-decoration:underline;text-underline-offset:3px;cursor:pointer}html body .iq-reset:hover{color:#1E3B35}@media print{.iq-reset{display:none}}</style>
+<style>html body .iq-reset{border:0;background:none;padding:0;margin-inline-start:10px;font:inherit;font-size:inherit;color:#5B6B65;text-decoration:underline;text-underline-offset:3px;cursor:pointer}html body .iq-reset:hover{color:#1E3B35}@media print{.iq-reset{display:none}}
+/* דצמבר 2026: רכיבי התשובה כמו בקליניקה. קופסה מעוגלת שנצבעת בלחיצה, בלי ריבוע סימון, הטקסט במרכז */
+.iq-opts .iq-opt,.iq-opts.col .iq-opt,.iq-opts.iq-grid2 .iq-opt{position:relative;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:8px;border:1.5px solid rgba(44,95,91,0.2);border-radius:999px;padding:9px 16px;background:var(--field,#fff);min-height:44px;box-sizing:border-box;transition:background .15s,border-color .15s}
+.iq-opts .iq-opt:hover{border-color:rgba(44,95,91,0.45)}
+.iq-opts .iq-opt > input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.iq-opts .iq-opt:has(> input:checked),.iq-opts .iq-opt.on{border-color:var(--forest,#2C5F5B);background:var(--on,rgba(44,95,91,0.1));box-shadow:inset 0 0 0 1px var(--forest,#2C5F5B)}
+.iq-opts.col{flex-direction:column;align-items:flex-start;gap:6px}
+.iq-opts.col.iq-grid2{display:flex}
+.iq-bi{display:grid;gap:6px;justify-items:start}
+.iq-stmt1 button.iq-stmtb{display:inline-flex;align-items:center;justify-content:center;text-align:center;width:auto;max-width:100%;border-radius:999px;padding:9px 16px;min-height:44px;background:var(--field,#fff);border:1.5px solid rgba(44,95,91,0.2)}
+.iq-stmt1 button.iq-stmtb .ck{display:none}
+.iq-stmt1 button.iq-stmtb.on{background:var(--on,rgba(44,95,91,0.1));border-color:var(--forest,#2C5F5B);box-shadow:inset 0 0 0 1px var(--forest,#2C5F5B)}
+.iq-note{display:block;text-align:left;margin:6px 0 0}
+.iq-note[open]{text-align:right}
+.iq-grid2 > .iq-note,.iq-item.iq-grid2 > details.iq-note{grid-column:1 / -1}
+</style>
 </body>
 </html>
