@@ -13,13 +13,17 @@
   function setF(v){ try{ localStorage.setItem('pt-font', v); }catch(e){} de.setAttribute('data-pt-fs', v); }
   de.setAttribute('data-pt-fs', getF());
   function getT(){ var t; try{ t = localStorage.getItem(KEY); }catch(e){} return t === 'night' ? 'night' : 'day'; }
-  function setT(t){ de.setAttribute('data-pt', t); try{ localStorage.setItem(KEY, t); }catch(e){}
+  function setT(t){ de.setAttribute('data-pt', t); try{ localStorage.setItem(KEY, t); localStorage.setItem('ys-boker-theme', t); }catch(e){}
+    /* דפים עם boker.js (יסודות): אותה תצוגה, בלי הכפתור הנפרד שלהם */
+    de.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name="theme-color"]'); if(!m){ m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
     m.content = t === 'night' ? '#1E4039' : '#FBF8F1'; }
   de.setAttribute('data-pt', getT());
 
   var css = `
 html[data-pt="day"]{--pt-page:#FFFFFF;--pt-head:#E9F2F2;--pt-card:#FFFFFF;--pt-box:#F4F7F8;--pt-field:#FFFFFF;--pt-border:#D5DCE0;--pt-ink:#1F2A2E;--pt-muted:#4F5F66;--pt-primary:#0F5A62;--pt-primary-ink:#FFFFFF;--pt-active:#E1F0F1;--pt-active-ink:#0B4A51;--pt-q:#0F5A62;--pt-shadow:0 1px 2px rgba(15,90,98,.05),0 10px 24px -20px rgba(15,90,98,.45)}
+/* פלטה חמה (הירוק והחול של דף התרגול המקורי), לדפים שמסומנים pt-warm */
+html.pt-warm[data-pt="day"]{--pt-page:#FAF8F3;--pt-head:#EFE8D9;--pt-card:#FFFFFF;--pt-box:#F4F1EA;--pt-field:#FFFFFF;--pt-border:#E6E1D5;--pt-ink:#1F2E29;--pt-muted:#5A6762;--pt-primary:#1E4744;--pt-primary-ink:#FFFFFF;--pt-active:#E8F0E5;--pt-active-ink:#1E4744;--pt-q:#1E4744;--pt-shadow:0 5px 22px rgba(22,51,45,.06)}
 html[data-pt="night"]{--pt-q:#CFE3CF;--pt-page:#16332D;--pt-head:#1E4039;--pt-card:#1E4039;--pt-box:#244A42;--pt-field:#295047;--pt-border:#3F695E;--pt-ink:#F3EFE4;--pt-muted:#C6D4CD;--pt-primary:#BFD8C2;--pt-primary-ink:#12302A;--pt-active:#2B5349;--pt-active-ink:#F3EFE4;--pt-shadow:none;color-scheme:dark}
 html[data-pt] body{background:var(--pt-page)!important;color:var(--pt-ink)!important}
 /* כותרת אחידה */
@@ -33,7 +37,7 @@ html[data-pt] body > header.pt-head .when,html[data-pt] body > header.pt-head .s
 header.pt-head .in{max-width:720px;margin:0 auto}
 @media (min-width:761px){ html[data-pt] body > header.pt-head{padding-top:calc(30px + env(safe-area-inset-top,0px))!important;padding-bottom:28px!important} header.pt-head .pt-tree{width:52px;height:52px} html[data-pt] body > header.pt-head h1{font-size:2.5rem!important} }
 /* גלגל ההגדרות */
-.pt-gear{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--pt-muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.pt-gear{position:absolute!important;right:auto!important;bottom:auto!important;margin:0!important;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--pt-muted);display:grid;place-items:center;cursor:pointer;padding:0}
 .pt-gear:hover{background:color-mix(in oklab,var(--pt-ink) 7%,transparent)}
 .pt-gear:focus-visible{outline:2px solid var(--pt-primary);outline-offset:2px}
 .pt-gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -44,10 +48,10 @@ header.pt-head .in{max-width:720px;margin:0 auto}
 .pt-seg:last-child{margin-bottom:0}
 .pt-seg button{min-height:42px;border:0;border-radius:999px;background:none;font:400 15px 'Assistant',system-ui,sans-serif;color:var(--pt-muted);cursor:pointer;padding:0 10px}
 .pt-seg button[aria-pressed="true"]{background:var(--pt-primary);color:var(--pt-primary-ink)}
-#ysFontBtn,#ysFontMenu{display:none!important}
+#ysFontBtn,#ysFontMenu,html[data-pt] #bkTheme{display:none!important}
 @media print{ .pt-gear,.pt-panel{display:none!important} html[data-pt] body{background:#fff!important;color:#000!important} header.pt-head{background:#fff!important;border-bottom:2px solid #1E3B35!important;padding:0 0 10px!important} header.pt-head .pt-tree{background:#1E3B35} header.pt-head h1{color:#1E3B35!important} }
 /* גלגל צף שמופיע בגלילה, וכפתור חזרה מינימלי */
-.pt-fab{position:fixed;top:calc(6px + env(safe-area-inset-top,0px));left:10px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--pt-border);background:color-mix(in oklab,var(--pt-card) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--pt-ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 6px 18px -10px rgba(0,0,0,.35);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .18s,transform .18s}
+.pt-fab{position:fixed!important;top:calc(6px + env(safe-area-inset-top,0px));left:10px;z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--pt-border);background:color-mix(in oklab,var(--pt-card) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--pt-ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 6px 18px -10px rgba(0,0,0,.35);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .18s,transform .18s}
 .pt-fab.on{opacity:1;transform:none;pointer-events:auto}
 .pt-fab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pt-panel.fixed{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));left:10px}
@@ -56,7 +60,7 @@ html[data-pt] body .ys-back{position:fixed!important;left:12px!important;right:a
 html[data-pt] body .ys-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media print{ .pt-fab{display:none!important} }
 /* פס עליון דק שמופיע בגלילה למעלה: הכותרת, ומימינה העץ בקטן */
-.pt-bar{position:fixed;top:0;inset-inline:0;z-index:50;height:calc(54px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 60px 0;display:flex;align-items:center;justify-content:center;gap:8px;background:color-mix(in oklab,var(--pt-head) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--pt-border);transform:translateY(-100%);transition:transform .22s ease;pointer-events:none}
+.pt-bar{position:fixed!important;top:0;inset-inline:0;z-index:50;height:calc(54px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 60px 0;display:flex;align-items:center;justify-content:center;gap:8px;background:color-mix(in oklab,var(--pt-head) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--pt-border);transform:translateY(-100%);transition:transform .22s ease;pointer-events:none}
 .pt-bar.on{transform:none;pointer-events:auto}
 .pt-bar .pt-tree{width:26px;height:26px;margin:0;flex:none;background:var(--pt-primary);-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
 .pt-bar b{font:500 1.15rem 'Frank Ruhl Libre',Georgia,serif;color:var(--pt-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -113,7 +117,7 @@ html[data-pt]:not(.pt-own-fs) body{font-size:calc(17px * var(--pt-fs))!important
        הבדיקה לפי מיקום הכותרת, בכל גלילה ובבדיקה קבועה, כדי שתעבוד גם באייפון */
     var shown = null;
     function upd(){ var out = h.getBoundingClientRect().bottom < 2; if(out === shown) return; shown = out;
-      bar.classList.toggle('on', out); fab.classList.toggle('on', out); fab.tabIndex = out ? 0 : -1;
+      bar.classList.toggle('on', out); fab.classList.toggle('on', out); fab.tabIndex = out ? 0 : -1; de.classList.toggle('pt-bar-on', out);
       if(!out && pn.classList.contains('fixed')) close(); }
     var q = 0, onScroll = function(){ if(q) return; q = 1; requestAnimationFrame(function(){ q = 0; upd(); }); };
     addEventListener('scroll', onScroll, {passive:true}); document.addEventListener('scroll', onScroll, {passive:true, capture:true});
