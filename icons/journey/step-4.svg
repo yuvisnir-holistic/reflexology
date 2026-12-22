@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ys-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 10H14.5C12.57 10 11 11.57 11 13.5V37.5C11 39.43 12.57 41 14.5 41H24" />
+          <path d="M29 10H33.5C35.43 10 37 11.57 37 13.5V23" />
+          <rect x="19" y="7.5" width="10" height="5" rx="2" />
+          <path d="M17 19H30" />
+          <path d="M17 24.5H25" />
+          <path d="M17 30H22" />
+          <circle cx="32.5" cy="32.5" r="6" />
+          <path d="M36.8 36.8L41 41" />
+        </svg>

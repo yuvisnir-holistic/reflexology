@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ys-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="24" cy="24" r="15" />
+          <path d="M24 14V16.5" />
+          <path d="M24 31.5V34" />
+          <path d="M14 24H16.5" />
+          <path d="M31.5 24H34" />
+          <path d="M29.2 18.8L25.8 25.8L18.8 29.2L22.2 22.2L29.2 18.8Z" />
+        </svg>
