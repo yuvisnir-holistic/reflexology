@@ -4,7 +4,8 @@
 (function(){
   if (window.__pt) return; window.__pt = true;
   var de = document.documentElement, KEY = 'pt-theme';
-  window.YS_FONT_SIZES = [['0','קטן',0.92],['1','רגיל',1],['2','גדול',1.14]];
+  /* גודל טקסט בלי זום: fontsize.js רק שומר את הבחירה, והגודל עצמו נקבע כאן במשתנה --pt-fs */
+  window.YS_FONT_SIZES = [['0','קטן',1],['1','רגיל',1],['2','גדול',1]];
   function getT(){ var t; try{ t = localStorage.getItem(KEY); }catch(e){} return t === 'night' ? 'night' : 'day'; }
   function setT(t){ de.setAttribute('data-pt', t); try{ localStorage.setItem(KEY, t); }catch(e){}
     var m = document.querySelector('meta[name="theme-color"]'); if(!m){ m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
@@ -12,15 +13,15 @@
   de.setAttribute('data-pt', getT());
 
   var css = `
-html[data-pt="day"]{--pt-page:#F4F1EA;--pt-head:#FBF8F1;--pt-card:#FFFFFF;--pt-box:#FAF8F3;--pt-field:#FFFFFF;--pt-border:#E0DED5;--pt-ink:#24352F;--pt-muted:#55625C;--pt-primary:#1E3B35;--pt-primary-ink:#FCFBF7;--pt-active:#E4EDE2;--pt-active-ink:#1E3B35;--pt-shadow:0 1px 2px rgba(30,59,53,.05),0 8px 24px -18px rgba(30,59,53,.35)}
-html[data-pt="night"]{--pt-page:#16332D;--pt-head:#1E4039;--pt-card:#1E4039;--pt-box:#244A42;--pt-field:#295047;--pt-border:#3F695E;--pt-ink:#F3EFE4;--pt-muted:#C6D4CD;--pt-primary:#BFD8C2;--pt-primary-ink:#12302A;--pt-active:#2B5349;--pt-active-ink:#F3EFE4;--pt-shadow:none;color-scheme:dark}
+html[data-pt="day"]{--pt-page:#FFFFFF;--pt-head:#E9F2F2;--pt-card:#FFFFFF;--pt-box:#F4F7F8;--pt-field:#FFFFFF;--pt-border:#D5DCE0;--pt-ink:#1F2A2E;--pt-muted:#4F5F66;--pt-primary:#0F5A62;--pt-primary-ink:#FFFFFF;--pt-active:#E1F0F1;--pt-active-ink:#0B4A51;--pt-q:#0F5A62;--pt-shadow:0 1px 2px rgba(15,90,98,.05),0 10px 24px -20px rgba(15,90,98,.45)}
+html[data-pt="night"]{--pt-q:#CFE3CF;--pt-page:#16332D;--pt-head:#1E4039;--pt-card:#1E4039;--pt-box:#244A42;--pt-field:#295047;--pt-border:#3F695E;--pt-ink:#F3EFE4;--pt-muted:#C6D4CD;--pt-primary:#BFD8C2;--pt-primary-ink:#12302A;--pt-active:#2B5349;--pt-active-ink:#F3EFE4;--pt-shadow:none;color-scheme:dark}
 html[data-pt] body{background:var(--pt-page)!important;color:var(--pt-ink)!important}
 /* כותרת אחידה */
 html[data-pt] body > header.pt-head{position:relative!important;top:auto!important;background:var(--pt-head)!important;background-image:none!important;color:var(--pt-ink)!important;border-bottom:1px solid var(--pt-border)!important;text-align:center!important;padding:calc(22px + env(safe-area-inset-top,0px)) 56px 22px!important;box-shadow:none!important}
 header.pt-head .ys-logo,header.pt-head .ys-tree{display:none!important}
 header.pt-head .pt-tree{display:block;width:44px;height:44px;margin:0 auto 8px;background:var(--pt-primary);-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
 header.pt-head .pt-name{display:block;margin:0 0 2px;font:400 14px 'Assistant',system-ui,sans-serif;white-space:nowrap;color:var(--pt-muted);letter-spacing:.01em}
-html[data-pt] body > header.pt-head h1{font-family:'Frank Ruhl Libre',Georgia,serif!important;font-weight:500!important;font-size:1.85rem!important;line-height:1.2!important;color:var(--pt-primary)!important;margin:0!important;text-wrap:balance}
+html[data-pt] body > header.pt-head h1{font-family:'Frank Ruhl Libre',Georgia,serif!important;font-weight:500!important;font-size:1.6rem!important;line-height:1.2!important;color:var(--pt-primary)!important;margin:0!important;text-wrap:balance}
 header.pt-head .kick{display:none!important}
 html[data-pt] body > header.pt-head .when,html[data-pt] body > header.pt-head .sub{display:block;margin:6px 0 0!important;color:var(--pt-muted)!important;font-size:1rem!important;opacity:1!important}
 header.pt-head .in{max-width:720px;margin:0 auto}
@@ -56,6 +57,13 @@ html[data-pt] body .ys-back svg{width:20px;height:20px;fill:none;stroke:currentC
 html[data-pt] body .bar{display:none!important}
 @media (prefers-reduced-motion:reduce){ .pt-bar{transition:none} }
 @media print{ .pt-bar{display:none!important} }
+/* גודל הטקסט: קטן הוא מה שהיה רגיל, רגיל הוא מה שהיה גדול */
+html[data-pt]{--pt-fs:1.14}
+html[data-pt][data-ys-font="0"]{--pt-fs:1}
+html[data-pt][data-ys-font="2"]{--pt-fs:1.28}
+html[data-pt]:not(.pt-own-fs){font-size:calc(16px * var(--pt-fs))!important}
+html[data-pt]:not(.pt-own-fs) body{font-size:calc(18px * var(--pt-fs))!important}
+.pt-panel{z-index:1000!important}
 `;
   var st = document.createElement('style'); st.id = 'pt-css'; st.textContent = css;
   (document.head || de).appendChild(st);
@@ -77,7 +85,8 @@ html[data-pt] body .bar{display:none!important}
     function seg(lbl, opts, cur, f){ return '<p>' + lbl + '</p><div class="pt-seg" role="group" aria-label="' + lbl + '">' + opts.map(function(o){ return '<button type="button" data-f="' + f + '" data-k="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
     function paint(){ pn.innerHTML = seg('גודל טקסט', window.YS_FONT_SIZES.map(function(x){ return [x[0], x[1]]; }), fGet(), 'font') + seg('תצוגה', [['day','יום'],['night','לילה']], getT(), 'theme'); }
     function close(){ pn.classList.remove('open'); g.setAttribute('aria-expanded', 'false'); }
-    function openFrom(fixed){ paint(); pn.classList.toggle('fixed', fixed); if(fixed && pn.parentNode !== document.body) document.body.appendChild(pn); if(!fixed && pn.parentNode !== h) h.appendChild(pn); var o = !pn.classList.contains('open'); pn.classList.toggle('open', o); g.setAttribute('aria-expanded', String(o)); }
+    function openFrom(fixed){ paint(); pn.classList.toggle('fixed', fixed); if(pn.parentNode !== document.body) document.body.appendChild(pn);
+      if(fixed){ pn.style.top = ''; pn.style.left = ''; } else { var r = g.getBoundingClientRect(); pn.style.top = (r.bottom + window.scrollY + 8) + 'px'; pn.style.left = Math.max(10, r.left) + 'px'; } var o = !pn.classList.contains('open'); pn.classList.toggle('open', o); g.setAttribute('aria-expanded', String(o)); }
     g.addEventListener('click', function(e){ e.stopPropagation(); openFrom(false); });
     fab.addEventListener('click', function(e){ e.stopPropagation(); openFrom(true); });
     pn.addEventListener('click', function(e){ e.stopPropagation(); var b = e.target.closest('button[data-f]'); if(!b) return;
