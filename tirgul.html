@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="התרגול שלי">
 <title>התרגול שלי · יובל שניר</title>
+<script src="pt.js"></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="התרגול שלך לשבוע · יובל שניר">
 <meta property="og:description" content="התרגילים שבחרנו יחד במפגש, לקריאה נוחה ולשמירה בטלפון">
@@ -23,10 +24,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--page:#FAF8F3;--band:#EFE8D9;--card:#fff;--fg:#1F2E29;--mut:#5A6762;--line:#E6E1D5;--forest:#16332D;--deep:#162D28;--sage:#E8F0E5;--shadow:0 5px 22px rgba(22,51,45,.06)}
+  :root{--page:var(--pt-page);--band:var(--pt-head);--card:var(--pt-card);--fg:var(--pt-ink);--mut:var(--pt-muted);--line:var(--pt-border);--forest:var(--pt-primary);--deep:var(--pt-primary);--sage:var(--pt-active);--shadow:var(--pt-shadow)}
   *{box-sizing:border-box}
   html,body{margin:0}
-  body{background:var(--page);color:var(--fg);font-family:'Assistant',Arial,sans-serif;font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
+  body{background:var(--page);color:var(--fg);font-family:'Assistant',Arial,sans-serif;font-size:18px;line-height:1.75;-webkit-text-size-adjust:100%}
   .serif{font-family:'Frank Ruhl Libre',serif;font-weight:500}
   header.tg-h{background:var(--band);text-align:center;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 18px}
   .ys-logo{display:inline-block;line-height:0}
@@ -34,14 +35,14 @@
   .kick{font-size:.84rem;color:var(--mut);margin:4px 0 0}
   header h1{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.75rem;line-height:1.25;margin:2px 0 2px;color:var(--fg)}
   .when{margin:0;color:var(--mut);font-size:.92rem}
-  .bar{position:fixed;top:0;inset-inline:0;z-index:20;height:calc(54px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:var(--band);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:10px;opacity:0;transform:translateY(-8px);transition:opacity .18s ease,transform .18s ease;pointer-events:none}
+  .bar{position:fixed;top:0;inset-inline:0;z-index:20;height:calc(54px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);background:var(--band);border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:10px;opacity:0;transform:translateY(-8px);transition:opacity .18s ease,transform .18s ease;pointer-events:none}
   .bar.on{opacity:1;transform:none;pointer-events:auto}
-  .bar .tree{width:28px;height:28px;background:var(--deep);-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat;display:block}
-  .bar b{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.2rem;color:var(--fg)}
+  .bar .tree{width:28px;height:28px;background:var(--pt-primary);-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat;display:block}
+  .bar b{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.2rem;color:var(--pt-primary)}
   main{max-width:720px;margin:0 auto;padding:20px 16px 110px}
   .grid{display:block}
-  .card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:18px;margin:0 0 14px}
-  .note{background:var(--sage);box-shadow:none;padding:20px}
+  .card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);padding:20px;margin:0 0 14px}
+  .note{background:var(--pt-box);box-shadow:none;padding:20px}
   .note h3{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.3rem;margin:0 0 6px}
   .note p{margin:0;white-space:pre-line;line-height:1.8}
   .note a{color:var(--forest);font-weight:600;text-decoration:underline;word-break:break-all;direction:ltr;unicode-bidi:isolate}
@@ -52,16 +53,16 @@
   .num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--sage);color:var(--forest);display:grid;place-items:center;font-size:1.05rem}
   .ex .t{flex:1;min-width:0}
   .ex h2{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.35rem;line-height:1.35;margin:0}
-  .src{display:inline-block;font-size:.75rem;line-height:1.6;color:var(--mut);background:var(--page);padding:1px 9px;border-radius:99px;margin-top:4px}
+  .src{display:inline-block;font-size:.8rem;line-height:1.6;color:var(--mut);background:var(--pt-box);border:1px solid var(--line);padding:1px 10px;border-radius:99px;margin-top:4px}
   .chev{flex:none;color:var(--mut);transition:transform .2s}
   .ex[open] .chev{transform:rotate(180deg)}
   .why{margin:12px 0 0;font-size:1rem;line-height:1.6}
-  .why b{color:var(--forest);font-size:.8rem;font-weight:600;margin-inline-end:4px}
+  .why b{color:var(--forest);font-size:.9rem;font-weight:500;margin-inline-end:4px}
   .txt{white-space:pre-line;margin:14px 0 18px;line-height:1.85}
   .dl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mut);margin-bottom:8px}
   .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
   .day{min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--page);color:var(--fg);font:400 1rem 'Assistant',sans-serif;cursor:pointer;padding:0}
-  .day.on{background:var(--forest);border-color:var(--forest);color:#fff}
+  .day.on{background:var(--forest);border-color:var(--forest);color:var(--pt-primary-ink)}
   .meta{display:block;font-size:.8rem;color:var(--mut);margin-top:10px}
   .ex[open] .meta{display:none}
   .qs .eye{font-size:.8rem;color:var(--mut)}
@@ -71,12 +72,12 @@
   .save{text-align:center;padding:26px 4px 18px}
   .save h3{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.35rem;margin:0}
   .save .sub{color:var(--mut);margin:4px 0 16px}
-  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:0 18px;border-radius:999px;border:0;background:var(--forest);color:#fff;font:600 1rem 'Assistant',sans-serif;cursor:pointer;text-decoration:none}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:0 22px;border-radius:999px;border:0;background:var(--forest);color:var(--pt-primary-ink);font:500 1rem 'Assistant',sans-serif;cursor:pointer;text-decoration:none}
   .btn.ghost{background:var(--card);color:var(--fg);border:1px solid var(--line);margin-top:10px}
   .howto{display:none;background:var(--card);border-radius:16px;padding:12px 14px;font-size:.95rem;text-align:right;margin-top:12px}
   .howto.show{display:block}
   .howto ol{margin:6px 0 0;padding-inline-start:20px}
-  .list a{display:flex;justify-content:space-between;gap:10px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--forest);text-decoration:none;font-weight:600}
+  .list a{display:flex;justify-content:space-between;gap:10px;padding:14px 4px;border-bottom:1px solid var(--line);color:var(--forest);text-decoration:none;font-weight:400}
   .list a:last-child{border-bottom:0}
   .list small{color:var(--mut);font-weight:400}
   .empty{text-align:center;color:var(--mut)}
@@ -90,7 +91,7 @@
     .grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:0 32px;align-items:start;margin-bottom:16px}
     .grid .note{grid-column:1;grid-row:1 / span 20;margin:0}
     .grid .exs{grid-column:2}
-    .ex{padding:24px;border-radius:28px}
+    .ex{padding:24px;border-radius:20px}
     .days{grid-template-columns:repeat(7,44px);gap:8px}
     .wide{max-width:none}
     .save{max-width:420px;margin:0 auto}
@@ -117,10 +118,10 @@
   header.tg-h .ys-tree{display:block;width:max-content;margin:0 auto 6px;line-height:0}
   header.tg-h .ys-tree span{display:block;width:46px;height:46px;background:#1E4744;-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
   header.tg-h{padding-top:calc(22px + env(safe-area-inset-top,0px))!important}
-  header.tg-h h1{font-weight:700!important;font-size:2.1rem!important;line-height:1.15!important;color:#16332D!important;margin:2px 0 4px!important}
+  
   header.tg-h .kick{display:none}
-  header.tg-h .when{font-size:1.02rem;color:#5B6B65;margin:0}
-  @media (min-width:761px){ header.tg-h .ys-tree span{width:52px;height:52px} header.tg-h h1{font-size:2.6rem!important} }
+  
+  
   @media print{ header.tg-h .ys-tree span{background:#1E4744} }
 </style>
 </head>
