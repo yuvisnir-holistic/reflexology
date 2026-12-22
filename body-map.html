@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F4F1EA">
+<script>(function(){var d=document.documentElement,b="beige",w="narrow";try{b=localStorage.getItem("ys-bg-choice")||b;w=localStorage.getItem("ys-width")||w}catch(e){}d.setAttribute("data-ds",b==="white"?"white":b==="forest"?"forest":"cream");d.setAttribute("data-ds-w",w)})();</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>מפת הגוף | יובל שניר</title>
@@ -1160,22 +1161,37 @@ html body header:not(.compact){padding-bottom:24px!important}
 <style id="ys-logo-css">.ys-logo{position:absolute;top:10px;right:14px;margin:0!important;z-index:5;display:block;width:max-content;line-height:0;text-decoration:none}.ys-logo img{height:22px;width:auto;display:block}@media(min-width:900px){.ys-logo{right:clamp(24px,8vw,190px)}.ys-logo img{height:52px}}header.compact .ys-logo,.compact .ys-logo{display:none!important}</style>
 <style id="ds-map">
 /* ===== שפת העיצוב של "הקליניקה" (ds.css / ds2.css, ערכת קרם וחול) =====
-   שכבה אחרונה, צבעים, פונטים, כפתורים וקופסאות בלבד. בלי שינוי בהתנהגות של המפה. */
+   שכבה אחרונה: שלוש ערכות הצבע, המידות, התפריטים והרכיבים. ההתנהגות של המפה לא משתנה. */
+:root,html[data-ds="cream"]{
+  --ds-page:#F4F1EA;--ds-card:#FFFFFF;--ds-box:#FAF8F3;--ds-field:#FFFFFF;--ds-border:#E0DED5;--ds-ink:#24352F;--ds-muted:#55625C;
+  --ds-primary:#1E3B35;--ds-primary-ink:#FCFBF7;--ds-link:#1E3B35;--ds-ring:#1E3B35;--ds-active:#E4EDE2;--ds-active-ink:#1E3B35;
+  --fire:#8A3A1E;--fire-bg:#F3DFD6;--water:#1F4A73;--water-bg:#DCE7F2;--air:#5E4710;--air-bg:#F0E4C4;--earth:#1F4D33;--earth-bg:#DCEBDD;--sefirah:#4A3578;--sefirah-bg:#E7E0F3;
+  --fire-solid:#8A3A1E;--water-solid:#1F4A73;--air-solid:#6F5415;--earth-solid:#1F4D33;--on-solid:#FFFFFF;
+  --bm-skin:#E4EDE2;--bm-edge:#A9BFAD;--bm-org:#3F6257;--bm-lung:rgba(255,255,255,.6);--bm-heart:#E9C3B3;--bm-heart-l:#8A3A1E;--bm-hl:rgba(38,112,84,.34);
+}
+html[data-ds="white"]{
+  --ds-page:#FFFFFF;--ds-card:#FFFFFF;--ds-box:#F5F6F8;--ds-field:#FFFFFF;--ds-border:#D5D9E0;--ds-ink:#1F2430;--ds-muted:#566070;
+  --ds-primary:#0F5A62;--ds-primary-ink:#FFFFFF;--ds-link:#0F5A62;--ds-ring:#0F5A62;--ds-active:#E1F0F1;--ds-active-ink:#0B4A51;
+  --fire:#93350F;--fire-bg:#FFE0D1;--water:#0A4C96;--water-bg:#D9EAFD;--air:#5C4500;--air-bg:#FFEFB3;--earth:#00613A;--earth-bg:#D3F1E1;--sefirah:#5A2A9C;--sefirah-bg:#EBDFFB;
+  --fire-solid:#B5561A;--water-solid:#0068D6;--air-solid:#8A6A00;--earth-solid:#00854D;--on-solid:#FFFFFF;
+  --bm-skin:#E1F0F1;--bm-edge:#9CC4C8;--bm-org:#0F5A62;--bm-lung:rgba(255,255,255,.65);--bm-heart:#FFC9B0;--bm-heart-l:#B5561A;--bm-hl:rgba(15,90,98,.28);
+}
+html[data-ds="forest"]{color-scheme:dark;
+  --ds-page:#16332D;--ds-card:#1E4039;--ds-box:#244A42;--ds-field:#295047;--ds-border:#3F695E;--ds-ink:#F3EFE4;--ds-muted:#C6D4CD;
+  --ds-primary:#BFD8C2;--ds-primary-ink:#12302A;--ds-link:#CFE3CF;--ds-ring:#CFE3CF;--ds-active:#2B5349;--ds-active-ink:#F3EFE4;
+  --fire:#FCE6D6;--fire-bg:#7C4A26;--water:#E2EEFA;--water-bg:#2A5B86;--air:#FBEFC8;--air-bg:#6B5720;--earth:#E3F5E6;--earth-bg:#2C6B48;--sefirah:#EDE6FB;--sefirah-bg:#564585;
+  --fire-solid:#8F4F22;--water-solid:#2F6CA3;--air-solid:#7D6623;--earth-solid:#317A51;--on-solid:#FFFFFF;
+  --bm-skin:#2F5A4F;--bm-edge:#6F9A8D;--bm-org:#CFE3CF;--bm-lung:rgba(255,255,255,.08);--bm-heart:#9A5A3C;--bm-heart-l:#FCE6D6;--bm-hl:rgba(207,227,207,.34);
+}
 :root{
-  --ds-page:#F4F1EA;--ds-card:#FFFFFF;--ds-box:#FAF8F3;--ds-field:#FFFFFF;--ds-border:#E0DED5;
-  --ds-ink:#24352F;--ds-muted:#55625C;--ds-primary:#1E3B35;--ds-primary-ink:#FCFBF7;--ds-link:#1E3B35;--ds-ring:#1E3B35;
-  --ds-active:#E4EDE2;--ds-active-ink:#1E3B35;--ds-line:color-mix(in oklab,#1E3B35 40%,transparent);
-  --ds-r:15px;--ds-pill:29px;--ds-serif:"Frank Ruhl Libre",Georgia,serif;--ds-sans:"Assistant",system-ui,sans-serif;
-  /* המשתנים הישנים מצביעים על הצבעים החדשים, כך שכל המסכים מתעדכנים יחד */
-  --forest:#1E3B35;--forest-dark:#1E3B35;--forest-deep:#1E3B35;--ink:#24352F;--sage:#C9D3C8;
-  --cream:#F4F1EA;--cream-soft:#FFFFFF;--paper:#FFFFFF;--surface-page:#F4F1EA;--surface-reading:#FFFFFF;
-  --line:#E0DED5;--border-reading:#E0DED5;--muted-ink:#55625C;--text-secondary:#55625C;
-  --gold:#1E3B35;--gold-soft:#1E3B35;--gold-deep:#1E3B35;--serif:"Frank Ruhl Libre",Georgia,serif;
-  --radius:15px;--shadow:none;--shadow-hover:none;--shadow-reading:none;
-  /* יסודות וספירות: אותם גוונים, בזוגות הרקע והכתב של הקליניקה */
-  --fire:#8A3A1E;--fire-bg:#F3DFD6;--water:#1F4A73;--water-bg:#DCE7F2;--air:#5E4710;--air-bg:#F0E4C4;
-  --earth:#1F4D33;--earth-bg:#DCEBDD;--sefirah:#4A3578;--sefirah-bg:#E7E0F3;
-  --reflect:#24352F;--reflect-bg:#FAF8F3;--practice:#24352F;--practice-bg:#FAF8F3;
+  --ds-fs:1rem;--ds-tap:max(44px,2.75rem);--ds-r:.9rem;--ds-pill:1.7rem;--ds-line:color-mix(in oklab,var(--ds-link) 40%,transparent);--ds-soft:color-mix(in oklab,var(--ds-link) 25%,var(--ds-border));
+  --ds-serif:"Frank Ruhl Libre",Georgia,serif;--ds-sans:"Assistant",system-ui,sans-serif;--nav-w:11.5rem;
+  --forest:var(--ds-link);--forest-dark:var(--ds-link);--forest-deep:var(--ds-link);--ink:var(--ds-ink);--sage:var(--ds-soft);
+  --cream:var(--ds-page);--cream-soft:var(--ds-card);--paper:var(--ds-card);--surface-page:var(--ds-page);--surface-reading:var(--ds-card);
+  --line:var(--ds-border);--border-reading:var(--ds-border);--muted-ink:var(--ds-muted);--text-secondary:var(--ds-muted);
+  --gold:var(--ds-link);--gold-soft:var(--ds-link);--gold-deep:var(--ds-link);--serif:var(--ds-serif);
+  --radius:.9rem;--shadow:none;--shadow-hover:none;--shadow-reading:none;
+  --reflect:var(--ds-ink);--reflect-bg:var(--ds-box);--practice:var(--ds-ink);--practice-bg:var(--ds-box);
 }
 @media screen{
 html body{background:var(--ds-page);color:var(--ds-ink);font-family:var(--ds-sans);-webkit-font-smoothing:auto}
@@ -1183,24 +1199,7 @@ html body :is(button,a,input,textarea,[tabindex]):focus-visible{outline:2px soli
 html body .bm-zone:focus-visible{outline:none}
 html body :is(#search,#toolsQ,.pick-new input):focus-visible{outline:none;border-color:var(--ds-ring)}
 ::selection{background:var(--ds-active)}
-::-webkit-scrollbar-thumb{background:#CFCDC3;border-color:var(--ds-page)}
-
-/* ---------- כותרת ---------- */
-html body header{background:var(--ds-card)!important;color:var(--ds-ink);box-shadow:none;border-bottom:1px solid var(--ds-border)}
-html body header::after{display:none}
-html body header h1{font-family:var(--ds-serif);font-weight:500;color:var(--ds-ink);background:none}
-html body header:not(.compact) h1{font-size:38px!important}
-html body header .sub{color:var(--ds-muted)}
-html body .hdr-link{border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-weight:600;padding-inline:16px}
-html body .hdr-link:hover{background:var(--ds-active);color:var(--ds-active-ink)}
-html body #search{background:var(--ds-field);border:1px solid var(--ds-border);border-radius:13px;color:var(--ds-ink);box-shadow:none}
-html body #search:focus{border-color:var(--ds-ring);box-shadow:none}
-html body :is(#search,#toolsQ)::placeholder{color:var(--ds-muted);opacity:1}
-html body .search-icon,html body #clearSearch{color:var(--ds-muted);opacity:1}
-html body .tabnav{background:var(--ds-box);border:1px solid var(--ds-border);border-radius:19px}
-html body #tabnav button{color:var(--ds-muted)!important;font-weight:600!important;border-radius:var(--ds-r);background:transparent!important;box-shadow:none}
-html body #tabnav button:hover{color:var(--ds-ink)!important}
-html body #tabnav button.active{background:var(--ds-active)!important;color:var(--ds-active-ink)!important;font-weight:700!important}
+::-webkit-scrollbar-thumb{background:var(--ds-border);border-color:var(--ds-page)}
 
 /* ---------- טקסט וכותרות ---------- */
 html body :is(h2,#sysTitle,.system-title h2,.nf-card h3,.element-hero h2,.ref-section h3,.ew-head,.tools-group>.organ-head h3,.bm-figure h3,.pick-title,.dg-m-h h3,.work-head,#backgroundView .bg-h){font-family:var(--ds-serif);font-weight:500;color:var(--ds-ink)}
@@ -1213,56 +1212,39 @@ html body .backbar{color:var(--ds-link);font-weight:600;border-radius:var(--ds-p
 html body .backbar:hover{background:var(--ds-active)}
 html body .caret,html body .sub-caret,html body .arrow-icon{color:var(--ds-muted)!important;opacity:1!important}
 
-/* ---------- מפת הגוף ---------- */
-html body .bm-figure{background:var(--ds-card)!important;border:1px solid var(--ds-border)!important;border-radius:19px!important;box-shadow:none;color:var(--ds-ink)}
-html body .bm-figure h3{color:var(--ds-ink)!important}
-html body .bm-figure .bm-hint{color:var(--ds-muted)!important}
-html body .bm-aura{display:none}
-html body .bm-body path,html body .bm-body ellipse{fill:#E4EDE2!important;stroke:#B9CBBB!important;opacity:1}
-html body .bm-body path:nth-child(2){stroke:none!important}
-html body .bm-chakra{display:none}
-html body .bm-organs *{stroke:#3F6257;opacity:1}
-html body .bm-organs .o-lungs path{fill:rgba(255,255,255,.55)}
-html body .bm-organs .o-heart{fill:#E9C3B3;stroke:#8A3A1E}
-html body .bm-zone:is(:hover,.bm-hl,:focus-visible) :is(path,ellipse,rect:not([fill-opacity])){fill:rgba(30,59,53,.2)!important;fill-opacity:1;stroke:var(--ds-primary)!important;stroke-width:1.4!important;filter:none}
-html body .bm-figure .bm-label{background:var(--ds-box);border:1px solid var(--ds-border);border-radius:var(--ds-r);color:var(--ds-ink)!important;font-family:var(--ds-sans);font-size:.88rem;font-weight:600}
-html body .bm-figure .bm-label small{color:var(--ds-muted)!important;font-size:.86rem}
-html body .bm-pop button{min-height:44px;padding:6px 18px;background:var(--ds-primary)!important;color:var(--ds-primary-ink)!important;border:1px solid var(--ds-primary)!important;border-radius:var(--ds-pill)!important;font-size:.92rem;font-weight:600}
-html body .bm-pop button:hover{background:#2B5349!important;color:var(--ds-primary-ink)!important;transform:none}
-
 /* ---------- כרטיסים ---------- */
 html body :is(.system-card,.organ-card,.path-group,.element-card-body,.nf-card,.top-hits,.element-week,.paper){background:var(--ds-card);border:1px solid var(--ds-border);border-radius:var(--ds-r);box-shadow:none}
 html body .system-card::after{display:none}
-html body .system-card:is(:hover,.bm-hl){background:var(--ds-active);border-color:#B9CBBB;transform:none;box-shadow:none}
+html body .system-card:is(:hover,.bm-hl){background:var(--ds-active);border-color:var(--ds-soft);transform:none;box-shadow:none}
 html body .system-card h3{color:var(--ds-ink)}
 html body .system-card .count{background:none;padding:0;color:var(--ds-muted);font-size:.84rem;font-weight:400}
 html body .ill .ill-halo,html body .system-card:is(:hover,.bm-hl) .ill-halo{fill:var(--ds-active);stroke:none;animation:none}
 html body .system-card:is(:hover,.bm-hl) .ill-halo{fill:#FFFFFF}
 html body .system-card:is(:hover,.bm-hl) .icon svg{transform:none}
 html body .nf-card:hover{background:var(--ds-active)}
-html body .organ-card:hover,html body .organ-card.open{border-color:#C9D3C8;box-shadow:none}
+html body .organ-card:hover,html body .organ-card.open{border-color:var(--ds-soft);box-shadow:none}
 html body .organ-card.open .organ-head{background:none}
 html body :is(.organ-head,.path-group-head) h3{color:var(--ds-ink);font-weight:600}
 html body .organ-card.spine{border:1px solid var(--ds-primary)}
 html body :is(#toolsView,#backgroundView) .tools-group{background:var(--ds-card);border:1px solid var(--ds-border);border-radius:var(--ds-r);margin-bottom:12px}
 html body :is(#toolsView,#backgroundView) .tools-group>.organ-head{border-bottom:0;padding:16px 18px}
 html body :is(#toolsView,#backgroundView) .tools-group.open>.tg-body{padding:0 14px 14px}
-html body :is(#toolsView,#backgroundView) .tg-body>.organ-card,html body .pius-body>.organ-card{background:var(--ds-box);border:1px solid var(--ds-border);border-radius:13px;margin:8px 0}
+html body :is(#toolsView,#backgroundView) .tg-body>.organ-card,html body .pius-body>.organ-card{background:var(--ds-box);border:1px solid var(--ds-border);border-radius:.75rem;margin:8px 0}
 html body .ref-section{background:var(--ds-card);border:1px solid var(--ds-border);border-radius:var(--ds-r);padding:16px 18px}
 html body .ref-section .ref-section{border:0;padding:0}
 
 /* ---------- קופסאות פנימיות ---------- */
-html body :is(.subsection,.subsection.pathology,.subsection.practice,.subsection.reflect,.subsection.balanced,.organ-section.pathology,.organ-section.practice,.organ-section.reflect,.organ-section.balanced,.practice-box,.work-box,.week-explain,.invasion-item){background:var(--ds-box);border:1px solid var(--ds-border);border-radius:13px}
+html body :is(.subsection,.subsection.pathology,.subsection.practice,.subsection.reflect,.subsection.balanced,.organ-section.pathology,.organ-section.practice,.organ-section.reflect,.organ-section.balanced,.practice-box,.work-box,.week-explain,.invasion-item){background:var(--ds-box);border:1px solid var(--ds-border);border-radius:.75rem}
 html body .subsection .sub-head{min-height:44px}
 html body .subsection .sub-head:hover{background:var(--ds-active);filter:none}
 html body :is(.subsection .sub-label,.organ-section .label,.organ-section.pathology .label,.organ-section.balanced .label,.organ-section.reflect .label,.organ-section.practice .label,.practice-box .label,.element-detail-section .label,.wlabel,.org-ex-h){color:var(--ds-ink)!important;font-weight:600}
 html body .subsection.pathology .sub-label,html body .organ-section.pathology .label{color:var(--fire)!important}
 html body .invasion-head{font-weight:600}
-html body :is(.ex-item,.tool-item){background:var(--ds-card);border:1px solid var(--ds-border);border-radius:13px}
+html body :is(.ex-item,.tool-item){background:var(--ds-card);border:1px solid var(--ds-border);border-radius:.75rem}
 html body .ex-title{font-weight:500;font-size:1.08rem}
-html body .present-box{border-inline-start:3px solid #B9CBBB}
+html body .present-box{border-inline-start:3px solid var(--ds-soft)}
 html body .sub-count,html body .aud-both{background:var(--ds-active);color:var(--ds-active-ink)}
-html body .side-box,html body .balance-box{border-radius:13px}
+html body .side-box,html body .balance-box{border-radius:.75rem}
 html body .balance-box[style*="#eee"]{background:var(--ds-box)!important;border:1px solid var(--ds-border)}
 html body .balance-box .side-label[style*="#888"]{color:var(--ds-muted)!important}
 html body .element-hero{border-radius:var(--ds-r)}
@@ -1274,7 +1256,7 @@ html body .element-week.el-acc,html body .ref-section.el-acc{border:1px solid va
 
 /* ---------- תגיות וכפתורים ---------- */
 html body :is(.tag,.legend-chip,.line-chip,.wchip,.nf-dots span,.sf-el,.aud-tag,.pl-item,.pl-link){font-weight:600;border-color:transparent}
-html body .sys-tag{border:1px solid #BDB0DA!important;color:var(--sefirah)!important}
+html body .sys-tag{border:1px solid var(--sefirah)!important;color:var(--sefirah)!important}
 html body :is(.wchip.tool,.wchip.path-link,.pl-link,.tool-tag){background:var(--ds-active);color:var(--ds-active-ink)}
 html body .pl-item{background:var(--ds-box);border:1px solid var(--ds-border);color:var(--ds-ink)}
 html body :is(.wchip.path-link,.pl-link):hover{background:var(--ds-primary);color:var(--ds-primary-ink)}
@@ -1286,7 +1268,7 @@ html body .add-btn{min-height:36px;padding-inline:14px}
 html body .bm-btn{border-radius:var(--ds-pill);font-weight:600}
 html body .bm-btn:not(.ghost){background:var(--ds-primary);color:var(--ds-primary-ink)}
 html body .danger,html body .x{color:var(--ds-muted)!important}
-html body .tools-search input,html body :is(.pick-new,.pt-add) input{border:1px solid var(--ds-border);border-radius:13px;background:var(--ds-field);color:var(--ds-ink);min-height:44px}
+html body .tools-search input,html body :is(.pick-new,.pt-add) input{border:1px solid var(--ds-border);border-radius:.75rem;background:var(--ds-field);color:var(--ds-ink);min-height:44px}
 html body .nav-back,html body .fab-tools button{background:var(--ds-card)!important;color:var(--ds-link)!important;border:1px solid var(--ds-line)!important;box-shadow:0 6px 18px rgb(0 0 0/.1)!important;font-weight:600}
 html body :is(.nav-back,.fab-tools button):hover{background:var(--ds-active)!important}
 html body #ysFontBtn{border:1px solid var(--ds-line);color:var(--ds-link);box-shadow:0 6px 18px rgb(0 0 0/.1);font-weight:600}
@@ -1295,9 +1277,9 @@ html body #ysFontMenu button.on{background:var(--ds-active)}
 
 /* ---------- חלונות וטבלה ---------- */
 html body :is(#pickModal,#dgModal,#exPop){background:rgb(0 0 0/.35)}
-html body :is(.pick-box,.dg-m){background:var(--ds-card);border:1px solid var(--ds-border);border-radius:19px;box-shadow:0 14px 34px rgb(0 0 0/.14)}
-html body .pick-row{border:1px solid var(--ds-border);border-radius:13px}
-html body .pick-row:is(:hover,.last){background:var(--ds-active);border-color:#B9CBBB}
+html body :is(.pick-box,.dg-m){background:var(--ds-card);border:1px solid var(--ds-border);border-radius:1.1rem;box-shadow:0 14px 34px rgb(0 0 0/.14)}
+html body .pick-row{border:1px solid var(--ds-border);border-radius:.75rem}
+html body .pick-row:is(:hover,.last){background:var(--ds-active);border-color:var(--ds-soft)}
 html body #bmToast{background:var(--ds-ink);color:var(--ds-page);border-radius:var(--ds-pill)}
 html body .dg-wrap{border:1px solid var(--ds-border);box-shadow:none}
 html body table.dg :is(th,td){border-bottom-color:var(--ds-border)}
@@ -1305,32 +1287,179 @@ html body table.dg thead th,html body table.dg thead .dg-rh{background:var(--ds-
 html body table.dg .dg-rh{background:var(--ds-card);color:var(--ds-ink);font-weight:600;box-shadow:-1px 0 0 var(--ds-border)}
 html body table.dg tbody tr:nth-child(even) td{background:var(--ds-box)}
 }
-@media screen and (max-width:640px){
-  html body header:not(.compact) h1{font-size:32px!important}
-  html body #search{min-height:50px;font-size:1rem}
-  html body #tabnav button{font-size:17px!important}
-  html body :is(.tag,.wchip,.pl-item,.pl-link,.nf-dots span){font-size:.84rem}
-  html body .bm-figure .bm-hint{font-size:.9rem}
-  html body .bm-figure .bm-label{font-size:1rem}
-  html body .bm-figure .bm-label small{font-size:.9rem}
-  html body .bm-pop button{font-size:.95rem}
-  html body :is(#toolsView,#backgroundView) .organ-card .organ-head{padding:15px 14px}
-  html body :is(#toolsView,#backgroundView) .tools-group.open>.tg-body{padding:0 8px 10px}
+@media screen{
+/* ---------- מידות: 17 פיקסלים כמו בקליניקה ---------- */
+html,html[data-ys-font]{font-size:17px!important;zoom:1!important;width:auto!important;scroll-padding-top:1rem!important}
+html[data-ys-font="0"]{font-size:15.5px!important}
+html[data-ys-font="2"]{font-size:19px!important}
+html[data-ys-font="3"]{font-size:21px!important}
+:root{padding:0!important}
+body>header,#ysFontBtn,#ysFontMenu{display:none!important}
+html body{line-height:1.5;padding:0 var(--nav-w) 0 0;overflow-wrap:anywhere}
+html body button{font-family:var(--ds-sans)}
+.ds-ic{display:block;width:1.2em;height:1.2em;flex-shrink:0}
+html body main{max-width:66rem;margin:0 auto;padding:1.5rem 1.75rem 5rem}
+html[data-ds-w="wide"] body main{max-width:none}
+html body main>div[id$="View"]{margin-top:1.4rem}
+html body footer{padding:0 1rem 1.5rem;font-size:.85rem}
+html body :is(.organ-section p,.subsection .sub-body p,.system-desc,.tool-lead,.ex-txt,.ex-why,.ex-fit,.ex-item p,.dg-note,#backgroundView p,#toolsView p,.organ-body p,.element-detail-section p,.nf-card p,.side-box p,.balance-box p,.practice-box p,.invasion-body p){font-size:1rem;line-height:1.7}
+html body :is(.tag,.legend-chip,.line-chip,.wchip,.nf-dots span,.sf-el,.pl-item,.pl-link){display:inline-flex;align-items:center;gap:.3rem;padding:.15rem .7rem;border-radius:1rem;font-size:.85rem;line-height:1.5}
+html body :is(.wchip,.pl-link)[onclick],html body button.pl-link{min-height:2rem}
+html body .aud-tag{font-size:.75rem;padding:.05rem .6rem}
+html body :is(.path-count,.organ-meta,.hint,.path-symptoms,.ts-count,.dg-note,.bg-sub,.ex-src,.arch-why,.ep-f){font-size:.9rem!important}
+html body :is(.subsection .sub-label,.organ-section .label,.element-detail-section .label,.practice-box .label,.org-ex-h,.wlabel){font-size:1rem}
+
+/* ---------- תפריט צד ---------- */
+.ds-nav{position:fixed;top:0;bottom:0;right:0;z-index:60;display:flex;flex-direction:column;gap:.25rem;width:var(--nav-w);padding:1rem .6rem;border-inline-end:1px solid var(--ds-border);background:var(--ds-card);color:var(--ds-ink);overflow-y:auto}
+.ds-nav-brand{margin:0;padding:.2rem .9rem .8rem;font-family:var(--ds-serif);font-size:1.2rem;font-weight:500}
+.ds-nav button,.ds-nav-link{display:flex;align-items:center;gap:.5rem;width:100%;min-height:var(--ds-tap);padding:.2rem .9rem;border:0;border-radius:var(--ds-r);background:none;color:var(--ds-muted);font-size:1rem;font-weight:600;text-align:start;text-decoration:none;cursor:pointer}
+.ds-nav-link{min-height:2.2rem;font-size:.85rem;font-weight:400}
+.ds-nav :is(button,a):hover{color:var(--ds-ink)}
+.ds-nav-link:hover,.ds-nav-end button:is(:hover,[aria-expanded="true"]){background:var(--ds-active)}
+.ds-nav button[aria-current],.ds-tabbar button[aria-current]{background:var(--ds-active);color:var(--ds-active-ink);font-weight:700}
+.ds-nav-end{margin-top:auto;padding-top:.6rem;border-top:1px solid var(--ds-border)}
+.ds-tabbar{display:none}
+
+/* ---------- כותרת המסך וחיפוש ---------- */
+.ds-head{display:grid;gap:.9rem}
+.ds-title{display:flex;align-items:center;gap:.3rem;min-height:2.2rem}
+html body .ds-title h1{margin:0;font-family:var(--ds-serif);font-size:1.7rem;font-weight:500;line-height:1.25;color:var(--ds-ink)}
+.ds-inner .ds-title{display:none}
+.ds-gear{display:none}
+.ds-icon-btn{place-items:center;min-width:var(--ds-tap);min-height:var(--ds-tap);border:0;border-radius:50%;background:none;color:var(--ds-muted);cursor:pointer}
+.ds-icon-btn .ds-ic{width:1.45rem;height:1.45rem}
+.ds-icon-btn:hover{background:var(--ds-active);color:var(--ds-active-ink)}
+html body .search-wrap{position:relative;max-width:none;width:100%;margin:0}
+html body :is(#search,.tools-search input){display:block;width:100%;min-height:var(--ds-tap);padding:.55rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-field);color:var(--ds-ink);font:400 1rem/1.6 var(--ds-sans);box-shadow:none}
+html body #search{padding-inline:2.7rem}
+html body :is(#search,#toolsQ)::placeholder{color:var(--ds-muted);opacity:1}
+html body :is(#search,#toolsQ):focus{outline:none;border-color:var(--ds-ring);box-shadow:none}
+html body .search-icon{right:.9rem;color:var(--ds-muted);opacity:1}
+html body #clearSearch{left:.2rem;min-width:44px;min-height:44px;color:var(--ds-muted);opacity:1;font-size:1rem}
+
+/* ---------- מפת הגוף ---------- */
+html body .bm-home{grid-template-columns:minmax(0,1fr);gap:1.1rem;margin:0}
+html body .bm-figure{position:static;width:100%;max-width:none;margin:0;padding:1rem;background:var(--ds-card)!important;border:1px solid var(--ds-border)!important;border-radius:1.1rem!important;box-shadow:none;color:var(--ds-ink)}
+html body .bm-figure h3{display:none}
+html body .bm-figure .bm-hint{margin:0 0 .5rem;color:var(--ds-muted)!important;font-size:.9rem}
+html body .bm-figure svg{max-height:470px!important}
+.bm-aura,.bm-chakra{display:none}
+html body .bm-body path{fill:var(--bm-skin)!important;stroke:var(--bm-edge)!important;stroke-width:1.2!important;stroke-linejoin:round;opacity:1}
+html body .bm-organs *{stroke:var(--bm-org);stroke-width:1.2;opacity:1}
+html body .bm-organs .o-lungs path{fill:var(--bm-lung)}
+html body .bm-organs .o-heart{fill:var(--bm-heart);stroke:var(--bm-heart-l)}
+/* הצביעה הולכת לפי קו הגוף. מסכה משפיעה רק על המראה, לא על אזור הלחיצה */
+html body .bm-zone{mask:url(#bmSil);-webkit-mask:url(#bmSil)}
+html body .bm-zone:is(:hover,.bm-hl,:focus-visible) :is(path,ellipse,rect:not([fill-opacity])){fill:var(--bm-hl)!important;fill-opacity:1;stroke:none!important;filter:none}
+html body .bm-figure .bm-label{display:grid;align-content:center;min-height:4rem;margin-top:.8rem;padding:.6rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-box);color:var(--ds-ink)!important;font:600 1rem/1.5 var(--ds-sans);text-wrap:balance}
+html body .bm-figure .bm-label small{color:var(--ds-muted)!important;font-size:.9rem;font-weight:400}
+html body .bm-pop{gap:.5rem;margin-top:.8rem}
+html body .bm-pop button{min-height:var(--ds-tap);padding:.4rem 1.25rem;border:1px solid transparent!important;border-radius:var(--ds-pill)!important;background:var(--ds-primary)!important;color:var(--ds-primary-ink)!important;font-size:.95rem;font-weight:600}
+html body .bm-pop button:hover{background:color-mix(in oklab,var(--ds-primary) 88%,var(--ds-card))!important;transform:none}
+
+/* ---------- מערכות: שורות עם עיגול אייקון, כמו רשימת המטופלים ---------- */
+html body .bm-home #systemsGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.6rem;align-content:start}
+html body .system-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"i n c" "i k c";align-items:center;gap:0 .9rem;min-height:5rem;padding:.75rem .9rem;text-align:start;overflow:visible}
+html body .system-card h3{grid-area:n;align-self:end;margin:0;font:600 1rem/1.4 var(--ds-sans)}
+html body .system-card .count{grid-area:k;align-self:start;margin:0;font-size:.9rem}
+html body .system-card::before{display:none}
+html body .system-card::after{display:block;grid-area:c;position:static;inset:auto!important;width:.55rem;height:.55rem;margin-inline-end:.3rem;border:solid var(--ds-muted);border-width:0 0 2px 2px;border-radius:0;background:none!important;opacity:1;transform:rotate(45deg)}
+html body .ds-avatar,html body .system-card .icon,html body .path-group-head .icon,html body #sysEmoji{display:grid!important;place-items:center;flex-shrink:0;width:2.9rem!important;height:2.9rem!important;margin:0;padding:0;border-radius:50%;background:var(--ds-active);color:var(--ds-active-ink)}
+html body .system-card .icon{grid-area:i}
+html body :is(.ds-avatar,.system-card .icon,.path-group-head .icon,#sysEmoji) svg{width:1.45rem;height:1.45rem;color:inherit;transform:none!important}
+html body .path-group-head .icon{width:2.5rem!important;height:2.5rem!important}
+html body .system-card:is(:hover,.bm-hl) .icon{background:var(--ds-card);color:var(--ds-active-ink)}
+html body .system-title{display:flex;align-items:center;gap:.8rem;margin:.4rem 0 .6rem}
+html body .system-title h2{font-size:1.7rem;line-height:1.25}
+html body .backbar{min-height:var(--ds-tap);margin:0;padding:.2rem .6rem;font-size:.95rem}
+html body #systemView .backbar{margin-inline-start:-.6rem}
+
+/* ---------- כרטיסים ---------- */
+html body :is(.organ-head,.path-group-head){min-height:3.6rem;padding:.8rem .9rem;gap:.9rem}
+html body .organ-head>div{flex:1;min-width:0}
+html body :is(.organ-head,.path-group-head) h3{font-size:1.05rem}
+html body .organ-card,html body .path-group{margin-bottom:.6rem}
+html body .organ-card.open .organ-body{padding:.15rem .9rem .9rem}
+html body .path-group.open .path-group-body{padding:0 .9rem .9rem}
+html body .path-group-body .organ-card{background:var(--ds-box)}
+html body .path-group-body .organ-card :is(.subsection,.organ-section){background:var(--ds-card)}
+html body .tools-group>.organ-head h3{font-size:1.2rem}
+html body .tools-group>.organ-head p{margin:.1rem 0 0;color:var(--ds-muted)!important;font-size:.9rem;line-height:1.5}
+html body .subsection .sub-head{min-height:var(--ds-tap);padding:.6rem .85rem}
+html body .subsection .sub-body p{padding:0 .85rem .85rem}
+html body .nf-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.6rem}
+html body .nf-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .9rem;align-content:start;padding:1.1rem 1.25rem}
+html body .nf-card .ds-avatar{grid-row:1}
+html body .nf-card h3{align-self:center;margin:0;font-size:1.2rem}
+html body .nf-card :is(p,.nf-dots){grid-column:1/-1}
+html body .nf-card p{margin:.4rem 0 .5rem;color:var(--ds-ink)}
+html body .element-grid-select{gap:.6rem;margin:.6rem 0}
+html body .element-select-btn{min-height:4.4rem;gap:.3rem;padding:.6rem .4rem;font-size:.95rem}
+html body .element-select-btn .ds-ic{width:1.45rem;height:1.45rem}
+html body #elementDetail .element-hero{padding:1.1rem 1.25rem;margin-bottom:.6rem;color:var(--on-solid)}
+html body #elementDetail .element-hero h2{color:var(--on-solid);font-size:1.5rem}
+html body :is(.element-card-body,.ref-section,.element-week){margin-bottom:.6rem}
+html body .ew-head{padding:.8rem .9rem}
+html body .bm-aud{gap:.5rem}
+html body :is(.site-link,.add-btn,.bm-aud button,.tools-search .fchip,.bm-btn,.ds-btn){display:inline-flex;align-items:center;justify-content:center;min-height:var(--ds-tap);padding:.4rem 1.25rem;border-radius:var(--ds-pill);font-size:.95rem;font-weight:600;line-height:1.4}
+html body :is(.add-btn,.bm-aud button,.tools-search .fchip){min-height:2.4rem;padding:.2rem .9rem;font-size:.9rem}
+html body .ds-outline{border:1px solid var(--ds-line);background:var(--ds-card);color:var(--ds-link);text-decoration:none}
+html body .tools-search .fchips{gap:.5rem;margin-top:.7rem}
+
+/* ---------- כפתורים צפים והגדרות ---------- */
+html body .nav-back{left:1.2rem;bottom:1.2rem!important;min-height:var(--ds-tap);padding:.4rem 1.1rem;font-size:.95rem}
+html body .fab-tools{left:1.2rem;bottom:4.7rem}
+html body .fab-tools button{min-height:2.4rem;font-size:.85rem}
+.ds-label{margin:.9rem 0 .3rem;font-size:.875rem;font-weight:700;color:var(--ds-muted)}
+.ds-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.ds-seg{display:flex;gap:.2rem;padding:.25rem;border:1px solid var(--ds-border);border-radius:1.15rem;background:var(--ds-box)}
+.ds-seg button{flex:1 1 auto;min-height:var(--ds-tap);padding:.2rem .6rem;border:0;border-radius:var(--ds-r);background:none;color:var(--ds-muted);font-size:.95rem;font-weight:600;cursor:pointer}
+.ds-seg button[aria-pressed="true"]{background:var(--ds-active);color:var(--ds-active-ink);font-weight:700}
+#dsPanel{position:fixed;right:calc(var(--nav-w) + .8rem);bottom:.8rem;z-index:1601;width:20rem;padding:.8rem 1rem 1rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);color:var(--ds-ink);box-shadow:0 .8rem 2rem rgb(0 0 0/.14)}
+.ds-sheet-title{margin:0;font-family:var(--ds-serif);font-size:1.2rem}
+.ds-backdrop{display:none}
 }
+@media screen and (min-width:1100px){
+  html body .bm-home{grid-template-columns:22rem minmax(0,1fr)}
+  html body .bm-figure{position:sticky;top:1.5rem}
+  html body .system-card{min-height:6.8rem;padding:.9rem 1.1rem}
+  html body .system-card .icon{width:3.4rem!important;height:3.4rem!important}
+  html body .system-card .icon svg{width:1.7rem;height:1.7rem}
+  html body .system-card h3{font-size:1.05rem}
+}
+@media screen and (min-width:761px) and (max-width:1200px){ html body #organsList{columns:auto} }
+@media screen and (max-width:760px){
+  html body{padding:0!important}
+  html body main{padding:1.1rem .8rem calc(9rem + env(safe-area-inset-bottom,0px))}
+  html body main>div[id$="View"]{margin-top:1.1rem}
+  .ds-nav{display:none}
+  .ds-gear{display:grid;margin-inline-start:auto}
+  .ds-tabbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.15rem;padding:.4rem .4rem max(.4rem,calc(env(safe-area-inset-bottom,0px) - 16px));border-top:1px solid var(--ds-border);background:var(--ds-card)}
+  .ds-tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-width:0;min-height:max(52px,3.25rem);padding:.3rem .1rem;border:0;border-radius:var(--ds-r);background:none;color:var(--ds-muted);font-size:max(12.75px,.75rem);font-weight:600;line-height:1.3;cursor:pointer;overflow-wrap:normal;white-space:nowrap}
+  .ds-tabbar .ds-ic{width:1.25rem;height:1.25rem}
+  html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
+  html body .bm-figure svg{max-height:430px!important}
+  html body .system-title{display:flex}
+  html body .system-title h2{font-size:1.6rem}
+  html body :is(#toolsView,#backgroundView) .tools-group{margin-bottom:.6rem}
+  html body :is(#toolsView,#backgroundView) .organ-card .organ-head{padding:.8rem .9rem}
+  html body :is(#toolsView,#backgroundView) .tools-group.open>.tg-body{padding:0 .5rem .6rem}
+  html body .nav-back,html body .fab-tools button{width:auto;min-width:46px;height:46px;min-height:46px;padding:0;border-radius:50%}
+  html body .nav-back{left:.8rem;bottom:calc(5.1rem + env(safe-area-inset-bottom,0px))!important}
+  html body .fab-tools{left:calc(.8rem + 54px);bottom:calc(5.1rem + env(safe-area-inset-bottom,0px));flex-direction:row}
+  .ds-backdrop{display:block;position:fixed;inset:0;z-index:1600;background:rgb(0 0 0/.35)}
+  #dsPanel{inset-inline:0;right:0;bottom:0;width:auto;padding:1rem 1rem calc(1.4rem + env(safe-area-inset-bottom,0px));border-width:1px 0 0;border-radius:1.4rem 1.4rem 0 0;box-shadow:none}
+  html body #bmToast{bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
+}
+@media print{.ds-nav,.ds-tabbar,.ds-head,#dsPanelWrap{display:none!important}}
 </style>
 </head>
 <body>
 
-<header>
+<header hidden>
   <span class="hdr-links"><a class="hdr-link" href="clinic.html" target="_top">הקליניקה</a><a class="hdr-link" href="reflexology.html">אבחון רפלקסולוגי</a></span>
-  <a class="ys-logo" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><img src="logo-mono-dark.png" alt="יובל שניר"></a>
   <h1>מפת הגוף</h1>
     <div class="sub">מסע פנימי אל הגוף והנפש</div>
-  <div class="search-wrap">
-    <input id="search" type="text" placeholder="חיפוש איבר, מערכת, יסוד או ספירה...">
-    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <button id="clearSearch">✕</button>
-  </div>
   <div class="tabnav" id="tabnav">
     <button data-tab="systems" class="active">מערכות גוף</button>
     <button data-tab="elements">יסודות</button>
@@ -1349,6 +1478,14 @@ html body table.dg tbody tr:nth-child(even) td{background:var(--ds-box)}
 </div>
 
 <main>
+  <div class="ds-head" id="dsHead">
+    <div class="ds-title"><h1 id="dsTitle">מפת הגוף</h1><button type="button" class="ds-icon-btn ds-gear" data-set aria-label="הגדרות" aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="search-wrap">
+    <input id="search" type="text" placeholder="חיפוש איבר, מערכת, יסוד או ספירה...">
+    <svg class="ds-ic search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <button id="clearSearch">✕</button>
+  </div>
+  </div>
 
   <div class="backbar" id="crossBackBar" style="display:none;" onclick="goBackInHistory()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
@@ -1416,6 +1553,8 @@ html body table.dg tbody tr:nth-child(even) td{background:var(--ds-box)}
     <div id="sheetBody"></div>
   </div>
 </main>
+<nav class="ds-nav" id="dsNav" aria-label="ניווט ראשי"><p class="ds-nav-brand">מפת הגוף</p><button type="button" data-k="systems"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v6"/><path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21"/><path d="M5 6s3.5 2 7 2 7-2 7-2"/><circle cx="12" cy="4" r="1" fill="currentColor"/></svg><span>מערכות גוף</span></button><button type="button" data-k="nefesh"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>מערכות בנפש</span></button><button type="button" data-k="pathologies"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg><span>פתולוגיות</span></button><button type="button" data-k="tools"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></svg><span>כלים</span></button><button type="button" data-k="background"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg><span>רקע</span></button><div class="ds-nav-end"><a class="ds-nav-link" href="clinic.html" target="_top">הקליניקה</a><a class="ds-nav-link" href="reflexology.html">רפלקסולוגיה</a><button type="button" data-set aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg><span>הגדרות</span></button></div></nav>
+<nav class="ds-tabbar" id="dsTabbar" aria-label="ניווט ראשי"><button type="button" data-k="systems"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v6"/><path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21"/><path d="M5 6s3.5 2 7 2 7-2 7-2"/><circle cx="12" cy="4" r="1" fill="currentColor"/></svg><span>גוף</span></button><button type="button" data-k="nefesh"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg><span>נפש</span></button><button type="button" data-k="pathologies"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg><span>פתולוגיות</span></button><button type="button" data-k="tools"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"/><path d="m2 15 6 6"/><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"/></svg><span>כלים</span></button><button type="button" data-k="background"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg><span>רקע</span></button></nav>
 <button class="sheet-fab" onclick="openSheet()">מטופלים <span id="fabCount"></span></button>
 <div id="pickModal" onclick="if(event.target===this)closePicker()">
   <div class="pick-box" role="dialog" aria-label="שיוך תרגיל למטופל">
@@ -1436,7 +1575,7 @@ html body table.dg tbody tr:nth-child(even) td{background:var(--ds-box)}
 
 const ELEMENTS = {
   fire:{
-    name:"אש", color:"var(--fire)", bg:"var(--fire-bg)", solid:"var(--fire)",
+    name:"אש", color:"var(--fire)", bg:"var(--fire-bg)", solid:"var(--fire-solid)",
     tagline:"הרצון, הפעולה וההוצאה לפועל",
     essence:"יסוד גברי וחיצוני, תנועתו כלפי מעלה בלבד, בגוף, האש יושבת באזור בית החזה. מוביל את המעבר לגיל ההתבגרות, ומדבר על רצונות, בחירות, עשייה ושליטה, כלפי חוץ וכלפי פנים. הלב, מרכז אזור האש, נחשב למושב האהבה המותנית ויושב בגבול שבין עולם הרוח לעולם החומר.",
     balanced:"חום גוף נעים ויציב, דם שזורם היטב, שרירים חזקים וגמישים בו זמנית, גידים גמישים במידה, ואנרגיה זמינה לפעולה.",
@@ -1450,7 +1589,7 @@ const ELEMENTS = {
     selfEmotion:"עודף: עודף שליטה, מתח מתמיד, עיסוק במה שחושבים עליי, שריפת אנרגיה מתמדת, מהירות, לחימה והשתלטות על תחום האחר. חוסר: קושי להוציא רצונות ובחירות לפועל, קושי בביטוי ובנוכחות, חוסר חיוניות והתלהבות."
   },
   water:{
-    name:"מים", color:"var(--water)", bg:"var(--water-bg)", solid:"var(--water)",
+    name:"מים", color:"var(--water)", bg:"var(--water-bg)", solid:"var(--water-solid)",
     tagline:"הרגש, הזרימה וההכלה",
     essence:"יסוד כבד וצפוף, תנועתו פנימית ולא כלפי חוץ. בגוף, המים יושבים באזור הבטן. מוביל את ההתפתחות מגיל הילדות ועד ההתבגרות, ומלמד הכלה רגשית עצמית. הכליות, האיבר המרכזי שלו, מדברות על כוח החיות וכוח הרגש כאחד. יסוד המים מדבר על תענוג ואהבה, על זרימה, גמישות, הסתגלות והתמסרות.",
     balanced:"זרימה תקינה של נוזלים בגוף, עיכול ויציאות סדירים, עור ורקמות לחים במידה, גמישות ורכות, ורגש שזורם בלי להציף.",
@@ -1464,7 +1603,7 @@ const ELEMENTS = {
     selfEmotion:"עודף: הצפה רגשית, רגשנות, איטיות בעיכול חוויות, תחושה של להיות מוצף. חוסר: קושי להכיל רגשות, ריחוק מהעולם הפנימי, פסיביות, ותרנות יתר, קושי להחליט."
   },
   air:{
-    name:"אוויר", color:"var(--air)", bg:"var(--air-bg)", solid:"var(--air)",
+    name:"אוויר", color:"var(--air)", bg:"var(--air-bg)", solid:"var(--air-solid)",
     tagline:"המחשבה, התקשורת וההבחנה",
     essence:"יסוד גברי, מודע ואקטיבי, מתפשט לכל הכיוונים בשונה מהאש שעולה כלפי מעלה בלבד. בגוף, האוויר יושב באזור הראש והחושים. הפחות חומרי מכל היסודות, מושב החושים, האחראי על זיכרון, ידע, תכנון וריכוז, ומחבר אותנו לרוחניות ולשאלת מי אני. נוטה להיות תמיד קרוב לחוסר איזון בעולם המודרני העמוס בגירויים.",
     balanced:"נשימה עמוקה וחופשית, מחשבה צלולה ומרוכזת, חושים ערים, שינה רציפה, וגמישות במפרקים.",
@@ -1478,7 +1617,7 @@ const ELEMENTS = {
     selfEmotion:"עודף וחוסר כאחד מתבטאים בחולשה, בחוסר אנרגיה ובתשישות, וברובד הרגשי באדם שכאילו מרחף, מנותק מהגוף ומההווה, עסוק מאוד בראש ובמחשבות, מרוחק מהחוויה הישירה."
   },
   earth:{
-    name:"אדמה", color:"var(--earth)", bg:"var(--earth-bg)", solid:"var(--earth)",
+    name:"אדמה", color:"var(--earth)", bg:"var(--earth-bg)", solid:"var(--earth-solid)",
     tagline:"היציבות, המבנה והצורך",
     essence:"היסוד הבסיסי, הצפוף והכבד מכולם, נוכח כבר מתקופת התינוקות ונותן את הבסיס ההישרדותי שעליו נבנים שאר היסודות. בגוף, העפר יושב באגן, ברגליים ובעצמות. מדבר על צורך, על מה שאין ברירה לגביו, ועל המימוש הפיזי בפועל של רעיונות בעולם החומר.",
     balanced:"עצמות חזקות ומבנה יציב, יציבה טובה, שרירים חזקים ויציבים, עיכול ויציאות סדירים, ותחושת קרקע ויציבות בגוף.",
@@ -1624,6 +1763,9 @@ const ICONS = {
   reproductive: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7.5"/><path d="M12 13.5C7.5 13.5 5 10.8 5 6.5 9 6.5 12 8.5 12 13.5Z"/><path d="M12 13.5c4.5 0 7-2.7 7-7-4 0-7 2-7 7Z"/><path d="M9.5 21h5"/></svg>`,
   general: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3.5M12 17.5V21M21 12h-3.5M6.5 12H3M18.2 5.8l-2.5 2.5M8.3 15.7l-2.5 2.5M18.2 18.2l-2.5-2.5M8.3 8.3 5.8 5.8"/><circle cx="12" cy="12" r="3.2"/></svg>`
 };
+const DS_EL = {fire:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></svg>',water:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7"/></svg>',air:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></svg>',earth:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/></svg>'};
+const DS_IC = {'leaf':'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/></svg>','network':'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>','book-open':'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>','layers':'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>','archive':'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>','person-standing':'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v6"/><path d="m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21"/><path d="M5 6s3.5 2 7 2 7-2 7-2"/><circle cx="12" cy="4" r="1" fill="currentColor"/></svg>'};
+Object.assign(ICONS, {movement:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></svg>',nervous:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294"/><path d="M17.996 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.465"/><path d="M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.465"/><path d="M6.004 5.125a4 4 0 0 0-2.526 5.77"/></svg>',senses:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>',endocrine:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg>',immune:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',cardio:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>',respiratory:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6.081 20c1.612 0 2.919 -1.335 2.919 -2.98v-9.763c0 -.694 -.552 -1.257 -1.232 -1.257c-.205 0 -.405 .052 -.584 .15l-.13 .083c-1.46 1.059 -2.432 2.647 -3.404 5.824c-.42 1.37 -.636 2.962 -.648 4.775c-.012 1.675 1.261 3.054 2.877 3.161l.203 .007"/><path d="M17.92 20c-1.613 0 -2.92 -1.335 -2.92 -2.98v-9.763c0 -.694 .552 -1.257 1.233 -1.257c.204 0 .405 .052 .584 .15l.13 .083c1.46 1.059 2.432 2.647 3.405 5.824c.42 1.37 .636 2.962 .648 4.775c.012 1.675 -1.261 3.054 -2.878 3.161l-.202 .007"/><path d="M9 12a3 3 0 0 0 3 -3a3 3 0 0 0 3 3"/><path d="M12 4v5"/></svg>',digestive:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.528V3a1 1 0 0 1 1-1"/><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"/></svg>',urinary:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7"/></svg>',reproductive:'<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/></svg>'});
 function systemIcon(id){ return `<span class="icon">${ICONS[id]||''}</span>`; }
 
 /* ===================== DATA: SYSTEMS / ORGANS ===================== */
@@ -2573,8 +2715,8 @@ function renderElementSelect(){
   el.innerHTML = ELEMENT_ORDER.map(key=>{
     const e = ELEMENTS[key];
     const active = key===currentElement;
-    return `<button class="element-select-btn" style="background:${active? e.solid : e.bg};color:${active?'#fff':e.color};" onclick="selectElement('${key}')">
-      <span class="dot" style="background:${active?'#fff':e.solid};"></span>${e.name}
+    return `<button class="element-select-btn" style="background:${active? e.solid : e.bg};color:${active?'var(--on-solid)':e.color};" onclick="selectElement('${key}')">
+      ${DS_EL[key]||''}<span>${e.name}</span>
     </button>`;
   }).join('');
 }
@@ -4790,7 +4932,6 @@ document.getElementById('tabnav').addEventListener('click', e=>{ if(e.target.clo
     urinary: S('<path d="M24 9c5 7 9 12 9 17a9 9 0 0 1-18 0c0-5 4-10 9-17Z"/><path d="M19 27a5 5 0 0 0 5 5"/><circle '+G+' cx="28" cy="22" r="1.6"/>'),
     reproductive: S('<path d="M24 40V24"/><path d="M24 30c-6 0-10-4-10-10 6 0 10 4 10 10ZM24 26c0-7 4-11 11-11 0 7-4 11-11 11Z"/><circle '+G+' cx="24" cy="12" r="2.4"/>')
   };
-  Object.keys(ILL).forEach(function(k){ ICONS[k] = ILL[k]; });
   if (typeof renderSystemsGrid === 'function') renderSystemsGrid();
 
   /* Entrance animations for cards whenever they appear */
@@ -4842,16 +4983,13 @@ document.getElementById('tabnav').addEventListener('click', e=>{ if(e.target.clo
     '<defs>'+
       '<linearGradient id="bmSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFF0E2"/><stop offset="1" stop-color="#DCE5D4"/></linearGradient>'+
       '<radialGradient id="bmAura" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#A8C0A0" stop-opacity=".28"/><stop offset="1" stop-color="#A8C0A0" stop-opacity="0"/></radialGradient>'+
+      '<mask id="bmSil" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="395"><path fill="#fff" d="M100 13 C112 13 120 23 120 37 C120 48 115 57 108 62 C108 69 108 73 111 76 C116 81 127 82 137 85.5 C148 89 153 98 155 110 C157 126 160 140 163 157 C166 174 169 190 171 206 C173 215 175 223 172.5 231 C170 237.5 163 238 160.5 231 C159 225 159.5 219 158 212 C155 196 151 180 147.5 164 C145 150 141 137 137 122 C135 134 131.5 146 131 158 C131 172 135 186 136 203 C138 226 134 250 131 272 C129 286 131 298 130 314 C128 336 124 352 122 368 C121.5 374 128 379 128 384 C128 389 110 389 108 384 C107 372 108 360 107.5 346 C105.5 326 106.5 308 106 292 C105.5 268 103 244 100 219 C97 244 94.5 268 94 292 C93.5 308 94.5 326 92.5 346 C92 360 93 372 92 384 C90 389 72 389 72 384 C72 379 78.5 374 78 368 C76 352 72 336 70 314 C69 298 71 286 69 272 C66 250 62 226 64 203 C65 186 69 172 69 158 C68.5 146 65 134 63 122 C59 137 55 150 52.5 164 C49 180 45 196 42 212 C40.5 219 41 225 39.5 231 C37 238 30 237.5 27.5 231 C25 223 27 215 29 206 C31 190 34 174 37 157 C40 140 43 126 45 110 C47 98 52 89 63 85.5 C73 82 84 81 89 76 C92 73 92 69 92 62 C85 57 80 48 80 37 C80 23 88 13 100 13Z"/></mask>'+
       '<filter id="bmGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
     '</defs>'+
     '<ellipse class="bm-aura" cx="100" cy="190" rx="98" ry="190" fill="url(#bmAura)"/>'+
     '<g class="bm-chakra">'+[40,72,106,150,190].map(function(y){return '<circle cx="100" cy="'+y+'" r="1.6"/>';}).join('')+'</g>'+
     '<g class="bm-body">'+
-      '<ellipse cx="100" cy="38" rx="20" ry="24"/>'+
-      '<path d="M90 60 L110 60 L112 80 L88 80 Z"/>'+
-      '<path d="M64 84 Q100 74 136 84 Q150 88 152 96 L166 170 L172 226 Q166 234 158 230 L148 174 L136 122 L134 206 Q100 226 66 206 L64 122 L52 174 L42 230 Q34 234 28 226 L34 170 L48 96 Q50 88 64 84 Z"/>'+
-      '<path d="M68 206 Q84 220 98 216 L96 300 L93 384 Q84 390 74 384 L72 300 Z"/>'+
-      '<path d="M132 206 Q116 220 102 216 L104 300 L107 384 Q116 390 126 384 L128 300 Z"/>'+
+      '<path d="M100 13 C112 13 120 23 120 37 C120 48 115 57 108 62 C108 69 108 73 111 76 C116 81 127 82 137 85.5 C148 89 153 98 155 110 C157 126 160 140 163 157 C166 174 169 190 171 206 C173 215 175 223 172.5 231 C170 237.5 163 238 160.5 231 C159 225 159.5 219 158 212 C155 196 151 180 147.5 164 C145 150 141 137 137 122 C135 134 131.5 146 131 158 C131 172 135 186 136 203 C138 226 134 250 131 272 C129 286 131 298 130 314 C128 336 124 352 122 368 C121.5 374 128 379 128 384 C128 389 110 389 108 384 C107 372 108 360 107.5 346 C105.5 326 106.5 308 106 292 C105.5 268 103 244 100 219 C97 244 94.5 268 94 292 C93.5 308 94.5 326 92.5 346 C92 360 93 372 92 384 C90 389 72 389 72 384 C72 379 78.5 374 78 368 C76 352 72 336 70 314 C69 298 71 286 69 272 C66 250 62 226 64 203 C65 186 69 172 69 158 C68.5 146 65 134 63 122 C59 137 55 150 52.5 164 C49 180 45 196 42 212 C40.5 219 41 225 39.5 231 C37 238 30 237.5 27.5 231 C25 223 27 215 29 206 C31 190 34 174 37 157 C40 140 43 126 45 110 C47 98 52 89 63 85.5 C73 82 84 81 89 76 C92 73 92 69 92 62 C85 57 80 48 80 37 C80 23 88 13 100 13Z"/>'+
     '</g>'+
     '<g class="bm-organs" aria-hidden="true">'+
       '<path class="o-brain" d="M86 34c0-8 6-13 14-13s14 5 14 13c0 5-3 8-6 9-2 2-5 2-8 2s-6 0-8-2c-3-1-6-4-6-9Z"/>'+
@@ -4956,7 +5094,65 @@ document.getElementById('tabnav').addEventListener('click', e=>{ if(e.target.clo
 })();
 
 </script>
-<script id="ys-logo-js">(function(){function go(){var l=document.querySelector('.ys-logo');if(!l)return;var c=l.closest('header,.header,.top');if(!c)return;if(l.parentNode!==c)c.insertBefore(l,c.firstChild);var busy=false;function txtRect(e){var r=document.createRange();r.selectNodeContents(e);var a=r.getClientRects(),o=null;for(var i=0;i<a.length;i++){var q=a[i];if(!q.width||!q.height)continue;if(!o)o={left:q.left,right:q.right,top:q.top,bottom:q.bottom};else{o.left=Math.min(o.left,q.left);o.right=Math.max(o.right,q.right);o.top=Math.min(o.top,q.top);o.bottom=Math.max(o.bottom,q.bottom)}}if(o)o.height=o.bottom-o.top;return o}function place(){if(busy)return;busy=true;if(getComputedStyle(c).position==='static')c.style.position='relative';if(c.dataset.ysPad==null)c.dataset.ysPad=c.style.paddingTop||'';c.style.paddingTop=c.dataset.ysPad;var cr=c.getBoundingClientRect(),W=document.documentElement.clientWidth;if(innerWidth<900){l.style.top='10px';l.style.right=(14-(W-cr.right))+'px';var lr=l.getBoundingClientRect(),need=0;[].forEach.call(c.querySelectorAll('*'),function(e){if(l.contains(e))return;var has=false;for(var k=e.firstChild;k;k=k.nextSibling){if(k.nodeType===3&&k.nodeValue.trim()){has=true;break}}if(!has&&!/^(INPUT|BUTTON|SELECT)$/i.test(e.tagName))return;var q=has?txtRect(e):e.getBoundingClientRect();if(!q||!q.height)return;if(q.left<lr.right+6&&q.right>lr.left-6&&q.top<lr.bottom+6)need=Math.max(need,lr.bottom+6-q.top)});if(need>0)c.style.paddingTop=(parseFloat(getComputedStyle(c).paddingTop)+need)+'px'}else{var bt=cr.bottom;[].forEach.call(c.querySelectorAll('nav,.tabnav,.tabs,.tabbar,.search-wrap'),function(e){var q=e.getBoundingClientRect();if(q.height&&q.top>cr.top+20&&q.top<bt)bt=q.top});l.style.top=Math.max(8,(bt-cr.top)/2-l.offsetHeight/2)+'px';var d=Math.min(190,Math.max(24,innerWidth*.08));l.style.right=(d-(W-cr.right))+'px'}busy=false}place();setTimeout(place,300);setTimeout(place,1500);addEventListener("resize",place);addEventListener('load',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);var im=l.querySelector('img');if(im&&!im.complete)im.addEventListener('load',place);new MutationObserver(function(){if(!busy)place()}).observe(c,{attributes:true,attributeFilter:['class']})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
+<script id="ds-ui">
+/* ===== המעטפת של "הקליניקה": תפריט צד, תפריט תחתון, כותרת והגדרות =====
+   הלשוניות המקוריות (#tabnav) נשארות מקור האמת, והתפריט החדש רק לוחץ עליהן. */
+(function(){
+  const de = document.documentElement, $ = id => document.getElementById(id);
+  const mainEl = document.querySelector('main'); mainEl.insertBefore($('dsHead'), mainEl.firstChild);
+  const TITLE = {systems:'מפת הגוף', nefesh:'מערכות בנפש', pathologies:'פתולוגיות', tools:'כלים', background:'רקע'};
+  const NAVS = '#dsNav button[data-k], #dsTabbar button[data-k]';
+  document.querySelectorAll(NAVS).forEach(b => b.addEventListener('click', () => { const t = document.querySelector('#tabnav button[data-tab="'+b.dataset.k+'"]'); if(t) t.click(); }));
+  const av = k => '<span class="ds-avatar" aria-hidden="true">'+DS_IC[k]+'</span>';
+  function icons(){
+    document.querySelectorAll('.nf-card').forEach((c,i) => { if(!c.querySelector('.ds-avatar')) c.insertAdjacentHTML('afterbegin', av(i ? 'network' : 'leaf')); });
+    [['#backgroundView',['person-standing','leaf']],['#toolsView',['book-open','layers','archive']]].forEach(([v,ks]) => document.querySelectorAll(v+' .tools-group > .organ-head').forEach((h,i) => { if(!h.querySelector('.ds-avatar')) h.insertAdjacentHTML('afterbegin', av(ks[i] || 'layers')); }));
+  }
+  function sync(){
+    const a = document.querySelector('#tabnav button.active'), k = a && a.dataset.tab;
+    const vis = id => { const e = $(id); return !!e && e.style.display !== 'none'; };
+    document.querySelectorAll(NAVS).forEach(b => { if(b.dataset.k===k) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+    $('dsTitle').textContent = vis('searchView') ? 'חיפוש' : vis('elementsView') ? 'יסודות' : vis('sefirotView') ? 'ספירות' : (TITLE[k] || TITLE.systems);
+    document.body.classList.toggle('ds-inner', vis('systemView'));
+    icons();
+  }
+  const mo = new MutationObserver(sync);
+  mo.observe($('tabnav'), {subtree:true, attributes:true, attributeFilter:['class']});
+  document.querySelectorAll('main > div[id$="View"]').forEach(v => mo.observe(v, {attributes:true, attributeFilter:['style']}));
+  sync();
+
+  /* הגדרות: חלון צמוד לתפריט במחשב, חלון מלמטה בטלפון */
+  const mob = () => matchMedia('(max-width:760px)').matches;
+  const store = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
+  const BG = {beige:'cream', white:'white', forest:'forest'};
+  let from = null;
+  const seg = (lbl, set, opts, cur) => '<p class="ds-label">'+lbl+'</p><div class="ds-seg" role="group" aria-label="'+lbl+'">'+opts.map(([k,l]) => '<button type="button" data-s="'+set+'" data-v="'+k+'" aria-pressed="'+(k===cur)+'">'+l+'</button>').join('')+'</div>';
+  function paint(){
+    const bg = Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds')) || 'beige';
+    $('dsPanel').innerHTML = '<p class="ds-sheet-title">הגדרות</p>'
+      + seg('גודל כתב','font', mob() ? [['1','רגיל'],['2','גדול'],['3','גדול מאוד']] : [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font') || '1')
+      + (mob() ? '' : seg('רוחב המסך','w',[['narrow','צר'],['wide','רחב']], de.getAttribute('data-ds-w') || 'narrow'))
+      + seg('רקע','bg',[['beige','קרם וחול'],['white','לבן צבעוני'],['forest','יער']], bg)
+      + (mob() ? '<p class="ds-label">אתרים</p><div class="ds-row"><a class="ds-btn ds-outline" href="clinic.html" target="_top">הקליניקה</a><a class="ds-btn ds-outline" href="reflexology.html">רפלקסולוגיה</a></div>' : '');
+  }
+  function close(){ const w = $('dsPanelWrap'); if(!w) return; w.remove(); if(from){ from.setAttribute('aria-expanded','false'); from.focus(); } }
+  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); if($('dsPanelWrap')){ close(); return; }
+    from = b; b.setAttribute('aria-expanded','true');
+    document.body.insertAdjacentHTML('beforeend','<div id="dsPanelWrap" class="no-print"><div class="ds-backdrop"></div><div id="dsPanel" role="dialog" aria-label="הגדרות"></div></div>');
+    paint(); const f = $('dsPanel').querySelector('[aria-pressed="true"]'); if(f) f.focus({preventScroll:true}); }));
+  document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
+  document.addEventListener('click', e => { const w = $('dsPanelWrap'); if(!w) return;
+    const b = e.target.closest('#dsPanel button[data-s]');
+    if(b){ const v = b.dataset.v, s = b.dataset.s;
+      if(s==='font' && window.ysFontSet) ysFontSet(v);
+      if(s==='w'){ store('ys-width',v); de.setAttribute('data-ds-w',v); }
+      if(s==='bg'){ store('ys-bg-choice',v); de.setAttribute('data-ds',BG[v]); tone(); }
+      paint(); const n = $('dsPanel').querySelector('[data-s="'+s+'"][data-v="'+v+'"]'); if(n) n.focus({preventScroll:true}); return; }
+    if(!e.target.closest('#dsPanel')) close(); });
+  function tone(){ const m = document.querySelector('meta[name="theme-color"]'); if(m) m.content = getComputedStyle(de).getPropertyValue('--ds-page').trim(); }
+  tone();
+})();
+</script>
 <script src="fontsize.js"></script>
 </body>
 </html>
