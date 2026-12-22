@@ -31,7 +31,7 @@ header.pt-head .in{max-width:720px;margin:0 auto}
 .pt-gear:hover{background:color-mix(in oklab,var(--pt-ink) 7%,transparent)}
 .pt-gear:focus-visible{outline:2px solid var(--pt-primary);outline-offset:2px}
 .pt-gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pt-panel{position:absolute;font-size:15px;line-height:1.4;top:calc(60px + env(safe-area-inset-top,0px));left:12px;z-index:40;width:min(18rem,calc(100vw - 24px));background:var(--pt-card);color:var(--pt-ink);border:1px solid var(--pt-border);border-radius:18px;box-shadow:0 18px 40px -14px rgba(0,0,0,.35);padding:16px;text-align:right;display:none}
+.pt-panel{position:absolute;font-size:15px;line-height:1.4;top:calc(60px + env(safe-area-inset-top,0px));left:12px;z-index:40;width:min(288px,calc(100vw - 24px));background:var(--pt-card);color:var(--pt-ink);border:1px solid var(--pt-border);border-radius:18px;box-shadow:0 18px 40px -14px rgba(0,0,0,.35);padding:16px;text-align:right;display:none}
 .pt-panel.open{display:block}
 .pt-panel p{margin:0 0 8px;font:400 15px 'Assistant',system-ui,sans-serif;color:var(--pt-ink)}
 .pt-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border:1px solid var(--pt-border);border-radius:999px;background:var(--pt-box);margin:0 0 16px}
