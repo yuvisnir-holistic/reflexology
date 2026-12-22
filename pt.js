@@ -5,7 +5,13 @@
   if (window.__pt) return; window.__pt = true;
   var de = document.documentElement, KEY = 'pt-theme';
   /* גודל טקסט בלי זום: fontsize.js רק שומר את הבחירה, והגודל עצמו נקבע כאן במשתנה --pt-fs */
-  window.YS_FONT_SIZES = [['0','קטן',1],['1','רגיל',1],['2','גדול',1]];
+  window.YS_FONT_SIZES = [['1','רגיל',1]];
+  /* גודל הטקסט כמו בקליניקה, ונשמר בנפרד (pt-font), כדי שבחירה כאן לא תשנה את הגודל באתרים האחרים */
+  var mobQ = window.matchMedia ? matchMedia('(max-width:760px)') : {matches:false};
+  var FS = function(){ return mobQ.matches ? [['1','רגיל'],['2','גדול'],['3','גדול מאוד']] : [['0','קטן'],['1','רגיל'],['2','גדול']]; };
+  function getF(){ var v; try{ v = localStorage.getItem('pt-font'); }catch(e){} v = /^[0-3]$/.test(v||'') ? v : '1'; if(mobQ.matches && v==='0') v = '1'; if(!mobQ.matches && v==='3') v = '2'; return v; }
+  function setF(v){ try{ localStorage.setItem('pt-font', v); }catch(e){} de.setAttribute('data-pt-fs', v); }
+  de.setAttribute('data-pt-fs', getF());
   function getT(){ var t; try{ t = localStorage.getItem(KEY); }catch(e){} return t === 'night' ? 'night' : 'day'; }
   function setT(t){ de.setAttribute('data-pt', t); try{ localStorage.setItem(KEY, t); }catch(e){}
     var m = document.querySelector('meta[name="theme-color"]'); if(!m){ m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
@@ -58,11 +64,14 @@ html[data-pt] body .bar{display:none!important}
 @media (prefers-reduced-motion:reduce){ .pt-bar{transition:none} }
 @media print{ .pt-bar{display:none!important} }
 /* גודל הטקסט: קטן הוא מה שהיה רגיל, רגיל הוא מה שהיה גדול */
-html[data-pt]{--pt-fs:1.14}
-html[data-pt][data-ys-font="0"]{--pt-fs:1}
-html[data-pt][data-ys-font="2"]{--pt-fs:1.28}
+/* אותם יחסים כמו בקליניקה: קטן 0.88, רגיל 1, גדול 1.18, גדול מאוד 1.35 */
+html[data-pt]{--pt-fs:1}
+html[data-pt][data-pt-fs="0"]{--pt-fs:.8824}
+html[data-pt][data-pt-fs="2"]{--pt-fs:1.1765}
+html[data-pt][data-pt-fs="3"]{--pt-fs:1.3529}
+html[data-pt]{zoom:1!important;width:auto!important}
 html[data-pt]:not(.pt-own-fs){font-size:calc(16px * var(--pt-fs))!important}
-html[data-pt]:not(.pt-own-fs) body{font-size:calc(18px * var(--pt-fs))!important}
+html[data-pt]:not(.pt-own-fs) body{font-size:calc(17px * var(--pt-fs))!important}
 .pt-panel{z-index:1000!important}
 `;
   var st = document.createElement('style'); st.id = 'pt-css'; st.textContent = css;
@@ -81,16 +90,16 @@ html[data-pt]:not(.pt-own-fs) body{font-size:calc(18px * var(--pt-fs))!important
     var fab = document.createElement('button'); fab.type = 'button'; fab.className = 'pt-fab'; fab.setAttribute('aria-label', 'הגדרות תצוגה'); fab.tabIndex = -1; fab.innerHTML = g.innerHTML;
     document.body.appendChild(fab);
 
-    var fGet = function(){ return window.ysFontGet ? ysFontGet() : '1'; };
+    var fGet = getF;
     function seg(lbl, opts, cur, f){ return '<p>' + lbl + '</p><div class="pt-seg" role="group" aria-label="' + lbl + '">' + opts.map(function(o){ return '<button type="button" data-f="' + f + '" data-k="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
-    function paint(){ pn.innerHTML = seg('גודל טקסט', window.YS_FONT_SIZES.map(function(x){ return [x[0], x[1]]; }), fGet(), 'font') + seg('תצוגה', [['day','יום'],['night','לילה']], getT(), 'theme'); }
+    function paint(){ pn.innerHTML = seg('גודל טקסט', FS(), fGet(), 'font') + seg('תצוגה', [['day','יום'],['night','לילה']], getT(), 'theme'); }
     function close(){ pn.classList.remove('open'); g.setAttribute('aria-expanded', 'false'); }
     function openFrom(fixed){ paint(); pn.classList.toggle('fixed', fixed); if(pn.parentNode !== document.body) document.body.appendChild(pn);
       if(fixed){ pn.style.top = ''; pn.style.left = ''; } else { var r = g.getBoundingClientRect(); pn.style.top = (r.bottom + window.scrollY + 8) + 'px'; pn.style.left = Math.max(10, r.left) + 'px'; } var o = !pn.classList.contains('open'); pn.classList.toggle('open', o); g.setAttribute('aria-expanded', String(o)); }
     g.addEventListener('click', function(e){ e.stopPropagation(); openFrom(false); });
     fab.addEventListener('click', function(e){ e.stopPropagation(); openFrom(true); });
     pn.addEventListener('click', function(e){ e.stopPropagation(); var b = e.target.closest('button[data-f]'); if(!b) return;
-      if(b.dataset.f === 'font'){ if(window.ysFontSet) ysFontSet(b.dataset.k); } else setT(b.dataset.k);
+      if(b.dataset.f === 'font'){ setF(b.dataset.k); } else setT(b.dataset.k);
       paint(); });
     document.addEventListener('click', close);
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
