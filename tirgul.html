@@ -146,7 +146,13 @@
   /* תוכנית מהלינק נשמרת בטלפון, כדי שתיפתח גם בלי ההודעה */
   var progs = load(STORE, []);
   var cur = null, h = location.hash.match(/[#&]([dt])=([^&]+)/);
-  if(h){
+  /* תבנית לצפייה: tirgul.html#demo מציג תרגול לדוגמה, בלי לשמור כלום בטלפון */
+  if(/^#demo\b/.test(location.hash)){
+    var exIds = (typeof EXR !== 'undefined') ? Object.keys(EXR).filter(function(k){ return EXR[k] && EXR[k].title && EXR[k].text; }).slice(0, 3) : [];
+    var td = new Date(), iso = td.getFullYear() + '-' + String(td.getMonth()+1).padStart(2,'0') + '-' + String(td.getDate()).padStart(2,'0');
+    cur = {v:2, n:'פלונית אלמונית', s:iso, k:1, i:exIds, key:'demo', m:'כמה מילים לדוגמה, במקום ההודעה האישית שלך למטופל. לורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית. לאט ובנחת.'};
+    h = null;
+  } else if(h){
     var data = h[1]==='t' ? (window.TG_LINK ? TG_LINK.dec(h[2]) : null) : decode(h[2]);
     h = [h[0], h[2]];
     if(data && data.i && data.i.length){

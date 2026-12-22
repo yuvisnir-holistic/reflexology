@@ -104,7 +104,11 @@
     flush(); return out;
   }
   var list = load(STORE, []), cur = null, h = location.hash.match(/[#&]a=([^&]+)/);
-  if(h && window.TG_LINK){ var d = TG_LINK.decA(h[1]);
+  /* תבנית לצפייה: a.html#demo מציג סיכום לדוגמה, בלי לשמור כלום בטלפון */
+  var DEMO = /^#demo\b/.test(location.hash);
+  if(DEMO){ var exIds = (typeof EXR !== 'undefined') ? Object.keys(EXR).filter(function(k){ return EXR[k] && EXR[k].title && EXR[k].text; }).slice(0, 3) : [];
+    cur = {n:'פלונית אלמונית', d:'1.1.2027', i:exIds, key:'demo', t:'שלום, זה טקסט לדוגמה שמראה איך נראה סיכום המפגש.\n\n## מה ראיתי במפגש\nכאן מופיעה פסקה לדוגמה, במקום מה שעלה בכפות הרגליים ובשיחה. לורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית. גולר מונפרר סוברט לורם שבצק יהול, לכנוץ בעריר גק ליץ.\nשורה נוספת לדוגמה, כדי לראות איך נראה מעבר שורה.\n\n## מה עושים עכשיו\nפסקה לדוגמה על הכיוון לשבועות הקרובים. סת אלמנקום ניסי נון ניבאה, דס איאקוליס וולופטה דיאם. וסטיבולום אט דולור, קראס אגת לקטוס וואל אאוגו וסטיבולום סוליסי טידום בעליק.\n\n## לסיום\nמשפט סיום לדוגמה. נתראה במפגש הבא.'}; }
+  else if(h && window.TG_LINK){ var d = TG_LINK.decA(h[1]);
     if(d && d.t){ d.key = h[1].slice(0, 80); list = list.filter(function(x){ return x.key !== d.key; }); list.unshift(d); list = list.slice(0, 8); save(STORE, list); cur = d; try{ localStorage.setItem('ys-avchon-last', d.key); }catch(e){} } }
   else { var pick = location.hash.match(/[#&]p=([^&]+)/), last = null; try{ last = localStorage.getItem('ys-avchon-last'); }catch(e){}
     var key = pick ? decodeURIComponent(pick[1]) : last; cur = list.filter(function(x){ return x.key === key; })[0] || list[0] || null; }
