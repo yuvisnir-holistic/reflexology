@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta name="theme-color" content="#16332D">
+<meta name="theme-color" content="#FFFFFF">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>מפת הגוף | יובל שניר</title>
@@ -1158,12 +1158,172 @@ header.compact .hdr-links{display:none!important}
 html body header:not(.compact){padding-bottom:24px!important}
 </style>
 <style id="ys-logo-css">.ys-logo{position:absolute;top:10px;right:14px;margin:0!important;z-index:5;display:block;width:max-content;line-height:0;text-decoration:none}.ys-logo img{height:22px;width:auto;display:block}@media(min-width:900px){.ys-logo{right:clamp(24px,8vw,190px)}.ys-logo img{height:52px}}header.compact .ys-logo,.compact .ys-logo{display:none!important}</style>
+<style id="ds-map">
+/* ===== שפת העיצוב של "הקליניקה" (ds.css / ds2.css, ערכת קרם וחול) =====
+   שכבה אחרונה, צבעים, פונטים, כפתורים וקופסאות בלבד. בלי שינוי בהתנהגות של המפה. */
+:root{
+  --ds-page:#F4F1EA;--ds-card:#FFFFFF;--ds-box:#FAF8F3;--ds-field:#FFFFFF;--ds-border:#E0DED5;
+  --ds-ink:#24352F;--ds-muted:#55625C;--ds-primary:#1E3B35;--ds-primary-ink:#FCFBF7;--ds-link:#1E3B35;--ds-ring:#1E3B35;
+  --ds-active:#E4EDE2;--ds-active-ink:#1E3B35;--ds-line:color-mix(in oklab,#1E3B35 40%,transparent);
+  --ds-r:15px;--ds-pill:29px;--ds-serif:"Frank Ruhl Libre",Georgia,serif;--ds-sans:"Assistant",system-ui,sans-serif;
+  /* המשתנים הישנים מצביעים על הצבעים החדשים, כך שכל המסכים מתעדכנים יחד */
+  --forest:#1E3B35;--forest-dark:#1E3B35;--forest-deep:#1E3B35;--ink:#24352F;--sage:#C9D3C8;
+  --cream:#F4F1EA;--cream-soft:#FFFFFF;--paper:#FFFFFF;--surface-page:#F4F1EA;--surface-reading:#FFFFFF;
+  --line:#E0DED5;--border-reading:#E0DED5;--muted-ink:#55625C;--text-secondary:#55625C;
+  --gold:#1E3B35;--gold-soft:#1E3B35;--gold-deep:#1E3B35;--serif:"Frank Ruhl Libre",Georgia,serif;
+  --radius:15px;--shadow:none;--shadow-hover:none;--shadow-reading:none;
+  /* יסודות וספירות: אותם גוונים, בזוגות הרקע והכתב של הקליניקה */
+  --fire:#8A3A1E;--fire-bg:#F3DFD6;--water:#1F4A73;--water-bg:#DCE7F2;--air:#5E4710;--air-bg:#F0E4C4;
+  --earth:#1F4D33;--earth-bg:#DCEBDD;--sefirah:#4A3578;--sefirah-bg:#E7E0F3;
+  --reflect:#24352F;--reflect-bg:#FAF8F3;--practice:#24352F;--practice-bg:#FAF8F3;
+}
+@media screen{
+html body{background:var(--ds-page);color:var(--ds-ink);font-family:var(--ds-sans);-webkit-font-smoothing:auto}
+html body :is(button,a,input,textarea,[tabindex]):focus-visible{outline:2px solid var(--ds-ring);outline-offset:2px}
+html body .bm-zone:focus-visible{outline:none}
+html body :is(#search,#toolsQ,.pick-new input):focus-visible{outline:none;border-color:var(--ds-ring)}
+::selection{background:var(--ds-active)}
+::-webkit-scrollbar-thumb{background:#CFCDC3;border-color:var(--ds-page)}
+
+/* ---------- כותרת ---------- */
+html body header{background:var(--ds-card)!important;color:var(--ds-ink);box-shadow:none;border-bottom:1px solid var(--ds-border)}
+html body header::after{display:none}
+html body header h1{font-family:var(--ds-serif);font-weight:500;color:var(--ds-ink);background:none}
+html body header:not(.compact) h1{font-size:38px!important}
+html body header .sub{color:var(--ds-muted)}
+html body .hdr-link{border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-weight:600;padding-inline:16px}
+html body .hdr-link:hover{background:var(--ds-active);color:var(--ds-active-ink)}
+html body #search{background:var(--ds-field);border:1px solid var(--ds-border);border-radius:13px;color:var(--ds-ink);box-shadow:none}
+html body #search:focus{border-color:var(--ds-ring);box-shadow:none}
+html body :is(#search,#toolsQ)::placeholder{color:var(--ds-muted);opacity:1}
+html body .search-icon,html body #clearSearch{color:var(--ds-muted);opacity:1}
+html body .tabnav{background:var(--ds-box);border:1px solid var(--ds-border);border-radius:19px}
+html body #tabnav button{color:var(--ds-muted)!important;font-weight:600!important;border-radius:var(--ds-r);background:transparent!important;box-shadow:none}
+html body #tabnav button:hover{color:var(--ds-ink)!important}
+html body #tabnav button.active{background:var(--ds-active)!important;color:var(--ds-active-ink)!important;font-weight:700!important}
+
+/* ---------- טקסט וכותרות ---------- */
+html body :is(h2,#sysTitle,.system-title h2,.nf-card h3,.element-hero h2,.ref-section h3,.ew-head,.tools-group>.organ-head h3,.bm-figure h3,.pick-title,.dg-m-h h3,.work-head,#backgroundView .bg-h){font-family:var(--ds-serif);font-weight:500;color:var(--ds-ink)}
+html body :is(.system-desc,#sysDesc,.path-count,.path-symptoms,.hint,.ts-count,.dg-note,.organ-meta,.empty-state,.ex-hint,.path-ex-hint,.ep-f,.must,.week-note,.tool-lead,.arch-why,.bg-sub,.bg-links,.dg-sub,.pick-empty,.invasion-section-label,footer){color:var(--ds-muted)!important}
+html body footer{opacity:1}
+html body :is(.system-desc,#sysDesc,.tool-lead){color:var(--ds-ink)!important}
+html body [style*="#7C8A77"]{color:var(--ds-muted)!important}
+html body :is(.organ-section p,.subsection .sub-body p,.element-detail-section p,.organ-body p,.ex-item p,.invasion-body p,.practice-box p,.balance-box p,.side-box p,.tool-item p){color:var(--ds-ink)}
+html body .backbar{color:var(--ds-link);font-weight:600;border-radius:var(--ds-pill)}
+html body .backbar:hover{background:var(--ds-active)}
+html body .caret,html body .sub-caret,html body .arrow-icon{color:var(--ds-muted)!important;opacity:1!important}
+
+/* ---------- מפת הגוף ---------- */
+html body .bm-figure{background:var(--ds-card)!important;border:1px solid var(--ds-border)!important;border-radius:19px!important;box-shadow:none;color:var(--ds-ink)}
+html body .bm-figure h3{color:var(--ds-ink)!important}
+html body .bm-figure .bm-hint{color:var(--ds-muted)!important}
+html body .bm-aura{display:none}
+html body .bm-body path,html body .bm-body ellipse{fill:#E4EDE2!important;stroke:#B9CBBB!important;opacity:1}
+html body .bm-body path:nth-child(2){stroke:none!important}
+html body .bm-chakra{display:none}
+html body .bm-organs *{stroke:#3F6257;opacity:1}
+html body .bm-organs .o-lungs path{fill:rgba(255,255,255,.55)}
+html body .bm-organs .o-heart{fill:#E9C3B3;stroke:#8A3A1E}
+html body .bm-zone:is(:hover,.bm-hl,:focus-visible) :is(path,ellipse,rect:not([fill-opacity])){fill:rgba(30,59,53,.2)!important;fill-opacity:1;stroke:var(--ds-primary)!important;stroke-width:1.4!important;filter:none}
+html body .bm-figure .bm-label{background:var(--ds-box);border:1px solid var(--ds-border);border-radius:var(--ds-r);color:var(--ds-ink)!important;font-family:var(--ds-sans);font-size:.88rem;font-weight:600}
+html body .bm-figure .bm-label small{color:var(--ds-muted)!important;font-size:.86rem}
+html body .bm-pop button{min-height:44px;padding:6px 18px;background:var(--ds-primary)!important;color:var(--ds-primary-ink)!important;border:1px solid var(--ds-primary)!important;border-radius:var(--ds-pill)!important;font-size:.92rem;font-weight:600}
+html body .bm-pop button:hover{background:#2B5349!important;color:var(--ds-primary-ink)!important;transform:none}
+
+/* ---------- כרטיסים ---------- */
+html body :is(.system-card,.organ-card,.path-group,.element-card-body,.nf-card,.top-hits,.element-week,.paper){background:var(--ds-card);border:1px solid var(--ds-border);border-radius:var(--ds-r);box-shadow:none}
+html body .system-card::after{display:none}
+html body .system-card:is(:hover,.bm-hl){background:var(--ds-active);border-color:#B9CBBB;transform:none;box-shadow:none}
+html body .system-card h3{color:var(--ds-ink)}
+html body .system-card .count{background:none;padding:0;color:var(--ds-muted);font-size:.84rem;font-weight:400}
+html body .ill .ill-halo,html body .system-card:is(:hover,.bm-hl) .ill-halo{fill:var(--ds-active);stroke:none;animation:none}
+html body .system-card:is(:hover,.bm-hl) .ill-halo{fill:#FFFFFF}
+html body .system-card:is(:hover,.bm-hl) .icon svg{transform:none}
+html body .nf-card:hover{background:var(--ds-active)}
+html body .organ-card:hover,html body .organ-card.open{border-color:#C9D3C8;box-shadow:none}
+html body .organ-card.open .organ-head{background:none}
+html body :is(.organ-head,.path-group-head) h3{color:var(--ds-ink);font-weight:600}
+html body .organ-card.spine{border:1px solid var(--ds-primary)}
+html body :is(#toolsView,#backgroundView) .tools-group{background:var(--ds-card);border:1px solid var(--ds-border);border-radius:var(--ds-r);margin-bottom:12px}
+html body :is(#toolsView,#backgroundView) .tools-group>.organ-head{border-bottom:0;padding:16px 18px}
+html body :is(#toolsView,#backgroundView) .tools-group.open>.tg-body{padding:0 14px 14px}
+html body :is(#toolsView,#backgroundView) .tg-body>.organ-card,html body .pius-body>.organ-card{background:var(--ds-box);border:1px solid var(--ds-border);border-radius:13px;margin:8px 0}
+html body .ref-section{background:var(--ds-card);border:1px solid var(--ds-border);border-radius:var(--ds-r);padding:16px 18px}
+html body .ref-section .ref-section{border:0;padding:0}
+
+/* ---------- קופסאות פנימיות ---------- */
+html body :is(.subsection,.subsection.pathology,.subsection.practice,.subsection.reflect,.subsection.balanced,.organ-section.pathology,.organ-section.practice,.organ-section.reflect,.organ-section.balanced,.practice-box,.work-box,.week-explain,.invasion-item){background:var(--ds-box);border:1px solid var(--ds-border);border-radius:13px}
+html body .subsection .sub-head{min-height:44px}
+html body .subsection .sub-head:hover{background:var(--ds-active);filter:none}
+html body :is(.subsection .sub-label,.organ-section .label,.organ-section.pathology .label,.organ-section.balanced .label,.organ-section.reflect .label,.organ-section.practice .label,.practice-box .label,.element-detail-section .label,.wlabel,.org-ex-h){color:var(--ds-ink)!important;font-weight:600}
+html body .subsection.pathology .sub-label,html body .organ-section.pathology .label{color:var(--fire)!important}
+html body .invasion-head{font-weight:600}
+html body :is(.ex-item,.tool-item){background:var(--ds-card);border:1px solid var(--ds-border);border-radius:13px}
+html body .ex-title{font-weight:500;font-size:1.08rem}
+html body .present-box{border-inline-start:3px solid #B9CBBB}
+html body .sub-count,html body .aud-both{background:var(--ds-active);color:var(--ds-active-ink)}
+html body .side-box,html body .balance-box{border-radius:13px}
+html body .balance-box[style*="#eee"]{background:var(--ds-box)!important;border:1px solid var(--ds-border)}
+html body .balance-box .side-label[style*="#888"]{color:var(--ds-muted)!important}
+html body .element-hero{border-radius:var(--ds-r)}
+html body #elementDetail .element-hero h2{color:#fff}
+html body .element-select-btn{font-weight:600;border-radius:var(--ds-r)}
+html body .ew-head{border-radius:0}
+html body .el-acc,html body .floor-block.el-acc{border-bottom-color:var(--ds-border)}
+html body .element-week.el-acc,html body .ref-section.el-acc{border:1px solid var(--ds-border)}
+
+/* ---------- תגיות וכפתורים ---------- */
+html body :is(.tag,.legend-chip,.line-chip,.wchip,.nf-dots span,.sf-el,.aud-tag,.pl-item,.pl-link){font-weight:600;border-color:transparent}
+html body .sys-tag{border:1px solid #BDB0DA!important;color:var(--sefirah)!important}
+html body :is(.wchip.tool,.wchip.path-link,.pl-link,.tool-tag){background:var(--ds-active);color:var(--ds-active-ink)}
+html body .pl-item{background:var(--ds-box);border:1px solid var(--ds-border);color:var(--ds-ink)}
+html body :is(.wchip.path-link,.pl-link):hover{background:var(--ds-primary);color:var(--ds-primary-ink)}
+html body :is(.site-link,.add-btn,.bm-aud button,.tools-search .fchip,.bm-btn.ghost,.pt-tab,.wk-tab){background:var(--ds-card);color:var(--ds-link);border:1px solid var(--ds-line);border-radius:var(--ds-pill);font-weight:600}
+html body :is(.site-link,.add-btn,.bm-aud button,.tools-search .fchip,.bm-btn.ghost,.pt-tab,.wk-tab):hover{background:var(--ds-active);color:var(--ds-active-ink)}
+html body :is(.add-btn.on,.bm-aud button.on,.tools-search .fchip.on,.pt-tab.on,.wk-tab.on){background:var(--ds-active);color:var(--ds-active-ink);border-color:var(--ds-primary)}
+html body .bm-aud button,html body .tools-search .fchip{min-height:40px;padding-inline:15px;font-size:.88rem}
+html body .add-btn{min-height:36px;padding-inline:14px}
+html body .bm-btn{border-radius:var(--ds-pill);font-weight:600}
+html body .bm-btn:not(.ghost){background:var(--ds-primary);color:var(--ds-primary-ink)}
+html body .danger,html body .x{color:var(--ds-muted)!important}
+html body .tools-search input,html body :is(.pick-new,.pt-add) input{border:1px solid var(--ds-border);border-radius:13px;background:var(--ds-field);color:var(--ds-ink);min-height:44px}
+html body .nav-back,html body .fab-tools button{background:var(--ds-card)!important;color:var(--ds-link)!important;border:1px solid var(--ds-line)!important;box-shadow:0 6px 18px rgb(0 0 0/.1)!important;font-weight:600}
+html body :is(.nav-back,.fab-tools button):hover{background:var(--ds-active)!important}
+html body #ysFontBtn{border:1px solid var(--ds-line);color:var(--ds-link);box-shadow:0 6px 18px rgb(0 0 0/.1);font-weight:600}
+html body #ysFontMenu{border-color:var(--ds-border)}
+html body #ysFontMenu button.on{background:var(--ds-active)}
+
+/* ---------- חלונות וטבלה ---------- */
+html body :is(#pickModal,#dgModal,#exPop){background:rgb(0 0 0/.35)}
+html body :is(.pick-box,.dg-m){background:var(--ds-card);border:1px solid var(--ds-border);border-radius:19px;box-shadow:0 14px 34px rgb(0 0 0/.14)}
+html body .pick-row{border:1px solid var(--ds-border);border-radius:13px}
+html body .pick-row:is(:hover,.last){background:var(--ds-active);border-color:#B9CBBB}
+html body #bmToast{background:var(--ds-ink);color:var(--ds-page);border-radius:var(--ds-pill)}
+html body .dg-wrap{border:1px solid var(--ds-border);box-shadow:none}
+html body table.dg :is(th,td){border-bottom-color:var(--ds-border)}
+html body table.dg thead th,html body table.dg thead .dg-rh{background:var(--ds-active);color:var(--ds-active-ink);font-weight:500}
+html body table.dg .dg-rh{background:var(--ds-card);color:var(--ds-ink);font-weight:600;box-shadow:-1px 0 0 var(--ds-border)}
+html body table.dg tbody tr:nth-child(even) td{background:var(--ds-box)}
+}
+@media screen and (max-width:640px){
+  html body header:not(.compact) h1{font-size:32px!important}
+  html body #search{min-height:50px;font-size:1rem}
+  html body #tabnav button{font-size:17px!important}
+  html body :is(.tag,.wchip,.pl-item,.pl-link,.nf-dots span){font-size:.84rem}
+  html body .bm-figure .bm-hint{font-size:.9rem}
+  html body .bm-figure .bm-label{font-size:1rem}
+  html body .bm-figure .bm-label small{font-size:.9rem}
+  html body .bm-pop button{font-size:.95rem}
+  html body :is(#toolsView,#backgroundView) .organ-card .organ-head{padding:15px 14px}
+  html body :is(#toolsView,#backgroundView) .tools-group.open>.tg-body{padding:0 8px 10px}
+}
+</style>
 </head>
 <body>
 
 <header>
   <span class="hdr-links"><a class="hdr-link" href="clinic.html" target="_top">הקליניקה</a><a class="hdr-link" href="reflexology.html">אבחון רפלקסולוגי</a></span>
-  <a class="ys-logo" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><img src="logo-white.png" alt="יובל שניר"></a>
+  <a class="ys-logo" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><img src="logo-mono-dark.png" alt="יובל שניר"></a>
   <h1>מפת הגוף</h1>
     <div class="sub">מסע פנימי אל הגוף והנפש</div>
   <div class="search-wrap">
@@ -1276,7 +1436,7 @@ html body header:not(.compact){padding-bottom:24px!important}
 
 const ELEMENTS = {
   fire:{
-    name:"אש", color:"var(--fire)", bg:"var(--fire-bg)", solid:"#A8442B",
+    name:"אש", color:"var(--fire)", bg:"var(--fire-bg)", solid:"var(--fire)",
     tagline:"הרצון, הפעולה וההוצאה לפועל",
     essence:"יסוד גברי וחיצוני, תנועתו כלפי מעלה בלבד, בגוף, האש יושבת באזור בית החזה. מוביל את המעבר לגיל ההתבגרות, ומדבר על רצונות, בחירות, עשייה ושליטה, כלפי חוץ וכלפי פנים. הלב, מרכז אזור האש, נחשב למושב האהבה המותנית ויושב בגבול שבין עולם הרוח לעולם החומר.",
     balanced:"חום גוף נעים ויציב, דם שזורם היטב, שרירים חזקים וגמישים בו זמנית, גידים גמישים במידה, ואנרגיה זמינה לפעולה.",
@@ -1290,7 +1450,7 @@ const ELEMENTS = {
     selfEmotion:"עודף: עודף שליטה, מתח מתמיד, עיסוק במה שחושבים עליי, שריפת אנרגיה מתמדת, מהירות, לחימה והשתלטות על תחום האחר. חוסר: קושי להוציא רצונות ובחירות לפועל, קושי בביטוי ובנוכחות, חוסר חיוניות והתלהבות."
   },
   water:{
-    name:"מים", color:"var(--water)", bg:"var(--water-bg)", solid:"#2F6690",
+    name:"מים", color:"var(--water)", bg:"var(--water-bg)", solid:"var(--water)",
     tagline:"הרגש, הזרימה וההכלה",
     essence:"יסוד כבד וצפוף, תנועתו פנימית ולא כלפי חוץ. בגוף, המים יושבים באזור הבטן. מוביל את ההתפתחות מגיל הילדות ועד ההתבגרות, ומלמד הכלה רגשית עצמית. הכליות, האיבר המרכזי שלו, מדברות על כוח החיות וכוח הרגש כאחד. יסוד המים מדבר על תענוג ואהבה, על זרימה, גמישות, הסתגלות והתמסרות.",
     balanced:"זרימה תקינה של נוזלים בגוף, עיכול ויציאות סדירים, עור ורקמות לחים במידה, גמישות ורכות, ורגש שזורם בלי להציף.",
@@ -1304,7 +1464,7 @@ const ELEMENTS = {
     selfEmotion:"עודף: הצפה רגשית, רגשנות, איטיות בעיכול חוויות, תחושה של להיות מוצף. חוסר: קושי להכיל רגשות, ריחוק מהעולם הפנימי, פסיביות, ותרנות יתר, קושי להחליט."
   },
   air:{
-    name:"אוויר", color:"var(--air)", bg:"var(--air-bg)", solid:"#A9821F",
+    name:"אוויר", color:"var(--air)", bg:"var(--air-bg)", solid:"var(--air)",
     tagline:"המחשבה, התקשורת וההבחנה",
     essence:"יסוד גברי, מודע ואקטיבי, מתפשט לכל הכיוונים בשונה מהאש שעולה כלפי מעלה בלבד. בגוף, האוויר יושב באזור הראש והחושים. הפחות חומרי מכל היסודות, מושב החושים, האחראי על זיכרון, ידע, תכנון וריכוז, ומחבר אותנו לרוחניות ולשאלת מי אני. נוטה להיות תמיד קרוב לחוסר איזון בעולם המודרני העמוס בגירויים.",
     balanced:"נשימה עמוקה וחופשית, מחשבה צלולה ומרוכזת, חושים ערים, שינה רציפה, וגמישות במפרקים.",
@@ -1318,7 +1478,7 @@ const ELEMENTS = {
     selfEmotion:"עודף וחוסר כאחד מתבטאים בחולשה, בחוסר אנרגיה ובתשישות, וברובד הרגשי באדם שכאילו מרחף, מנותק מהגוף ומההווה, עסוק מאוד בראש ובמחשבות, מרוחק מהחוויה הישירה."
   },
   earth:{
-    name:"אדמה", color:"var(--earth)", bg:"var(--earth-bg)", solid:"#5C6B3F",
+    name:"אדמה", color:"var(--earth)", bg:"var(--earth-bg)", solid:"var(--earth)",
     tagline:"היציבות, המבנה והצורך",
     essence:"היסוד הבסיסי, הצפוף והכבד מכולם, נוכח כבר מתקופת התינוקות ונותן את הבסיס ההישרדותי שעליו נבנים שאר היסודות. בגוף, העפר יושב באגן, ברגליים ובעצמות. מדבר על צורך, על מה שאין ברירה לגביו, ועל המימוש הפיזי בפועל של רעיונות בעולם החומר.",
     balanced:"עצמות חזקות ומבנה יציב, יציבה טובה, שרירים חזקים ויציבים, עיכול ויציאות סדירים, ותחושת קרקע ויציבות בגוף.",
