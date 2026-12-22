@@ -1161,7 +1161,7 @@ html body header:not(.compact){padding-bottom:24px!important}
 <style id="ys-logo-css">.ys-logo{position:absolute;top:10px;right:14px;margin:0!important;z-index:5;display:block;width:max-content;line-height:0;text-decoration:none}.ys-logo img{height:22px;width:auto;display:block}@media(min-width:900px){.ys-logo{right:clamp(24px,8vw,190px)}.ys-logo img{height:52px}}header.compact .ys-logo,.compact .ys-logo{display:none!important}</style>
 <style id="ds-map">
 /* ===== שפת העיצוב של "הקליניקה" (ds.css / ds2.css, ערכת קרם וחול) =====
-   שכבה אחרונה: שלוש ערכות הצבע, המידות, התפריטים והרכיבים. ההתנהגות של המפה לא משתנה. */
+   שכבה אחרונה, צבעים, פונטים, כפתורים וקופסאות בלבד. בלי שינוי בהתנהגות של המפה. */
 :root,html[data-ds="cream"]{
   --ds-page:#F4F1EA;--ds-card:#FFFFFF;--ds-box:#FAF8F3;--ds-field:#FFFFFF;--ds-border:#E0DED5;--ds-ink:#24352F;--ds-muted:#55625C;
   --ds-primary:#1E3B35;--ds-primary-ink:#FCFBF7;--ds-link:#1E3B35;--ds-ring:#1E3B35;--ds-active:#E4EDE2;--ds-active-ink:#1E3B35;
@@ -1457,6 +1457,57 @@ html body .fab-tools button{min-height:2.4rem;font-size:.85rem}
   html body #bmToast{bottom:calc(6rem + env(safe-area-inset-bottom,0px))}
 }
 @media print{.ds-nav,.ds-tabbar,.ds-head,#dsPanelWrap{display:none!important}}
+@media screen{
+/* ---------- מרווחים: הקופסה מחזיקה את הריווח, והתוכן שבתוכה לא נצמד לקצה ---------- */
+html body .subsection .sub-body{padding:0 .85rem}
+html body .subsection.open>.sub-body{padding-bottom:.85rem}
+html body .subsection .sub-body p,html body .subsection .sub-body :is(.sides,.balance-grid,.tool-list){padding:0}
+html body .subsection .sub-body>p+p{margin-top:.6rem}
+html body .path-group.open>.path-group-body{max-height:none!important}
+html body :is(.path-ex-hint,.week-note,.week-signs){margin:0 0 .7rem}
+html body :is(.wchips,.pl-list,.bg-links,.nf-dots,.organ-tags){gap:.5rem}
+html body :is(.wchips,.pl-list){margin:.2rem 0 .8rem}
+html body .org-ex{margin:.2rem 0 .9rem}
+html body .org-ex-h{margin-bottom:.5rem}
+html body :is(.site-link,.foot-link){margin:.2rem 0 .8rem}
+html body :is(.ex-item,.tool-item,.week-explain,.invasion-item,.work-box){margin:0 0 .7rem}
+html body .ex-item{padding:.8rem .9rem}
+html body .tool-list{gap:.7rem}
+html body .tool-list>.tool-item{margin:0}
+html body .ex-item p{margin:.5rem 0 0}
+html body .ex-top{gap:.8rem}
+html body .ex-title .aud-tag{margin-inline-start:.3rem}
+html body .subsection{margin:0 0 .6rem}
+html body .subsection .subsection{background:var(--ds-card);margin:.7rem 0}
+html body .subsection .subsection .ex-item{background:var(--ds-box)}
+html body .sub-body>:last-child,html body .organ-body>:last-child,html body .el-acc-b>:last-child{margin-bottom:0}
+html body :is(.sides,.balance-grid){gap:.6rem}
+html body :is(#toolsView,#backgroundView) .tg-body>.organ-card{margin:.6rem 0 0}
+html body .organ-card .organ-card{margin:.6rem 0 0}
+html body :is(#toolsView,#backgroundView,.path-group) .organ-card .organ-card>.organ-head{padding:.8rem .9rem}
+html body #backgroundView .organ-card .organ-card.open>.organ-body,html body #toolsView .organ-card .organ-card.open>.organ-body{padding:.15rem .9rem .9rem}
+}
+@media screen and (max-width:760px){
+  /* בטלפון קבוצה פתוחה לא עוטפת את הכרטיסים שבתוכה בעוד מסגרת, כדי לא לערום קופסה בתוך קופסה */
+  html body .path-group.open,html body :is(#toolsView,#backgroundView) .tools-group.open{background:none;border-color:transparent;border-width:0;overflow:visible;margin-bottom:1.2rem}
+  html body .path-group.open>.path-group-head,html body :is(#toolsView,#backgroundView) .tools-group.open>.organ-head{background:var(--ds-active);border:1px solid var(--ds-soft);border-radius:var(--ds-r)}
+  html body .path-group.open>.path-group-head .icon,html body .tools-group.open>.organ-head .ds-avatar{background:var(--ds-card)}
+  html body .path-group.open>.path-group-body,html body :is(#toolsView,#backgroundView) .tools-group.open>.tg-body{padding:.6rem 0 0}
+  html body .path-group.open>.path-group-body>.organ-card,html body :is(#toolsView,#backgroundView) .tools-group.open>.tg-body>.organ-card{background:var(--ds-card);border-radius:var(--ds-r);margin:0 0 .6rem}
+  html body .path-group.open .organ-card :is(.subsection,.organ-section){background:var(--ds-box)}
+  html body .path-group.open .organ-card .subsection .subsection{background:var(--ds-card)}
+}
+@media screen{
+html body :is(.wchip,.pl-link,.pl-item,.tag,.site-link,.foot-link,.add-btn){max-width:100%;white-space:normal}
+html body .ex-top{flex-wrap:wrap}
+html body .ex-top>:first-child{flex:1 1 9rem;min-width:0}
+html body .ex-top>.add-btn{flex:0 0 auto}
+html body #backgroundView .bg-links{gap:.55rem!important}
+html body .sf-el{margin:.1rem 0 .1rem;vertical-align:top}
+html body .sf-el+.organ-tags,html body .organ-tags{margin-top:.5rem}
+html body .site-link+.site-link{margin-inline-start:.5rem}
+}
+@media screen and (max-width:760px){html body .site-link+.site-link{margin-inline-start:0}}
 </style>
 </head>
 <body>
