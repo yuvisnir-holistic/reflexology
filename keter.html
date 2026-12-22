@@ -32,7 +32,7 @@ body{font-family:'Assistant',sans-serif;background:var(--bg);color:var(--fg);min
 a{color:inherit}
 .hero{position:relative;overflow:hidden;color:var(--on-dark);
   background:radial-gradient(120% 90% at 50% -20%,color-mix(in oklab,var(--gold-light) 32%,transparent),transparent 60%),linear-gradient(180deg,var(--forest),oklch(0.25 0.035 172))}
-.hero-mark{pointer-events:none;position:absolute;bottom:-6rem;left:50%;width:30rem;height:30rem;transform:translateX(-50%);color:var(--gold-light);opacity:.15}
+.hero-mark{display:none!important;pointer-events:none;position:absolute;bottom:-6rem;left:50%;width:30rem;height:30rem;transform:translateX(-50%);color:var(--gold-light);opacity:.15}
 .hero-mark svg{width:100%;height:100%}
 .hero-mark circle{fill:var(--forest)}
 .hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--gold-light) 60%,transparent),transparent)}
@@ -40,8 +40,8 @@ a{color:inherit}
 .hero-logo{display:inline-block;line-height:0}.hero-logo img{height:28px;width:auto}
 .hero-c{margin-top:2rem;text-align:center}
 .hero-tree{display:block;width:max-content;margin:0 auto .7rem;line-height:0}
-.hero-tree span{display:block;width:52px;height:52px;background:#fff;-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
-@media(min-width:768px){.hero-tree span{width:60px;height:60px}}
+.hero-tree span{display:block;width:64px;height:64px;background:#fff;-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
+@media(min-width:768px){.hero-tree span{width:76px;height:76px}}
 html[data-pal="sand"] .hero-tree span,html[data-pal="sage"] .hero-tree span{background:#1F3A33}
 
 .dates{min-height:1.5rem;font-size:15px;letter-spacing:.02em;color:color-mix(in oklab,var(--gold-light) 90%,transparent);margin:0}
@@ -156,12 +156,20 @@ html:is([data-pal="cream"],[data-pal="white"],[data-pal="sand"],[data-pal="sage"
 .kpanel .seg:last-child{margin-bottom:0}
 .kpanel .seg button{min-height:44px;border:0;border-radius:10px;background:none;font:inherit;font-size:.95rem;color:#55625C;cursor:pointer}
 .kpanel .seg button[aria-pressed="true"]{background:#fff;color:#1F3A33;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* פס קטן של הלשוניות כשגוללים */
+.ktabs{position:fixed;top:0;inset-inline:0;z-index:40;display:flex;justify-content:center;padding:.45rem 1rem calc(.45rem);background:var(--hero2,#1A3238);box-shadow:0 6px 18px -10px rgba(0,0,0,.35);transform:translateY(-110%);transition:transform .22s ease}
+.ktabs.on{transform:none}
+.ktabs .tabs{margin:0;max-width:20rem;width:100%;padding:4px}
+.ktabs .tabs button{min-height:36px;font-size:15px}
+html:not([data-pal]) .ktabs{background:var(--forest)}
+html:is([data-pal="cream"],[data-pal="white"],[data-pal="sand"],[data-pal="sage"]) .ktabs{background:var(--hero1,#fff);border-bottom:1px solid var(--border)}
+@media (prefers-reduced-motion:reduce){.ktabs{transition:none}}
 </style>
 </head>
 <body>
 <header class="hero">
   <button type="button" class="kset" id="kset" aria-label="הגדרות" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-  <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" id="treeMark"></svg></div>
   <div class="hero-in">
     <div class="hero-c">
       <a class="hero-tree" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><span></span></a>
@@ -235,12 +243,7 @@ const PT = [
 
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const urlOf = f => new URL(f, location.href).href;
-/* העץ ברקע */
-(function(){
-  const pts=[[256,72],[352,124],[160,124],[352,226],[160,226],[256,282],[352,338],[160,338],[256,392],[256,462]];
-  const ln=[[0,1],[0,2],[1,2],[1,4],[2,3],[3,4],[3,5],[4,5],[3,6],[4,7],[5,6],[5,7],[5,8],[6,8],[7,8],[8,9]];
-  document.getElementById('treeMark').innerHTML = ln.map(([a,b])=>`<line x1="${pts[a][0]}" y1="${pts[a][1]}" x2="${pts[b][0]}" y2="${pts[b][1]}"/>`).join('') + pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20"/>`).join('');
-})();
+
 /* תאריכים: יום, תאריך עברי ולועזי */
 (function(){
   const LE={1:'א',2:'ב',3:'ג',4:'ד',5:'ה',6:'ו',7:'ז',8:'ח',9:'ט',10:'י',20:'כ',30:'ל',40:'מ',50:'נ',60:'ס',70:'ע',80:'פ',90:'צ',100:'ק',200:'ר',300:'ש',400:'ת'};
@@ -286,6 +289,19 @@ document.getElementById('panel').addEventListener('click', async e => {
 });
 </script>
 <script src="fontsize.js"></script>
+<script>
+(function(){
+  const src = document.querySelector('.hero .tabs'); if(!src) return;
+  const bar = document.createElement('div'); bar.className = 'ktabs'; bar.setAttribute('aria-hidden','true');
+  bar.innerHTML = '<div class="tabs" role="presentation"><button type="button" data-t="me" tabindex="-1">פנימי</button><button type="button" data-t="pt" tabindex="-1">למטופלים</button></div>';
+  document.body.appendChild(bar);
+  const sync = () => bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', document.getElementById(b.dataset.t==='me'?'t-me':'t-pt').getAttribute('aria-selected')));
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; document.getElementById(b.dataset.t==='me'?'t-me':'t-pt').click(); sync(); const pnl = document.getElementById('panel'); const srcBottom = src.getBoundingClientRect().bottom + scrollY; scrollTo({top: Math.max(srcBottom + 2, pnl.getBoundingClientRect().top + scrollY - bar.offsetHeight - 8)}); });
+  new MutationObserver(sync).observe(src, {subtree:true, attributes:true, attributeFilter:['aria-selected']}); sync();
+  new IntersectionObserver(([en]) => { const on = !en.isIntersecting && en.boundingClientRect.top < 0; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); bar.querySelectorAll('button').forEach(b => b.tabIndex = on ? 0 : -1); }).observe(src);
+})();
+</script>
+
 <script>
 (function(){
   const btn = document.getElementById('kset'), pn = document.getElementById('kpanel'), de = document.documentElement;
