@@ -1333,6 +1333,7 @@ html body .search-wrap{position:relative;max-width:none;width:100%;margin:0}
 html body :is(#search,.tools-search input){display:block;width:100%;min-height:var(--ds-tap);padding:.55rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-field);color:var(--ds-ink);font:400 1rem/1.6 var(--ds-sans);box-shadow:none}
 html body #search{padding-inline:2.7rem}
 html body :is(#search,#toolsQ)::placeholder{color:var(--ds-muted);opacity:1}
+html body :is(#search,#toolsQ){text-overflow:ellipsis}
 html body :is(#search,#toolsQ):focus{outline:none;border-color:var(--ds-ring);box-shadow:none}
 html body .search-icon{right:.9rem;color:var(--ds-muted);opacity:1}
 html body #clearSearch{left:.2rem;min-width:44px;min-height:44px;color:var(--ds-muted);opacity:1;font-size:1rem}
@@ -1434,6 +1435,10 @@ html body .fab-tools button{min-height:2.4rem;font-size:.85rem}
   html body main>div[id$="View"]{margin-top:1.1rem}
   .ds-nav{display:none}
   .ds-gear{display:grid;margin-inline-start:auto}
+  .ds-inner .ds-head{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.4rem}
+  .ds-inner .ds-title{display:contents}
+  .ds-inner .ds-title h1{display:none}
+  .ds-inner .ds-head .search-wrap{grid-row:1;grid-column:1}
   .ds-tabbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.15rem;padding:.4rem .4rem max(.4rem,calc(env(safe-area-inset-bottom,0px) - 16px));border-top:1px solid var(--ds-border);background:var(--ds-card)}
   .ds-tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-width:0;min-height:max(52px,3.25rem);padding:.3rem .1rem;border:0;border-radius:var(--ds-r);background:none;color:var(--ds-muted);font-size:max(12.75px,.75rem);font-weight:600;line-height:1.3;cursor:pointer;overflow-wrap:normal;white-space:nowrap}
   .ds-tabbar .ds-ic{width:1.25rem;height:1.25rem}
@@ -2607,9 +2612,9 @@ function sefirahTag(text){
   return text.split(',').map(part=>{
     const clean = part.replace(/\(.*?\)/g,'').trim();
     if(SEFIRAH_NAMES.includes(clean)){
-      return `<span class="tag" style="background:var(--sefirah-bg);color:var(--sefirah);cursor:pointer;" onclick="jumpToSefirah('${clean}')">ספירת ${clean}</span>`;
+      return `<span class="tag" style="background:var(--sefirah-bg);color:var(--sefirah);cursor:pointer;" onclick="jumpToSefirah('${clean}')">${clean}</span>`;
     }
-    return `<span class="tag" style="background:var(--sefirah-bg);color:var(--sefirah);">ספירת ${part.trim()}</span>`;
+    return `<span class="tag" style="background:var(--sefirah-bg);color:var(--sefirah);">${part.trim()}</span>`;
   }).join('');
 }
 function sideSefLink(name){
@@ -5109,8 +5114,8 @@ document.getElementById('tabnav').addEventListener('click', e=>{ if(e.target.clo
     [['#backgroundView',['person-standing','leaf']],['#toolsView',['book-open','layers','archive']]].forEach(([v,ks]) => document.querySelectorAll(v+' .tools-group > .organ-head').forEach((h,i) => { if(!h.querySelector('.ds-avatar')) h.insertAdjacentHTML('afterbegin', av(ks[i] || 'layers')); }));
   }
   function sync(){
-    const a = document.querySelector('#tabnav button.active'), k = a && a.dataset.tab;
     const vis = id => { const e = $(id); return !!e && e.style.display !== 'none'; };
+    const a = document.querySelector('#tabnav button.active'), k = vis('systemView') ? 'systems' : a && a.dataset.tab;
     document.querySelectorAll(NAVS).forEach(b => { if(b.dataset.k===k) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
     $('dsTitle').textContent = vis('searchView') ? 'חיפוש' : vis('elementsView') ? 'יסודות' : vis('sefirotView') ? 'ספירות' : (TITLE[k] || TITLE.systems);
     document.body.classList.toggle('ds-inner', vis('systemView'));
