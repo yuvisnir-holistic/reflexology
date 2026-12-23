@@ -1688,6 +1688,17 @@ html body #app :is(.iq-opts.col,.iq-opts.iq-grid2) .iq-opt:not(#x){height:100%;b
 html:not([data-pt="night"]) body #app{--v3-acc:var(--ys-acc);--v3-sel:color-mix(in srgb, var(--ys-acc) 12%, #fff)}
 /* חצים קטנים בכפתורים */
 .pq-arr{display:inline-block;font-size:.72em;line-height:1;vertical-align:.08em;margin:0 .15em}
+/* סרגל החלקים: בולט יותר, עיגולים גדולים */
+html body #app .ys-fprog .t:not(#x){font-size:calc(15.5px * var(--pt-fs,1))!important;font-weight:600}
+html body #app .ys-fprog .k:not(#x){height:7px!important;border-radius:7px!important}
+html:not([data-pt="night"]) body #app .ys-fprog .k i:not(#x){background:var(--ys-acc)!important}
+html body #app .ys-steps:not(#x){margin:16px 0 26px!important}
+html body #app .ys-steps button i:not(#x){width:42px!important;height:42px!important;font-size:calc(17px * var(--pt-fs,1))!important;font-weight:700!important;border-width:1.5px!important}
+html body #app .ys-steps button:not(#x){gap:7px!important}
+html:not([data-pt="night"]) body #app .ys-steps button.done i:not(#x){border-color:var(--ys-acc)!important;color:var(--ys-acc)!important;background:color-mix(in srgb, var(--ys-acc) 10%, #fff)!important}
+html:not([data-pt="night"]) body #app .ys-steps button[aria-current] i:not(#x){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important;box-shadow:0 0 0 4px color-mix(in srgb, var(--ys-acc) 18%, transparent)}
+html body #app .ys-steps button[aria-current] span:not(#x){font-weight:700}
+@media (max-width:640px){ html body #app .ys-steps button i:not(#x){width:30px!important;height:30px!important;font-size:calc(14.5px * var(--pt-fs,1))!important} html body #app .ys-steps:not(#x){gap:3px!important} }
 /* בחירות וסימונים בצבע הכותרת */
 html:not([data-pt="night"]) body #app .iq-opts:not(.col):not(.iq-grid2) .iq-opt.on:not(#x){border-color:var(--ys-acc)!important;background:color-mix(in srgb, var(--ys-acc) 12%, #fff)!important}
 html:not([data-pt="night"]) body #app .iq-opt input:not(#x){accent-color:var(--ys-acc)!important}
