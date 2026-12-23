@@ -19,7 +19,8 @@ with sync_playwright() as p:
     b = p.chromium.launch(**({'executable_path': os.environ['CHROME']} if os.environ.get('CHROME') else {}))
     B, bd = grab(b, 'body-map.html', BV); R, rd = grab(b, 'reflexology.html', RV)
     M, _ = grab(b, 'midot.html', ['WEEKS']); Y, _ = grab(b, 'yesodot.html', ['WEEKS'])
-    TD = {n: grab(b, n + '.html', [])[1] for n in ('klalei-hashkata','shvil-hapiyus','tavnit-hitbonenut','gradual-breathing-exercise','yoman-hashkata','neshama-neshima')}; b.close()
+    TD = {n: grab(b, n + '.html', [])[1] for n in ('klalei-hashkata','shvil-hapiyus','tavnit-hitbonenut','gradual-breathing-exercise','yoman-hashkata','neshama-neshima')}
+    NS, _ = grab(b, 'neshama-neshima.html', ['JOURNAL_GROUPS','STAM_BOX','STAM_NAMES','SHEM_SETS','CHAPTERS','QA_GROUPS']); MD = grab(b, 'klalei-hashkata.html', ['midaData'])[0]['midaData']; b.close()
 rsrc = open(os.path.join(here, 'reflexology.html'), encoding='utf-8').read(); bsrc = open(os.path.join(here, 'body-map.html'), encoding='utf-8').read()
 
 # ---------- תמונות: יוצאות מתוך הקוד לקבצים ----------
@@ -209,9 +210,11 @@ def split(root, heads=('h1','h2','h3','h4','h5','summary')):
             if x: out[-1][1] += f'<{c.name}>{x}</{c.name}>' if c.name in ('p','ul','ol') else x if re.match(r'<(p|ul|ol)', x) else f'<p>{x}</p>'
     walk(root); return [[t, h.replace('יהוָה','יהוָה')] for t, h in out if t or h]
 def tidy(h):
+    h = h.replace("יְהֹוָ'ה", 'יְהוָ׳ה').replace("יהֹוָ'ה", 'יהוָ׳ה')
     h = re.sub(r'\s*<p>\s*(?:לחץ לפתיחה|להעמקה נוספת[^<]*)\s*</p>', '', h); h = re.sub(r'(<p>[^<]*</p>)\s*\1', r'\1', h)
     h = re.sub(r'<p>((?:שלב|חלק|דרך) [א-ת]+[׳\']?)</p>\s*<p>([^<]{2,70})</p>', r'<h4>\1: \2</h4>', h)
     h = re.sub(r'<p>(להעמקה[^<]{0,40}|פסוקים? מומלצי?ם?|פסוק מומלץ|שם הוי"ה מומלץ|שלושה כלים חיצוניים|אומר/אומרת לעצמי)</p>', r'<h4>\1</h4>', h)
+    h = re.sub(r'<p>(?:דרגהכוח[^<]*|שלבמה עושים[^<]*|לחיצה על [^<]*פותחת[^<]*)</p>', '', h)
     return h.replace(', לחץ לפתיחה', '').replace(' — ', ', ').replace('<br><br>', '</p><p>')
 def deep(id, n, d, f, sel, by=(), drop=(), group=None, page=None):
     r = []
@@ -254,6 +257,27 @@ deep('gradual','תרגיל נשימה הדרגתי','ארבעת חלקי הנש�
 deep('yoman','יומן ההשקטה','איך כותבים, בבוקר, במהלך היום ולפני השינה','yoman-hashkata','#journal',['sleep','scatter'])
 deep('yomyom','ההתבוננות לאורך היום','לתרגל בשקט, ואז ברגע עצמו','yoman-hashkata','#contemplation',['anger','scatter'])
 
+# ---------- לימוד, פסוקים, שמות ויומן, מתוך אתרי הכלים ----------
+pack = lambda h: tidy(inner(BS(h, 'html.parser')))
+name = lambda s: tidy(re.sub(r"(?<=[א-ת\u05b0-\u05c7])'(?=[א-ת])", '׳', s.replace("יְהֹוָ'ה", 'יְהוָ׳ה').replace("יהֹוָ'ה", 'יהוָ׳ה')))
+LEARN = []
+def learn(id, n, d, s, page): LEARN.append(dict(id=id, n=n, d=d, by=[], p=page, s=[[a, h] for a, h in s if flat(h)]))
+def secs(f, sel, drop=()): return [[a, tidy(h)] for q in sel.split(',') for a, h in split(TD[f].select_one(q)) if not any(a.startswith(x) for x in drop)]
+hv = TD['neshama-neshima'].select_one('#homeView'); [x.extract() for x in hv.select('#myPractice')]
+learn('limud','נשמה ונשימה, הלימוד','מהנשימה הראשונה ועד שם הוי״ה', [[a, tidy(h)] for a, h in split(hv) if len(flat(h)) > 300][:1] + [[c['title'], pack(c['html'])] for c in NS['CHAPTERS']], 'neshama-neshima.html')
+learn('sheelot','שאלות ותשובות על הנשימה','על התרגול, הגוף, הנפש, האותיות והזהירות', [[g['title'], '<div class="k-in">' + ''.join(f'<details class="k-acc"><summary><span>{esc(q["q"])}</span><i class="k-pl"></i></summary><div class="k-body">{pack(q["a"])}</div></details>' for q in g['items']) + '</div>'] for g in NS['QA_GROUPS']], 'neshama-neshima.html')
+learn('tavnit-reka','תבנית ההתבוננות, הרקע','מסע הנשמה, ארבעת הכיוונים ומפת הנפש', secs('tavnit-hitbonenut','#intro,#summary',('בהצלחה','כמה מילים')), 'tavnit-hitbonenut.html')
+sh = TD['shvil-hapiyus'].select_one('#view-home'); [x.extract() for x in sh.select('[onclick]')]
+leaf = [e for e in sh.find_all(['p','div','h1','h2','h3','li']) if not e.find(['p','div','h1','h2','h3','li'])]
+learn('pius-reka','שביל הפיוס, הרקע','למה פיוס, ושלושת שלבי ההכנעה', [['משימת הפיוס', ''.join(f'<p>{x}</p>' for x in [tidy(inner(e)).strip() for e in leaf] if len(flat(x)) > 12 and 'מַסְלוּלֵי פִּיּוּס' not in x[:40])]], 'shvil-hapiyus.html')
+learn('yoman-reka','יומן ההשקטה, הרקע','למה לכתוב, ומה הקשר לגוף', secs('yoman-hashkata','#intro'), 'yoman-hashkata.html')
+VERSES = [[name(c.select_one('h3').get_text(strip=True)), [[name(x.select_one('.pasuk-text').get_text(' ', strip=True)), x.select_one('.pasuk-source').get_text(strip=True)] for x in c.select('.pasuk-card')]] for c in TD['klalei-hashkata'].select('#tab-psukim .acc-card')]
+st = split(TD['yoman-hashkata'].select_one('#strength')); STRONG = dict(lead=tidy(st[0][1]), g=[[a, re.findall(r'<p>(.*?)</p>', h)] for a, h in st[1:] if '<p>' in h])
+STAM = [[NS['STAM_NAMES'][i], NS['STAM_BOX'][i], q['d']] for i, q in enumerate(TD['neshama-neshima'].select('#stamChart path'))]
+SHEM = [dict(k=k, n=v['label'] or 'בלי ניקוד', nk=v['n'], b=name(MD[k]['body']) if k in MD else '') for k, v in NS['SHEM_SETS'].items()]
+SHEMB = [[a, tidy(h)] for a, h in split(TD['klalei-hashkata'].select_one('#tab-shem')) if a.startswith('נשימת')]
+YOMAN = [[g['title'], [q.replace('\\', '/') for q in g['qs']]] for g in NS['JOURNAL_GROUPS']]
+
 # ---------- רקע, מפות כאב, מעגלי זמנים, התמחויות ----------
 def cards(sel): 
     out = []
@@ -290,9 +314,10 @@ def zo(q):
     return al[q['name']]
 ZONES = [[q['mapLabel'], zo(q), re.sub(r'(\d+\.\d)\d*', r'\1', q['shape'])] for q in Z if q['name'] in al]
 sv = bd.select_one('.bm-figure svg'); [x.extract() for x in sv.select('.bm-zone,defs,.bm-aura,.bm-chakra,.bm-glow')]
-data = dict(systems=SYS, organs=list(ORG.values()), conds=COND, condAlias=ALIAS, els=EL, sefs=SEFS, deep=DEEP, bg=BG, hist=sect('view-ch1'), signs=[dict(k=c['key'], n=c['label'], it=c['items']) for c in R['SIGN_CATEGORIES']], toes=R['TOES'], pain=PAIN, ages=AGES, maps=MAPS, fert=FERT, kids=KIDS, charts=CHARTS, foot=ZONES, body=''.join(str(x) for x in sv.children))
+data = dict(systems=SYS, organs=list(ORG.values()), conds=COND, condAlias=ALIAS, els=EL, sefs=SEFS, deep=DEEP, learn=LEARN, verses=VERSES, strong=STRONG, stam=STAM, shem=SHEM, shemB=SHEMB, yoman=YOMAN, bg=BG, hist=sect('view-ch1'), signs=[dict(k=c['key'], n=c['label'], it=c['items']) for c in R['SIGN_CATEGORIES']], toes=R['TOES'], pain=PAIN, ages=AGES, maps=MAPS, fert=FERT, kids=KIDS, charts=CHARTS, foot=ZONES, body=''.join(str(x) for x in sv.children))
 js = '/* נוצר אוטומטית על ידי make-keter-data.py. לא עורכים ידנית. */\nconst K = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(os.path.join(here, 'keter-data.js'), 'w', encoding='utf-8').write(js)
 print(len(js.encode())//1024, 'KB', '| organs', len(ORG), '| with foot', sum(bool(o['foot']) for o in ORG.values()), '| conds', len(COND), '| with both', sum(bool(c['foot'] and c['phys']) for c in COND), '| charts', len(CHARTS), '| signs', sum(len(c['it']) for c in data['signs']), '| foot zones', len(ZONES), 'of', len(Z), '| dropped', len(DROP))
+print('learn', [(d['id'], len(d['s']), sum(len(flat(h)) for _, h in d['s'])) for d in LEARN], 'verses', sum(len(v[1]) for v in VERSES), 'strong', sum(len(v[1]) for v in STRONG['g']), 'stam', len(STAM), [s['k'] for s in SHEM], len(SHEMB), sum(len(g[1]) for g in YOMAN))
 print('deep', [(d['id'], len(d['s']), sum(len(flat(h)) for _, h in d['s'])) for d in DEEP]); print('sefs', [(s['name'], sum(len(flat(h)) for _, h in s['sec'] + s['main'] + s['off'])) for s in SEFS])
 if os.environ.get('DROPLOG'): open(os.environ['DROPLOG'], 'w').write('\n'.join(f'{a}: {b}' for a, b in DROP))
