@@ -100,18 +100,40 @@
     {name:'sources', description:'חיפוש במסמכי המקור: '+A.docs.map(d => d[0]).join(', ')+'. עד 5 חיפושים קצרים בפנייה, מילה עד שלוש כל אחד. מחזיר פסקאות עם שם המסמך.', inputSchema:{type:'object', properties:{queries:{type:'array', items:{type:'string'}}}, required:['queries']},
       execute: async i => { await loadDocs(); const qs = (Array.isArray(i.queries) ? i.queries : [i.queries]).map(String).slice(0,5), got = new Set(); say(qs); qs.forEach(q => findDocs(q, 4).forEach(d => got.add(d))); const l = [...got]; return l.map(d => `(${d.n}${d.h ? ', '+d.h : ''})\n${d.p.slice(0, Math.min(1200, Math.floor(13000/l.length)))}`).join('\n\n') || 'לא נמצא'; }}]);
 
+  /* ---------- שיחות קודמות ----------
+     נשמרות בשרת, בתיקייה הפרטית של המשתמש, רק בעותק פרטי שהוגדרו לו db ו־user. בכל מסמך שיחה אחת.
+     המספרים בסוגריים משתנים כשהחומר משתנה, ולכן שומרים לצדם את שם הפריט ומתאימים מחדש בפתיחה */
+  let chats = null, chatId = '';
+  const lim = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no({code:'timeout'}), ms))]);
+  if(window.claude && claude.use) Promise.all(['db','user'].map(n => Promise.resolve().then(() => claude.use(n)).catch(() => null))).then(async ([db, user]) => { if(!db || !user) return; const id = await user.id(); if(!id) return; chats = db.collection('data/users/'+id); if(W) $('.ask-old',W).hidden = false; }).catch(() => {});
+  const refs = t => { const o = {}; (t.match(/\[[\d,\s]+\]/g)||[]).join(' ').replace(/\d+/g, n => { const d = index()[+n]; if(d) o[n] = [d.k, d.t, d.site ? 1 : 0]; }); return o; };
+  const reref = (t, o) => t.replace(/\s?\[([\d,\s]+)\]/g, (m, l) => { const x = l.split(',').map(n => (o||{})[n.trim()]).filter(Boolean).map(r => index().find(d => d.k===r[0] && d.t===r[1] && !!d.site===!!r[2])).filter(Boolean).map(d => d.id); return x.length ? ' ['+x.join(', ')+']' : ''; });
+  async function keep(){ if(!chats || !talk.length) return; const id = chatId = chatId || 'c'+Date.now().toString(36), l = talk.slice(-24);
+    try{ await lim(chats.doc(id).set({id, at:Date.now(), title:talk[0].q.slice(0,160), msgs:l.map(m => m.role==='user' ? {r:'u', q:m.q} : {r:'a', q:m.q, t:m.content, refs:refs(m.content)})}), 20000); }catch(e){ const n = $('.ask-note',W); if(n) n.textContent = 'השיחה לא נשמרה ברשימת השיחות הקודמות.'; } }
+  const when = t => { const d = new Date(t), n = new Date(), hm = String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); return d.toDateString()===n.toDateString() ? 'היום, '+hm : d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear(); };
+  function histOff(){ const h = $('.ask-hist',W); if(h.hidden) return; h.hidden = true; h.textContent = ''; $('.ask-talk',W).hidden = false; $('.ask-old',W).setAttribute('aria-expanded','false'); results(); }
+  async function histOn(){ const h = $('.ask-hist',W); if(!h.hidden){ histOff(); return; }
+    h.hidden = false; $('.ask-talk',W).hidden = true; $('.ask-res',W).textContent = ''; $('.ask-hints',W).hidden = true; $('.ask-old',W).setAttribute('aria-expanded','true'); h.textContent = ''; h.append(el('h3','','שיחות קודמות')); const st = el('p','ask-none','טוען…'); h.append(st); $('.ask-body',W).scrollTop = 0;
+    let l; try{ l = (await lim(chats.orderBy('at','desc').limit(50).get(), 12000)).docs.map(d => d.data()).filter(d => d && d.msgs); }catch(e){ st.textContent = 'השיחות לא נטענו. אפשר לנסות שוב בעוד רגע.'; return; }
+    if(!l.length){ st.textContent = 'עוד אין שיחות. כל שאלה לקלוד נשמרת כאן.'; return; } st.remove();
+    l.forEach(c => { const w = el('div','ask-chat'), b = el('button','ask-row'), x = el('button','ask-del'); b.type = x.type = 'button'; b.append(el('span','ask-kind',when(c.at)), el('strong','',c.title)); b.onclick = () => openChat(c); x.innerHTML = ic('x'); x.setAttribute('aria-label','מחיקת השיחה: '+c.title);
+      x.onclick = async () => { if(!x.dataset.sure){ x.dataset.sure = 1; x.textContent = 'למחוק?'; setTimeout(() => { if(x.isConnected){ delete x.dataset.sure; x.innerHTML = ic('x'); } }, 4000); return; } try{ await lim(chats.doc(c.id).delete(), 12000); w.remove(); if(chatId===c.id) chatId = ''; }catch(e){ x.textContent = 'לא נמחק'; } };
+      w.append(b, x); h.append(w); }); }
+  async function openChat(c){ if(ctl) ctl.abort(); await loadOther(); chatId = c.id; order.length = 0; talk = c.msgs.map(m => m.r==='u' ? {role:'user', q:m.q, content:'השאלה של יובל: '+m.q} : {role:'assistant', q:m.q, content:reref(m.t, m.refs)});
+    const T = $('.ask-talk',W); T.textContent = ''; talk.forEach(m => { if(m.role==='user') T.append(el('p','ask-me',m.q)); else { const b = el('div','ask-ans'); T.append(b); answer(b, m.content, true); } }); $('.ask-q',W).value = ''; grow(); W.classList.add('has-talk'); $('.ask-new',W).hidden = false; histOff(); const f = $('.ask-me',T); if(f) f.scrollIntoView({block:'start'}); }
+
   /* ---------- החלון ---------- */
   const IC = { spark:'<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>',
-    x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', search:'<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>' };
+    x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', search:'<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>', old:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>' };
   const ic = k => `<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
   let W = null, opener = null;
   function build(){
     W = el('div','ask-wrap no-print'); W.hidden = true;
     W.innerHTML = `<div class="ask-back"></div><section class="ask" role="dialog" aria-label="שאלה וחיפוש">
-      <div class="ask-top"><h2>שאלה וחיפוש</h2><button type="button" class="ask-new" hidden>שאלה חדשה</button><button type="button" class="ask-x" aria-label="סגירה">${ic('x')}</button></div>
+      <div class="ask-top"><h2>שאלה וחיפוש</h2><button type="button" class="ask-x ask-old" aria-label="שיחות קודמות" title="שיחות קודמות" aria-expanded="false" hidden>${ic('old')}</button><button type="button" class="ask-new" hidden>שאלה חדשה</button><button type="button" class="ask-x ask-close" aria-label="סגירה">${ic('x')}</button></div>
       <form class="ask-form"><div class="ask-field">${ic('search')}<textarea rows="1" class="ask-q" aria-label="מה לחפש או לשאול" placeholder="מה לחפש או לשאול?" enterkeyhint="search"></textarea></div>
       <button type="submit" class="ask-go">${ic('spark')}<span></span></button><button type="button" class="ask-stop" hidden>עצירה</button><p class="ask-note"></p></form>
-      <div class="ask-body"><div class="ask-hints"></div><div class="ask-talk" aria-live="polite"></div><div class="ask-res"></div></div></section>`;
+      <div class="ask-body"><div class="ask-hist" hidden></div><div class="ask-hints"></div><div class="ask-talk" aria-live="polite"></div><div class="ask-res"></div></div></section>`;
     document.body.appendChild(W);
     const q = $('.ask-q',W);
     (A.hints||[]).forEach(h => { const b = el('button','ask-hint',h); b.type = 'button'; b.onclick = () => { q.value = h; grow(); results(); q.focus(); }; $('.ask-hints',W).appendChild(b); });
@@ -119,8 +141,8 @@
     q.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); if(inClaude) send(); else { results(); q.blur(); } } });
     $('.ask-stop',W).onclick = () => { if(ctl) ctl.abort(); };
     $('.ask-form',W).addEventListener('submit', e => { e.preventDefault(); send(); });
-    $('.ask-x',W).onclick = close; $('.ask-back',W).onclick = close;
-    $('.ask-new',W).onclick = () => { if(ctl) ctl.abort(); talk = []; order.length = 0; W.classList.remove('has-talk'); $('.ask-talk',W).textContent = ''; $('.ask-new',W).hidden = true; q.value = ''; grow(); results(); q.focus(); };
+    $('.ask-close',W).onclick = close; $('.ask-old',W).onclick = histOn; $('.ask-old',W).hidden = !chats; $('.ask-back',W).onclick = close;
+    $('.ask-new',W).onclick = () => { if(ctl) ctl.abort(); talk = []; chatId = ''; histOff(); order.length = 0; W.classList.remove('has-talk'); $('.ask-talk',W).textContent = ''; $('.ask-new',W).hidden = true; q.value = ''; grow(); results(); q.focus(); };
     W.addEventListener('keydown', e => { if(e.key==='Escape' && !document.querySelector('#lightbox.open')){ e.stopPropagation(); close(); } });
     paintMode(); results();
   }
@@ -133,7 +155,7 @@
   /* פריט מהאתר הזה נפתח במקום. פריט מהאתר השני הוא קישור */
   function link(d, cls, txt){ let b; if(d.site){ b = el('a', cls, txt); b.href = href(d); b.target = '_blank'; b.rel = 'noopener'; } else { b = el('button', cls, txt); b.type = 'button'; b.onclick = () => leave(d); } return b; }
   function row(d, q){ const b = link(d,'ask-row'); b.append(el('span','ask-kind',(d.site ? d.site.name+' · ' : '')+d.k), el('strong','',d.t)); const s = snip(d,q||''); if(s) b.append(el('span','ask-snip',s)); return b; }
-  function results(){ const q = $('.ask-q',W).value.trim(), R = $('.ask-res',W); R.textContent = ''; $('.ask-hints',W).hidden = !!q || talk.length>0; if(!q) return;
+  function results(){ if(!$('.ask-hist',W).hidden){ if(!$('.ask-q',W).value.trim()) return; histOff(); return; } const q = $('.ask-q',W).value.trim(), R = $('.ask-res',W); R.textContent = ''; $('.ask-hints',W).hidden = !!q || talk.length>0; if(!q) return;
     const a = find(q, 12, d => !d.site), b = O ? find(q, 6, d => d.site) : [];
     if(!a.length && !b.length){ R.append(el('h3','','לא נמצא בחומר'), el('p','ask-none','אפשר לנסות מילה אחרת, למשל שם של איבר, סימן או תופעה.')); return; }
     if(a.length){ R.append(el('h3','','מהאתר')); a.forEach(d => R.append(row(d,q))); }
@@ -154,7 +176,7 @@
   async function send(){
     const f = $('.ask-q',W), q = f.value.trim(); if(!q){ f.focus(); return; }
     if(!inClaude){ if(A.url){ let ok = false; const p = navigator.clipboard && navigator.clipboard.writeText(q); window.open(A.url + '#ask', '_blank', 'noopener'); try{ await p; ok = !!p; }catch(e){} $('.ask-note',W).textContent = ok ? 'השאלה הועתקה. בחלון של Claude שנפתח מדביקים אותה ולוחצים על "שאלה לקלוד".' : 'נפתח חלון של Claude. שם כותבים את השאלה ולוחצים על "שאלה לקלוד".'; } return; }
-    if(ctl) ctl.abort(); const my = ctl = new AbortController(), stop = $('.ask-stop',W);
+    histOff(); if(ctl) ctl.abort(); const my = ctl = new AbortController(), stop = $('.ask-stop',W);
     const T = $('.ask-talk',W), me = el('p','ask-me',q); T.append(me); const box = el('div','ask-ans'), st = el('p','ask-st','מתחבר לקלוד…'); box.append(st); T.append(box); f.value = ''; grow(); $('.ask-note',W).textContent = ''; $('.ask-res',W).textContent = ''; $('.ask-hints',W).hidden = true; $('.ask-new',W).hidden = false; W.classList.add('has-talk'); stop.hidden = false; me.scrollIntoView({block:'start'});
     const say = l => { if(ctl===my && st.isConnected) st.textContent = 'קורא: ' + l.slice(0,4).join(', ') + (l.length>4 ? ' ועוד' : ''); };
     const fail = m => { box.textContent = ''; box.append(el('p','',m)); const b = el('button','ask-hint','לנסות שוב'); b.type = 'button'; b.onclick = () => { me.remove(); box.remove(); f.value = q; send(); }; box.append(b); find(q,6).forEach(d => box.append(row(d,q))); };
@@ -166,7 +188,7 @@
       const msgs = [{role:'user', content:`${RULES}\n\nרשימת הנושאים בחומר (מספר ושם):\n${catalog()}`}, ...talk.slice(-6).map(m => ({role:m.role, content:m.content})), {role:'user', content:`פריטים ראשונים שנמצאו לפי המילים בשאלה:\n${ctx || 'לא נמצאו.'}\n\nהשאלה של יובל: ${q}`}];
       const r = await sample(msgs, {modelTier:'complex', cache:false, signal:my.signal, tools:TOOLS(say), onText: ({text}) => { if(ctl===my && text) answer(box, text, false); }});
       answer(box, r.text, true); if(r.truncated) box.append(el('p','ask-st','התשובה נקטעה באמצע. אפשר לבקש: להמשיך מהמקום שנעצרת.'));
-      talk.push({role:'user', q, content:'השאלה של יובל: '+q}, {role:'assistant', q, content:r.text});
+      talk.push({role:'user', q, content:'השאלה של יובל: '+q}, {role:'assistant', q, content:r.text}); keep();
     }catch(e){ const c = e && e.code; if(e && e.text){ answer(box, e.text, true); box.append(el('p','ask-st','התשובה נעצרה באמצע.')); } else if(c==='cancelled' || my.signal.aborted){ me.remove(); box.remove(); if(!f.value) { f.value = q; grow(); } }
       else fail(c==='rate_limited' ? 'יש כרגע עומס, או שהגעת למגבלת השימוש. אפשר לנסות שוב בעוד רגע.' : c==='not_granted' ? 'כדי לקבל תשובות צריך לאשר לדף לשאול את קלוד. אחרי רענון הדף אפשר לאשר.' : 'התשובה לא הגיעה הפעם.'); }
     finally{ if(ctl===my) stop.hidden = true; }
