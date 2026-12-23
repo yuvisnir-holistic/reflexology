@@ -546,7 +546,7 @@ html body .tabnav button{flex:1 1 0;min-width:0;padding-inline:6px !important;fo
   <section class="view" id="v-journal">
     <h2 class="page">היומן שלי</h2>
     <div class="ys-pathsec" id="pathSec"><div class="ysj" id="pathBox"></div></div>
-    <h3 class="sec ys-jh">מה כתבתי</h3>
+    <div class="ysj-path ys-jh-w"><h3>מה כתבתי</h3></div>
     <p class="lead">כאן מרוכז כל מה שכתבתם, שבוע אחרי שבוע, כולל הסיכום של כל שבוע, כדי שיהיה קל לחזור אליו במפגש. הכול נשמר רק בטלפון או במחשב הזה.</p>
     <div id="journalBox"></div>
   </section>
@@ -1553,7 +1553,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
     ORDER.forEach((id,n)=>{const s=add(j.start,7*n);if(diff(s)>=0&&WEEKS[id]){const st=W(id);if(!st.start){st.start=s;ch=true;}}});
     const p=pos();if(p&&p.w!=null&&S.current!==ORDER[p.w]){S.current=ORDER[p.w];ch=true;}
     if(ch)save();}
-  function openDay(id,i){window.__selDay=i;go('week:'+id);setTimeout(()=>{const el=document.querySelector('#v-week .days-strip')||document.getElementById('day-'+i);if(el){window.ysGoTo(el);}},80);}
+  function openDay(id,i){window.__selDay=i;go('week:'+id);setTimeout(()=>{const el=document.querySelector('#v-week details.intro-wrap')||document.querySelector('#v-week .days-strip')||document.getElementById('day-'+i);if(el){window.ysGoTo(el);}},380);}
   function startForm(again){const j=getJ(),t=todayStr(),sg=!again&&j.suggest;
     const chip=(v,l)=>`<button type="button" class="ysj-chip" data-d="${v}">${l}</button>`;
     const chips=sg?`<div class="ysj-chips">${j.suggest<t?chip(j.suggest,'מיום הטיפול, '+nice(j.suggest)):''}${chip(t,'מהיום')}${chip(add(t,1),'ממחר')}${chip(add(t,2),'בעוד יומיים')}</div>`:'';
@@ -1576,6 +1576,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <div class="ysj-title">היום: ${d.l}</div>${d.lens||d.ex?`<div class="ysj-lens">${d.lens||''}${d.lens&&d.ex?': ':''}${d.ex||''}</div>`:''}
       ${d.do?`<div class="ysj-do"><b>התרגיל של היום</b>${d.do}</div>`:''}
       ${d.look?`<div class="ysj-do"><b>השאלה שלוקחים איתכם</b>${d.look}</div>`:''}
+      <div class="ysj-do"><b>בערב</b>${EVE_Q}</div>
       <div class="ysj-actions"><button class="btn" id="ysjOpen">לפתוח את היום ולכתוב</button>
       <button class="ysj-done ${done?'on':''}" id="ysjDone" aria-pressed="${done}"><span class="box">${done?'✓':''}</span>${done?'עשיתי היום':'סמנו שעשיתם'}</button>
       ${p.w===0?'<button class="ysj-link" id="ysjEdit">לשנות את יום ההתחלה</button>':''}<button class="ysj-link" id="ysjReset">להתחיל מחדש</button></div></div>`;}
@@ -1991,6 +1992,39 @@ html body .weeks .week .what{font-size:calc(16.5px * var(--pt-fs,1))!important}
   html body #v-week :is(.dlens,.src,.muted){font-size:calc(16px * var(--pt-fs,1))!important}
   html body #v-week h4{font-size:calc(20px * var(--pt-fs,1))!important}
   html body #v-week h5.dpart{font-size:calc(18px * var(--pt-fs,1))!important}
+}
+</style>
+
+<style id="ys-2312j">
+/* (23.12.2026 י) */
+/* צבע כפתורים לפי רקע הכותרת (ביום). בלילה נשאר כמו שהוא */
+html:not([data-pt="night"]){--ys-acc:#6B5634;--ys-acc-soft:#F3ECDF}
+html[data-yshead="lilac"]:not([data-pt="night"]){--ys-acc:#5B4C82;--ys-acc-soft:#EFEBF5}
+html[data-yshead="sage"]:not([data-pt="night"]){--ys-acc:#3D5E4A;--ys-acc-soft:#ECF2EA}
+html:not([data-pt="night"]) body :is(.btn:not(.ghost),.tabnav button.active,.ysj-cal button.on,.ysj-chip.on):not(#x):not(#y):not(#z){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important}
+/* הסבר על היסודות: בצבע של הכותרת */
+html:not([data-pt="night"]) body details.acc.intro-wrap:not(#x){background:var(--pt-head)!important;border-color:color-mix(in oklab,var(--ys-acc) 25%,transparent)!important}
+html:not([data-pt="night"]) body details.acc.intro-wrap > summary h4:not(#x){color:var(--ys-acc)!important}
+html:not([data-pt="night"]) body details.acc.intro-wrap:not([open]) > summary h4::after{color:var(--ys-acc)!important;opacity:.8}
+html:not([data-pt="night"]) body details.acc.intro-wrap > summary .pm:not(#x){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important}
+html:not([data-pt="night"]) body details.acc.intro-wrap > summary h4::before{filter:none;opacity:.85}
+/* "מה כתבתי" כמו "המסלול שלי" */
+.ys-jh-w{margin:26px 0 8px!important;padding:0!important}
+.ys-jh-w > h3{margin:0!important}
+/* הלשוניות קרובות יותר לתאריך */
+html body header#hdr{padding-bottom:calc(14px + var(--ys-tbh,70px))!important}
+@media (max-width:640px){ html body header#hdr{padding-bottom:calc(10px + var(--ys-tbh,62px))!important} }
+/* איך זה עובד: כתב גדול יותר */
+html body .bk-step > b{font-size:calc(19px * var(--pt-fs,1))!important}
+html body .bk-step > span{font-size:calc(17px * var(--pt-fs,1))!important}
+@media (max-width:640px){
+  html body .bk-step > b{font-size:calc(20px * var(--pt-fs,1))!important}
+  html body .bk-step > span{font-size:min(calc(18px * var(--pt-fs,1)), 4.3vw)!important;white-space:nowrap}
+  html body .bk-step{padding:14px 12px!important;column-gap:10px!important}
+  html body .bk-step > i{width:36px!important;height:36px!important}
+  /* מתחילים את השבוע */
+  html body .start-box .t{font-size:calc(20px * var(--pt-fs,1))!important}
+  html body .start-box .muted{font-size:calc(18px * var(--pt-fs,1))!important}
 }
 </style>
 </body>
