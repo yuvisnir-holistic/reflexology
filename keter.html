@@ -1107,5 +1107,19 @@ boot();
 </script>
 <script src="fontsize.js"></script>
 <script src="navfold.js"></script>
+<script>
+/* עדכון אוטומטי: בפתיחה, ובחזרה לכתר מאפליקציה אחרת, בודקים אם עלתה גרסה חדשה וטוענים אותה. חשוב בטלפון, כשכתר נפתח ממסך הבית */
+(function(){
+  if(!/(^|\.)yuvalsnir\.co\.il$|^127\.|^localhost$/.test(location.hostname)) return;
+  const u = location.pathname, get = c => fetch(u, {cache:c}).then(r => r.ok ? r.text() : Promise.reject()); let mine = null, last = 0, run = false;
+  const busy = () => document.querySelector('.ask,.k-nsh,.h-panel.br,#dsPanel:not([hidden]),#kBox') || /^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
+  async function check(){
+    if(run || Date.now()-last < 60000) return; run = true; last = Date.now();
+    try{ if(mine===null) mine = await get('force-cache'); const now = await get('no-store');
+      if(now !== mine && !busy() && sessionStorage.getItem('kt-upd') !== String(now.length)){ sessionStorage.setItem('kt-upd', String(now.length)); await get('reload'); location.reload(); }
+    }catch(e){} run = false; }
+  addEventListener('load', () => setTimeout(check, 400)); document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') check(); }); addEventListener('pageshow', e => { if(e.persisted) check(); });
+})();
+</script>
 </body>
 </html>
