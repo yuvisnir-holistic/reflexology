@@ -198,3 +198,16 @@ html body .dchip:active .c{transform:scale(.88)}
 
 /* חמש לשוניות */
 html body .tabnav button{font-size:14px !important;padding:10px 2px !important;white-space:nowrap}
+
+/* אש: ניצוצות עולים. רוח: מערבולות שמתנפנפות ועלים שעפים ברוח (23.12.2026) */
+.bk-scene .sk{animation:bk-spark 2.6s ease-out infinite;opacity:0}
+.bk-scene .sk:nth-child(2){animation-delay:-.8s}.bk-scene .sk:nth-child(3){animation-delay:-1.4s}.bk-scene .sk:nth-child(4){animation-delay:-2s}.bk-scene .sk:nth-child(5){animation-delay:-.4s}
+@keyframes bk-spark{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(-40px)}}
+.bk-scene .gs{stroke-dasharray:260;stroke-dashoffset:260;animation:bk-gust 7s ease-in-out infinite}
+.bk-scene .gs.b{animation-delay:-3.5s}
+@keyframes bk-gust{0%{stroke-dashoffset:260;opacity:0}15%{opacity:.9}55%{stroke-dashoffset:0;opacity:.9}85%{opacity:0}100%{stroke-dashoffset:-260;opacity:0}}
+.bk-scene .lv{animation:bk-blow 9s linear infinite}
+.bk-scene .lv.b{animation-duration:12s;animation-delay:-4s}
+.bk-scene .lv.c{animation-duration:10s;animation-delay:-7s}
+@keyframes bk-blow{0%{transform:translate(-30px,88px) rotate(0)}25%{transform:translate(90px,74px) rotate(90deg)}50%{transform:translate(200px,86px) rotate(200deg)}75%{transform:translate(300px,70px) rotate(290deg)}100%{transform:translate(430px,80px) rotate(380deg)}}
+@media (prefers-reduced-motion: reduce){.bk-scene *{animation:none!important}}
