@@ -1836,11 +1836,11 @@ html[data-yshead]:not([data-pt="night"]) body :is(header,#hdr,.pt-bar,.tabbar){b
 <script id="ys-head-js">
 (function(){
   var K='ys-head', O=[['sand','חול'],['sage','מרווה'],['lilac','לילך']];
-  function get(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sand'; }
+  function get(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'lilac'; }
   function apply(v){ if(v==='sand') document.documentElement.removeAttribute('data-yshead'); else document.documentElement.setAttribute('data-yshead', v); }
   apply(get());
   function add(pn){ if(!pn || pn.querySelector('.ys-head-seg')) return; var cur=get();
-    var p=document.createElement('p'); p.textContent='רקע הכותרת (לבדיקה)';
+    var p=document.createElement('p'); p.textContent='רקע הכותרת';
     var g=document.createElement('div'); g.className='pt-seg ys-head-seg'; g.setAttribute('role','group'); g.setAttribute('aria-label','רקע הכותרת');
     O.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.setAttribute('aria-pressed', String(o[0]===cur));
       b.onclick=function(ev){ ev.stopPropagation(); try{ localStorage.setItem(K,o[0]); }catch(e){} apply(o[0]); g.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); }); };
@@ -1874,6 +1874,8 @@ html body .bk-scene svg{bottom:-2px!important}
 /* פחות רווח בסוף הדף */
 html body main{min-height:0!important;padding-bottom:20px!important}
 html body footer.ys-sign{margin-top:18px!important}
+html body{padding-bottom:18px!important}
+@media (max-width:640px){ html body{padding-bottom:70px!important} }
 </style>
 <script id="ys-onerow-js">
 (function(){
