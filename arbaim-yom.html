@@ -680,7 +680,7 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 
 /* ===== עיצוב 2026: גוונים, ראש צבעוני, סצנת הצמח ===== */
 :root{--head:#E4ECE1;--ring-off:#DCE3DA}
-html[data-tone="sky"]{--background:#F6F8F9;--foreground:#15303F;--primary:#2F6690;--secondary:#DFE8ED;--secondary-foreground:#15303F;--muted:#EAF0F3;--muted-foreground:#4F6573;--border:#DCE5EA;--head:#DFE8ED;--ring-off:#D3DEE5;--deep:#15303F}
+html[data-tone="sky"]{--background:#F6F8F9;--foreground:#15303F;--primary:#2F6E9E;--secondary:#DFE8ED;--secondary-foreground:#15303F;--muted:#EAF0F3;--muted-foreground:#4F6573;--border:#DCE5EA;--head:#DFE8ED;--ring-off:#D3DEE5;--deep:#15303F}
 html[data-tone="lilac"]{--background:#F8F6FA;--foreground:#2A2340;--primary:#5B4C82;--secondary:#E9E4F0;--secondary-foreground:#2A2340;--muted:#EFEBF3;--muted-foreground:#625A75;--border:#E4DEEB;--head:#E9E4F0;--ring-off:#DDD6E8;--deep:#2A2340}
 html[data-tone="sand"]{--primary:#6B5634;--secondary:#EFE8D9;--secondary-foreground:#3A2E1A;--head:#EFE8D9;--ring-off:#E4DBC7}
 html[data-theme="night"]{--head:#17302A;--ring-off:#2A463F}
@@ -750,7 +750,7 @@ body.ay-plain .ay-top{background:var(--background);border-bottom-color:transpare
 .ay-ex{border-radius:24px;padding:0 20px}
 .ay-ex .ay-ex-body,.ay-ex .ay-ex-body>div{border-radius:0 0 24px 24px}
 @media (prefers-reduced-motion:reduce){.ay-calm .ay-plant{animation:none!important}}
-.ay-main{padding-bottom:calc(185px + env(safe-area-inset-bottom))}
+.ay-main{padding-bottom:calc(var(--ay-bh,0px) + 18px)}
 
 /* רקע לבחירה */
 :root{--tint:#F3F7F2}
@@ -767,6 +767,58 @@ html[data-bg="mist"]{--background:#F5F7F8}
 .ay-onb .ay-dots i{transition:background-color .4s ease,width .3s ease}
 .ay-onb .ay-onb-page h2{color:var(--primary)}
 body.ay-tut .ay-top .ay-icon{color:#2F6E9E}
+
+/* סבב 5: מסך היום בלי גלילה, זרע חי, כחול */
+.ay-seedg .ay-halo{fill:none;stroke:var(--primary);stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center;animation:ay-halo 3.6s ease-out infinite}
+.ay-seedg .h2{animation-delay:1.2s}.ay-seedg .h3{animation-delay:2.4s}
+.ay-seedg .ay-bud{fill:none;stroke:var(--primary);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:14;stroke-dashoffset:14;animation:ay-bud 1.4s .3s var(--ease-soft) forwards}
+.ay-seedg .ay-bud-l{fill:var(--primary);transform-box:fill-box;transform-origin:100% 100%;transform:scale(0);animation:ay-budl .9s 1.3s var(--ease-spring) forwards}
+.ay-seedg .ay-bud-l.r{transform-origin:0 100%}
+.ay-seedg .ay-spark{fill:var(--gold);opacity:0;animation:ay-spark 4s ease-in-out infinite}
+.ay-seedg .s2{animation-delay:1.3s}.ay-seedg .s3{animation-delay:2.6s}
+@keyframes ay-halo{0%{transform:scale(.5);opacity:.5}100%{transform:scale(1.7);opacity:0}}
+@keyframes ay-bud{to{stroke-dashoffset:0}}
+@keyframes ay-budl{to{transform:scale(1)}}
+@keyframes ay-spark{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.9;transform:translateY(-6px)}}
+.ay-cd-u{background:color-mix(in srgb,var(--primary) 8%,#fff)}
+/* התאמה לגובה המסך במסך היום */
+body.ay-fit .ay-main{min-height:calc(100dvh - var(--ay-th,64px) - 10px);padding-top:0}
+body.ay-fit .ay-screen,body.ay-fit .ay-home{flex:1;display:flex;flex-direction:column}
+body.ay-fit .ay-home{justify-content:space-between;gap:clamp(2px,1vh,10px)}
+body.ay-fit .ay-plant-wrap{flex:1 1 0;height:auto;min-height:70px;max-height:220px}
+body.ay-fit .ay-num{font-size:clamp(3.4rem,11vh,7rem)}
+body.ay-fit .ay-day{margin-top:0}
+body.ay-fit .ay-task{font-size:clamp(1.15rem,3vh,1.55rem);margin:clamp(4px,1.2vh,14px) 0}
+body.ay-fit .ay-do{min-height:clamp(48px,7vh,62px)}
+body.ay-fit .ay-anchors{margin-top:0}
+body.ay-fit .ay-toggle{min-height:clamp(38px,5vh,44px)}
+body.ay-fit .ay-row2 .ay-mini .ay-link{min-height:34px}
+body.ay-fit .ay-urge{margin-top:2px;min-height:clamp(40px,5.6vh,50px)}
+body.ay-fit .ay-extra{margin-top:2px}
+body.ay-fit .ay-cd-u{padding:6px 6px}
+body.ay-fit .ay-cd-u b{font-size:clamp(1.6rem,4.6vh,2.2rem)}
+
+.ay-row2{display:flex;flex-direction:column;align-items:center}
+body.ay-fit .ay-row2{flex-direction:row;gap:6px;justify-content:center}
+body.ay-fit .ay-mini{margin:0;flex-wrap:nowrap;gap:4px}
+body.ay-fit .ay-row2 .ay-mini .ay-link{width:40px;min-height:40px;padding:0;justify-content:center;border:1.5px solid var(--border);border-radius:999px}
+body.ay-fit .ay-row2 .ay-mini .ay-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.ay-fit .ay-row2 .ay-mini svg.ic{width:17px;height:17px}
+body.ay-fit .ay-cheer-text:empty{display:none}
+body.ay-fit .ay-num{font-size:clamp(3rem,9.5vh,6.5rem)}
+body.ay-fit .ay-plant-wrap{min-height:90px}
+.ay-nav button{min-height:52px;padding-top:6px}
+.ay-help{margin:6px 0 4px;min-height:42px}
+
+body.ay-fit #dayBox>.ty-small:first-child{display:none}
+body.ay-fit .ay-verse-chip{min-height:34px;font-size:.8rem;padding:0 12px}
+body.ay-fit .ay-plant-wrap{min-height:72px}
+body.ay-fit .ay-home>.ay-plant-wrap:first-child{margin-top:-4px}
+body.ay-fit .ay-cd{margin:2px 0}
+body.ay-fit .ay-day .ty-small{line-height:1.3}
+@media (max-height:700px){body.ay-fit .ay-task{font-size:clamp(1.05rem,2.8vh,1.3rem);line-height:1.3}body.ay-fit .ay-urge{min-height:38px;font-size:.9rem}}
+.ay-twin>input,.ay-twin .field input{min-width:0;width:100%;box-sizing:border-box}
+body.ay-fit .ay-plant-wrap{overflow:hidden}
 </style>
 </head>
 <body class="ay">
@@ -974,7 +1026,7 @@ function themePref(){ return pref("arbaim-yom-theme","auto"); }
 function themeNow(){ return "day"; }
 function bgPref(){ const b=pref("arbaim-yom-bg","white"); return ["white","cream","tint","stone","mist"].includes(b)?b:"white"; }
 function setBg(b){ setPref("arbaim-yom-bg",b); applyTheme(); render(true); }
-function tonePref(){ const t=pref("arbaim-yom-tone","sage"); return ["sage","sky","lilac","sand"].includes(t)?t:"sage"; }
+function tonePref(){ const t=pref("arbaim-yom-tone","sky"); return ["sage","sky","lilac","sand"].includes(t)?t:"sage"; }
 function applyTheme(){ const t=themeNow(); document.documentElement.dataset.theme=t; document.documentElement.dataset.tone=tonePref(); document.documentElement.dataset.bg=bgPref(); const bg=getComputedStyle(document.documentElement).getPropertyValue("--head").trim(); $('meta[name="theme-color"]').setAttribute("content",bg||(t==="night"?"#0F221E":"#FBF8F1")); }
 $("#setBtn").innerHTML=ic("gear",21); $("#setBtn").onclick=()=>{ if(screen!=="settings") go("settings"); else if(NAV.length) goBack(); else tab("today"); };
 function setTheme(t){ setPref("arbaim-yom-theme",t); applyTheme(); render(true); }
@@ -1035,7 +1087,7 @@ function plantSVG(steps,label){
     ? `<g class="ay-tip" style="transform:translate(${tip.x.toFixed(1)}px,${tip.y.toFixed(1)}px)"><g class="ay-flower" transform="translate(0 -6)">${[0,60,120,180,240,300].map(a=>`<circle class="ay-petal" cx="0" cy="-6.5" r="4.6" transform="rotate(${a})"/>`).join("")}<circle class="ay-flower-heart" r="4"/></g></g>`
     : `<g class="ay-tip" style="transform:translate(${tip.x.toFixed(1)}px,${tip.y.toFixed(1)}px)"><path class="ay-sprout" d="M0 0 C-2 -6 -8 -8 -11 -7 C-10 -2 -5 1 0 0Z"/><path class="ay-sprout" d="M0 0 C2 -6 8 -8 11 -7 C10 -2 5 1 0 0Z"/></g>`;
   return `<svg class="ay-plant" viewBox="0 0 140 200" role="img" aria-label="${esc(label)}"><g class="ay-plant-zoom" style="transform:scale(${zoom.toFixed(3)})">
-    <ellipse class="ay-soil" cx="70" cy="187" rx="30" ry="5"/>${steps===0?`<ellipse class="ay-seed" cx="70" cy="181" rx="5" ry="3.5"/>`:""}
+    <ellipse class="ay-soil" cx="70" cy="187" rx="30" ry="5"/>${steps===0?`<g class="ay-seedg"><circle class="ay-halo" cx="70" cy="176" r="11"/><circle class="ay-halo h2" cx="70" cy="176" r="11"/><circle class="ay-halo h3" cx="70" cy="176" r="11"/><ellipse class="ay-seed" cx="70" cy="181" rx="6" ry="4.2"/><path class="ay-bud" d="M70 178 C70 172 70 168 70 165"/><path class="ay-bud-l" d="M70 167 C66 162 61 162 59 164 C62 168 66 168 70 167Z"/><path class="ay-bud-l r" d="M70 167 C74 162 79 162 81 164 C78 168 74 168 70 167Z"/><circle class="ay-spark" cx="54" cy="160" r="1.6"/><circle class="ay-spark s2" cx="88" cy="156" r="1.3"/><circle class="ay-spark s3" cx="76" cy="146" r="1.1"/></g>`:""}
     <path class="ay-stem" d="${STEM}" pathLength="40" style="stroke-dasharray:${steps} 41;opacity:${steps>0?1:0}"/>${leaves}${top}</g></svg>`;
 }
 /* ===== מנוע הנשימה: שאיפה, השהייה, נשיפה ===== */
@@ -1152,9 +1204,9 @@ function todayHTML(){
     h+=`<div class="ay-do-wrap" id="doWrap"><button type="button" class="ay-do" id="doBtn" aria-pressed="${done}" onclick="pressDo(${n})">${done?ic("check"):""}עשיתי</button></div>
     <p class="ty-small is-muted ay-cheer-text" id="cheerText" aria-live="polite">${done?"<span>יפה מאוד. עוד צעד בדרך.</span>":""}</p>`;
   }
-  h+=`<div class="ay-anchors" role="group" aria-label="העוגנים של היום">
+  h+=`<div class="ay-row2"><div class="ay-anchors" role="group" aria-label="העוגנים של היום">
     ${[["m","בוקר","עוגן הבוקר","sunrise"],["e","ערב","עוגן הערב","sunset"]].map(([k,l,nm,i])=>`<button type="button" class="ay-toggle" aria-label="${nm}" aria-pressed="${!!r[k]}" onclick="toggleA(this,${n},'${k}')">${ic(i)}${l}<span class="ay-toggle-dot"></span></button>`).join("")}</div>
-    <div class="ay-mini"><button class="ay-link" onclick="go('settings',()=>{setFocus='cal'})">${ic("bell")}תזכורת ביומן</button><button class="ay-link" onclick="shareDay(${n})">${ic("share")}לשתף מישהו קרוב</button></div>`;
+    <div class="ay-mini"><button class="ay-link" onclick="go('settings',()=>{setFocus='cal'})">${ic("bell")}<span>תזכורת ביומן</span></button><button class="ay-link" onclick="shareDay(${n})">${ic("share")}<span>לשתף מישהו קרוב</span></button></div></div>`;
   if(!viewDay||viewDay===idx) h+=`<button type="button" class="ay-urge" onclick="nav(()=>showSheet('wave'))">${ic("waves")}בא לי לחזור להרגל עכשיו</button>`;
   const dx=(DAY_EX[n]||[]).filter(exOk);
   h+=`<div class="ay-extra">${r.waves?`<span class="ty-small ay-waves">${r.waves===1?"גל אחד עבר היום":r.waves+" גלים עברו היום"}</span>`:""}
@@ -1546,8 +1598,11 @@ function adminBar(){
 
 /* ===== ציור ===== */
 function wrap(html,calm,dx){ return `<div class="ay-screen${calm?" calm":""}" style="--dx:${dx||0}px">${html}</div>`; }
-function render(calm,fromTab){
-  const nb=$("#bottom"); document.body.classList.toggle("ay-tut", screen==="tour" || (!state.start&&!state.onb&&screen!=="settings")); document.body.classList.toggle("ay-plain", (!state.start&&screen!=="settings") || screen==="setup" || screen==="tour" || screen==="today");
+function setBh(){ const b=$("#bottom"); const h=(b&&!b.classList.contains("hidden"))?b.getBoundingClientRect().height:0; document.documentElement.style.setProperty("--ay-bh",Math.ceil(h)+"px"); const t=$("#topbar"); if(t) document.documentElement.style.setProperty("--ay-th",Math.ceil(t.getBoundingClientRect().height)+"px"); }
+addEventListener("resize",()=>setBh());
+function render(calm,fromTab){ _render(calm,fromTab); setBh(); requestAnimationFrame(setBh); }
+function _render(calm,fromTab){
+  const nb=$("#bottom"); document.body.classList.toggle("ay-fit", !!state.start && screen==="today"); document.body.classList.toggle("ay-tut", screen==="tour" || (!state.start&&!state.onb&&screen!=="settings")); document.body.classList.toggle("ay-plain", (!state.start&&screen!=="settings") || screen==="setup" || screen==="tour" || screen==="today");
   if(!state.start && screen==="settings"){ $("#tTitle").textContent="הגדרות"; nb.classList.add("hidden"); $("#main").innerHTML=wrap(settingsLite(),calm); return; }
   if(!state.start || screen==="setup"){
     $("#tTitle").textContent=state.start?"ההגדרות":""; nb.classList.add("hidden");
