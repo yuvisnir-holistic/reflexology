@@ -256,7 +256,7 @@
 
   if(progs.length > 1) html += '<div class="card"><h3 class="serif" style="font-size:1.2rem;margin:0 0 4px">תרגולים קודמים</h3><div class="list">' +
     progs.map(function(x){ return '<a href="#p=' + encodeURIComponent(x.key) + '"' + (x.key === cur.key ? ' aria-current="true"' : '') + '><span>' + (x.k ? 'מפגש ' + x.k : 'תרגול') + (x.key === cur.key ? ' · פתוח עכשיו' : '') + '</span><small>' + (x.s ? heDate(x.s) : '') + ' · ' + (x.i || []).length + ' תרגילים</small></a>'; }).join('') + '</div></div>';
-  html += '<footer><p class="nm">יובל שניר</p><span>רפלקסולוגיה ועבודה פנימית</span><br><a href="https://yuvalsnir.co.il/" target="_blank" rel="noopener">yuvalsnir.co.il</a></footer>';
+  html += '<footer><p class="nm">יובל שניר</p><span>רפלקסולוג ומטפל הוליסטי</span><br><a href="https://yuvalsnir.co.il/" target="_blank" rel="noopener">yuvalsnir.co.il</a></footer>';
   main.innerHTML = html;
 
   main.addEventListener('click', function(ev){
