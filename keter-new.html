@@ -243,7 +243,10 @@ html[data-ds=forest] .h-n .dot{stroke:color-mix(in oklab,var(--c) 60%,var(--ds-i
 .h-panel{min-height:17.5rem}.h-panel h2{font:500 3.1rem/1.15 var(--ds-serif)}.h-q{margin:.8rem 0 1.1rem;font:500 1.4rem/1.45 var(--ds-serif)}
 .h-panel .tone{border-color:var(--c);background:color-mix(in oklab,var(--c) 14%,var(--ds-card))}
 .h-panel.br{display:grid;justify-items:center;align-content:center;gap:.25rem;text-align:center}
-.h-orb{position:relative;display:grid;place-items:center;width:9.5rem;height:9.5rem;margin-bottom:.5rem}.h-orb i{position:absolute;inset:0;border-radius:50%;background:color-mix(in oklab,#14939E 22%,transparent);transform:scale(var(--s));transition:transform var(--d) ease-in-out}.h-orb i+i{inset:16%;background:color-mix(in oklab,#14939E 30%,transparent)}.h-orb b{position:relative;font:500 3.2rem/1 var(--ds-serif)}
+.h-orb{position:relative;display:grid;place-items:center;width:9.5rem;height:9.5rem;margin-bottom:.5rem}.h-rings{position:absolute;inset:0;transform:scale(var(--s));animation:h-idle 9s ease-in-out infinite alternate}.h-orb.run .h-rings{animation:none;transition:transform var(--d) ease-in-out}
+.h-rings i{--tl:oklch(.606 .1 204);position:absolute;inset:0;border:1px solid color-mix(in oklab,var(--tl) 55%,#fff);background:color-mix(in oklab,var(--tl) 6%,transparent);border-radius:47% 53% 51% 49%/52% 47% 53% 48%;animation:h-drift 46s linear infinite}.h-rings i:nth-child(2){inset:13%;border-radius:53% 47% 48% 52%/47% 53% 47% 53%;animation-duration:34s;animation-direction:reverse}.h-rings i:nth-child(3){inset:27%;border-radius:49% 51% 54% 46%/53% 48% 52% 47%;animation-duration:26s}
+.h-orb b{position:relative;display:block;width:32%;height:32%}.h-orb b svg{display:block;width:100%;height:100%}
+@keyframes h-idle{from{transform:scale(.8)}to{transform:scale(.94)}}@keyframes h-drift{to{transform:rotate(360deg)}}
 .h-now{font:500 1.25rem/1.4 var(--ds-serif)}.h-panel.br .k-chips{justify-content:center;margin-top:.7rem}
 .h-mid .h-b{margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid var(--ds-border)}.h-list .h-b+.h-b{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--ds-border)}
 .h-v{display:block;color:var(--ds-ink);font:500 1.3rem/1.7 var(--ds-serif);text-decoration:none}
@@ -264,13 +267,17 @@ html[data-ds=forest] .h-n .dot{stroke:color-mix(in oklab,var(--c) 60%,var(--ds-i
 /* נשימה ושעון על מסך מלא */
 #kBox.k-nsh{grid-template-rows:auto minmax(0,1fr)}#kBox.k-nsh header{justify-content:space-between;border:0;background:none}.k-nsh .k-seg{margin:0}.k-nsh .k-back{margin:0}
 .n-in{display:flex;flex-direction:column;align-items:center;gap:1.1rem;overflow:auto;padding:.5rem 1rem calc(1.6rem + env(safe-area-inset-bottom,0px))}.n-in>:first-child{margin-top:auto}.n-in>:last-child{margin-bottom:auto}
-.n-br{display:grid;justify-items:center;gap:.2rem;text-align:center}.k-nsh .h-orb{width:min(78vw,46vh,30rem);height:min(78vw,46vh,30rem);margin-bottom:.9rem}.k-nsh .h-orb b{font-size:clamp(4rem,14vh,7.5rem)}.k-nsh .h-now{font-size:1.7rem}.k-nsh .h-cnt{font-size:1.25rem}
+.n-br{display:grid;justify-items:center;gap:.2rem;text-align:center}.k-nsh .h-orb{width:min(78vw,46vh,30rem);height:min(78vw,46vh,30rem);margin-bottom:.9rem}
+/* ההסבר מופיע רק במעבר עכבר על העיגול או השעון, ובטלפון בנגיעה */
+.k-nsh .h-now,.k-nsh .h-cnt,.n-note{opacity:0;transition:opacity .4s}.k-nsh .h-orb,.n-ck{cursor:pointer;-webkit-tap-highlight-color:transparent}.k-nsh.hint :is(.h-now,.h-cnt,.n-note){opacity:1}
+@media (hover:hover){.k-nsh .h-orb:hover~p,.n-ck:hover+.n-note{opacity:1}}
+.k-nsh .h-now{font-size:1.7rem}.k-nsh .h-cnt{font-size:1.25rem}
 .n-go{justify-content:center;min-width:9rem;min-height:3.1rem;background:var(--ds-active);font-size:1.1rem}
 .n-set{width:min(27rem,100%);margin-bottom:0}.n-steps{padding:.1rem 1.1rem 1.1rem}.n-pre{margin-bottom:.8rem}.n-pre [aria-pressed=true]{background:var(--ds-primary);border-color:var(--ds-primary);color:var(--ds-primary-ink)}
 .n-st{display:flex;align-items:center;gap:.7rem;padding:.35rem 0}.n-st span{flex:1}.n-st b{min-width:2.4rem;font-weight:600;text-align:center}.n-st button{width:2.75rem;height:2.75rem;border:1px solid var(--ds-line);border-radius:50%;background:var(--ds-card);color:var(--ds-ink);font-size:1.35rem;line-height:1;cursor:pointer}.n-st button:disabled{opacity:.35;cursor:default}.n-steps p{margin-top:.6rem;line-height:1.55}
-#kBox.k-dark.ck{background:#000;color:#fff}.n-ck{width:min(88vw,66vh,38rem);height:auto;color:#fff}.n-ck g{transform-box:view-box;transform-origin:150px 150px}.n-ck .hh,.n-ck .mm{fill:#fff}.n-ck .ss{stroke:#fff;stroke-width:2;stroke-linecap:round;transition:transform .22s cubic-bezier(.34,1.8,.64,1)}.n-ck .ss circle{fill:#000}.n-note{max-width:24rem;font-size:1.1rem;line-height:1.6;text-align:center}
+#kBox.k-dark.ck{background:#000;color:#fff}.n-ck{width:min(88vw,66vh,38rem);height:auto;color:#fff}.n-ck g{transform-box:view-box;transform-origin:150px 150px}.n-ck .hh,.n-ck .mm{fill:#fff}.n-ck .ss{stroke:#fff;stroke-width:2;stroke-linecap:round;transition:transform .22s cubic-bezier(.34,1.8,.64,1)}.n-ck .ss circle{fill:#000}.n-cw{position:relative;display:grid}.n-note{position:absolute;top:calc(100% + 1.2rem);left:50%;width:min(24rem,88vw);transform:translateX(-50%);pointer-events:none;font-size:1.1rem;line-height:1.6;text-align:center}
 #kBox.ck .ds-seg{border-color:#444;background:#161616}#kBox.ck .ds-seg button{color:#ddd}#kBox.ck .ds-seg button[aria-pressed=true]{background:#3a3a3a;color:#fff}
-@media (orientation:landscape) and (max-height:500px){.n-in{gap:.6rem;padding-top:0}.n-br{grid-template-columns:auto minmax(0,15rem);column-gap:2rem;align-items:center}.k-nsh .h-orb{grid-row:1/3;width:52vh;height:52vh;margin:0}.k-nsh .h-now{align-self:end}.k-nsh .h-cnt{align-self:start}.n-ck{width:74vh}.n-note{display:none}}
+@media (orientation:landscape) and (max-height:500px){.n-in{gap:.6rem;padding-top:0}.n-br{position:relative}.k-nsh .h-orb{width:52vh;height:52vh;margin:0}.k-nsh .h-now,.k-nsh .h-cnt{position:absolute;top:32%;inset-inline-start:calc(100% + 1.5rem);white-space:nowrap}.k-nsh .h-cnt{top:52%}.n-ck{width:62vh}.n-note{top:calc(100% + .3rem);width:min(44rem,92vw);font-size:1rem}}
 /* לימוד, פסוקים, שמות ויומן */
 .k-row{margin:-.5rem 0 1.1rem}
 .k-fav .ds-ic{width:1rem;height:1rem;margin-inline-end:.4rem}.k-fav[aria-pressed=true]{background:var(--ds-active)}.k-fav[aria-pressed=true] .ds-ic{fill:currentColor}
@@ -582,8 +589,11 @@ const BPRE = [['לפי השם', BDEF], ['קל, להתחלה', {i:3, h1:3, h2:3, 
 /* הנשיפה תמיד ארוכה מהשאיפה, לפחות בשנייה */
 const bfix = c => { const o = {}; Object.keys(BDEF).forEach(k => { const v = Math.round(+c[k]); o[k] = Math.min(BLIM[k][1], Math.max(BLIM[k][0], Number.isFinite(v) ? v : BDEF[k])); }); o.e = Math.max(o.e, o.i+1); return o; };
 let BC; try{ BC = bfix(JSON.parse(localStorage.getItem('kt-breath')) || BDEF); }catch(e){ BC = bfix(BDEF); }
-const bseq = c => [{l:'י',t:'שואפים אל המוח',n:c.i,s:1},{l:'י',t:'משהים במוח',n:c.h1,s:1,on:['חכמה']},{l:'ה',t:'נושפים לאט, בהודיה',n:c.e,s:.62,on:['בינה']},{l:'ה',t:'נחים רגע',n:c.r,s:.62,on:['בינה']},{l:'ו',t:'שואפים אל הסרעפת',n:c.i,s:1,six:c.h2<1},{l:'ו',t:'משהים בסרעפת',n:c.h2,s:1,six:1},{l:'ה',t:'נושפים לאט, בהודיה',n:c.e,s:.62,on:['מלכות']},{l:'ה',t:'נחים רגע',n:c.r,s:.62,on:['מלכות']}].filter(x => x.n>0);
+const bseq = c => [{l:'י',t:'שואפים אל המוח',n:c.i,s:1},{l:'י',t:'משהים במוח',n:c.h1,s:1,on:['חכמה']},{l:'ה',t:'נושפים לאט, בהודיה',n:c.e,s:.6,on:['בינה']},{l:'ה',t:'נחים רגע',n:c.r,s:.6,on:['בינה']},{l:'ו',t:'שואפים אל הסרעפת',n:c.i,s:1,six:c.h2<1},{l:'ו',t:'משהים בסרעפת',n:c.h2,s:1,six:1},{l:'ה',t:'נושפים לאט, בהודיה',n:c.e,s:.6,on:['מלכות']},{l:'ה',t:'נחים רגע',n:c.r,s:.6,on:['מלכות']}].filter(x => x.n>0);
 let BR = bseq(BC);
+/* העיגול של Lovable: שלוש טבעות לא מושלמות שמסתובבות לאט. האות בכתב סת״ם, מאותן צורות כמו האלף בית האשורי */
+const LTI = {'י':9, 'ה':4, 'ו':5}, ltSVG = l => { const g = K.stam[LTI[l]], [x,y,w,h] = g[1]; return `<svg viewBox="${x+w/2-750} ${y+h/2-750} 1500 1500" fill="currentColor"><path d="${g[2]}"/></svg>`; };
+const ORB = '<div class="h-orb" aria-hidden="true"><div class="h-rings"><i></i><i></i><i></i></div><b></b></div>';
 const SIX = ['חסד','גבורה','תפארת','נצח','הוד','יסוד'];
 let hSel = null, br = null, exOff = 0;
 const homeHTML = () => `<div class="h-head"><span class="k-tree" aria-hidden="true"></span><div><h1 class="k-verse">רוֹפֵא כָל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת</h1><p class="k-date">${dates()}</p></div><button type="button" class="k-search" data-find>${IC.search}<span>חיפוש איבר, תופעה, סימן או תרגיל</span></button></div><div id="kDay"></div>`;
@@ -593,7 +603,7 @@ function treeSVG(){
 }
 const today = () => DAYSEF[new Date().getDay()];
 function panelHTML(){
-  if(br){ const f = BR[br.p]; return `<div class="h-panel br" style="--s:${f.s};--d:${f.n}s"><div class="h-orb" aria-hidden="true"><i></i><i></i><b>${f.l}׳</b></div><p class="h-now" aria-live="polite">${f.t}</p><p class="h-cnt">${br.c+' מתוך '+f.n}</p><div class="k-chips"><button type="button" class="k-chip" data-breath>לסיים</button><a class="k-chip" href="#nsh">מסך מלא וזמנים</a></div></div>`; }
+  if(br){ const f = BR[br.p]; return `<div class="h-panel br" style="--s:${f.s};--d:${f.n}s">${ORB}<p class="h-now" aria-live="polite">${f.t}</p><p class="h-cnt">${br.c+' מתוך '+f.n}</p><div class="k-chips"><button type="button" class="k-chip" data-breath>לסיים</button><a class="k-chip" href="#nsh">מסך מלא וזמנים</a></div></div>`; }
   const n = hSel || today(), s = K.sefs.find(x => x.name===n), t = n===today(), d = DAYSEF.indexOf(n), q = s.ask[0].split('?')[0]+'?';
   return `<div class="h-panel" style="--c:${sefC(s)}"><p class="h-lb"><i></i>${t ? 'ספירת '+DAYN[d] : d>=0 ? DAYN[d] : 'מהספירות העליונות'}</p><h2>${n}</h2><p>${esc(s.quality)}</p><p class="h-q">${esc(q)}</p><div class="k-chips"><a class="k-chip tone" href="${H('sef',n)}">לפתוח את הספירה</a>${t ? '<button type="button" class="k-chip" data-breath>לנשום רגע</button><a class="k-chip" href="#nsh:clock">שעון</a>' : '<button type="button" class="k-chip" data-today>חזרה להיום</button>'}</div></div>`;
 }
@@ -613,12 +623,12 @@ async function homeFill(){
   homePaint();
 }
 const SIXN = f => SIX.slice(0, Math.max(1, Math.ceil(br.c/f.n*6)));
-function orbPaint(el){ const f = br && BR[br.p]; if(!el) return; const s = f ? f.s : .62; el.style.setProperty('--s', s); el.style.setProperty('--d', (f ? f.n : 1)+'s'); el.querySelector('.h-orb b').textContent = f ? f.l+'׳' : ''; const w = el.querySelector('.h-now'), x = f ? f.t : 'מוכנים? לחיצה על התחלה'; if(w.textContent!==x) w.textContent = x; el.querySelector('.h-cnt').innerHTML = f ? br.c+' מתוך '+f.n : '&nbsp;'; }
+function orbPaint(el){ const f = br && BR[br.p]; if(!el) return; const s = f ? f.s : .85; el.style.setProperty('--s', s); el.style.setProperty('--d', (f ? f.n : 1)+'s'); el.querySelector('.h-orb').classList.toggle('run', !!f); const L = el.querySelector('.h-orb b'), l = f ? f.l : ''; if(L.dataset.l!==l){ L.dataset.l = l; L.innerHTML = l ? ltSVG(l) : ''; } const w = el.querySelector('.h-now'), x = f ? f.t : 'מוכנים? לחיצה על התחלה'; if(w.textContent!==x) w.textContent = x; el.querySelector('.h-cnt').innerHTML = f ? br.c+' מתוך '+f.n : '&nbsp;'; }
 function homePaint(){
   const f = br && BR[br.p]; const nb = document.querySelector('.k-nsh .n-br'); if(nb){ orbPaint(nb); const g = document.querySelector('.n-go'); if(g) g.textContent = br ? 'לעצור' : 'התחלה'; }
   const p = $('hPanel'); if(!p) return; const old = p.querySelector('.h-panel.br');
   if(f && old) orbPaint(old);
-  else { p.innerHTML = panelHTML(); if(f){ const e = p.querySelector('.h-panel'); e.style.setProperty('--s', .62); e.offsetWidth; requestAnimationFrame(() => orbPaint(e)); } }
+  else { p.innerHTML = panelHTML(); if(f){ const e = p.querySelector('.h-panel'); e.style.setProperty('--s', .6); e.offsetWidth; requestAnimationFrame(() => orbPaint(e)); } }
   const on = f ? (f.six ? SIXN(f) : f.on || []) : [];
   document.querySelectorAll('.h-n').forEach(g => { const n = g.dataset.sf; g.classList.toggle('lit', on.includes(n)); g.classList.toggle('today', !f && n===today()); g.classList.toggle('sel', !f && n===(hSel||today())); g.setAttribute('aria-pressed', !f && n===(hSel||today())); });
   const T = document.querySelector('.h-tree'); if(T) T.classList.toggle('br', !!f);
@@ -631,7 +641,7 @@ const stepsHTML = () => `<div class="k-chips n-pre">${BPRE.map((x,i) => `<button
 const clockSVG = () => `<svg class="n-ck" viewBox="0 0 300 300" role="img" aria-label="שעון עם מחוג שניות"><g fill="currentColor">${[...Array(12)].map((x,h) => `<rect x="144" y="${h%3 ? 12 : 10}" width="12" height="${h%3 ? 24 : 30}" rx="1" transform="rotate(${h*30} 150 150)"/>`).join('')}</g><g class="hh"><rect x="144" y="78" width="12" height="80" rx="2"/></g><g class="mm"><rect x="145" y="34" width="10" height="124" rx="2"/></g><circle cx="150" cy="150" r="12" fill="currentColor"/><g class="ss"><line x1="150" y1="176" x2="150" y2="26"/><circle cx="150" cy="150" r="5"/></g></svg>`;
 function openNsh(a){
   const ck = a==='clock', keep = br && !ck; const o = $('kBox'); if(o) o.remove(); clearInterval(ckT); if(!keep && br) breath(false);
-  document.body.insertAdjacentHTML('beforeend', `<div id="kBox" class="k-nsh${ck ? ' k-dark ck' : ''}" role="dialog" aria-label="${ck ? 'שעון' : 'נשימה'}"><header><div class="ds-seg k-seg" role="group" aria-label="תצוגה"><button type="button" data-nv="" aria-pressed="${!ck}">נשימה</button><button type="button" data-nv="clock" aria-pressed="${ck}">שעון</button></div><button type="button" class="k-back" data-back>${IC.x}<span>סגירה</span></button></header><div class="n-in">${ck ? `${clockSVG()}<p class="n-note">להביט במחוג השניות, שנייה ועוד שנייה. התנועה המדודה מאיטה את הקצב שבפנים.</p>` : `<div class="n-br"><div class="h-orb" aria-hidden="true"><i></i><i></i><b></b></div><p class="h-now" aria-live="polite"></p><p class="h-cnt"></p></div><button type="button" class="k-chip n-go"></button><details class="k-acc n-set"><summary><span>זמני הנשימה</span><i class="k-pl" aria-hidden="true"></i></summary><div class="n-steps">${stepsHTML()}</div></details>`}</div></div>`);
+  document.body.insertAdjacentHTML('beforeend', `<div id="kBox" class="k-nsh${ck ? ' k-dark ck' : ''}" role="dialog" aria-label="${ck ? 'שעון' : 'נשימה'}"><header><div class="ds-seg k-seg" role="group" aria-label="תצוגה"><button type="button" data-nv="" aria-pressed="${!ck}">נשימה</button><button type="button" data-nv="clock" aria-pressed="${ck}">שעון</button></div><button type="button" class="k-back" data-back>${IC.x}<span>סגירה</span></button></header><div class="n-in">${ck ? `<div class="n-cw">${clockSVG()}<p class="n-note">להביט במחוג השניות, שנייה ועוד שנייה. התנועה המדודה מאיטה את הקצב שבפנים.</p></div>` : `<div class="n-br">${ORB}<p class="h-now" aria-live="polite"></p><p class="h-cnt"></p></div><button type="button" class="k-chip n-go"></button><details class="k-acc n-set"><summary><span>זמני הנשימה</span><i class="k-pl" aria-hidden="true"></i></summary><div class="n-steps">${stepsHTML()}</div></details>`}</div></div>`);
   document.body.style.overflow = 'hidden'; awake(true); const el = $('kBox'); el.querySelector('[data-back]').focus({preventScroll:true});
   if(matchMedia('(max-width:760px)').matches && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
   if(ck){ let b = null; const tick = () => { const s = $('kBox') && $('kBox').querySelector('.n-ck'); if(!s){ clearInterval(ckT); return; } const d = new Date(), n = Math.floor(d/1000); if(b===null) b = n-d.getSeconds(); const m = d.getMinutes()+d.getSeconds()/60; s.querySelector('.ss').style.transform = `rotate(${(n-b)*6}deg)`; s.querySelector('.mm').style.transform = `rotate(${m*6}deg)`; s.querySelector('.hh').style.transform = `rotate(${(d.getHours()%12)*30+m/2}deg)`; }; tick(); ckT = setInterval(tick, 200); }
@@ -645,6 +655,7 @@ let brT; function breath(on){ clearInterval(brT); br = on ? {p:0, c:1} : null; h
 document.addEventListener('click', e => { const q = s => e.target.closest && e.target.closest(s); let x;
   if(x = q('.h-n')){ if(br) breath(false); hSel = x.dataset.sf; homePaint(); }
   else if(q('[data-breath]')) { breath(!br); const b = $('hPanel') && $('hPanel').querySelector('[data-breath]'); if(b) b.focus({preventScroll:true}); }
+  else if(q('.k-nsh .h-orb') || q('.n-ck')) $('kBox').classList.toggle('hint');
   else if(q('.n-go')) breath(!br);
   else if(x = q('[data-nv]')){ history.replaceState(null, '', x.dataset.nv ? '#nsh:clock' : '#nsh'); openNsh(x.dataset.nv); }
   else if(x = q('[data-bp]')) { setB(BPRE[x.dataset.bp][1]); const y = document.querySelector(`[data-bp="${x.dataset.bp}"]`); if(y) y.focus({preventScroll:true}); }
