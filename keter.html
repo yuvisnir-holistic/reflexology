@@ -524,6 +524,8 @@ const IT = {
   breath:{f:'gradual-breathing-exercise.html', n:'תרגיל נשימה הדרגתי', d:'נשימה צעד אחר צעד', i:'wind', s:1},
   nn10:{f:'neshama-neshima-10-weeks.html', n:'נשמה ונשימה, עשרה שבועות', d:'תוכנית שבועית', i:'cal', s:1},
   nn7:{f:'neshama-neshima-7-weeks.html', n:'נשמה ונשימה, שבעה שבועות', d:'בלי אותיות, עם כוונות', i:'cal', s:1},
+  sp8:{f:'shvil-hapiyus-8-weeks.html', n:'שביל הפיוס, שמונה שבועות', d:'עם המקורות', i:'heart', s:1},
+  sp8n:{f:'shvil-hapiyus-8-weeks-plain.html', n:'שביל הפיוס, בלי מקורות', d:'עם החיים במקום עם ה׳', i:'heart', s:1},
   yoman1:{f:'yoman-hashkata-original.html', n:'יומן השקטה, גרסה רגילה', d:'יומן, התבוננות ופסוקים', i:'book', s:1},
   yoman2:{f:'yoman-hashkata.html', n:'יומן השקטה, גרסה מתקדמת', d:'יומן, התבוננות וחוזק', i:'book', s:1},
   arbaim:{f:'arbaim-yom.html', n:'ארבעים יום', d:'תוכנית לשחרור מהרגל', i:'leaf', s:1},
@@ -559,7 +561,7 @@ const cols = n => n%3===0 ? 3 : n>4 && n%4===0 ? 4 : n%2===0 ? 2 : 3;
 const grid = a => `<div class="k-grid" style="--c:${cols(a.length)}">${a.join('')}</div>`;
 const sec = (t, inner, cls) => `<section class="k-sec${cls ? ' '+cls : ''}">${t ? `<h2>${t}</h2>` : ''}${inner}</section>`;
 const tx = (n, d) => `<span class="k-tx"><b>${esc(n)}</b>${d ? `<span>${esc(d)}</span>` : ''}</span>`;
-const AREA = {yesodot:'foot', midot:'elements', tavnit:'water', clinic:'home', card:'patients', site:'map', shvil:'treat', klalei:'tools', neshama:'cond', breath:'cond', nn10:'cond', nn7:'cond', yoman1:'elements', yoman2:'elements', arbaim:'tools', arbaim2:'tools', iqHome:'map', iqFull:'map', avTpl:'patients', tgTpl:'patients', icons:'map'};
+const AREA = {yesodot:'foot', midot:'elements', tavnit:'water', clinic:'home', card:'patients', site:'map', shvil:'treat', klalei:'tools', neshama:'cond', breath:'cond', nn10:'cond', nn7:'cond', sp8:'treat', sp8n:'treat', yoman1:'elements', yoman2:'elements', arbaim:'tools', arbaim2:'tools', iqHome:'map', iqFull:'map', avTpl:'patients', tgTpl:'patients', icons:'map'};
 const pageCard = k => { const i = IT[k]; return `<div class="k-card" data-a="${AREA[k] || i.i}"><a class="k-main" href="${esc(i.f)}" target="_blank" rel="noopener"><span class="k-av">${IC[i.i]}</span>${tx(i.n, i.d)}</a>${i.s ? `<button type="button" class="k-share" data-share="${k}" aria-label="שיתוף ${esc(i.n)}">שיתוף</button>` : ''}</div>`; };
 const linkCard = (h, n, d, ic, cnt) => `<div class="k-card"${ic ? ` data-a="${ic}"` : ''}><a class="k-main" href="${esc(h)}">${ic ? `<span class="k-av">${IC[ic]}</span>` : ''}${tx(n, d)}</a>${cnt != null ? `<span class="n">${cnt}</span>` : ''}</div>`;
 const viewCard = (k, d) => linkCard('#'+k, MENU.find(m => m.k===k).n, d, k);
@@ -955,6 +957,7 @@ const SEND = [
   ['לפני הטיפול', '', [{n:'שאלון היכרות', d:'לפני הטיפול הראשון', i:'sheet', a:'map', v:[['iqHome','5 חלקים, למילוי בבית',null],['iqFull','10 חלקים, השאלון המלא',null]]}, {k:'card'}, {k:'site'}]],
   ['תוכניות', '', [
     {n:'נשמה ונשימה', d:'תוכנית נשימה שבועית', i:'wind', a:'cond', v:[['nn10','10 שבועות, עם האותיות',1],['nn7','7 שבועות, עם כוונות',0]]},
+    {n:'שביל הפיוס', d:'שמונה שבועות של פיוס', i:'heart', a:'treat', v:[['sp8','עם המקורות',1],['sp8n','בלי מקורות, עם החיים',0]]},
     {n:'יומן השקטה', d:'יומן, התבוננות וחיזוק', i:'book', a:'elements', v:[['yoman1','עם פסוקים',1],['yoman2','בלי פסוקים',0]]},
     {n:'ארבעים יום', d:'תוכנית לשחרור מהרגל', i:'leaf', a:'tools', v:[['arbaim','עם פסוקים ואותיות',1],['arbaim2','בלי מקורות',0]]},
     {k:'yesodot', src:1}, {k:'midot', src:1}]],
