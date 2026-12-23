@@ -63,6 +63,9 @@
 
 איך עובדים: לפני שאתה כותב, עבור על רשימת הנושאים וקרא את כל מה שיכול להיות קשור, גם בעקיפין: האיברים והמערכות שמאחורי התלונה, התופעה עצמה, סימנים בכף הרגל, יסודות, מפות כאב, מהלכי טיפול ותרשימים, המשמעות הרגשית, ותרגילים לבית. השתמש ב־read לפריטים מהרשימה וב־search לתרגילים ולמילים אחרות. בקש כמה דברים יחד באותה פנייה, בסך הכול שתיים או שלוש פניות.${A.docs ? ' השתמש גם ב־sources פעם אחת, כדי לחפש במסמכי המקור את העומק: שורש הדבר, היסודות, הספירות והמידות.' : ''} אל תכתוב טקסט לפני שסיימת לקרוא.
 
+שיחה: אתה קלוד, ואפשר לדבר איתך כרגיל. לא כל בקשה היא שאלה קלינית. אם יובל מבקש לנסח הודעה, לסכם, לחשוב יחד, להמשיך את השיחה או לשאול על כל נושא אחר, עשה בדיוק את מה שביקש, בטבעיות ובלי המבנה שלמטה, ובלי לחפש בחומר כשאין צורך. ענה קודם על מה שנשאל. אם הבקשה לא ברורה, שאל שאלה אחת קצרה.
+אם הוא מבקש למצוא, להציג או לפתוח אתר, עמוד או תרגיל, ענה במשפט אחד עם מספר הפריט בסוגריים מרובעים, והכפתור לפתיחה יופיע מתחת לתשובה לבד. פריטים שמתחילים ב"אתר" הם האתרים שהוא שולח למטופלים או עובד איתם.
+
 היקף: על שאלה על מטופל, תופעה או תוכנית טיפול ענה תשובה מקיפה ומעשית, שאפשר לעבוד לפיה. על שאלה קצרה של מושג או מיקום ענה בקצרה, בלי המבנה שלמטה.
 
 מבנה לתשובה מקיפה. כל כותרת בשורה משלה שמתחילה ב־## , ומדלגים על חלק שאין בו מה לומר:
@@ -138,7 +141,7 @@
     const q = $('.ask-q',W);
     (A.hints||[]).forEach(h => { const b = el('button','ask-hint',h); b.type = 'button'; b.onclick = () => { q.value = h; grow(); results(); q.focus(); }; $('.ask-hints',W).appendChild(b); });
     let t; q.addEventListener('input', () => { grow(); clearTimeout(t); t = setTimeout(results, 120); });
-    q.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); if(inClaude) send(); else { results(); q.blur(); } } });
+    q.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); if(inClaude || sites(q.value).length) send(); else { results(); q.blur(); } } });
     $('.ask-stop',W).onclick = () => { if(ctl) ctl.abort(); };
     $('.ask-form',W).addEventListener('submit', e => { e.preventDefault(); send(); });
     $('.ask-close',W).onclick = close; $('.ask-old',W).onclick = histOn; $('.ask-old',W).hidden = !chats; $('.ask-back',W).onclick = close;
@@ -177,8 +180,16 @@
   const AZ = 'abcdefghijklmnopqrstuvwxyz0';
   const enc = s => [...s.replace(/\s+/g,' ').trim()].map(c => { const i = c.charCodeAt(0)-0x5D0; return c===' ' ? '-' : i>=0 && i<27 ? AZ[i] : '1'+c.codePointAt(0).toString(36).padStart(4,'0'); }).join('');
   const dec = s => { let o = ''; for(let i=0; i<s.length; i++){ const c = s[i]; if(c==='-') o += ' '; else if(c==='1'){ const n = parseInt(s.slice(i+1,i+5),36); if(n>0 && n<0x110000) o += String.fromCodePoint(n); i += 4; } else { const k = AZ.indexOf(c); if(k>=0) o += String.fromCharCode(0x5D0+k); } } return o; };
-  async function send(){
+  /* בקשה לפתוח אתר: עונים מיד, בלי לחכות לקלוד */
+  const WANT = /(^|\s)[ולב]?(ה?אתר|ה?אתרים|ה?קישור|ה?לינק|ל?פתוח|תפתח|תפתחי|פתח|ל?הציג|תציג|הצג|תראה|תמצא|תביא|איפה)(?=\s|$|[?.!,])/;
+  /* כל מה שנשאר מהבקשה, בלי "תפתח לי את אתר", צריך להופיע בשם האתר */
+  function sites(q){ if(!WANT.test(q)) return []; const all = index().filter(d => d.url), n = norm(q).replace(/(^|\s)40(?=\s|$)/g,'$1ארבעים'); if(/(^|\s)האתר שלי$/.test(n)) return all.filter(d => d.t==='האתר שלי');
+    const ws = n.split(' ').filter(w => w && !STOP.has(w) && !WANT.test(w) && !/^(לי|לנו|שלי|בבקשה|רוצה|תן|תני|אותו|שוב|עכשיו|אפשר|תוכל|ישר)$/.test(w)).map(stem); if(!ws.length) return [];
+    return all.filter(d => { const s = new Set(norm(d.t+' '+d.k).split(' ').map(stem)); return ws.every(w => s.has(w)); }); }
+  async function send(force){
     const f = $('.ask-q',W), q = f.value.trim(); if(!q){ f.focus(); return; }
+    const S = force===true ? [] : sites(q);
+    if(S.length){ histOff(); if(ctl) ctl.abort(); const T = $('.ask-talk',W), me = el('p','ask-me',q), box = el('div','ask-ans'); box.append(el('p','', S.length>1 ? 'הנה, יש כמה גרסאות. לחיצה פותחת את האתר:' : 'הנה האתר. לחיצה פותחת אותו:')); S.forEach(d => box.append(row(d,''))); const b = el('button','ask-hint','לשאול על זה את קלוד'); b.type = 'button'; b.onclick = () => { me.remove(); box.remove(); f.value = q; send(true); }; box.append(b); T.append(me, box); f.value = ''; grow(); $('.ask-res',W).textContent = ''; $('.ask-hints',W).hidden = true; $('.ask-new',W).hidden = false; W.classList.add('has-talk'); me.scrollIntoView({block:'start'}); return; }
     if(!inClaude){ if(A.url){ const e = A.q ? enc(q) : '', pass = !!e && e.length<=700; let ok = false; const p = navigator.clipboard && navigator.clipboard.writeText(q); window.open(A.url + (pass ? '#q-'+e : '#ask'), '_blank', 'noopener'); try{ await p; ok = !!p; }catch(e){} $('.ask-note',W).textContent = pass ? 'כתר נפתח בתוך Claude, והשאלה כתובה שם. לוחצים על "שאלה לקלוד".' + (ok ? ' אם השדה ריק, אפשר להדביק: השאלה הועתקה.' : '') : ok ? 'השאלה הועתקה. בחלון של Claude שנפתח מדביקים אותה ולוחצים על "שאלה לקלוד".' : 'נפתח חלון של Claude. שם כותבים את השאלה ולוחצים על "שאלה לקלוד".'; } return; }
     histOff(); if(ctl) ctl.abort(); const my = ctl = new AbortController(), stop = $('.ask-stop',W);
     const T = $('.ask-talk',W), me = el('p','ask-me',q); T.append(me); const box = el('div','ask-ans'), st = el('p','ask-st','מתחבר לקלוד…'); box.append(st); T.append(box); f.value = ''; grow(); $('.ask-note',W).textContent = ''; $('.ask-res',W).textContent = ''; $('.ask-hints',W).hidden = true; $('.ask-new',W).hidden = false; W.classList.add('has-talk'); stop.hidden = false; me.scrollIntoView({block:'start'});
