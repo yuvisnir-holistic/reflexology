@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="keter-icon-180.png?v=4">
 <link rel="icon" type="image/png" href="keter-icon-192.png?v=4">
 <title>כתר | יובל שניר</title>
-<script>(function(){var d=document.documentElement,b="beige",w="narrow";try{b=localStorage.getItem("ys-bg-choice")||b;w=localStorage.getItem("ys-width")||w}catch(e){}d.setAttribute("data-ds",b==="white"?"white":b==="forest"?"forest":"cream");d.setAttribute("data-ds-w",w)})();</script>
+<script>(function(){var d=document.documentElement,b="beige",w="narrow";try{b=localStorage.getItem("ys-bg-choice")||b;w=localStorage.getItem("ys-width")||w}catch(e){}d.setAttribute("data-ds",b==="white"?"white":b==="forest"?"forest":"cream");d.setAttribute("data-ds-w",w);try{if(localStorage.getItem("kt-white")!=="plain")d.setAttribute("data-tint","1")}catch(e){d.setAttribute("data-tint","1")}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -122,6 +122,7 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 .k-tree{flex:none;width:1.7rem;height:1.7rem;background:var(--ds-link);-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
 .k-hero{display:grid;justify-items:center;gap:.15rem;margin:0 0 1.1rem;text-align:center}
 .k-hero .k-tree{width:3.3rem;height:3.3rem}
+.k-date{margin-top:.5rem;color:#75560F;font-weight:600}html[data-ds=white] .k-date{color:#0F6B75}html[data-ds=forest] .k-date{color:#E9CF97}
 .k-verse{font:500 1.35rem/1.5 var(--ds-serif)}
 .k-search{display:flex;align-items:center;gap:.6rem;width:100%;min-height:3.1rem;margin-bottom:1.6rem;padding:.6rem 1.1rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-field);color:var(--ds-muted);font-size:1rem;text-align:start;cursor:pointer}
 .k-search:hover{border-color:var(--ds-ring)}
@@ -202,6 +203,11 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 .k-seg{margin-bottom:1.2rem}
 .k-seg a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ds-tap);padding:.2rem 1rem;border-radius:var(--ds-r);color:var(--ds-muted);font-size:.95rem;font-weight:600;text-decoration:none}
 .k-seg a[aria-current]{background:var(--ds-active);color:var(--ds-active-ink);font-weight:700}
+/* לבן בצבע: לכל אזור בתפריט גוון משלו, במסגרות, בכותרות ובקופסאות. רק באתר הזה, והלבן הנקי נשאר לבחירה */
+html[data-ds=white][data-tint] [data-a]{--ds-link:var(--a);--ds-ring:var(--a);--ds-primary:var(--a);--ds-active-ink:var(--a);--ds-active:color-mix(in oklab,var(--a) 11%,#fff);--ds-box:color-mix(in oklab,var(--a) 5%,#fff);--ds-border:color-mix(in oklab,var(--a) 32%,#fff);--ds-line:color-mix(in oklab,var(--a) 45%,#fff);--ds-soft:color-mix(in oklab,var(--a) 60%,#fff)}
+[data-a=home]{--a:#0F5A62}[data-a=map]{--a:#0F6B75}[data-a=foot]{--a:#A8431C}[data-a=elements]{--a:#5A2A9C}[data-a=cond]{--a:#1B55A8}[data-a=treat]{--a:#A62A5E}[data-a=tools]{--a:#2B6B3C}[data-a=patients]{--a:#7A5600}[data-a=fire]{--a:#A8431C}[data-a=water]{--a:#0A55A8}[data-a=air]{--a:#7A5600}[data-a=earth]{--a:#1B6B45}
+html[data-ds=white][data-tint] .shell :is(.k-sec>h2,.k-h,.k-box>h3,.k-fold>summary,.ds-title h1){color:var(--ds-link)}
+html[data-ds=white][data-tint] .shell .k-foot-box>h3{color:var(--ds-active-ink)}html[data-ds=white][data-tint] .shell :is(.k-foot-box,.k-fold.foot){color:var(--ds-ink)}
 /* כותרות מתקפלות, עם פלוס שהופך לסגירה */
 .k-pl{position:relative;flex:none;width:1.5rem;height:1.5rem;margin-inline-start:auto;border:1px solid var(--ds-line);border-radius:50%;transition:transform .2s}
 .k-pl::before,.k-pl::after{content:"";position:absolute;top:50%;left:50%;width:.6rem;height:1.5px;background:var(--ds-link);transform:translate(-50%,-50%)}
@@ -457,17 +463,18 @@ const needK = () => need('keter-data.js'), needX = () => need('exercises.js');
 /* ===== תפריטים ===== */
 const ext = (k, n) => `<a class="ds-nav-link" href="${esc(IT[k].f)}" target="_blank" rel="noopener">${n}</a>`;
 $('dsNav').innerHTML = `<p class="ds-nav-brand"><span class="k-tree" aria-hidden="true"></span>כתר</p><button type="button" class="ask-open" data-find>${IC.search}<span>חיפוש</span></button>`
-  + MENU.map(m => `<button type="button" data-k="${m.k}">${IC[m.k]}<span>${m.n}</span></button>`).join('')
+  + MENU.map(m => `<button type="button" data-k="${m.k}" data-a="${m.k}">${IC[m.k]}<span>${m.n}</span></button>`).join('')
   + `<div class="ds-nav-end">${ext('clinic','הקליניקה')}${ext('site','האתר שלי')}${ext('card','כרטיס ביקור')}<button type="button" data-set aria-haspopup="dialog">${IC.set}<span>הגדרות</span></button></div>`;
-$('dsTabbar').innerHTML = MENU.filter(m => m.mob).map(m => `<button type="button" data-k="${m.k}">${IC[m.k]}<span>${m.mob}</span></button>`).join('');
+$('dsTabbar').innerHTML = MENU.filter(m => m.mob).map(m => `<button type="button" data-k="${m.k}" data-a="${m.k}">${IC[m.k]}<span>${m.mob}</span></button>`).join('');
 
 /* ===== חלקים קטנים ===== */
 const cols = n => n%3===0 ? 3 : n>4 && n%4===0 ? 4 : n%2===0 ? 2 : 3;
 const grid = a => `<div class="k-grid" style="--c:${cols(a.length)}">${a.join('')}</div>`;
 const sec = (t, inner, cls) => `<section class="k-sec${cls ? ' '+cls : ''}">${t ? `<h2>${t}</h2>` : ''}${inner}</section>`;
 const tx = (n, d) => `<span class="k-tx"><b>${esc(n)}</b>${d ? `<span>${esc(d)}</span>` : ''}</span>`;
-const pageCard = k => { const i = IT[k]; return `<div class="k-card"><a class="k-main" href="${esc(i.f)}" target="_blank" rel="noopener"><span class="k-av">${IC[i.i]}</span>${tx(i.n, i.d)}</a>${i.s ? `<button type="button" class="k-share" data-share="${k}" aria-label="שיתוף ${esc(i.n)}">שיתוף</button>` : ''}</div>`; };
-const linkCard = (h, n, d, ic, cnt) => `<div class="k-card"><a class="k-main" href="${esc(h)}">${ic ? `<span class="k-av">${IC[ic]}</span>` : ''}${tx(n, d)}</a>${cnt != null ? `<span class="n">${cnt}</span>` : ''}</div>`;
+const AREA = {yesodot:'fire', midot:'elements', tavnit:'water', clinic:'home', card:'patients', site:'map', shvil:'treat', klalei:'tools', neshama:'cond', breath:'cond', nn10:'cond', yoman1:'elements', yoman2:'elements', arbaim:'tools', arbaim2:'tools', iqHome:'map', iqFull:'map', avTpl:'patients', tgTpl:'patients', icons:'map'};
+const pageCard = k => { const i = IT[k]; return `<div class="k-card" data-a="${AREA[k] || i.i}"><a class="k-main" href="${esc(i.f)}" target="_blank" rel="noopener"><span class="k-av">${IC[i.i]}</span>${tx(i.n, i.d)}</a>${i.s ? `<button type="button" class="k-share" data-share="${k}" aria-label="שיתוף ${esc(i.n)}">שיתוף</button>` : ''}</div>`; };
+const linkCard = (h, n, d, ic, cnt) => `<div class="k-card"${ic ? ` data-a="${ic}"` : ''}><a class="k-main" href="${esc(h)}">${ic ? `<span class="k-av">${IC[ic]}</span>` : ''}${tx(n, d)}</a>${cnt != null ? `<span class="n">${cnt}</span>` : ''}</div>`;
 const viewCard = (k, d) => linkCard('#'+k, MENU.find(m => m.k===k).n, d, k);
 const chip = (h, t, on) => `<a class="k-chip" href="${esc(h)}"${on ? ' aria-current="true"' : ''}>${esc(t)}</a>`;
 const chips = a => `<div class="k-chips">${a.join('')}</div>`;
@@ -475,8 +482,8 @@ const box = (t, inner, cls) => inner ? `<div class="k-box${cls ? ' '+cls : ''}">
 const P = (...a) => a.flat().filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
 const acc = (t, n, inner, open, id) => `<details class="k-acc"${open ? ' open' : ''}${id ? ` id="${esc(id)}"` : ''}><summary><span>${t}</span>${n != null ? `<span class="n">${n}</span>` : ''}<i class="k-pl" aria-hidden="true"></i></summary>${inner}</details>`;
 /* כותרת מתקפלת עם קופסאות בתוכה. מה שנפתח נשאר פתוח גם במעבר ליסוד, לספירה או לסימן הבא */
-const OPEN = new Set(), SEEN = new Set();
-const fold = (t, inner, o = {}) => { if(!inner) return ''; const k = o.k || t; if(o.open && !SEEN.has(k)) OPEN.add(k); SEEN.add(k); return `<details class="k-acc k-fold${o.foot ? ' foot' : ''}" data-k2="${esc(k)}"${OPEN.has(k) ? ' open' : ''}><summary><span>${o.foot ? IC.foot : ''}${t}</span>${o.n != null ? `<span class="n">${o.n}</span>` : ''}<i class="k-pl" aria-hidden="true"></i></summary>${inner}</details>`; };
+const OPEN = new Set();
+const fold = (t, inner, o = {}) => { if(!inner) return ''; const k = o.k || t; return `<details class="k-acc k-fold${o.foot ? ' foot' : ''}" data-k2="${esc(k)}"${OPEN.has(k) ? ' open' : ''}><summary><span>${o.foot ? IC.foot : ''}${t}</span>${o.n != null ? `<span class="n">${o.n}</span>` : ''}<i class="k-pl" aria-hidden="true"></i></summary>${inner}</details>`; };
 const bxs = (...a) => { const h = a.flat().filter(Boolean); return h.length ? `<div class="k-boxes in${h.length<2 ? ' one' : ''}">${h.join('')}</div>` : ''; };
 const hb = (t, h, cls) => h ? `<div class="k-box${cls ? ' '+cls : ''}">${t ? `<h3>${esc(t)}</h3>` : ''}${h}</div>` : '';
 const folds = a => `<div class="k-folds">${a.filter(Boolean).join('')}</div>`;
@@ -496,7 +503,7 @@ function dates(){
   try{ const p = new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).formatToParts(n), g = t => (p.find(x => x.type===t)||{}).value||''; out.push(`${heb(+g('day'))} ב${g('month').replace(/^ב/,'')} ${heb(+g('year')%1000)}`); }catch(e){}
   out.push(n.getDate()+'.'+(n.getMonth()+1)+'.'+n.getFullYear()); return out.join(' · ');
 }
-const homeHTML = () => `<div class="k-hero"><span class="k-tree" aria-hidden="true"></span><h1 class="k-verse">רוֹפֵא כָל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת</h1><p>${dates()}</p></div>
+const homeHTML = () => `<div class="k-hero"><span class="k-tree" aria-hidden="true"></span><h1 class="k-verse">רוֹפֵא כָל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת</h1><p class="k-date">${dates()}</p></div>
   <button type="button" class="k-search" data-find>${IC.search}<span>חיפוש איבר, תופעה, סימן או תרגיל</span></button>`
   + sec('העבודה שלי', grid([pageCard('clinic'), viewCard('map','גוף וכף רגל'), viewCard('foot','סימנים, צבעים ומפות כאב')]), 'k-tiles')
   + sec('שולח הכי הרבה', grid(MOST.map(pageCard)), 'k-tiles')
@@ -574,7 +581,7 @@ function elHTML(k){
   return `<div class="k-tabs">${ELO.map(x => `<a href="${H('el',x)}" style="background:var(--${x}-bg);color:var(--${x})"${x===k ? ' aria-current="true"' : ''}>${IC[x]}${ELN[x]}</a>`).join('')}</div>`
     + `<div class="k-boxes one">${box(`יסוד ה${esc(e.name)}: ${esc(e.tagline)}`, P(e.essence, e.more.join(' ')))}</div>`
     + folds([
-      fold('באיזון, עודף וחוסר', bxs(box('באיזון', P(e.balanced, e.positive), 'w'), box('עודף', P(e.excess)), box('חוסר', P(e.deficiency))), {open:1}),
+      fold('באיזון, עודף וחוסר', bxs(box('באיזון', P(e.balanced, e.positive), 'w'), box('עודף', P(e.excess)), box('חוסר', P(e.deficiency)))),
       fold('ביטוי בגוף ומנגנון ההגנה', bxs(box('ביטוי בגוף', P(e.pathologies)), box('מנגנון ההגנה', P(e.defense)))),
       fold('בכף הרגל', bxs(box(esc(e.foot.loc), P(e.foot.phys), 'w'), box('עודף בכף הרגל', P(e.foot.ex)), box('חוסר בכף הרגל', P(e.foot.de))), {foot:1}),
       fold('כשהיסוד יוצא מהתחום שלו', bxs(e.inv.map(v => box(esc(v.t), `<h4>בגוף</h4>${P(v.b.join(' '))}<h4>ברגש</h4>${P(v.e.join(' '))}${v.qa ? `<h4>מה לשאול</h4>${P(v.qa)}` : ''}`))), {n:e.inv.length}),
@@ -589,11 +596,11 @@ function sefHTML(n){
   return `<div class="k-pills">${SEFN.map(x => chip(H('sef',x), x, x===n)).join('')}</div>`
     + `<div class="k-boxes one">${hb(`${s.name}: ${s.quality}`, `<div class="k-tags in">${el ? `<a class="k-tag ${el}" href="${H('el',el)}">${ELN[el]}</a>` : ''}<span class="k-tag">${esc(s.ln)}</span></div>` + s.sec[0][1])}</div>`
     + folds([
-      fold('באיזון, עודף וחוסר', bxs(hb(s.main[0][0], s.main[0][1], 'w'), hb(s.main[1][0], s.main[1][1]), hb(s.main[2][0], s.main[2][1])), {open:1}),
+      fold('באיזון, עודף וחוסר', bxs(hb(s.main[0][0], s.main[0][1], 'w'), hb(s.main[1][0], s.main[1][1]), hb(s.main[2][0], s.main[2][1]))),
       fold('להעמיק בספירה', bxs(off.map((x,i) => hb(x[0], x[1], off.length%2 && i===off.length-1 ? 'w' : ''))), {n:off.length}),
       fold('בגוף ובאבחון', bxs(hb('בגוף', s.bodyT + (s.body && !strip(s.bodyT).includes(s.body) ? P(s.body) : '')), box('מה לשאול', P(s.ask)), box('איך זה נראה במצוקה', P(s.stress.replace('בזמן מצוקה: ',''))), box('איך מאזנים', opp))),
       fold('הפנימיות, הכוח והצבע', bxs(box('הפנימיות', P(s.inner)), box('הכוח', P(s.force)), box('הצבע', s.colorName ? `<p><i class="sw" style="background:${esc(s.color)}"></i>${esc(s.colorName)}</p>` : ''))),
-      fold('עבודה פנימית', bxs(hb('', (s.work||'') + `<p>${chip(H('cat','sf:'+n), 'כל התרגילים לספירת '+n)}</p>`))),
+      fold('עבודה פנימית', bxs(hb('', (s.work||'') + `<p>${chip(H('cat','sf:'+n), 'כל התרגילים לספירת '+n)}</p>`, 'w'), s.tools.map((x,i) => box(esc(x[0]), P(x[1]), s.tools.length%2 && i===s.tools.length-1 ? 'w' : '')))),
       fold('תרגול שבועי, יום אחר יום', weekHTML(s.week), {n:'7 ימים'})]);
 }
 
@@ -614,11 +621,11 @@ let lastSign = '';
 function footDx(t, a){
   const v = t==='sign' || !a ? '' : a; let h = '';
   const rb = (x, o) => fold(esc(x[0]), `<div class="k-body">${rich(x[1])}</div>`, o);
-  if(v==='pain') h = `<p class="k-lead">${esc(K.pain.lead)}</p>` + sec('איך קוראים את המפה', folds(K.pain.how.map((x,i) => rb(x, {open:!i})))) + sec('קריאה לפי איברים', folds(K.pain.org.map(x => rb(x))));
-  else if(v==='ages') h = `<p class="k-lead">${esc(K.ages.lead)}</p>` + folds(K.ages.z.map((z,i) => fold(esc(z.label.replace(' — ',', ')), `<div class="k-body">${P(z.growth, z.desc)}<h4>חוזר בגילאים</h4>${P(z.echoes)}</div>`, {open:!i}))) + chartsRow(K.ages.ch);
-  else if(v==='back') h = folds(K.maps.map((m,i) => fold(esc(m[0]), `<div class="k-body">${P(m[1])}${chartsRow(m[3])}</div>`, {open:!i})).concat(K.hist.map(x => rb(x))));
+  if(v==='pain') h = `<p class="k-lead">${esc(K.pain.lead)}</p>` + sec('איך קוראים את המפה', folds(K.pain.how.map((x,i) => rb(x)))) + sec('קריאה לפי איברים', folds(K.pain.org.map(x => rb(x))));
+  else if(v==='ages') h = `<p class="k-lead">${esc(K.ages.lead)}</p>` + folds(K.ages.z.map((z,i) => fold(esc(z.label.replace(' — ',', ')), `<div class="k-body">${P(z.growth, z.desc)}<h4>חוזר בגילאים</h4>${P(z.echoes)}</div>`))) + chartsRow(K.ages.ch);
+  else if(v==='back') h = folds(K.maps.map((m,i) => fold(esc(m[0]), `<div class="k-body">${P(m[1])}${chartsRow(m[3])}</div>`)).concat(K.hist.map(x => rb(x))));
   else { const c = K.signs.find(x => x.k===(t==='sign' ? a : lastSign)) || K.signs[0]; lastSign = c.k;
-    h = `<div class="k-pills">${K.signs.map(x => chip(H('sign',x.k), x.n, x===c)).join('')}</div>` + folds(c.it.map((i,n) => fold((c.k==='colors' && CSW[i.title] ? `<i class="sw" style="background:${CSW[i.title]}"></i>` : '') + esc(i.title.replace(' — ',', ')), `<div class="k-body">${P(i.body)}${i.emo ? `<h4>ברגש</h4>${P(i.emo)}` : ''}</div>`, {k:c.k+n, open:!n}))); }
+    h = `<div class="k-pills">${K.signs.map(x => chip(H('sign',x.k), x.n, x===c)).join('')}</div>` + folds(c.it.map((i,n) => fold((c.k==='colors' && CSW[i.title] ? `<i class="sw" style="background:${CSW[i.title]}"></i>` : '') + esc(i.title.replace(' — ',', ')), `<div class="k-body">${P(i.body)}${i.emo ? `<h4>ברגש</h4>${P(i.emo)}` : ''}</div>`, {k:c.k+n}))); }
   $('main').innerHTML = `<div class="k-grid" style="--c:1;margin-bottom:1rem">${linkCard('#map:foot','מפת כף הרגל','לחיצה על איבר במפה פותחת את הכרטיס שלו','foot')}</div>` + seg(FT, v ? '#foot:'+v : '#foot') + h;
   return t==='sign' ? 'stay' : '';
 }
@@ -629,7 +636,7 @@ function treat(t, a){
   const list = a==='fert' ? K.fert : a==='kids' ? K.kids : null; let h;
   if(list) h = list.map(x => acc(esc(x[0]), null, `<div class="k-body">${rich(x[1])}</div>`)).join('') + sec('', '') + sec('מצבים ותופעות קשורים', chips(K.conds.filter(c => c.sys===a).map(c => chip(H('cond',c.n), c.n))));
   else { const all = Object.entries(K.charts), gen = ['מפת האיברים המלאה','מעגלי זמנים'], put = (n, f, o) => { const l = all.filter(([k,c]) => f(c.g)); return fold(esc(n), `<div class="k-in"><div class="k-charts">${l.map(([k]) => chart(k)).join('')}</div></div>`, Object.assign({n:l.length, k:'ch'+n}, o)); };
-    h = folds([put('מפות כלליות', g => gen.includes(g), {open:1})].concat([...new Set(all.map(x => x[1].g))].filter(g => !gen.includes(g)).map(g => put(g.replace(/ \(.*/,''), x => x===g)))); }
+    h = folds([put('מפות כלליות', g => gen.includes(g))].concat([...new Set(all.map(x => x[1].g))].filter(g => !gen.includes(g)).map(g => put(g.replace(/ \(.*/,''), x => x===g)))); }
   $('main').innerHTML = seg(TT, a ? '#treat:'+a : '#treat') + h;
 }
 function openChart(k){
@@ -677,7 +684,7 @@ function catOf(a){
   if(t==='top'){ const x = TOPX.find(x => x[0]===k); return x && {n:x[1], ids:topIds(x)}; }
   if(t==='gen') return {n:'תרגילים כלליים', ids:live().filter(e => e.src==='gen').map(e => e.id)};
 }
-function byLens(ids){ return EX_LENS.map(([k,n]) => { const l = ids.filter(i => exTags(i).len===k); return l.length ? fold(n, `<div class="k-in">${exList(l)}</div>`, {n:l.length, k:'len'+k, open:k==='moment'}) : ''; }).join(''); }
+function byLens(ids){ return EX_LENS.map(([k,n]) => { const l = ids.filter(i => exTags(i).len===k); return l.length ? fold(n, `<div class="k-in">${exList(l)}</div>`, {n:l.length, k:'len'+k}) : ''; }).join(''); }
 /* התרגולים המלאים: הטקסט השלם מאתרי הכלים */
 const DEEP_AT = {anger:['mood',0], worry:['mood',1], sad:['mood',2], scatter:['mood',3], craving:['mood',4]};
 const deepCard = d => linkCard(H('deep',d.id), d.n, d.d, null, d.s.length);
@@ -685,7 +692,7 @@ function deepView(a){
   const [id, at] = String(a).split(':'), d = K.deep.find(x => x.id===id); if(!d) return false;
   if(at != null) d.s.forEach((x,i) => OPEN.delete('dp'+id+i));
   const pg = Object.keys(IT).find(k => IT[k].f===d.p);
-  $('main').innerHTML = back() + `<h2 class="k-h">${esc(d.n)}</h2><p class="k-lead">${esc(d.d)}</p>` + folds(d.s.map((x,i) => fold(esc(x[0]), `<div class="k-body k-long">${x[1]}</div>`, {k:'dp'+id+i, open:!i && at==null}))) + (pg ? sec('הדף למטופלים', grid([pageCard(pg)])) : '');
+  $('main').innerHTML = back() + `<h2 class="k-h">${esc(d.n)}</h2><p class="k-lead">${esc(d.d)}</p>` + folds(d.s.map((x,i) => fold(esc(x[0]), `<div class="k-body k-long">${x[1]}</div>`, {k:'dp'+id+i && at==null}))) + (pg ? sec('הדף למטופלים', grid([pageCard(pg)])) : '');
   if(at != null){ const e = document.querySelector(`[data-k2="dp${id}${+at}"]`); if(e){ e.open = true; setTimeout(() => e.scrollIntoView({block:'start'}), 60); } } return true;
 }
 /* חיפוש בתוך אוסף התרגילים. נושא פגיעה עצמית מחזיר הודעה בלבד, כמו בשאר האתרים */
@@ -705,7 +712,7 @@ function catDeep(a){
   return sec('תרגולים מלאים', grid(l.map(d => DEEP_AT[k] && DEEP_AT[k][0]===d.id ? linkCard(H('deep', d.id+':'+DEEP_AT[k][1]), d.s[DEEP_AT[k][1]][0]+', שלב אחר שלב', d.n) : linkCard(H('deep',d.id), d.n, d.d))));
 }
 function tools(t, a){
-  if(t==='ex'){ const e = EXR[a]; if(e){ const own = WTOOLS[e.src] ? ['tool', e.src] : ['cat', exArchived(a) ? 'arch' : e.src==='gen' ? 'gen:' : e.src]; tools(exArchived(a) ? 'cat' : own[0], exArchived(a) ? 'arch' : own[1]); const d = $('ex-'+a); if(d){ d.open = true; setTimeout(() => d.scrollIntoView({block:'start'}), 60); } return 'keep'; } }
+  if(t==='ex'){ const e = EXR[a]; if(e){ const own = WTOOLS[e.src] ? ['tool', e.src] : ['cat', exArchived(a) ? 'arch' : e.src==='gen' ? 'gen:' : e.src]; tools(exArchived(a) ? 'cat' : own[0], exArchived(a) ? 'arch' : own[1]); const d = $('ex-'+a); if(d){ d.open = true; for(let q = d.parentElement; q; q = q.parentElement) if(q.tagName==='DETAILS') q.open = true; setTimeout(() => d.scrollIntoView({block:'start'}), 60); } return 'keep'; } }
   if(t==='deep' && deepView(a)) return a.includes(':') ? 'keep' : 'detail';
   if(t==='topic'){ const x = EX_TOPICS[a]; if(x){ $('main').innerHTML = back() + `<h2 class="k-h">${esc(x.name)}</h2>` + (x.text ? `<div class="k-boxes one">${box('', P(x.text))}</div>` : '') + (x.safe ? '' : exList((x.ids||[]).filter(i => EXR[i]))); return 'detail'; } }
   if(t==='cat' && a==='arch'){ $('main').innerHTML = back() + `<h2 class="k-h">ארכיון</h2><p class="k-lead">תרגילים שהוסתרו כי הם כפולים או חופפים לתרגיל אחר.</p>` + [...EX_ARCHIVE].map(i => exHTML(i, EX_ARCHIVE_WHY[i])).join(''); return 'detail'; }
@@ -740,9 +747,10 @@ async function show(){
   const k = MENU.some(m => m.k===t) ? t : PART[t] || 'home'; const from = prev; prev = raw;
   document.querySelectorAll('#dsNav [data-k],#dsTabbar [data-k]').forEach(b => b.dataset.k===k ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
   const name = MENU.find(m => m.k===k).n; $('dsTitle').textContent = k==='home' ? '' : name; document.title = k==='home' ? 'כתר' : name + ' | כתר'; $('shell').classList.toggle('k-ishome', k==='home');
-  let how = '';
+  $('shell').dataset.a = t==='el' && ELN[a] ? a : t==='sef' ? 'elements' : k; let how = '';
   if(k==='home') $('main').innerHTML = homeHTML();
   else { try{ if(k!=='patients') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = VIEW[k](t, a) || ''; fillEx(); }
+  if(k==='elements' && t!=='bg' && !(t==='sef' || a==='sef')) $('shell').dataset.a = lastEl; if(t==='sef' || a==='sef'){ const s = K.sefs.find(x => x.name===lastSef); $('shell').dataset.a = ELH[s.el] || 'elements'; }
   $('kFloat').dataset.d = how==='detail' || how==='keep' ? 1 : ''; float();
   if(!fwd && pos[raw] != null){ const d = document.querySelectorAll('#main details'), o = opn[raw]||[]; if(d.length===o.length) d.forEach((x,i) => { x.open = o[i]; }); scrollTo(0, pos[raw]); return; }
   if(how==='keep') return;
@@ -786,7 +794,7 @@ function docs(){
   K.systems.forEach(s => add(s.n, 'מערכת', [s.d, s.foot.map(f => f.slice(1))], H('sys',s.id)));
   K.conds.forEach(c => add(c.n, 'מצב · ' + c.g, [c.sym,c.phys,c.emo,c.foot.map(f => [f.n,f.t,f.s]),c.tools.map(x => x[1])], H('cond',c.n)));
   ELO.forEach(e => { const x = K.els[e]; add('יסוד ה'+x.name, 'יסודות', [x.tagline,x.essence,x.more,x.balanced,x.positive,x.excess,x.deficiency,x.pathologies,x.defense,x.practice,x.foot.phys,x.foot.ex,x.foot.de], H('el',e)); x.inv.forEach(v => add(v.t, 'יסודות', [v.b,v.e,v.qa], H('el',e))); x.emo.forEach(m => add(m[0], 'רגש · יסוד ה'+x.name, m[1], H('el',e))); });
-  K.sefs.forEach(s => add(s.name, 'ספירה', [s.quality,s.inner,s.force,s.body,s.sec.concat(s.main,s.off).map(x => [x[0],strip(x[1])]),strip(s.bodyT),strip(s.work),s.ask,s.stress], H('sef',s.name)));
+  K.sefs.forEach(s => add(s.name, 'ספירה', [s.quality,s.inner,s.force,s.body,s.sec.concat(s.main,s.off).map(x => [x[0],strip(x[1])]),strip(s.bodyT),strip(s.work),s.ask,s.stress,s.tools], H('sef',s.name)));
   K.bg.forEach((g,gi) => g[2].forEach((c,i) => add(c[0], 'רקע · '+g[0], [c[1],strip(c[2])], H('bg',gi+'.'+i))));
   K.signs.forEach(c => c.it.forEach(i => add(i.title, 'סימן · '+c.n, [i.body,i.emo], H('sign',c.k))));
   K.pain.how.concat(K.pain.org).forEach(x => add('מפת כאב: '+x[0], 'מפות כאב', strip(x[1]), '#foot:pain'));
@@ -815,7 +823,7 @@ function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback
   const paint = () => { $('dsPanel').innerHTML = '<p class="ds-sheet-title">הגדרות</p>'
     + row('גודל כתב','font', mob() ? [['1','רגיל'],['2','גדול'],['3','גדול מאוד']] : [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font')||'1')
     + (mob() ? '' : row('רוחב המסך','w',[['narrow','צר'],['wide','רחב']], de.getAttribute('data-ds-w')))
-    + row('רקע','bg',[['white','לבן'],['beige','קרם'],['forest','כהה']], Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds'))); };
+    + row('רקע','bg',[['tint','לבן בצבע'],['white','לבן'],['beige','קרם'],['forest','כהה']], de.getAttribute('data-ds')==='white' && de.hasAttribute('data-tint') ? 'tint' : Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds'))); };
   const tone = () => { document.querySelector('meta[name="theme-color"]').content = getComputedStyle(de).getPropertyValue('--ds-page').trim(); };
   const close = () => { const w = $('dsPanelWrap'); if(!w) return; w.remove(); if(from){ from.setAttribute('aria-expanded','false'); from.focus({preventScroll:true}); } };
   document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
@@ -823,7 +831,7 @@ function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback
     const o = e.target.closest('[data-set]');
     if(o){ if($('dsPanelWrap')){ close(); return; } from = o; o.setAttribute('aria-expanded','true'); document.body.insertAdjacentHTML('beforeend','<div id="dsPanelWrap"><div class="ds-backdrop"></div><div id="dsPanel" role="dialog" aria-label="הגדרות"></div></div>'); paint(); return; }
     if(!$('dsPanelWrap')) return; const b = e.target.closest('#dsPanel button[data-s]');
-    if(b){ const {s,v} = b.dataset; if(s==='font') ysFontSet(v); if(s==='w'){ store('ys-width',v); de.setAttribute('data-ds-w',v); } if(s==='bg'){ store('ys-bg-choice',v); de.setAttribute('data-ds',BG[v]); tone(); } paint(); const n = $('dsPanel').querySelector(`[data-s="${s}"][data-v="${v}"]`); if(n) n.focus({preventScroll:true}); return; }
+    if(b){ const {s,v} = b.dataset; if(s==='font') ysFontSet(v); if(s==='w'){ store('ys-width',v); de.setAttribute('data-ds-w',v); } if(s==='bg'){ const w = v==='tint' ? 'white' : v; store('ys-bg-choice',w); if(w==='white'){ store('kt-white', v==='tint' ? 'tint' : 'plain'); de.toggleAttribute('data-tint', v==='tint'); } de.setAttribute('data-ds',BG[w]); tone(); } paint(); const n = $('dsPanel').querySelector(`[data-s="${s}"][data-v="${v}"]`); if(n) n.focus({preventScroll:true}); return; }
     if(!e.target.closest('#dsPanel')) close(); });
   tone();
 })();

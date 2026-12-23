@@ -136,6 +136,10 @@ for k in ('fire','air','water','earth'):
         inv.append(dict(to=v['to'], t=v['title'], b=[bi.get('body','')] + [s for s in S(v['phys']) if new(s, [bi.get('body','')])], e=[bi.get('emotion','')] + [s for s in S(v['emo']) if new(s, [bi.get('emotion','')])], qa=v.get('qa','')))
     EL[k] = {f: e[f] for f in ('name','tagline','essence','balanced','positive','excess','deficiency','pathologies','defense','practice')} | dict(more=[s for s in S(r['psych']) if new(s, base)], inv=inv, foot=dict(loc=r['location'], phys=r['physical'], ex=r['excess'], de=r['deficit']), emo=[[x['name'], x['text']] for x in B['SPECIFIC_EMOTIONS'] if x['element'] == k])
 
+# ---------- שיוכים שיובל קבע לאיברים שלא היו להם (23.12.2026) ----------
+for n, e, s in (('המעי הגס',['earth','water'],'יסוד, תפארת'),('הסרעפת',['water','fire'],'תפארת'),('השדיים',['water'],'תפארת, חסד'),('מערכת העצבים (כללי)',['air'],'דעת')): ORG[n]['el'] = e; ORG[n]['sef'] = s
+ORG['מערכת העצבים (כללי)']['more'].append('הסימפתטית שייכת לאש ולגבורה, והפאראסימפתטית למים ולחסד.')
+
 # ---------- ספירות: אתר המידות, מפת הגוף והתמצית ----------
 SX = json.load(open(os.path.join(here, 'keter-sefirot.json'), encoding='utf-8'))
 flat = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h)).strip()
@@ -148,6 +152,8 @@ def plus(h, extra):   # מוסיף משפטים ממפת הגוף רק אם הם
 def week(w): return dict(d=w['daily'], days=[[x['l'], x['lens'], x['ex'], x['do'], x['look'], x.get('q') or ''] for x in w['days']], q=w['endQ'])
 MW = {w['name']: w for w in M['WEEKS'].values()}; YW = {'fire':Y['WEEKS']['esh'], 'air':Y['WEEKS']['ruach'], 'water':Y['WEEKS']['mayim'], 'earth':Y['WEEKS']['afar']}
 SEFS = []
+# גוני הספירות, לפי הסדר של ריבוי האור. בחסד מפת הגוף אומרת לבן, ולכן שניהם כתובים
+COL = {'כתר':('שקוף','#FFFFFF'),'חכמה':('לבן','#FFFFFF'),'בינה':('אדום ארגמן','#A3243B'),'דעת':('תכלת למעלה, סגול בעורף','#8AA6D6'),'חסד':('כחול, ויש האומרים לבן','#3F6FB5'),'גבורה':('כתום אדום','#D2552B'),'תפארת':('ירוק, ויש האומרים ורוד עדין','#5E9A5C'),'נצח':('אפור','#9AA0A6'),'הוד':('חום','#7B5A3C'),'יסוד':('צהוב','#E3B93C'),'מלכות':('שחור','#2A2A2A')}
 for s in B['SEFIROT']:
     n = s['name']; x = SX[n]; o = {k: s.get(k) for k in ('name','quality','inner','force','body','colorName','color')} | dict(el=x['el'], ln=x['line'], opp=x['opp'], ask=x['ask'], stress=x.get('stress',''))
     sec = []; w = MW.get(n)
@@ -159,12 +165,13 @@ for s in B['SEFIROT']:
             else: sec.append([q['t'], soft(q['html'])])
         sec = [['משמעות הספירה', plus(g['mean'], s.get('note'))]] + sec[:]
         main = [['באיזון', plus(g['bal'], s.get('balanced'))], ['עודף', plus(g['exc'], s.get('excess'))], ['חוסר', plus(g['def'], s.get('deficiency'))]]
-        off = [[x['off2'][0], ps(x['off2'][1])]]; body = g['body']; o['week'] = week(w)
+        off = [[a, ps(b)] for a, b in x['off2']]; body = g['body']; o['week'] = week(w)
     else:
         sec = [[a, ps(b)] for a, b in x['sec']]; sec[0][1] = plus(sec[0][1], s.get('note'))
         main = [['באיזון', plus(ps(x['bal']), s.get('balanced'))], ['עודף', ps(x['exc'])], ['חוסר', plus(ps(x['def']), s.get('imbalance'))]]
-        off = [[x['off'][0], ps(x['off'][1])]] if x.get('off') else []; body = ps(x['body']); o['week'] = None
+        off = [[a, ps(b)] for a, b in x['off']]; body = ps(x['body']); o['week'] = None
     o['sec'] = sec; o['main'] = main; o['off'] = off; o['bodyT'] = body; o['work'] = plus(ps(x.get('work') or []), s.get('practice')) if (x.get('work') or s.get('practice')) else ''
+    o['tools'] = x['tools']; o['colorName'], o['color'] = COL[n]
     SEFS.append(o)
 for k, w in YW.items():
     EL[k]['week'] = week(w); EL[k]['ext'] = [[q['t'], soft(q['html'])] for q in w['sections'] if q['t'] in ('המידה המתקנת','היסוד שמולו','הריאה והראייה')]
