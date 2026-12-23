@@ -1813,5 +1813,29 @@ html body .ab-box > .pgroup{margin:0 0 10px!important;font-size:calc(19px * var(
 html body .ab-box .prose p:last-child{margin-bottom:12px}
 @media (max-width:640px){ html body .ab-box{padding:16px 16px 4px} html body .bk-step{padding:14px 6px!important} }
 </style>
+<style id="ys-head-try">
+/* לבדיקה (23.12.2026): רקע הכותרת. רק בתצוגת יום */
+html[data-yshead="cream"]:not([data-pt="night"]){--pt-head:#FBF8F1}
+html[data-yshead="sage"]:not([data-pt="night"]){--pt-head:#E4ECE1}
+html[data-yshead="lilac"]:not([data-pt="night"]){--pt-head:#E9E4F0}
+html[data-yshead]:not([data-pt="night"]) body :is(header,#hdr,.pt-bar){background-color:var(--pt-head)!important}
+</style>
+<script id="ys-head-js">
+(function(){
+  var K='ys-head', O=[['sand','חול'],['cream','קרם'],['sage','מרווה'],['lilac','לילך']];
+  function get(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sand'; }
+  function apply(v){ if(v==='sand') document.documentElement.removeAttribute('data-yshead'); else document.documentElement.setAttribute('data-yshead', v); }
+  apply(get());
+  function add(pn){ if(!pn || pn.querySelector('.ys-head-seg')) return; var cur=get();
+    var p=document.createElement('p'); p.textContent='רקע הכותרת (לבדיקה)';
+    var g=document.createElement('div'); g.className='pt-seg ys-head-seg'; g.setAttribute('role','group'); g.setAttribute('aria-label','רקע הכותרת');
+    O.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.setAttribute('aria-pressed', String(o[0]===cur));
+      b.onclick=function(ev){ ev.stopPropagation(); try{ localStorage.setItem(K,o[0]); }catch(e){} apply(o[0]); g.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); }); };
+      g.appendChild(b); });
+    pn.appendChild(p); pn.appendChild(g); }
+  function watch(){ var pn=document.querySelector('.pt-panel'); if(!pn){ setTimeout(watch,300); return; } add(pn); new MutationObserver(function(){ add(pn); }).observe(pn,{childList:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', watch); else watch();
+})();
+</script>
 </body>
 </html>
