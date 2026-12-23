@@ -736,6 +736,21 @@ html[data-tone="sand"]{--background:#FFFFFF;--muted:#F7F3EA;--border:#ECE4D3}
 .themes,.themes button{border-radius:999px}
 .field input,.ay-set input:not([type="checkbox"]),textarea{border-radius:14px}
 .btn,.ay-btn,.ay-verse-chip,.ay-link,.ay-help{border-radius:999px}
+
+/* סבב 3: היום והטוטוריאל כמו במקור, לשוניות, עזרה, כלים */
+.ay-calm .ay-plant{animation:ay-rise .6s var(--ease-soft) both,sc-breeze 8s .6s ease-in-out infinite;transform-origin:50% 100%}
+.ay-calm.is-cheer .ay-plant{animation:ay-sway .9s var(--ease-spring)}
+body.ay-plain .ay-top{background:var(--background);border-bottom-color:transparent}
+.ay-nav{border-top:0;gap:8px;padding:8px 16px 10px}
+.ay-nav button{border:1.5px solid var(--border);border-radius:18px;background:var(--card);min-height:60px;padding-top:8px;justify-content:center}
+.ay-nav button[aria-current="page"]{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 7%,#fff)}
+.ay-nav-ind{display:none}
+.ay-help{background:color-mix(in srgb,var(--fire) 9%,#fff);color:var(--fire);border:1.5px solid color-mix(in srgb,var(--fire) 35%,#fff);font-weight:700;font-size:.98rem;min-height:46px;padding:0 22px;margin:8px 0 6px;box-shadow:0 6px 16px -12px var(--fire)}
+.ay-help svg.ic{width:18px;height:18px}
+.ay-ex{border-radius:24px;padding:0 20px}
+.ay-ex .ay-ex-body,.ay-ex .ay-ex-body>div{border-radius:0 0 24px 24px}
+@media (prefers-reduced-motion:reduce){.ay-calm .ay-plant{animation:none!important}}
+.ay-main{padding-bottom:calc(185px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body class="ay">
@@ -743,7 +758,6 @@ html[data-tone="sand"]{--background:#FFFFFF;--muted:#F7F3EA;--border:#ECE4D3}
   <div class="ay-top-side"><button class="ay-icon" id="backBtn" aria-label="התוכנית וההגדרות"></button></div>
   <p class="ty-h2 ay-top-title" id="tTitle"></p>
   <div class="ay-top-side end">
-    <button class="ay-icon ay-size" id="fsBtn" aria-label="גודל הטקסט">א+<span class="ay-size-dots"><i></i><i></i><i></i></span></button>
     <button class="ay-icon" id="setBtn" aria-label="הגדרות"></button>
   </div>
 </header>
@@ -939,7 +953,7 @@ function grown(){ let c=0; const idx=Math.min(40,dayIndex()); for(let d=1;d<=idx
 const FS=[1.0,1.1,1.24];
 function fsIdx(){ let v=pref("arbaim-yom-fsz",null); if(v==null){ const o=pref("arbaim-yom-fs3",null); v=o==null?1:(+o>=2?2:1); } v=+v; return (v>=0&&v<=2)?v:1; }
 function applyFs(){ const i=fsIdx(); document.documentElement.style.setProperty("--fs",FS[i]); document.querySelectorAll("#fsBtn .ay-size-dots i").forEach((d,k)=>d.classList.toggle("on",k<=i)); }
-$("#fsBtn").onclick=()=>{ setPref("arbaim-yom-fsz",(fsIdx()+1)%3); applyFs(); };
+if($("#fsBtn")) $("#fsBtn").onclick=()=>{ setPref("arbaim-yom-fsz",(fsIdx()+1)%3); applyFs(); };
 function themePref(){ return pref("arbaim-yom-theme","auto"); }
 function themeNow(){ return "day"; }
 function tonePref(){ const t=pref("arbaim-yom-tone","sage"); return ["sage","sky","lilac","sand"].includes(t)?t:"sage"; }
@@ -1090,7 +1104,7 @@ function todayHTML(){
   const idx=dayIndex();
   if(idx<1){
     const left=1-idx;
-    return `<div class="ay-home"><div class="ay-plant-wrap ay-scene">${sceneArc()}${plantSVG(0,"זרע שמחכה ליום 1")}</div>
+    return `<div class="ay-home"><div class="ay-plant-wrap ay-calm">${plantSVG(0,"זרע שמחכה ליום 1")}</div>
       <div class="ay-day"><span class="ty-small is-muted">${SIM!==null?"עוד":"עד שמתחילים"}</span>${SIM!==null?`<span class="ay-num" id="dayNum" data-n="${left}"><span>${left}</span></span><span class="ty-small is-muted">${left===1?"יום להתחלה":"ימים להתחלה"}</span>`:countdownHTML()}</div>
       <p class="ty-h1 ay-task">זה הזמן להכנות. לכתוב למה אני עושה את זה, לקבוע מה עושים ברגע הדחף, ולספר לבית.</p>
       <button class="ay-btn" onclick="go('program')">מה עושים לפני יום 1</button>
@@ -1098,7 +1112,7 @@ function todayHTML(){
   }
   if(idx>40 && !viewDay){
     const done=[...Array(40)].filter((_,i)=>isDone(i+1)).length;
-    return `<div class="ay-home"><div class="ay-plant-wrap ay-scene">${sceneArc()}${plantSVG(40,"הצמח פרח")}</div>
+    return `<div class="ay-home"><div class="ay-plant-wrap ay-calm">${plantSVG(40,"הצמח פרח")}</div>
       <div class="ay-day"><span class="ty-small is-muted">הושלם</span><span class="ay-num" id="dayNum" data-n="40"><span>40</span></span><span class="ty-small is-muted">ימים</span></div>
       <p class="ty-h1 ay-task">ארבעים סאה של מים במקווה, ארבעים יום של משה בהר. משהו חדש קיבל צורה.</p>
       <p class="ty-small is-muted">${done} ימים סומנו. העוגנים שבחרת ביום 39 כבר לא תוכנית, הם חלק מהיום.</p></div>`;
@@ -1108,7 +1122,7 @@ function todayHTML(){
   let h=`<div class="ay-home">`;
   if(viewDay && viewDay!==idx) h+=`<div class="ay-viewing"><span class="ty-small is-muted">${fmt(dateOf(n))}</span><button class="ay-link on" onclick="viewDay=null;render()">חזרה להיום</button></div>`;
   else h+=`<div class="ay-chiprow"><button type="button" class="ay-verse-chip ay-breath-chip" onclick="nav(()=>showSheet('breath'))">${ic("wind")}נשימה</button>${verseChip()}</div>`;
-  h+=`<div class="ay-plant-wrap ay-scene" id="plantWrap">${sceneArc()}${plantSVG(steps,"הצמח אחרי "+steps+" ימים")}</div>
+  h+=`<div class="ay-plant-wrap ay-calm" id="plantWrap">${plantSVG(steps,"הצמח אחרי "+steps+" ימים")}</div>
     <div class="ay-day" id="dayBox" role="group" aria-label="יום ${n} מתוך 40"><span class="ty-small is-muted">יום</span><span class="ay-num" id="dayNum" data-n="${n}" aria-hidden="true"><span>${n}</span></span>
     <span class="ty-small is-muted">מתוך 40 · ${sh?"שבת":STAGES[stageOf(n)].name}</span></div>`;
   if(sh){
@@ -1138,7 +1152,7 @@ function pressDo(n){
   const r=rec(n); r.d=!r.d; save();
   const b=$("#doBtn"); b.setAttribute("aria-pressed",r.d); b.innerHTML=(r.d?ic("check"):"")+"עשיתי";
   $("#cheerText").innerHTML=r.d?"<span>יפה מאוד. עוד צעד בדרך.</span>":"";
-  const steps=grown(); $("#plantWrap").innerHTML=sceneArc()+plantSVG(steps,"הצמח אחרי "+steps+" ימים");
+  const steps=grown(); $("#plantWrap").innerHTML=plantSVG(steps,"הצמח אחרי "+steps+" ימים");
   const w=$("#plantWrap"), d=$("#dayBox"), dw=$("#doWrap");
   [w,d].forEach(e=>e.classList.remove("is-cheer")); dw.querySelectorAll(".ay-burst").forEach(x=>x.remove());
   if(r.d){ void w.offsetWidth; w.classList.add("is-cheer"); d.classList.add("is-cheer");
@@ -1329,7 +1343,7 @@ function settingsHTML(){
   ${displaySet()}
   <section><h3 class="ty-h2">הפרטים שלי</h3>
     <div class="field"><label for="habitInput">ממה אני משתחרר או משתחררת?</label><input type="text" id="habitInput" value="${esc(state.habit||"")}"></div>
-    <div class="ay-twin"><div class="field"><label for="startInput">יום 1, תאריך</label><input type="date" id="startInput" value="${state.start}"></div><div class="field"><label for="startTimeInput">ושעה</label><input type="time" id="startTimeInput" value="${state.startTime||""}"></div></div><div class="field" style="margin-top:-6px"><span class="ty-tiny is-muted">שינוי התאריך מוחק את הסימונים שנעשו עד עכשיו.</span></div>
+    <div class="ay-twin"><div class="field"><label for="startTimeInput">שעה</label><input type="time" id="startTimeInput" value="${state.startTime||""}"></div><div class="field"><label for="startInput">יום 1, תאריך</label><input type="date" id="startInput" value="${state.start}"></div></div><div class="field" style="margin-top:-6px"><span class="ty-tiny is-muted">שינוי התאריך מוחק את הסימונים שנעשו עד עכשיו.</span></div>
     <label class="toggle" style="margin-top:0"><input type="checkbox" id="shabbatInput" ${state.shabbat!==false?"checked":""}> שבת היא יום מנוחה, בלי משימות</label>
     <label class="toggle" style="margin-top:0"><input type="checkbox" id="srcInput" ${state.src!==false?"checked":""}> פסוקים ואותיות מהמקורות</label>
     <button class="btn small primary" style="align-self:flex-start" onclick="saveDetails(this)">שמירה</button></section>
@@ -1410,7 +1424,7 @@ function setupHTML(){
     <div class="field"><label for="habitInput">ממה אני משתחרר או משתחררת?</label><input type="text" id="habitInput" value="${esc(state.habit||"")}" placeholder="למשל: עישון, הגלילה בטלפון בלילה"></div>
     <div class="field"><label>למה אני עושה את זה?</label><span class="ty-tiny is-muted">כמה סיבות קצרות, במילים שלי. הן יחכו לי ברגעים הקשים.</span><div id="reasonsBox">${reasonsList(true)}</div>${reasonsAdd()}</div>
     <div class="field"><label>מתי אני מפסיק או מפסיקה?</label>
-      <div class="ay-twin"><input type="date" id="startInput" value="${def}" aria-label="תאריך"><input type="time" id="startTimeInput" value="${state.startTime||"06:00"}" aria-label="שעה"></div>
+      <div class="ay-twin"><input type="time" id="startTimeInput" value="${state.startTime||"06:00"}" aria-label="שעה"><input type="date" id="startInput" value="${def}" aria-label="תאריך"></div>
       <span class="ty-tiny is-muted">אפשר לבחור תאריך ושעה עתידיים. עד הרגע הזה האפליקציה סופרת לאחור ומציגה את ההכנות, ומהרגע הזה מתחיל יום 1. מומלץ לבחור בוקר, עם הקימה.</span></div>
     <label class="toggle"><input type="checkbox" id="shabbatInput" ${state.shabbat!==false?"checked":""}> שבת היא יום מנוחה, בלי משימות</label>
     <label class="toggle"><input type="checkbox" id="srcInput" ${state.src!==false?"checked":""}> אני מתחבר או מתחברת לשפת המקורות, לפסוקים ולאותיות</label>
@@ -1511,7 +1525,7 @@ function adminBar(){
 /* ===== ציור ===== */
 function wrap(html,calm,dx){ return `<div class="ay-screen${calm?" calm":""}" style="--dx:${dx||0}px">${html}</div>`; }
 function render(calm,fromTab){
-  const nb=$("#bottom");
+  const nb=$("#bottom"); document.body.classList.toggle("ay-plain", (!state.start&&screen!=="settings") || screen==="setup" || screen==="tour" || screen==="today");
   if(!state.start && screen==="settings"){ $("#tTitle").textContent="הגדרות"; nb.classList.add("hidden"); $("#main").innerHTML=wrap(settingsLite(),calm); return; }
   if(!state.start || screen==="setup"){
     $("#tTitle").textContent=state.start?"ההגדרות":""; nb.classList.add("hidden");
