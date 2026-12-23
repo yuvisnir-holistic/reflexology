@@ -153,8 +153,8 @@
     const p = {q:$('.ask-q',W).value, top:$('.ask-body',W).scrollTop}; if(window.ysSnap) ysSnap({ask:p}); close(true); d.go(); }
   window.askRestore = p => { if(!W) return; W.hidden = false; document.body.classList.add('ask-on'); $('.ask-q',W).value = p.q; grow(); results(); $('.ask-body',W).scrollTop = p.top; };
   /* פריט מהאתר הזה נפתח במקום. פריט מהאתר השני הוא קישור */
-  function link(d, cls, txt){ let b; if(d.site){ b = el('a', cls, txt); b.href = href(d); b.target = '_blank'; b.rel = 'noopener'; } else { b = el('button', cls, txt); b.type = 'button'; b.onclick = () => leave(d); } return b; }
-  function row(d, q){ const b = link(d,'ask-row'); b.append(el('span','ask-kind',(d.site ? d.site.name+' · ' : '')+d.k), el('strong','',d.t)); const s = snip(d,q||''); if(s) b.append(el('span','ask-snip',s)); return b; }
+  function link(d, cls, txt){ let b; if(d.site || d.url){ b = el('a', cls, txt); b.href = d.url || href(d); b.target = '_blank'; b.rel = 'noopener'; } else { b = el('button', cls, txt); b.type = 'button'; b.onclick = () => leave(d); } return b; }
+  function row(d, q){ const b = link(d,'ask-row'); b.dataset.g = d.k.split(' · ')[0]; b.append(el('span','ask-kind',(d.site ? d.site.name+' · ' : '')+d.k), el('strong','',d.t)); const s = snip(d,q||''); if(s) b.append(el('span','ask-snip',s)); return b; }
   function results(){ if(!$('.ask-hist',W).hidden){ if(!$('.ask-q',W).value.trim()) return; histOff(); return; } const q = $('.ask-q',W).value.trim(), R = $('.ask-res',W); R.textContent = ''; $('.ask-hints',W).hidden = !!q || talk.length>0; if(!q) return;
     const a = find(q, 12, d => !d.site), b = O ? find(q, 6, d => d.site) : [];
     if(!a.length && !b.length){ R.append(el('h3','','לא נמצא בחומר'), el('p','ask-none','אפשר לנסות מילה אחרת, למשל שם של איבר, סימן או תופעה.')); return; }
