@@ -14,7 +14,7 @@
 <title>האבחון שלי · יובל שניר</title>
 <script>/* תמיד הגרסה האחרונה של pt.js, גם כשהטלפון שומר את הדף בזיכרון */document.write('<script src="pt.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="סיכום המפגש שלנו · יובל שניר">
+<meta property="og:title" content="האבחון שלך · יובל שניר">
 <meta property="og:description" content="מה ראיתי בטיפול ומה כדאי לקחת איתך הביתה, לקריאה נוחה בטלפון">
 <meta property="og:image" content="https://tools.yuvalsnir.co.il/logo-share.png">
 <meta property="og:image:width" content="1200">
@@ -81,7 +81,7 @@
 </head>
 <body>
 <header><a class="ys-logo" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><img src="logo-white.png" alt="יובל שניר"></a>
-  <div class="in"><p class="kick">רפלקסולוגיה ועבודה פנימית</p><h1 id="ttl">סיכום המפגש</h1><p class="when" id="when"></p></div>
+  <div class="in"><p class="kick">רפלקסולוגיה ועבודה פנימית</p><h1 id="ttl">האבחון</h1><p class="when" id="when"></p></div>
 </header>
 <main id="main"></main>
 <script src="exercises.js"></script>
@@ -107,17 +107,17 @@
   /* תבנית לצפייה: a.html#demo מציג סיכום לדוגמה, בלי לשמור כלום בטלפון */
   var DEMO = /^#demo\b/.test(location.hash);
   if(DEMO){ var exIds = (typeof EXR !== 'undefined') ? Object.keys(EXR).filter(function(k){ return EXR[k] && EXR[k].title && EXR[k].text; }).slice(0, 3) : [];
-    cur = {n:'פלונית אלמונית', d:'1.1.2027', i:exIds, key:'demo', t:'שלום, זה טקסט לדוגמה שמראה איך נראה סיכום המפגש.\n\n## מה ראיתי במפגש\nכאן מופיעה פסקה לדוגמה, במקום מה שעלה בכפות הרגליים ובשיחה. לורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית. גולר מונפרר סוברט לורם שבצק יהול, לכנוץ בעריר גק ליץ.\nשורה נוספת לדוגמה, כדי לראות איך נראה מעבר שורה.\n\n## מה עושים עכשיו\nפסקה לדוגמה על הכיוון לשבועות הקרובים. סת אלמנקום ניסי נון ניבאה, דס איאקוליס וולופטה דיאם. וסטיבולום אט דולור, קראס אגת לקטוס וואל אאוגו וסטיבולום סוליסי טידום בעליק.\n\n## לסיום\nמשפט סיום לדוגמה. נתראה במפגש הבא.'}; }
+    cur = {n:'פלונית אלמונית', d:'1.1.2027', i:exIds, key:'demo', t:'שלום, זה טקסט לדוגמה שמראה איך נראה האבחון.\n\n## מה ראיתי במפגש\nכאן מופיעה פסקה לדוגמה, במקום מה שעלה בכפות הרגליים ובשיחה. לורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית. גולר מונפרר סוברט לורם שבצק יהול, לכנוץ בעריר גק ליץ.\nשורה נוספת לדוגמה, כדי לראות איך נראה מעבר שורה.\n\n## מה עושים עכשיו\nפסקה לדוגמה על הכיוון לשבועות הקרובים. סת אלמנקום ניסי נון ניבאה, דס איאקוליס וולופטה דיאם. וסטיבולום אט דולור, קראס אגת לקטוס וואל אאוגו וסטיבולום סוליסי טידום בעליק.\n\n## לסיום\nמשפט סיום לדוגמה. נתראה במפגש הבא.'}; }
   else if(h && window.TG_LINK){ var d = TG_LINK.decA(h[1]);
     if(d && d.t){ d.key = h[1].slice(0, 80); list = list.filter(function(x){ return x.key !== d.key; }); list.unshift(d); list = list.slice(0, 8); save(STORE, list); cur = d; try{ localStorage.setItem('ys-avchon-last', d.key); }catch(e){} } }
   else { var pick = location.hash.match(/[#&]p=([^&]+)/), last = null; try{ last = localStorage.getItem('ys-avchon-last'); }catch(e){}
     var key = pick ? decodeURIComponent(pick[1]) : last; cur = list.filter(function(x){ return x.key === key; })[0] || list[0] || null; }
   var main = document.getElementById('main');
-  if(!cur){ main.innerHTML = '<div class="card empty"><p>עוד לא נשמר כאן סיכום.<br>פותחים את הלינק שקיבלת בוואטסאפ, והסיכום יישמר בטלפון.</p></div>'; return; }
+  if(!cur){ main.innerHTML = '<div class="card empty"><p>עוד לא נשמר כאן אבחון.<br>פותחים את הלינק שקיבלת בוואטסאפ, והאבחון יישמר בטלפון.</p></div>'; return; }
   var first = String(cur.n||'').trim().split(/\s+/)[0];
-  document.getElementById('ttl').textContent = first ? 'סיכום המפגש של ' + first : 'סיכום המפגש';
+  document.getElementById('ttl').textContent = first ? 'האבחון של ' + first : 'האבחון';
   document.getElementById('when').textContent = cur.d || '';
-  document.title = (first ? 'סיכום המפגש של ' + first : 'סיכום המפגש') + ' · יובל שניר';
+  document.title = (first ? 'האבחון של ' + first : 'האבחון') + ' · יובל שניר';
   var html = '<div class="card rd">' + render(cur.t) + '</div>';
   var ex = (cur.i || []).map(function(id){ return (typeof EXR !== 'undefined' && EXR[id]) ? EXR[id] : null; }).filter(Boolean);
   if(ex.length){
@@ -128,9 +128,9 @@
         '<div class="body">' + (e.why ? '<p class="why"><b>למה: </b>' + esc(e.why) + '</p>' : '') + '<p class="txt">' + esc(e.text) + '</p></div></details>';
     });
   }
-  html += '<div class="card save"><h3>לשמור את הסיכום</h3><p>הסיכום נשמר בדפדפן של הטלפון הזה, ואפשר לחזור אליו דרך אותו לינק. אפשר גם לשמור אותו כקובץ.</p><div class="btns"><button type="button" class="btn ghost" id="pdf">שמירה כ־PDF</button></div></div>';
-  if(list.length > 1) html += '<div class="card prev"><h3 style="font-family:\'Frank Ruhl Libre\',serif;font-weight:500;font-size:1.15rem;margin:0 0 4px;color:var(--forest)">סיכומים קודמים</h3><div class="list">' +
-    list.map(function(x){ return '<a href="#p=' + encodeURIComponent(x.key) + '"><span>' + esc(x.d || 'סיכום') + (x.key === cur.key ? ' · פתוח עכשיו' : '') + '</span><small>›</small></a>'; }).join('') + '</div></div>';
+  html += '<div class="card save"><h3>לשמור את האבחון</h3><p>האבחון נשמר בדפדפן של הטלפון הזה, ואפשר לחזור אליו דרך אותו לינק. אפשר גם לשמור אותו כקובץ.</p><div class="btns"><button type="button" class="btn ghost" id="pdf">שמירה כ־PDF</button></div></div>';
+  if(list.length > 1) html += '<div class="card prev"><h3 style="font-family:\'Frank Ruhl Libre\',serif;font-weight:500;font-size:1.15rem;margin:0 0 4px;color:var(--forest)">אבחונים קודמים</h3><div class="list">' +
+    list.map(function(x){ return '<a href="#p=' + encodeURIComponent(x.key) + '"><span>' + esc(x.d || 'אבחון') + (x.key === cur.key ? ' · פתוח עכשיו' : '') + '</span><small>›</small></a>'; }).join('') + '</div></div>';
   html += '<footer>יובל שניר · רפלקסולוגיה ועבודה פנימית · <a href="https://yuvalsnir.co.il/" target="_blank" rel="noopener">yuvalsnir.co.il</a></footer>';
   main.innerHTML = html;
   document.getElementById('pdf').onclick = function(){ document.querySelectorAll('details.ex').forEach(function(d){ d.open = true; }); setTimeout(function(){ window.print(); }, 50); };
