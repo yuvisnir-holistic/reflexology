@@ -1053,6 +1053,11 @@ html body details.tool > summary:not(#x){padding:24px 0!important;font-family:'A
 html body details.tool .wk:not(#x){font-size:calc(14.5px * var(--pt-fs,1))!important;color:var(--pt-muted)!important}
 html body details.tool > summary::after{color:var(--ys-acc)!important}
 @media (max-width:640px){ html[data-pt] body > header#hdr .sub:not(#x){font-size:1.02rem!important} }
+@media (min-width:1000px){ html body :is(#toolsOpen,.later):not(#x){grid-template-columns:repeat(3,1fr)!important} }
+@media (min-width:641px) and (max-width:999px){ html body :is(#toolsOpen,.later):not(#x){grid-template-columns:1fr 1fr!important} }
+html body details.tool:not([open]) > summary:not(#x){min-height:118px!important;flex-wrap:wrap;align-content:center;row-gap:6px}
+html body details.tool[open]{grid-column:1/-1}
+html body details.tool:not([open]) > summary .wk:not(#x){flex:1 0 calc(100% - 44px);margin-inline-start:0!important}
 </style>
 <script id="nn-boxes-js">
 (function(){
