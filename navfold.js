@@ -16,7 +16,9 @@
     + 'html.nf-off body .ds-nav{transform:translateX(100%);visibility:hidden}'
     + 'html.nf-off body .nf-tgl{right:12px;background:var(--ds-card,#fff);border:1px solid var(--ds-border,#E6E1D5);box-shadow:0 2px 8px rgba(20,35,30,.08)}'
     + '}'
-    + '@media print{.nf-tgl{display:none!important}}';
+    + '@media print{.nf-tgl{display:none!important}}'
+    /* קו תחתון דק ועדין לכל הקישורים (כלל לכל האתרים) */
+    + 'html body *:not(#x){text-decoration-thickness:1px!important;text-underline-offset:.22em;text-decoration-color:color-mix(in oklab,currentColor 45%,transparent)!important}';
   function apply(){
     document.documentElement.classList.toggle('nf-off', off);
     var b = document.getElementById('nfTgl');

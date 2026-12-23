@@ -77,6 +77,10 @@ html[data-pt]{zoom:1!important;width:auto!important}
 html[data-pt]:not(.pt-own-fs){font-size:calc(16px * var(--pt-fs))!important}
 html[data-pt]:not(.pt-own-fs) body{font-size:calc(17px * var(--pt-fs))!important}
 .pt-panel{z-index:1000!important}
+/* בלי הבזק של העיצוב הישן: הדף מוצג רק אחרי שהמעטפת מוכנה */
+html:not(.pt-ready) body{visibility:hidden}
+/* קו תחתון דק ועדין לכל הקישורים (כלל לכל האתרים) */
+html body *:not(#x){text-decoration-thickness:1px!important;text-underline-offset:.22em;text-decoration-color:color-mix(in oklab,currentColor 45%,transparent)!important}
 `;
   var st = document.createElement('style'); st.id = 'pt-css'; st.textContent = css;
   (document.head || de).appendChild(st);
@@ -126,5 +130,7 @@ html[data-pt]:not(.pt-own-fs) body{font-size:calc(17px * var(--pt-fs))!important
     var bk = document.getElementById('ysBack'); if(bk){ bk.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>'; bk.setAttribute('aria-label', 'חזרה'); }
     var nav = document.getElementById('ysNav'); if(nav){ var fit = function(){ de.style.setProperty('--pt-navh', nav.offsetHeight + 'px'); }; fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(nav); }
   }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+  function ready(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){ de.classList.add('pt-ready'); }, 40); }); }); }
+  setTimeout(function(){ de.classList.add('pt-ready'); }, 1500);
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ try{ mount(); }finally{ ready(); } }); else { try{ mount(); }finally{ ready(); } }
 })();
