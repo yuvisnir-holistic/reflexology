@@ -111,19 +111,23 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 }
 
 /* האתר המאוחד */
+:root{--nav-w:13.4rem}
+.shell{max-width:63rem}
+.ds-nav{padding:1rem .95rem}
+.ds-nav :is(button,a):focus-visible{outline-offset:-2px}
+@media screen and (min-width:761px){html:not(.nf-off) body .nf-tgl{right:calc(var(--nav-w) - 50px)!important}}
 .ds-nav-brand{display:flex;align-items:center;gap:.5rem}
+.ds-nav button:not(.ask-open){white-space:nowrap}
 .k-tree{flex:none;width:1.7rem;height:1.7rem;background:var(--ds-link);-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
-.ds-nav button:not(.ask-open){padding-inline:.7rem;white-space:nowrap}
-.k-hero{display:grid;justify-items:center;gap:.25rem;margin:.2rem 0 1.5rem;text-align:center}
-.k-hero .k-tree{width:3.6rem;height:3.6rem;margin-bottom:.3rem}
-.k-hero h1{font:500 2.1rem/1.2 var(--ds-serif)}
-.k-verse{font:400 1.2rem/1.6 var(--ds-serif)}
-.k-search{display:flex;align-items:center;gap:.6rem;width:100%;min-height:3.1rem;margin-bottom:1.8rem;padding:.6rem 1.1rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-field);color:var(--ds-muted);font-size:1rem;text-align:start;cursor:pointer}
+.k-hero{display:grid;justify-items:center;gap:.15rem;margin:0 0 1.1rem;text-align:center}
+.k-hero .k-tree{width:3.3rem;height:3.3rem}
+.k-verse{font:500 1.35rem/1.5 var(--ds-serif)}
+.k-search{display:flex;align-items:center;gap:.6rem;width:100%;min-height:3.1rem;margin-bottom:1.6rem;padding:.6rem 1.1rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-field);color:var(--ds-muted);font-size:1rem;text-align:start;cursor:pointer}
 .k-search:hover{border-color:var(--ds-ring)}
 .k-sec{margin-bottom:1.9rem}
 .k-sec>h2{margin-bottom:.75rem;font:500 1.3rem/1.35 var(--ds-serif)}
-.k-note{margin:-.3rem 0 1.2rem;color:var(--ds-muted)}
-.k-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.k-lead{margin-bottom:1.2rem;line-height:1.65}
+.k-grid{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:.8rem}
 .k-card{display:flex;align-items:center;gap:.4rem;min-width:0;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card)}
 .k-card:hover{border-color:var(--ds-soft)}
 .k-main{display:flex;flex:1;align-items:center;gap:.8rem;min-width:0;min-height:4.6rem;padding:.8rem 1rem;border:0;border-radius:var(--ds-r);background:none;color:var(--ds-ink);font-size:1rem;text-align:start;text-decoration:none;cursor:pointer}
@@ -131,36 +135,143 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 .k-tx{display:grid;gap:.05rem;min-width:0}
 .k-tx b{font-weight:600;line-height:1.35}
 .k-tx span{color:var(--ds-muted);font-size:.9rem;line-height:1.4}
+.k-card .n{flex:none;margin-inline-end:1.1rem;color:var(--ds-muted);font-size:.9rem}
 .k-share{flex:none;min-height:2.4rem;margin-inline-end:.9rem;padding:.2rem .9rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:none;color:var(--ds-link);font-size:.9rem;font-weight:600;cursor:pointer}
 .k-share:hover{background:var(--ds-active)}
+@media (min-width:761px){
+.home .k-head,.k-ishome .ds-head{display:none}
+.k-tiles .k-card{flex-direction:column;align-items:stretch;gap:0;padding-bottom:0}
+.k-tiles .k-main{flex-direction:column;justify-content:center;gap:.55rem;padding:1rem .9rem .95rem;text-align:center}
+.k-tiles .k-tx{justify-items:center}
+.k-tiles .k-share{align-self:center;margin:0 0 .95rem;padding-inline:1.4rem}
+.k-tiles .k-card:has(.k-share) .k-main{padding-bottom:.8rem}
+}
+/* קופסאות קריאה */
+.k-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-bottom:1.6rem}
+.k-boxes.one{grid-template-columns:minmax(0,1fr)}
+.k-box{min-width:0;padding:1.05rem 1.25rem 1.15rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);line-height:1.7}
+.k-box.w{grid-column:1/-1}
+.k-box>h3{margin-bottom:.35rem;font:500 1.15rem/1.4 var(--ds-serif)}
+.k-box>h3 .ds-ic{display:inline-block;width:1.05em;height:1.05em;margin-inline-end:.4rem;vertical-align:-.15em}
+.k-box h4{margin:.9rem 0 .2rem;font-size:1rem;font-weight:600}
+.k-box h4:first-child{margin-top:0}
+.k-box p+p,.k-box ul+p,.k-box p+ul,.k-body p+p{margin-top:.6rem}
+.k-box :is(ul,ol),.k-body :is(ul,ol){margin-top:.35rem;padding-inline-start:1.2rem}
+.k-box li,.k-body li{margin-bottom:.25rem}
+.k-box strong,.k-body strong,.k-box b,.k-body b{font-weight:600}
+.k-box a:not(.k-chip),.k-body a:not(.k-chip){color:var(--ds-link);text-decoration:underline}
+.k-foot-box{background:var(--ds-active);border-color:transparent}
+.k-foot-box,.k-foot-box>h3{color:var(--ds-active-ink)}
+.k-ask{font-family:var(--ds-serif);font-size:1.1rem}
+.k-body h4,.k-body h3{margin:1rem 0 .25rem;font:500 1.1rem/1.4 var(--ds-serif)}
+.k-body{padding:.1rem 1.25rem 1.2rem;line-height:1.7}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.6rem}
+.boxes .box{padding:.8rem 1rem;border-radius:var(--ds-r);background:var(--ds-box)}
+.boxes .box h4{margin:0 0 .2rem;font:600 1rem/1.4 var(--ds-sans)}
+.sw{display:inline-block;width:.85rem;height:.85rem;margin-inline-end:.45rem;border:1px solid var(--ds-border);border-radius:50%;vertical-align:-.08em}
+.dg{overflow-x:auto;margin:.8rem 0}
+.dg table{border-collapse:collapse;min-width:40rem;font-size:.95rem}
+.dg :is(td,th){padding:.5rem .7rem;border:1px solid var(--ds-border);font-weight:400;text-align:start;vertical-align:top}
+.dg th{background:var(--ds-box);font-weight:600}
+.k-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:-.6rem 0 1.1rem}
+.k-tag{display:inline-flex;align-items:center;min-height:1.9rem;padding:.1rem .8rem;border-radius:var(--ds-pill);background:var(--sefirah-bg);color:var(--sefirah);font-size:.92rem;font-weight:600;text-decoration:none}
+.k-tag.fire{background:var(--fire-bg);color:var(--fire)}.k-tag.water{background:var(--water-bg);color:var(--water)}.k-tag.air{background:var(--air-bg);color:var(--air)}.k-tag.earth{background:var(--earth-bg);color:var(--earth)}
+.k-back{display:inline-flex;align-items:center;gap:.35rem;min-height:2.4rem;margin-bottom:.7rem;padding:.2rem 1rem .2rem 1.1rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.92rem;font-weight:600;cursor:pointer}
+.k-back .ds-ic{transform:scaleX(-1)}
+.k-h{margin-bottom:.9rem;font:500 1.6rem/1.3 var(--ds-serif)}
+.k-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-bottom:1.1rem}
+.k-tabs a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.2rem;padding:.4rem;border:2px solid transparent;border-radius:var(--ds-r);font-size:1.05rem;font-weight:600;text-decoration:none}
+.k-tabs a[aria-current]{border-color:currentColor}
+.k-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+.k-pills .k-chip[aria-current]{background:var(--ds-primary);border-color:var(--ds-primary);color:var(--ds-primary-ink)}
 .k-acc{margin-bottom:.6rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card)}
 .k-acc>summary{display:flex;align-items:center;gap:.6rem;min-height:3.2rem;padding:.6rem 1.1rem;border-radius:var(--ds-r);font-weight:600;list-style:none;cursor:pointer}
 .k-acc>summary::-webkit-details-marker{display:none}
 .k-acc>summary .n{margin-inline-start:auto;color:var(--ds-muted);font-size:.9rem;font-weight:400}
-.k-acc>summary .ds-ic{color:var(--ds-muted);transition:transform .2s}
+.k-acc>summary .ds-ic{flex:none;color:var(--ds-muted);transition:transform .2s}
+.k-acc>summary>.ds-ic:last-child{margin-inline-start:auto}
+.k-acc>summary .n+.ds-ic:last-child{margin-inline-start:0}
 .k-acc[open]>summary .ds-ic{transform:rotate(180deg)}
-.k-chips{display:flex;flex-wrap:wrap;gap:.5rem;padding:.2rem 1.1rem 1.1rem}
-.k-chip{display:inline-flex;align-items:center;min-height:2.4rem;padding:.25rem 1rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.95rem;font-weight:600;line-height:1.4;text-decoration:none}
+.k-acc small{display:block;color:var(--ds-muted);font-size:.9rem;font-weight:400}
+.k-two-acc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start}
+.k-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.k-acc>.k-chips{padding:.2rem 1.1rem 1.1rem}
+.k-chip{display:inline-flex;align-items:center;min-height:2.4rem;padding:.25rem 1rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.95rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer}
 .k-chip:hover{background:var(--ds-active)}
 .k-seg{margin-bottom:1.2rem}
+.k-seg a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ds-tap);padding:.2rem 1rem;border-radius:var(--ds-r);color:var(--ds-muted);font-size:.95rem;font-weight:600;text-decoration:none}
+.k-seg a[aria-current]{background:var(--ds-active);color:var(--ds-active-ink);font-weight:700}
+/* המפות */
+.k-map{display:grid;grid-template-columns:22rem minmax(0,1fr);gap:1rem;align-items:start}
+.k-map.foot{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.k-fig{position:sticky;top:1rem;padding:1rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);text-align:center}
+.k-fig>svg{display:block;height:min(32rem,calc(100vh - 11rem));margin:0 auto;max-width:100%}
+.k-lab{min-height:1.6rem;margin-top:.5rem;font-weight:600}
+.bm-body path{fill:var(--bm-skin);stroke:var(--bm-edge);stroke-width:1.2;stroke-linejoin:round}
+.bm-organs{fill:none;stroke:var(--bm-org);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.bm-organs .o-lungs path{fill:var(--bm-lung)}.bm-organs .o-heart{fill:var(--bm-heart);stroke:var(--bm-heart-l)}
+.kz{cursor:pointer;outline:none}
+.kz :is(path,ellipse,rect){fill:transparent;stroke:transparent;transition:fill .15s}
+.kz:is(:hover,:focus-visible,.on) :is(path,ellipse,rect){fill:var(--bm-hl);stroke:var(--ds-link);stroke-width:1.2}
+.kz rect.t{stroke:none!important;fill:transparent!important}
+.k-ft{position:relative}
+.k-ft img{display:block;width:100%;height:auto;border-radius:.6rem;background:#fff}
+.k-ft svg{position:absolute;inset:0;width:100%;height:100%}
+.k-ft .kz:is(:hover,:focus-visible,.on) path{fill:rgba(38,112,84,.38);stroke:#1E3B35;stroke-width:2}
+.k-side .k-boxes{grid-template-columns:minmax(0,1fr)}
+.k-side .k-grid{--c:2!important;gap:.6rem}
+/* תרשימים */
+.k-charts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.k-side .k-charts,.k-box .k-charts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.8rem}
+.k-chart{display:grid;gap:.45rem;align-content:start;padding:.6rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);color:var(--ds-ink);font-size:.92rem;font-weight:600;line-height:1.35;text-align:center;text-decoration:none}
+.k-chart:hover{border-color:var(--ds-ring)}
+.k-chart img{width:100%;height:9rem;object-fit:contain;border-radius:.5rem;background:#fff}
+.k-body>.k-chart,.k-body [data-chart] .k-chart{max-width:15rem;margin-top:.7rem}
+#kBox{position:fixed;inset:0;z-index:1850;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--ds-page)}
+#kBox header{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid var(--ds-border);background:var(--ds-card)}
+#kBox h2{flex:1;font:500 1.2rem/1.3 var(--ds-serif)}
+#kBox .in{display:grid;grid-template-columns:minmax(0,1fr);overflow:auto;padding:1rem;gap:1rem;align-items:start;touch-action:pan-x pan-y pinch-zoom}
+#kBox .in.st{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#kBox img{display:block;max-width:100%;max-height:calc(100vh - 7rem);margin:0 auto;border-radius:.6rem;background:#fff;cursor:zoom-in}
+#kBox.z .in{grid-template-columns:auto}#kBox.z img{max-width:none;max-height:none;width:200%;cursor:zoom-out}#kBox.z .k-box{display:none}
+.k-svg svg{display:block;max-width:100%;height:auto;margin:0 auto}
+#kFloat{position:fixed;left:1rem;bottom:1rem;z-index:55;display:flex;padding:.15rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-card);box-shadow:0 .2rem .8rem rgb(0 0 0/.1)}
+#kFloat[hidden],#kFloat [hidden]{display:none}
+#kFloat button{display:grid;place-items:center;width:2.2rem;height:2.2rem;border:0;border-radius:50%;background:none;color:var(--ds-link);cursor:pointer}
+#kFloat button:hover{background:var(--ds-active)}
+#kFloat .ds-ic{width:1.05rem;height:1.05rem}
+#kFloat [data-back] .ds-ic{transform:scaleX(-1)}
 .only-mob{display:none}
-.k-foot{display:none}
 #kToast{position:fixed;bottom:1.6rem;left:50%;z-index:1900;display:flex;align-items:center;gap:.6rem;max-width:calc(100vw - 2rem);padding:.6rem 1.1rem .6rem 1.3rem;border:1px solid var(--ds-border);border-radius:1.2rem;background:var(--ds-card);color:var(--ds-ink);box-shadow:0 .5rem 1.6rem rgb(0 0 0/.12);opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .2s,transform .2s,visibility .2s}
 #kToast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 #kToast i{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ds-active);color:var(--ds-active-ink)}
-@media (max-width:1100px){.k-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1180px){.k-map,.k-map.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k-charts{grid-template-columns:repeat(3,minmax(0,1fr))}.k-grid{--c:2!important}.k-tiles .k-grid{--c:3!important}}
 @media (max-width:760px){
-.k-grid{grid-template-columns:minmax(0,1fr);gap:.6rem}
+.k-grid,.k-tiles .k-grid{--c:1!important;gap:.6rem}
+.k-side .k-grid,.k-duo .k-grid,.only-mob .k-grid{--c:2!important}
 section.only-mob{display:block}
-.only-mob .k-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.only-mob .k-main{min-height:4rem;padding:.6rem .7rem;gap:.55rem}
-.only-mob .k-av{width:2.2rem;height:2.2rem}
-.only-mob .k-tx b{font-size:.95rem}
-.k-chip,.k-share{min-height:44px}
+.k-ishome .ds-head{margin-bottom:-2.6rem}
+.k-hero .k-tree{width:3.6rem;height:3.6rem}
+:is(.only-mob,.k-duo,.k-side) .k-main{min-height:4rem;padding:.6rem .7rem;gap:.55rem}
+:is(.only-mob,.k-duo,.k-side) .k-av{width:2.2rem;height:2.2rem}
+:is(.only-mob,.k-duo) .k-tx b,.k-side .k-tx b{font-size:.95rem}
+.k-duo .k-tx span{display:none}
+.k-duo .k-card{flex-direction:column;align-items:stretch}.k-duo .k-share{margin:0 .7rem .7rem}
+.k-chip,.k-share,.k-back{min-height:44px}
+.k-boxes,.k-two-acc,.boxes,.k-map,.k-map.foot,#kBox .in.st{grid-template-columns:minmax(0,1fr)}
+.k-box{padding:1rem 1.05rem 1.1rem}
+.k-tabs{gap:.4rem}.k-tabs a{font-size:1rem;white-space:nowrap}.k-tabs .ds-ic{display:none}
+.k-cats .k-grid{--c:2!important}.k-cats .k-main{min-height:3.5rem;padding:.5rem .8rem}.k-cats .k-card .n{margin-inline-end:.8rem}.k-cats .k-tx b{font-size:.95rem}
+.k-fig{position:static;padding:.7rem}
+.k-fig>svg{height:26rem}
+.k-map.det .k-fig{display:none}
+.k-charts,.k-box .k-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.k-seg a{flex:1 1 auto;padding-inline:.6rem;text-align:center}
+#kFloat{left:.7rem;bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}#kFloat button{width:44px;height:44px}
 #kToast{bottom:calc(5.6rem + env(safe-area-inset-bottom,0px));width:max-content}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media print{.ds-nav,.ds-tabbar,#kToast{display:none!important}body{padding:0}}
+@media print{.ds-nav,.ds-tabbar,#kToast,#kFloat{display:none!important}body{padding:0}}
 /* שאלה וחיפוש */
 @media screen{
 .ask-open{display:flex;align-items:center;gap:.5rem;width:100%;min-height:var(--ds-tap);margin:0 0 .5rem;padding:.4rem .9rem;border:1px solid var(--ds-line)!important;border-radius:var(--ds-pill)!important;background:var(--ds-box)!important;color:var(--ds-link)!important;font:600 .95rem/1.4 var(--ds-sans);cursor:pointer}
@@ -266,15 +377,16 @@ html body #dsFloat button{width:44px!important;height:44px!important}
 <body>
 <nav class="ds-nav" id="dsNav" aria-label="ניווט ראשי"></nav>
 <nav class="ds-tabbar" id="dsTabbar" aria-label="ניווט ראשי"></nav>
-<div class="shell">
+<div class="shell" id="shell">
   <div class="ds-head"><div class="ds-title"><h1 id="dsTitle"></h1>
     <button type="button" class="ds-icon-btn" data-find aria-label="חיפוש"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg></button>
     <button type="button" class="ds-icon-btn" data-set aria-label="הגדרות" aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg></button></div></div>
   <main id="main"></main>
 </div>
+<div id="kFloat" class="no-print" hidden><button type="button" data-back aria-label="חזרה"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button><button type="button" data-up aria-label="לראש הדף"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg></button></div>
 <div id="kToast" role="status" aria-live="polite"></div>
 <script>
-const IC = {"home": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /></svg>", "map": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 8v6\" /> <path d=\"m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21\" /> <path d=\"M5 6s3.5 2 7 2 7-2 7-2\" /> <circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\" /></svg>", "foot": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" /></svg>", "elements": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" /></svg>", "cond": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" /></svg>", "treat": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" /> <path d=\"m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95\" /> <path d=\"m2 15 6 6\" /> <path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91\" /></svg>", "tools": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /> <path d=\"M5 21h14\" /></svg>", "patients": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" /></svg>", "clinic": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /></svg>", "site": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" /></svg>", "card": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 2v2\" /> <path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\" /> <path d=\"M8 2v2\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /></svg>", "set": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "search": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" /></svg>", "flame": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" /></svg>", "scale": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v18\" /> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M7 21h10\" /></svg>", "eye": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "sheet": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"M12 11h4\" /> <path d=\"M12 16h4\" /> <path d=\"M8 11h.01\" /> <path d=\"M8 16h.01\" /></svg>", "book": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /></svg>", "cal": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" /></svg>", "leaf": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20\" /> <path d=\"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13\" /></svg>", "heart": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\" /></svg>", "wind": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" /> <path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" /> <path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" /></svg>", "grid": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" /></svg>", "down": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "go": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "check": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>"};
+const IC = {"home": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /></svg>", "map": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 8v6\" /> <path d=\"m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21\" /> <path d=\"M5 6s3.5 2 7 2 7-2 7-2\" /> <circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\" /></svg>", "foot": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" /></svg>", "elements": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" /></svg>", "cond": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" /></svg>", "treat": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" /> <path d=\"m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95\" /> <path d=\"m2 15 6 6\" /> <path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91\" /></svg>", "tools": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /> <path d=\"M5 21h14\" /></svg>", "patients": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" /></svg>", "clinic": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /></svg>", "site": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" /></svg>", "card": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 2v2\" /> <path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\" /> <path d=\"M8 2v2\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /></svg>", "set": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "search": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" /></svg>", "flame": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" /></svg>", "scale": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v18\" /> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M7 21h10\" /></svg>", "eye": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "sheet": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"M12 11h4\" /> <path d=\"M12 16h4\" /> <path d=\"M8 11h.01\" /> <path d=\"M8 16h.01\" /></svg>", "book": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /></svg>", "cal": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" /></svg>", "leaf": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20\" /> <path d=\"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13\" /></svg>", "heart": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\" /></svg>", "wind": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" /> <path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" /> <path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" /></svg>", "grid": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" /></svg>", "down": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "go": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "check": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "up": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7\" /> <path d=\"M12 19V5\" /></svg>", "water": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\" /> <path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\" /></svg>", "air": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" /> <path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" /> <path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" /></svg>", "fire": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" /></svg>", "earth": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\" /></svg>", "x": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" /></svg>"};
 /* ===== התפריט =====  mob: מופיע בסרגל התחתון בטלפון */
 const MENU = [
   {k:'home', n:'בית', mob:'בית'},
@@ -289,8 +401,6 @@ const MENU = [
 /* ===== כל הדפים =====  s: יש כפתור שיתוף */
 const IT = {
   clinic:{f:'clinic.html', n:'הקליניקה', d:'היום, מטופלים ולידים', i:'clinic'},
-  bodymap:{f:'body-map.html', n:'מפת הגוף הלחיצה', d:'בחירת אזור בגוף', i:'map'},
-  footmap:{f:'reflexology.html', n:'מפת כף הרגל הלחיצה', d:'בחירת איבר בכף הרגל', i:'foot'},
   yesodot:{f:'yesodot.html', n:'הכרת היסודות', d:'אש, רוח, מים ועפר', i:'flame', s:1},
   midot:{f:'midot.html', n:'עבודת המידות', d:'שבע הספירות', i:'scale', s:1},
   tavnit:{f:'tavnit-hitbonenut.html', n:'תבנית ההתבוננות', d:'גרסה לאתה ולאת', i:'eye', s:1},
@@ -303,7 +413,6 @@ const IT = {
   klalei:{f:'klalei-hashkata.html', n:'כללי ההשקטה', d:'כללים, מצבים ופסוקים', i:'leaf'},
   shvil:{f:'shvil-hapiyus.html', n:'שביל הפיוס', d:'מסלולי פיוס', i:'heart'},
   neshama:{f:'neshama-neshima.html', n:'נשמה ונשימה', d:'לימוד ותרגול', i:'wind'},
-  exs:{f:'body-map.html#tools', n:'אוסף התרגילים', d:'כל התרגילים במקום אחד', i:'grid'},
   breath:{f:'gradual-breathing-exercise.html', n:'תרגיל נשימה הדרגתי', d:'נשימה צעד אחר צעד', i:'wind', s:1},
   nn10:{f:'neshama-neshima-10-weeks.html', n:'נשמה ונשימה, עשרה שבועות', d:'תוכנית שבועית', i:'cal', s:1},
   yoman1:{f:'yoman-hashkata-original.html', n:'יומן השקטה, גרסה רגילה', d:'יומן, התבוננות ופסוקים', i:'book', s:1},
@@ -312,31 +421,18 @@ const IT = {
   arbaim2:{f:'arbaim-yom-chiloni.html', n:'ארבעים יום, בלי מקורות', d:'בלי פסוקים ואותיות', i:'leaf', s:1},
   icons:{f:'icons.html', n:'ספריית האייקונים', d:'לבנייה ולעיצוב', i:'grid'}
 };
-/* ===== המסכים =====
-   cards: כרטיסי דפים. list: פריטים מהחומר, לפי מקור (b מפת הגוף, r רפלקסולוגיה) וסוג. בשלב המיזוג list מוחלף בכרטיסים עצמם. */
-const MOST = {t:'שולח הכי הרבה', cards:['yesodot','midot','tavnit']};
-const V = {
-  map:{seg:[
-    {n:'גוף', s:[{cards:['bodymap']}, {t:'איברים לפי מערכות', list:['b', /^(מערכת$|איבר)/]}]},
-    {n:'כף הרגל', s:[{cards:['footmap']}, {t:'איברים בכף הרגל', list:['r', /^איבר/]}]}]},
-  foot:{s:[{cards:['footmap']}, {t:'סימנים', list:['r', /^סימן/]}, {t:'יסודות, כאב וזמנים', list:['r', /^(יסוד|מפות כאב|מעגלי זמנים|מפה$|רקע)/]}]},
-  elements:{s:[{t:'יסודות, ספירות ורקע', list:['b', /^(יסודות|ספירה|רקע)/]}, {t:'לעבודה עם מטופלים', cards:MOST.cards}]},
-  cond:{s:[{t:'גוף ונפש', list:['b', /^(פתולוגיה|נושא)/]}, {t:'בכף הרגל', list:['r', /^תופעה/]}]},
-  treat:{s:[{t:'מהלכי טיפול ותרשימים', list:['r', /^(מהלך טיפול|תרשים)/]}, {t:'התמחויות', list:['r', /^(פריון|רפלקסולוגיה לילדים)/]}]},
-  tools:{s:[{cards:['klalei','shvil','neshama','exs']}, {t:'התרגילים לפי נושא', list:['b', /^(כלי|תרגיל)/]}]},
-  patients:{s:[MOST, {t:'שאלונים, אבחון וסיכום', cards:['iqHome','iqFull','avTpl','tgTpl']}, {t:'תוכניות ויומנים', cards:['breath','nn10','yoman1','yoman2','arbaim','arbaim2']}, {t:'עליי', cards:['card','site']}, {t:'לי בלבד', cards:['icons']}]}
-};
-const NAMES = {'פתולוגיה':'', 'איבר':'', 'סימן':'', 'תופעה':'', 'תרגיל':'', 'ספירה':'הספירות', 'כלי':'הכלים', 'נושא':'נושאים נוספים', 'מפה':'מפות', 'מערכת':'המערכות, מבט כללי', 'תרשים':'כל התרשימים', 'מהלך טיפול':'תרשימי טיפול לפי מצב', 'יסודות':'ארבעת היסודות'};
-const SRC = {b:{p:'body-map.html', j:'ask-body-map.json', n:'מפת הגוף'}, r:{p:'reflexology.html', j:'ask-reflexology.json', n:'רפלקסולוגיה'}};
-
+const MOST = ['yesodot','midot','tavnit'];
+/* איזה חלק בתפריט פעיל בכל כתובת */
+const PART = {organ:'map', sys:'map', zone:'map', el:'elements', sef:'elements', bg:'elements', cond:'cond', tool:'tools', ex:'tools', cat:'tools', topic:'tools', sign:'foot', chart:'treat'};
 const $ = id => document.getElementById(id), de = document.documentElement;
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
-const itemUrl = (src, k, t) => SRC[src].p + '#item:' + encodeURIComponent(k + '|' + t);
+const H = (t, a) => '#' + t + (a == null ? '' : ':' + encodeURIComponent(a));
 
-/* ===== החומר משני האתרים, נטען פעם אחת כשצריך ===== */
-const DATA = {};
-const load = src => DATA[src] || (DATA[src] = fetch(SRC[src].j, {cache:'no-cache'}).then(r => { if(!r.ok) throw 0; return r.json(); }).catch(e => { delete DATA[src]; throw e; }));
+/* ===== טעינת החומר: keter-data.js (מפת הגוף והרפלקסולוגיה יחד) ו־exercises.js המשותף ===== */
+const JS = {};
+const need = f => JS[f] || (JS[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f + '?t=' + Math.floor(Date.now()/600000); s.onload = ok; s.onerror = () => { delete JS[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
+const needK = () => need('keter-data.js'), needX = () => need('exercises.js');
 
 /* ===== תפריטים ===== */
 const ext = (k, n) => `<a class="ds-nav-link" href="${esc(IT[k].f)}" target="_blank" rel="noopener">${n}</a>`;
@@ -345,70 +441,276 @@ $('dsNav').innerHTML = `<p class="ds-nav-brand"><span class="k-tree" aria-hidden
   + `<div class="ds-nav-end">${ext('clinic','הקליניקה')}${ext('site','האתר שלי')}${ext('card','כרטיס ביקור')}<button type="button" data-set aria-haspopup="dialog">${IC.set}<span>הגדרות</span></button></div>`;
 $('dsTabbar').innerHTML = MENU.filter(m => m.mob).map(m => `<button type="button" data-k="${m.k}">${IC[m.k]}<span>${m.mob}</span></button>`).join('');
 
-/* ===== ציור המסכים ===== */
-const pageCard = k => { const i = IT[k]; return `<div class="k-card"><a class="k-main" href="${esc(i.f)}" target="_blank" rel="noopener"><span class="k-av">${IC[i.i]}</span><span class="k-tx"><b>${esc(i.n)}</b><span>${esc(i.d)}</span></span></a>${i.s ? `<button type="button" class="k-share" data-share="${k}" aria-label="שיתוף ${esc(i.n)}">שיתוף</button>` : ''}</div>`; };
-const viewCard = (k, d) => { const m = MENU.find(x => x.k===k); return `<div class="k-card"><button type="button" class="k-main" data-k="${k}"><span class="k-av">${IC[k]}</span><span class="k-tx"><b>${m.n}</b>${d ? `<span>${d}</span>` : ''}</span></button></div>`; };
+/* ===== חלקים קטנים ===== */
+const cols = n => n%3===0 ? 3 : n>4 && n%4===0 ? 4 : n%2===0 ? 2 : 3;
+const grid = a => `<div class="k-grid" style="--c:${cols(a.length)}">${a.join('')}</div>`;
 const sec = (t, inner, cls) => `<section class="k-sec${cls ? ' '+cls : ''}">${t ? `<h2>${t}</h2>` : ''}${inner}</section>`;
-const grid = a => `<div class="k-grid">${a.join('')}</div>`;
+const tx = (n, d) => `<span class="k-tx"><b>${esc(n)}</b>${d ? `<span>${esc(d)}</span>` : ''}</span>`;
+const pageCard = k => { const i = IT[k]; return `<div class="k-card"><a class="k-main" href="${esc(i.f)}" target="_blank" rel="noopener"><span class="k-av">${IC[i.i]}</span>${tx(i.n, i.d)}</a>${i.s ? `<button type="button" class="k-share" data-share="${k}" aria-label="שיתוף ${esc(i.n)}">שיתוף</button>` : ''}</div>`; };
+const linkCard = (h, n, d, ic, cnt) => `<div class="k-card"><a class="k-main" href="${esc(h)}">${ic ? `<span class="k-av">${IC[ic]}</span>` : ''}${tx(n, d)}</a>${cnt != null ? `<span class="n">${cnt}</span>` : ''}</div>`;
+const viewCard = (k, d) => linkCard('#'+k, MENU.find(m => m.k===k).n, d, k);
+const chip = (h, t, on) => `<a class="k-chip" href="${esc(h)}"${on ? ' aria-current="true"' : ''}>${esc(t)}</a>`;
+const chips = a => `<div class="k-chips">${a.join('')}</div>`;
+const box = (t, inner, cls) => inner ? `<div class="k-box${cls ? ' '+cls : ''}">${t ? `<h3>${t}</h3>` : ''}${inner}</div>` : '';
+const P = (...a) => a.flat().filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
+const acc = (t, n, inner, open, id) => `<details class="k-acc"${open ? ' open' : ''}${id ? ` id="${esc(id)}"` : ''}><summary><span>${t}</span>${n != null ? `<span class="n">${n}</span>` : ''}${IC.down}</summary>${inner}</details>`;
+const seg = (a, cur) => `<div class="ds-seg k-seg" role="group">${a.map(([h,n]) => `<a href="${esc(h)}"${h===cur ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</div>`;
+const chart = k => { const c = K.charts[k]; return c ? `<a class="k-chart" href="${H('chart',k)}"><img src="${esc(c.src)}" alt="" loading="lazy">${esc(c.t)}</a>` : ''; };
+const chartsRow = a => a && a.length ? `<div class="k-charts">${a.map(chart).join('')}</div>` : '';
+const rich = h => h.replace(/<div data-chart="([^"]+)"><\/div>/g, (m,k) => chart(k));
+const back = () => `<button type="button" class="k-back" data-back>${IC.go}<span>חזרה</span></button>`;
 
-function homeHTML(){
-  const n = new Date(); let day = ''; try{ day = new Intl.DateTimeFormat('he-IL',{weekday:'long'}).format(n) + ', '; }catch(e){}
-  return `<div class="k-hero"><span class="k-tree" aria-hidden="true"></span><h1>כתר</h1><p class="k-verse">עֵץ חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ</p><p>${day}${n.getDate()}.${n.getMonth()+1}.${n.getFullYear()}</p></div>
-    <button type="button" class="k-search" data-find>${IC.search}<span>חיפוש איבר, תופעה, סימן או תרגיל</span></button>`
-    + sec('העבודה שלי', grid([pageCard('clinic'), viewCard('map','גוף וכף רגל'), viewCard('foot','סימנים, צבעים ומפות כאב')]))
-    + sec(MOST.t, grid(MOST.cards.map(pageCard)))
-    + sec('עוד באתר', grid(['elements','cond','treat','tools'].map(k => viewCard(k))), 'only-mob')
-    + sec('האתר והכרטיס', grid(['site','card'].map(pageCard)));
+/* ===== בית ===== */
+const LE = {1:'א',2:'ב',3:'ג',4:'ד',5:'ה',6:'ו',7:'ז',8:'ח',9:'ט',10:'י',20:'כ',30:'ל',40:'מ',50:'נ',60:'ס',70:'ע',80:'פ',90:'צ',100:'ק',200:'ר',300:'ש',400:'ת'};
+const heb = n => { const o = n%10, t = (n%100)-o, h = (n%1000)-t-o, l = ('ת'.repeat(Math.floor(h/400))+(LE[h%400]||'')+(LE[t]||'')+(LE[o]||'')).replace('יה','טו').replace('יו','טז'); return l.length>1 ? l.slice(0,-1)+'״'+l.slice(-1) : l ? l+'׳' : ''; };
+function dates(){
+  const n = new Date(), out = [];
+  try{ out.push(new Intl.DateTimeFormat('he-IL',{weekday:'long'}).format(n)); }catch(e){}
+  try{ const p = new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).formatToParts(n), g = t => (p.find(x => x.type===t)||{}).value||''; out.push(`${heb(+g('day'))} ב${g('month').replace(/^ב/,'')} ${heb(+g('year')%1000)}`); }catch(e){}
+  out.push(n.getDate()+'.'+(n.getMonth()+1)+'.'+n.getFullYear()); return out.join(' · ');
 }
-let segOn = {};
-function sectionsHTML(list){ return list.map(s => sec(s.t, s.cards ? grid(s.cards.map(pageCard)) : `<div data-list="${s.list[0]}" data-re="${esc(s.list[1].source)}"></div>`)).join(''); }
-function fill(box){ const src = box.dataset.list, re = new RegExp(box.dataset.re); box.innerHTML = '<p class="k-note" style="margin:0">טוען…</p>';
-  load(src).then(all => { const g = new Map(); all.forEach(([t,k]) => { if(re.test(k)){ if(!g.has(k)) g.set(k, []); g.get(k).push(t); } }); box.textContent = '';
-    g.forEach((ts, k) => { const [a, ...b] = k.split(' · '), d = document.createElement('details'); d.className = 'k-acc';
-      const u = [...new Set(ts)]; d.innerHTML = `<summary><span>${esc(b.join(' · ') || NAMES[a] || a)}</span><span class="n">${u.length}</span>${IC.down}</summary>`;
-      d.addEventListener('toggle', () => { if(!d.open || d.querySelector('.k-chips')) return; const c = document.createElement('div'); c.className = 'k-chips';
-        c.innerHTML = u.map(t => `<a class="k-chip" target="_blank" rel="noopener" href="${esc(itemUrl(src,k,t))}">${esc(t.replace(/^(תרשים טיפול|מפת כאב): /,''))}</a>`).join(''); d.append(c); });
-      box.append(d); });
-  }).catch(() => { box.innerHTML = '<p>החומר לא נטען. <button type="button" class="k-chip">לנסות שוב</button></p>'; box.querySelector('button').onclick = () => fill(box); }); }
-let cur = '';
-function show(k, keep){
-  if(!MENU.some(m => m.k===k)) k = 'home'; const moved = cur !== k; cur = k; const v = V[k];
+const homeHTML = () => `<div class="k-hero"><span class="k-tree" aria-hidden="true"></span><h1 class="k-verse">רוֹפֵא כָל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת</h1><p>${dates()}</p></div>
+  <button type="button" class="k-search" data-find>${IC.search}<span>חיפוש איבר, תופעה, סימן או תרגיל</span></button>`
+  + sec('העבודה שלי', grid([pageCard('clinic'), viewCard('map','גוף וכף רגל'), viewCard('foot','סימנים, צבעים ומפות כאב')]), 'k-tiles')
+  + sec('שולח הכי הרבה', grid(MOST.map(pageCard)), 'k-tiles')
+  + sec('עוד באתר', grid(['elements','cond','treat','tools'].map(k => viewCard(k))), 'only-mob')
+  + sec('האתר והכרטיס', grid(['site','card'].map(pageCard)), 'k-duo');
+
+/* ===== מפה ואיברים ===== */
+const ELN = {fire:'אש', air:'אוויר', water:'מים', earth:'אדמה'}, ELO = ['fire','air','water','earth'];
+const BZ = [
+  {n:'ראש ומוח', o:['מוח','היפותלמוס','היפופיזה (בלוטת יותרת המוח)','האצטרובל (בלוטת האצטרובל)','גולגולת','קרקפת ושיער','עיניים','אוזניים','אף','לשון ופה (חוש הטעם)','שיניים'], s:'<ellipse cx="100" cy="38" rx="21" ry="25"/>'},
+  {n:'צוואר וגרון', o:['צוואר','בלוטת התריס והפאראתריס','קנה הנשימה','ושט','שקדים','עצב הוואגוס'], s:'<rect x="89" y="62" width="22" height="18" rx="6"/><rect class="t" x="80" y="56" width="40" height="30"/>'},
+  {n:'חזה', o:['הלב','עוטף הלב (פריקרד)','ריאות','בלוטת התימוס (עוטף הלב-תימוס)','הסרעפת','עצם החזה (סטרנום)','השדיים','גב עליון'], s:'<path d="M66 84 Q100 76 134 84 L132 128 Q100 136 68 128 Z"/>'},
+  {n:'בטן עליונה', o:['קיבה','כבד','כיס המרה','לבלב ותריסריון','הטחול','מקלעת השמש','כליות','בלוטת האדרנל','גב אמצעי'], s:'<path d="M68 130 Q100 138 132 130 L130 168 Q100 174 70 168 Z"/>'},
+  {n:'אגן ובטן תחתונה', o:['מעי דק','המעי הגס','התוספתן (אפנדיקס)','שלפוחית השתן','רחם','שחלות','המחזור החודשי','אשכים וערמונית','מיניות ואינטימיות','מקלעת מותני','אגן','גב תחתון','עצם הזנב (קוקסיס)'], s:'<path d="M70 170 Q100 176 130 170 L134 204 Q100 222 66 204 Z"/>'},
+  {n:'ידיים', o:['כתפיים','ידיים וזרועות','מרפקים','כפות ידיים'], s:'<path d="M64 86 L50 92 L36 170 L30 228 L42 230 L52 172 L66 118 Z"/><path d="M136 86 L150 92 L164 170 L170 228 L158 230 L148 172 L134 118 Z"/>'},
+  {n:'רגליים', o:['ירכיים','ברכיים','קרסוליים','כפות רגליים'], s:'<path d="M68 208 Q84 218 98 216 L96 300 L92 380 L76 380 L72 300 Z"/><path d="M132 208 Q116 218 102 216 L104 300 L108 380 L124 380 L128 300 Z"/>'}
+];
+const organ = n => K.organs.find(o => o.n===n);
+let mode = 'body';
+const oChip = n => chip(H('organ',n), n.replace(/ \((בלוטת .*|עוטף .*|פריקרד|סטרנום|קוקסיס|אפנדיקס|חוש .*)\)$/,''));
+function figHTML(){
+  return mode==='foot'
+    ? `<div class="k-ft"><img src="${K.charts.foot_master.src}" width="820" height="722" alt="מפת האיברים על סוליית כף הרגל"><svg viewBox="0 0 820 722" aria-label="אזורי האיברים בכף הרגל">${K.foot.map(z => `<g class="kz" data-o="${esc(z[1])}" data-l="${esc(z[0])}" tabindex="0" role="button" aria-label="${esc(z[0])}">${z[2]}</g>`).join('')}</svg></div><p class="k-lab" id="kLab"></p><a class="k-chip" href="${H('chart','foot_master')}">הגדלת המפה</a>`
+    : `<svg viewBox="0 0 200 395" aria-label="מפת הגוף">${K.body}${BZ.map((z,i) => `<g class="kz" data-z="${i}" data-l="${z.n}" tabindex="0" role="button" aria-label="${z.n}">${z.s}</g>`).join('')}</svg><p class="k-lab" id="kLab"></p>`;
+}
+function sideHTML(t, a){
+  if(t==='organ' && organ(a)) return back() + organHTML(organ(a));
+  if(t==='zone' && BZ[a]) return `<h2 class="k-h">${BZ[a].n}</h2>` + chips(BZ[a].o.map(oChip));
+  if(t==='sys'){ const s = K.systems.find(x => x.id===a); if(s) return back() + `<h2 class="k-h">${esc(s.n)}</h2><div class="k-boxes">${box('', P(s.d))}${box('איברים', chips(K.organs.filter(o => o.sys===a).map(o => oChip(o.n))))}${s.foot.map(f => box(IC.foot + 'בכף הרגל: ' + esc(f[0]), P(f[1], f[2]), 'k-foot-box')).join('')}</div>`; }
+  if(mode==='foot') return `<p class="k-lead">לחיצה על איבר, במפה או כאן, פותחת את הכרטיס שלו.</p>` + chips([...new Set(K.foot.map(z => z[1]))].map(oChip));
+  return `<p class="k-lead">לחיצה על אזור בגוף מראה את האיברים שבו. אפשר גם לבחור מערכת.</p>` + grid(K.systems.map(s => linkCard(H('sys',s.id), s.n, K.organs.filter(o => o.sys===s.id).length + ' איברים')));
+}
+function organHTML(o){
+  const s = K.systems.find(x => x.id===o.sys);
+  const foot = box(IC.foot + 'בכף הרגל', (P(o.foot.join(' ')) + (o.qa.length ? '<h4>מה לשאול</h4>' + P(o.qa.join(' ')) : '') + chartsRow(o.ch)), 'k-foot-box');
+  const sides = o.sides ? P(o.sides.right, o.sides.left) : '';
+  const body = box('תפקיד בגוף', P(o.func)) + box('המשמעות', P(o.mean, o.more.join(' ')) + sides) + box('כשיש חוסר איזון', P(o.path) + (o.pl ? `<h4>תלונות אופייניות</h4>${P(o.pl)}` : ''))
+    + box('כיוונים לעבודה', P(o.extra, o.prac)) + box('שאלה להתבוננות', o.refl ? `<p class="k-ask">${esc(o.refl)}</p>` : '');
+  return `<h2 class="k-h">${esc(o.n)}</h2><div class="k-tags">${o.el.map(e => `<a class="k-tag ${e}" href="${H('el',e)}">${ELN[e]}</a>`).join('')}${sefTags(o.sef)}<a class="k-tag" style="background:var(--ds-box);color:var(--ds-ink)" href="${H('sys',o.sys)}">${esc(s.n)}</a></div>
+    <div class="k-boxes">${mode==='foot' ? foot + body : body + foot}${o.cond && o.cond.length ? box('מצבים ותופעות קשורים', chips(o.cond.map(c => chip(H('cond',c), c)))) : ''}<div data-ex="organ" data-n="${esc(o.n)}" hidden></div></div>`;
+}
+const SEFN = ['כתר','חכמה','בינה','דעת','חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'];
+const sefTags = t => [...new Set((t||'').split(/[,\s()]+/).filter(w => SEFN.includes(w)))].map(w => `<a class="k-tag" href="${H('sef',w)}">${w}</a>`).join('');
+function mapView(t, a){
+  if(t==='map'){ if(a==='foot' || a==='body') mode = a; else if(!a) mode = 'body'; }
+  if(t==='zone' || t==='sys') mode = 'body';
+  if(t==='organ' && mode==='foot' && !K.foot.some(z => z[1]===a)) mode = 'body';
+  const m = $('main'), old = m.querySelector('.k-map'), det = t==='organ' || t==='sys';
+  if(!old || old.dataset.m !== mode) m.innerHTML = seg([['#map:body','גוף'],['#map:foot','כף הרגל']], '#map:'+mode) + `<div class="k-map ${mode}" data-m="${mode}"><div class="k-fig">${figHTML()}</div><div class="k-side"></div></div>`;
+  const mp = m.querySelector('.k-map'); mp.classList.toggle('det', det); mp.querySelector('.k-side').innerHTML = sideHTML(t, a);
+  const on = z => t==='zone' ? z.dataset.z===a : t==='organ' ? (z.dataset.o===a || (z.dataset.z && BZ[z.dataset.z].o.includes(a))) : false;
+  mp.querySelectorAll('.kz').forEach(z => z.classList.toggle('on', !!on(z))); lab();
+  if(t==='zone' && matchMedia('(max-width:760px)').matches) setTimeout(() => mp.querySelector('.k-side').scrollIntoView({behavior:'smooth', block:'start'}), 30);
+  return det ? 'detail' : t==='zone' ? 'stay' : '';
+}
+function lab(z){ const l = $('kLab'); if(!l) return; const on = z || document.querySelector('.k-fig .kz.on'); l.textContent = on ? on.dataset.l : (mode==='foot' ? 'בחרו איבר בכף הרגל' : 'בחרו אזור בגוף'); }
+const pickZ = z => { location.hash = z.dataset.o ? H('organ', z.dataset.o) : H('zone', z.dataset.z); };
+document.addEventListener('mouseover', e => { const z = e.target.closest && e.target.closest('.kz'); if(z) lab(z); else if(e.target.closest && e.target.closest('.k-fig')) lab(); });
+
+/* ===== יסודות וספירות ===== */
+let lastEl = 'fire', lastSef = 'כתר';
+const bgHTML = () => sec('רקע', `<div class="k-two-acc">${K.bg.map((g,gi) => acc(`${esc(g[0])}<small>${esc(g[1])}</small>`, null, chips(g[2].map((c,i) => chip(H('bg',gi+'.'+i), c[0]))))).join('')}</div>`);
+function elements(t, a){
+  if(t==='bg'){ const [g,i] = String(a).split('.'), c = K.bg[g] && K.bg[g][2][i]; if(c){ $('main').innerHTML = back() + `<h2 class="k-h">${esc(c[0])}</h2><p class="k-lead">${esc(c[1])}</p><div class="k-boxes one">${box('', rich(c[2]))}</div>`; return 'detail'; } }
+  const sf = t==='sef' || a==='sef'; if(t==='el' && K.els[a]) lastEl = a; if(t==='sef' && SEFN.includes(a)) lastSef = a;
+  $('main').innerHTML = bgHTML() + `<div id="kEl"></div>` + seg([[H('el',lastEl),'ארבעת היסודות'],[H('sef',lastSef),'הספירות']], sf ? H('sef',lastSef) : H('el',lastEl)) + (sf ? sefHTML(lastSef) : elHTML(lastEl))
+    + sec('לעבודה עם מטופלים', grid(MOST.map(pageCard)));
+  return t==='elements' ? '' : 'anchor';
+}
+function elHTML(k){
+  const e = K.els[k];
+  return `<div class="k-tabs">${ELO.map(x => `<a href="${H('el',x)}" style="background:var(--${x}-bg);color:var(--${x})"${x===k ? ' aria-current="true"' : ''}>${IC[x]}${ELN[x]}</a>`).join('')}</div>`
+    + `<div class="k-boxes">${box(`יסוד ה${esc(e.name)}: ${esc(e.tagline)}`, P(e.essence, e.more.join(' ')), 'w')}${box('באיזון', P(e.balanced, e.positive), 'w')}${box('עודף', P(e.excess))}${box('חוסר', P(e.deficiency))}${box('ביטוי בגוף', P(e.pathologies))}${box('מנגנון ההגנה', P(e.defense))}${box('תרגול לאיזון', P(e.practice) + `<p>${chip(H('cat','el:'+k), 'תרגילים ליסוד ה'+e.name)}</p>`, 'w')}</div>`
+    + sec('כשהיסוד יוצא מהתחום שלו', `<div class="k-boxes">${e.inv.map(v => box(esc(v.t), `<h4>בגוף</h4>${P(v.b.join(' '))}<h4>ברגש</h4>${P(v.e.join(' '))}${v.qa ? `<h4>מה לשאול</h4>${P(v.qa)}` : ''}`)).join('')}</div>`)
+    + (e.emo.length ? sec('הרגשות של היסוד', `<div class="k-boxes">${e.emo.map(x => box(esc(x[0]), P(x[1]))).join('')}</div>`) : '')
+    + sec('בכף הרגל', `<div class="k-boxes">${box(IC.foot + esc(e.foot.loc), P(e.foot.phys), 'w k-foot-box')}${box('עודף בכף הרגל', P(e.foot.ex))}${box('חוסר בכף הרגל', P(e.foot.de))}</div>`);
+}
+function sefHTML(n){
+  const s = K.sefs.find(x => x.name===n);
+  return `<div class="k-pills">${SEFN.map(x => chip(H('sef',x), x, x===n)).join('')}</div><div class="k-boxes">${box(`${esc(s.name)}: ${esc(s.quality)}`, P(s.note), 'w')}${box('הפנימיות', P(s.inner))}${box('הכוח', P(s.force))}${box('בגוף', P(s.body))}${box('הצבע', s.colorName ? `<p><i class="sw" style="background:${esc(s.color)}"></i>${esc(s.colorName)}</p>` : '')}${box('באיזון', P(s.balanced), 'w')}${box('עודף', P(s.excess))}${box('חוסר', P(s.deficiency))}${box('כשיש חוסר איזון', P(s.imbalance), 'w')}${box('תרגול', P(s.practice) + `<p>${chip(H('cat','sf:'+n), 'תרגילים לספירת '+n)}</p>`, 'w')}</div>`;
+}
+
+/* ===== מצבים ותופעות ===== */
+function conds(t, a){
+  const c = t==='cond' && K.conds.find(x => x.n===a || x.n===K.condAlias[a]);
+  if(c){
+    const foot = c.foot.map(f => box(IC.foot + 'בכף הרגל', P(f.t) + (f.s.length ? `<h4>מה מחפשים</h4><ul>${f.s.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''), 'w k-foot-box')).join('');
+    $('main').innerHTML = back() + `<h2 class="k-h">${esc(c.n)}</h2><div class="k-boxes">${box('מה מרגישים', P(c.sym), 'w')}${box('מה קורה בגוף', P(c.phys))}${box('מה זה מספר', P(c.emo))}${foot}${c.tools.length ? box('מה אפשר לתרגל', c.tools.map(x => `<h4>${esc(x[0])}</h4>${P(x[1])}`).join(''), 'w') : ''}${c.ch.length ? box('תרשימי טיפול', chartsRow(c.ch), 'w') : ''}<div class="w" data-ex="cond" data-n="${esc(c.n)}" hidden></div></div>`; return 'detail'; }
+  const g = new Map(); K.conds.forEach(x => { if(!g.has(x.g)) g.set(x.g, []); g.get(x.g).push(x.n); });
+  $('main').innerHTML = `<p class="k-lead">בכל מצב נמצאים יחד הגוף, הרגש, מה שרואים בכף הרגל והתרגול.</p>` + [...g].map(([n,l]) => acc(esc(n), l.length, chips(l.map(x => chip(H('cond',x), x))))).join('') + sec('', '');
+}
+
+/* ===== אבחון בכף הרגל ===== */
+const FT = [['#foot','סימנים'],['#foot:pain','מפות כאב'],['#foot:ages','מעגלי זמנים'],['#foot:back','רקע ומפות']];
+const CSW = {'לבן':'#F7F4EE','אדום':'#C0503C','כחול':'#4C78A8','סגול':'#7A5C9E','ירוק':'#6E8F5E','צהוב וכתום':'#D9A03A','חום':'#7B5A3C','אפור':'#9A9A96','שחור':'#2A2A2A'};
+let lastSign = '';
+function footDx(t, a){
+  const v = t==='sign' || !a ? '' : a; let h = '';
+  if(v==='pain') h = `<p class="k-lead">${esc(K.pain.lead)}</p><div class="k-boxes">${K.pain.how.map(x => box(esc(x[0]), rich(x[1]))).join('')}</div>` + sec('קריאה לפי איברים', `<div class="k-boxes">${K.pain.org.map(x => box(esc(x[0]), rich(x[1]))).join('')}</div>`);
+  else if(v==='ages') h = `<p class="k-lead">${esc(K.ages.lead)}</p><div class="k-boxes">${K.ages.z.map(z => box(esc(z.label.replace(' — ',', ')), P(z.growth, z.desc) + `<h4>חוזר בגילאים</h4>${P(z.echoes)}`)).join('')}</div>${chartsRow(K.ages.ch)}`;
+  else if(v==='back') h = `<div class="k-boxes">${K.maps.map(m => box(esc(m[0]), P(m[1]) + chartsRow(m[3]))).join('')}</div><div class="k-boxes one">${K.hist.map(x => box(esc(x[0]), rich(x[1]))).join('')}</div>`;
+  else { const c = K.signs.find(x => x.k===(t==='sign' ? a : lastSign)) || K.signs[0]; lastSign = c.k;
+    h = `<div class="k-pills">${K.signs.map(x => chip(H('sign',x.k), x.n, x===c)).join('')}</div><div class="k-boxes">${c.it.map(i => box((c.k==='colors' && CSW[i.title] ? `<i class="sw" style="background:${CSW[i.title]}"></i>` : '') + esc(i.title), P(i.body) + (i.emo ? `<h4>ברגש</h4>${P(i.emo)}` : ''))).join('')}</div>`; }
+  $('main').innerHTML = `<div class="k-grid" style="--c:1;margin-bottom:1rem">${linkCard('#map:foot','מפת כף הרגל','לחיצה על איבר במפה פותחת את הכרטיס שלו','foot')}</div>` + seg(FT, v ? '#foot:'+v : '#foot') + h;
+  return t==='sign' ? 'stay' : '';
+}
+
+/* ===== טיפול והתמחויות ===== */
+const TT = [['#treat','תרשימי טיפול'],['#treat:fert','פריון, הריון ולידה'],['#treat:kids','ילדים']];
+function treat(t, a){
+  const list = a==='fert' ? K.fert : a==='kids' ? K.kids : null; let h;
+  if(list) h = list.map(x => acc(esc(x[0]), null, `<div class="k-body">${rich(x[1])}</div>`)).join('') + sec('', '') + sec('מצבים ותופעות', chips(K.conds.filter(c => c.sys===a).map(c => chip(H('cond',c.n), c.n))));
+  else { const all = Object.entries(K.charts), sp = ['פריון, הריון ולידה','ילדים'], gen = ['מפת האיברים המלאה','מעגלי זמנים'], put = (n, f) => sec(n, `<div class="k-charts">${all.filter(([k,c]) => f(c.g)).map(([k]) => chart(k)).join('')}</div>`);
+    h = put('מפות כלליות', g => gen.includes(g)) + put('לפי מערכת', g => !gen.includes(g) && !sp.includes(g)) + put(sp[0], g => g===sp[0]) + put(sp[1], g => g===sp[1]); }
+  $('main').innerHTML = seg(TT, a ? '#treat:'+a : '#treat') + h;
+}
+function openChart(k){
+  closeChart(); const c = K.charts[k]; if(!c) return;
+  document.body.insertAdjacentHTML('beforeend', `<div id="kBox" role="dialog" aria-label="${esc(c.t)}"><header><h2>${esc(c.t)}</h2><button type="button" class="k-back" data-back style="margin:0">${IC.x}<span>סגירה</span></button></header><div class="in${c.st ? ' st' : ''}"><img src="${esc(c.src)}" alt="${esc(c.t)}">${c.st ? box('מהלך הטיפול', c.st) : ''}</div></div>`);
+  $('kBox').querySelector('img').onclick = () => $('kBox').classList.toggle('z'); document.body.style.overflow = 'hidden'; $('kBox').querySelector('button').focus({preventScroll:true});
+}
+const closeChart = () => { const b = $('kBox'); if(b){ b.remove(); document.body.style.overflow = ''; } };
+
+/* ===== כלים ותרגול ===== */
+const T_SRC = ['tool-hachnaa','tool-neshima','tool-hashkata','tool-pius','tool-pius-bore','tool-pius-atzmi','tool-marot','tool-gadlut','tool-hester','tool-tashlich','tool-hishtavut','tool-medame','tool-hatara','tool-avanim','tool-maslul'];
+const T_TOP = ['tool-omek','tool-emuna','tool-hitmakrut','tool-evarim','tool-dibur','tool-dumiya','tool-guf-neshama'];
+const TV = [['#tools','לפי מצב'],['#tools:type','לפי סוג'],['#tools:src','כלים מהמקורות'],['#tools:topic','לפי נושא'],['#tools:mid','יסודות וספירות']];
+const live = () => Object.values(EXR).filter(e => !exArchived(e.id));
+const toolIds = id => [...new Set([...live().filter(e => e.src===id).map(e => e.id), ...toolRefIds(id)])];
+const exHTML = (id, note) => { const e = EXR[id]; return e ? acc(esc(e.title), null, `<div class="k-body">${esc(e.text).split('\n').map(x => `<p>${x}</p>`).join('')}${e.why ? `<h4>למה זה עוזר</h4>${P(e.why)}` : ''}${e.fit ? `<h4>למי זה מתאים</h4>${P(e.fit)}` : ''}${note ? `<h4>למה בארכיון</h4>${P(note)}` : ''}<p style="color:var(--ds-muted)">${esc(e.srcLabel)}</p></div>`, false, 'ex-'+id) : ''; };
+const exList = a => a.map(x => exHTML(x)).join('');
+function catOf(a){
+  const [t,...r] = a.split(':'), k = r.join(':');
+  if(t==='sit'){ const s = EX_SITS.find(x => x[0]===k); return s && {n:s[1], ids:live().filter(e => exTags(e.id).sit.includes(k)).map(e => e.id)}; }
+  if(t==='st'){ const s = EX_STYLES.find(x => x[0]===k); return s && {n:s[1], ids:live().filter(e => exTags(e.id).st.includes(k)).map(e => e.id)}; }
+  if(t==='el' && ELN[k]) return {n:'יסוד ה'+ELN[k], w:WEEK_EL[k], ids:live().filter(e => e.src===a).map(e => e.id)};
+  if(t==='sf' && SEFN.includes(k)) return {n:'ספירת '+k, w:WEEK_SF[k] || UPPER_WEEKS[k], ids:live().filter(e => e.src===a).map(e => e.id)};
+  if(t==='gen') return {n:'תרגילים כלליים', ids:live().filter(e => e.src==='gen').map(e => e.id)};
+}
+const FLR = {guf:'גוף', regesh:'רגש', machshava:'מחשבה', ratzon:'רצון'};
+function byLens(ids){ return EX_LENS.map(([k,n]) => { const l = ids.filter(i => exTags(i).len===k); return l.length ? sec(n, exList(l)) : ''; }).join(''); }
+function byFloor(ids){ const g = Object.keys(FLR).map(f => [FLR[f], ids.filter(i => EXR[i].floor===f)]), r = ids.filter(i => !FLR[EXR[i].floor]); return g.concat([['עוד', r]]).map(([n,l]) => l.length ? sec(n, exList(l)) : '').join(''); }
+function tools(t, a){
+  if(t==='ex'){ const e = EXR[a]; if(e){ const own = WTOOLS[e.src] ? ['tool', e.src] : ['cat', exArchived(a) ? 'arch' : e.src==='gen' ? 'gen:' : e.src]; tools(exArchived(a) ? 'cat' : own[0], exArchived(a) ? 'arch' : own[1]); const d = $('ex-'+a); if(d){ d.open = true; setTimeout(() => d.scrollIntoView({block:'start'}), 60); } return 'keep'; } }
+  if(t==='topic'){ const x = EX_TOPICS[a]; if(x){ $('main').innerHTML = back() + `<h2 class="k-h">${esc(x.name)}</h2>` + (x.text ? `<div class="k-boxes one">${box('', P(x.text))}</div>` : '') + (x.safe ? '' : exList((x.ids||[]).filter(i => EXR[i]))); return 'detail'; } }
+  if(t==='cat' && a==='arch'){ $('main').innerHTML = back() + `<h2 class="k-h">ארכיון</h2><p class="k-lead">תרגילים שהוסתרו כי הם כפולים או חופפים לתרגיל אחר.</p>` + [...EX_ARCHIVE].map(i => exHTML(i, EX_ARCHIVE_WHY[i])).join(''); return 'detail'; }
+  if(t==='cat'){ const c = catOf(a); if(c){ const w = c.w; $('main').innerHTML = back() + `<h2 class="k-h">${esc(c.n)}</h2>` + (w ? `<div class="k-boxes">${box('', P(w.explain), 'w')}${box('סימנים', P(w.signs))}${box('שאלה', P(w.q))}</div>` : '') + (/^(el|sf|gen):/.test(a) ? byFloor(c.ids) : byLens(c.ids)); return 'detail'; } }
+  if(t==='tool' && WTOOLS[a]){ const w = WTOOLS[a], L = a==='tool-dumiya' ? w.refs.map(r => ({label:r[0], ids:r[1]})) : exLayout(a), ids = toolIds(a), ok = l => l.filter(i => ids.includes(i)), seen = new Set((L||[]).flatMap(x => x.ids)), rest = ids.filter(i => !seen.has(i));
+    $('main').innerHTML = back() + `<h2 class="k-h">${esc(w.name)}</h2>` + (w.lead ? `<p class="k-lead">${esc(w.lead)}</p>` : '')
+      + acc('על הכלי', null, `<div class="k-body">${[['לעומק',w.deep],['מה זה מלמד באבחון',w.dx],['למי מתאים',w.fits],['למי פחות מתאים',w.not],['איך להציג למטופלים',w.present],['איפה',w.where],['באיזו קומה',w.layer]].filter(x => x[1]).map(x => `<h4>${x[0]}</h4>${P(x[1])}`).join('')}</div>`) + sec('','')
+      + (L ? L.map(x => { const l = ok(x.ids); return l.length ? sec(esc(x.label), exList(l)) : ''; }).join('') + (rest.length ? sec('עוד', exList(rest)) : '') : sec('תרגילים', exList(ids))); return 'detail'; }
+  const v = t==='tools' ? a||'' : '', tc = id => linkCard(H('tool',id), WTOOLS[id].name, '', null, toolIds(id).length), cc = (k, n) => linkCard(H('cat',k), n, '', null, catOf(k).ids.length);
+  const h = v==='type' ? grid(EX_STYLES.map(s => cc('st:'+s[0], s[1])).concat(cc('gen:','תרגילים כלליים'))) : v==='src' ? grid(T_SRC.map(tc)) : v==='topic' ? grid(T_TOP.map(tc))
+    : v==='mid' ? sec('יסודות', grid(ELO.map(e => cc('el:'+e, ELN[e])))) + sec('ספירות', grid(SEFN.map(s => cc('sf:'+s, s)))) : grid(EX_SITS.map(s => cc('sit:'+s[0], s[1])));
+  $('main').innerHTML = sec('האתרים של הכלים', grid(['klalei','shvil','neshama'].map(pageCard))) + sec('אוסף התרגילים', seg(TV, v ? '#tools:'+v : '#tools') + h, 'k-cats') + chips([chip(H('cat','arch'), 'ארכיון, ' + EX_ARCHIVE.size + ' תרגילים')]);
+}
+/* תרגילים שקשורים לאיבר או למצב, מתוך המאגר המשותף */
+function fillEx(){ document.querySelectorAll('[data-ex]').forEach(d => needX().then(() => { const n = d.dataset.n; let ids = [];
+    try{ ids = d.dataset.ex==='organ' ? (typeof ORGAN_EX !== 'undefined' && ORGAN_EX[n]) || [] : pathExercises(n) || []; }catch(e){}
+    ids = ids.map(x => typeof x==='string' ? x : x && x.id).filter(i => i && EXR[i] && !exArchived(i)); if(!ids.length) return; d.hidden = false; d.classList.add('k-box'); d.innerHTML = '<h3>תרגילים לבית</h3>' + chips(ids.map(i => chip(H('ex',i), EXR[i].title))); }).catch(() => {})); }
+
+/* ===== למטופלים ===== */
+function patients(){ $('main').innerHTML = sec('שולח הכי הרבה', grid(MOST.map(pageCard))) + sec('שאלונים, אבחון וסיכום', grid(['iqHome','iqFull','avTpl','tgTpl'].map(pageCard))) + sec('תוכניות ויומנים', grid(['breath','nn10','yoman1','yoman2','arbaim','arbaim2'].map(pageCard))) + sec('עליי', grid(['card','site'].map(pageCard))) + sec('לי בלבד', grid(['icons'].map(pageCard))); }
+
+/* ===== ניווט: כל דבר באתר הוא כתובת, ולכן כפתור החזרה עובד ===== */
+const VIEW = {map:mapView, foot:footDx, elements, cond:conds, treat, tools, patients};
+const pos = {}; let prev = null, clicked = false, depth = 0, run = 0;
+history.scrollRestoration = 'manual';
+async function show(){
+  const raw = location.hash.slice(1), i = raw.indexOf(':'); let t = i<0 ? raw : raw.slice(0,i), a = i<0 ? null : raw.slice(i+1); try{ a = a && decodeURIComponent(a); }catch(e){}
+  if(t==='ask' || t==='item') return; const me = ++run, fwd = clicked; clicked = false; if(prev !== null) pos[prev] = scrollY;
+  if(t==='chart'){ try{ await needK(); if(me===run){ if(!$('main').firstChild) treat('treat'); openChart(a); } }catch(e){ fail(); } prev = prev || 'treat'; return; }
+  const was = $('kBox'); closeChart(); if(was && prev===raw) return;
+  const k = MENU.some(m => m.k===t) ? t : PART[t] || 'home'; const from = prev; prev = raw;
   document.querySelectorAll('#dsNav [data-k],#dsTabbar [data-k]').forEach(b => b.dataset.k===k ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
-  $('dsTitle').textContent = k==='home' ? '' : MENU.find(m => m.k===k).n;
-  document.title = (k==='home' ? 'כתר' : MENU.find(m => m.k===k).n + ' | כתר');
+  const name = MENU.find(m => m.k===k).n; $('dsTitle').textContent = k==='home' ? '' : name; document.title = k==='home' ? 'כתר' : name + ' | כתר'; $('shell').classList.toggle('k-ishome', k==='home');
+  let how = '';
   if(k==='home') $('main').innerHTML = homeHTML();
-  else { const i = segOn[k]||0, body = v.seg ? v.seg[i].s : v.s, listy = body.some(s => s.list);
-    $('main').innerHTML = (v.seg ? `<div class="ds-seg k-seg" role="group" aria-label="בחירת מפה">${v.seg.map((s,j) => `<button type="button" data-seg="${j}" aria-pressed="${j===i}">${s.n}</button>`).join('')}</div>` : '') + sectionsHTML(body)
-      + (listy ? '<p class="k-note">בינתיים כל פריט נפתח באתר הקיים שלו. אחרי המיזוג הוא ייפתח כאן.</p>' : '');
-    document.querySelectorAll('[data-list]').forEach(fill); }
-  if(moved && !keep) scrollTo(0,0);
+  else { try{ if(k!=='patients') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = VIEW[k](t, a) || ''; fillEx(); }
+  $('kFloat').dataset.d = how==='detail' || how==='keep' ? 1 : ''; float();
+  if(how==='keep') return;
+  if(!fwd && pos[raw] != null){ scrollTo(0, pos[raw]); return; }
+  if(how==='stay' && from != null) return;
+  if(how==='anchor' && from != null && /^(el|sef)/.test(from) ) { const e = $('kEl'); if(e && scrollY > e.offsetTop) scrollTo(0, e.offsetTop - 8); return; }
+  if(how==='anchor'){ const e = $('kEl'); scrollTo(0, e ? e.getBoundingClientRect().top + scrollY - 8 : 0); return; }
+  scrollTo(0,0);
 }
-const fromHash = () => show(location.hash.slice(1).split(':')[0] || 'home');
-addEventListener('hashchange', fromHash);
+const fail = () => { $('main').innerHTML = `<div class="k-boxes one">${box('', '<p>החומר לא נטען. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.</p><p><button type="button" class="k-chip" data-retry>לנסות שוב</button></p>')}</div>`; prev = null; };
+addEventListener('hashchange', () => { if(clicked) depth++; else depth = Math.max(0, depth-1); show(); });
+const goBack = () => { if(depth>0) history.back(); else { const t = location.hash.slice(1).split(':')[0]; location.hash = PART[t] || 'home'; } };
+function float(){ const f = $('kFloat'), d = !!f.dataset.d && scrollY>200, u = scrollY>500; f.hidden = !d && !u; f.children[0].hidden = !d; f.children[1].hidden = !u; }
+addEventListener('scroll', float, {passive:true});
 
 /* ===== לחיצות ===== */
 let tt; function toast(m){ const e = $('kToast'); e.innerHTML = `<i>${IC.check}</i><span>${esc(m)}</span>`; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2200); }
 document.addEventListener('click', async e => {
+  const l = e.target.closest('a[href^="#"]'); if(l){ if(l.getAttribute('href')!==location.hash) clicked = true; return; }
+  const z = e.target.closest('.kz'); if(z){ clicked = true; pickZ(z); if(location.hash===(z.dataset.o ? H('organ',z.dataset.o) : H('zone',z.dataset.z))) setTimeout(() => clicked = false, 50); return; }
   const b = e.target.closest('button'); if(!b) return;
-  if(b.dataset.k){ if(location.hash.slice(1)===b.dataset.k || (b.dataset.k==='home' && !location.hash)) scrollTo({top:0, behavior:'smooth'}); else location.hash = b.dataset.k; }
-  else if(b.dataset.seg){ segOn[cur] = +b.dataset.seg; show(cur, true); const n = document.querySelector('[data-seg="'+b.dataset.seg+'"]'); if(n) n.focus({preventScroll:true}); }
+  if(b.dataset.k){ if((location.hash.slice(1)||'home')===b.dataset.k) scrollTo({top:0, behavior:'smooth'}); else { clicked = true; location.hash = b.dataset.k; } }
+  else if('back' in b.dataset) goBack();
+  else if('up' in b.dataset) scrollTo({top:0, behavior:'smooth'});
+  else if('retry' in b.dataset) show();
   else if(b.dataset.share){ const i = IT[b.dataset.share], url = new URL(i.f, location.href).href;
     if(navigator.share && matchMedia('(pointer:coarse)').matches){ try{ await navigator.share({title:i.n, url}); }catch(err){} return; }
     try{ await navigator.clipboard.writeText(url); toast('הקישור הועתק'); }catch(err){ prompt('להעתקת הקישור:', url); } }
   else if('find' in b.dataset) find(b);
 });
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape' && $('kBox')) goBack();
+  const z = (e.key==='Enter' || e.key===' ') && e.target.closest && e.target.closest('.kz'); if(z){ e.preventDefault(); clicked = true; pickZ(z); }
+  if(e.key==='/' && !window.askOpen && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){ e.preventDefault(); find(); }
+});
 
-/* ===== חיפוש אחד בשני האתרים (ask.js המשותף), נטען בלחיצה הראשונה ===== */
+/* ===== חיפוש אחד בכל החומר (ask.js המשותף), נטען בלחיצה הראשונה ===== */
+const strip = h => String(h||'').replace(/<[^>]+>/g,' ').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+function docs(){
+  const L = [], add = (t, k, x, h) => L.push({t, k, x:[x].flat(3).filter(Boolean).join(' '), go(){ clicked = true; location.hash = h; }});
+  K.organs.forEach(o => add(o.n, 'איבר · ' + K.systems.find(s => s.id===o.sys).n, [o.func,o.mean,o.more,o.path,o.pl,o.extra,o.prac,o.refl,o.foot,o.qa,o.sides ? [o.sides.right,o.sides.left] : ''], H('organ',o.n)));
+  K.systems.forEach(s => add(s.n, 'מערכת', [s.d, s.foot.map(f => f.slice(1))], H('sys',s.id)));
+  K.conds.forEach(c => add(c.n, 'מצב · ' + c.g, [c.sym,c.phys,c.emo,c.foot.map(f => [f.n,f.t,f.s]),c.tools.map(x => x[1])], H('cond',c.n)));
+  ELO.forEach(e => { const x = K.els[e]; add('יסוד ה'+x.name, 'יסודות', [x.tagline,x.essence,x.more,x.balanced,x.positive,x.excess,x.deficiency,x.pathologies,x.defense,x.practice,x.foot.phys,x.foot.ex,x.foot.de], H('el',e)); x.inv.forEach(v => add(v.t, 'יסודות', [v.b,v.e,v.qa], H('el',e))); x.emo.forEach(m => add(m[0], 'רגש · יסוד ה'+x.name, m[1], H('el',e))); });
+  K.sefs.forEach(s => add(s.name, 'ספירה', [s.quality,s.inner,s.force,s.body,s.balanced,s.excess,s.deficiency,s.imbalance,s.note,s.practice], H('sef',s.name)));
+  K.bg.forEach((g,gi) => g[2].forEach((c,i) => add(c[0], 'רקע · '+g[0], [c[1],strip(c[2])], H('bg',gi+'.'+i))));
+  K.signs.forEach(c => c.it.forEach(i => add(i.title, 'סימן · '+c.n, [i.body,i.emo], H('sign',c.k))));
+  K.pain.how.concat(K.pain.org).forEach(x => add('מפת כאב: '+x[0], 'מפות כאב', strip(x[1]), '#foot:pain'));
+  K.ages.z.forEach(z => add(z.label.replace(' — ',', '), 'מעגלי זמנים', [z.growth,z.desc,z.echoes], '#foot:ages'));
+  K.hist.forEach(x => add(x[0], 'רקע · רפלקסולוגיה', strip(x[1]), '#foot:back'));
+  K.fert.forEach(x => add(x[0], 'פריון, הריון ולידה', strip(x[1]), '#treat:fert')); K.kids.forEach(x => add(x[0], 'רפלקסולוגיה לילדים', strip(x[1]), '#treat:kids'));
+  Object.entries(K.charts).forEach(([k,c]) => add(c.t, 'תרשים · '+c.g, strip(c.st), H('chart',k)));
+  Object.keys(WTOOLS).forEach(k => { const w = WTOOLS[k]; add(w.name, 'כלי', [w.lead,w.deep,w.dx,w.fits,w.not,w.present], H('tool',k)); });
+  live().forEach(e => add(e.title, 'תרגיל · '+e.srcLabel, [e.text,e.why,e.fit], H('ex',e.id)));
+  EX_TOPICS.forEach((x,i) => add(x.name, 'נושא', x.text || '', H('topic',i)));
+  return L;
+}
 let asking = null;
 function find(from){
-  asking = asking || Promise.all([load('b'), load('r')]).then(([b,r]) => new Promise((ok, no) => {
-    const mk = (l, src) => l.map(([t,k,x]) => ({t, k:SRC[src].n + ' · ' + k, x, go(){ open(itemUrl(src,k,t), '_blank', 'noopener'); }}));
-    window.ASK = {name:'כתר', hints:['כבד','כאבי גב תחתון','חרדה','צבע אדום','נשימה'], items: () => mk(b,'b').concat(mk(r,'r'))};
-    const s = document.createElement('script'); s.src = 'ask.js?t=' + Math.floor(Date.now()/600000); s.onload = ok; s.onerror = no; document.head.append(s);
-  }));
+  asking = asking || Promise.all([needK(), needX()]).then(() => { window.ASK = {name:'כתר', hints:['כבד','כאבי גב תחתון','חרדה','צבע אדום','נשימה'], items:docs}; return need('ask.js'); });
   asking.then(() => askOpen(null, from)).catch(() => { asking = null; toast('החיפוש לא נטען, כדאי לנסות שוב'); });
 }
-document.addEventListener('keydown', e => { if(e.key==='/' && !window.askOpen && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){ e.preventDefault(); find(); } });
+function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback(() => needK().catch(() => {}), {timeout:3000}); else setTimeout(() => needK().catch(() => {}), 1200); }
 
 /* ===== הגדרות, משותפות עם מפת הגוף והרפלקסולוגיה ===== */
 (function(){
@@ -429,7 +731,7 @@ document.addEventListener('keydown', e => { if(e.key==='/' && !window.askOpen &&
     if(!e.target.closest('#dsPanel')) close(); });
   tone();
 })();
-fromHash();
+boot();
 </script>
 <script src="fontsize.js"></script>
 <script src="navfold.js"></script>
