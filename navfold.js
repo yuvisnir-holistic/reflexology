@@ -30,5 +30,8 @@
     document.body.appendChild(b); apply();
   }
   apply();
+  /* בלי הבזק של המסך הישן: הדף מוצג רק אחרי שהעיצוב החדש מוכן (ysPre בראש הדף) */
+  function ready(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){ document.documentElement.classList.add('ys-ready'); }, 40); }); }); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mk); else mk();
 })();
