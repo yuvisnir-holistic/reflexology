@@ -23,6 +23,17 @@
     function fit(){ var on = de.classList.contains('pt-bar-on'); de.classList.remove('pt-bar-on'); de.style.setProperty('--tbh', t.offsetHeight + 'px'); if(on) de.classList.add('pt-bar-on'); de.style.setProperty('--tnw', r.offsetWidth + 'px'); }
     fit(); addEventListener('resize', fit); setTimeout(fit, 600); if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit); if(window.ResizeObserver) new ResizeObserver(fit).observe(r);
     function stk(){ de.classList.toggle('tb-stuck', scrollY > 10 && t.getBoundingClientRect().top <= .5); } addEventListener('scroll', stk, {passive:true}); stk(); }
-  function go(){ var st = document.createElement('style'); st.textContent = 'html[data-pt="night"] .pt-panel :is(.m-h,.m-hl){display:none!important}'; document.head.appendChild(st); panel(); scene(); bar(); }
+  /* כללי ההשקטה: ארבע לשוניות אחרונות נכנסות בטלפון לתפריט "עוד". במחשב הן בשורה כרגיל */
+  function more(){ var n = document.getElementById('tabnav'), l = document.createElement('div'), m = document.createElement('div'), own = ['home','kelim','mood'];
+    l.className = 'm-list'; m.className = 'm-more'; m.tabIndex = 0; m.setAttribute('role','button'); m.setAttribute('aria-haspopup','true');
+    n.querySelectorAll('button').forEach(function(b){ if(own.indexOf(b.dataset.tab) < 0) l.appendChild(b); }); n.appendChild(m); n.appendChild(l);
+    function open(v){ l.classList.toggle('open', v); m.setAttribute('aria-expanded', String(v)); }
+    function sync(){ var a = l.querySelector('.active'), t = a ? a.textContent : 'עוד'; if(m.textContent !== t) m.textContent = t; m.classList.toggle('on', !!a); m.setAttribute('aria-label', a ? t + ', חלקים נוספים' : 'חלקים נוספים'); }
+    m.onclick = function(){ open(!l.classList.contains('open')); };
+    m.onkeydown = function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); m.click(); } };
+    document.addEventListener('click', function(e){ if(!m.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') open(false); });
+    new MutationObserver(sync).observe(n, {subtree:true, attributes:true, attributeFilter:['class']}); open(false); sync(); }
+  function go(){ var st = document.createElement('style'); st.textContent = 'html[data-pt="night"] .pt-panel :is(.m-h,.m-hl){display:none!important}'; document.head.appendChild(st); panel(); scene(); if(site === 'kl') more(); bar(); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

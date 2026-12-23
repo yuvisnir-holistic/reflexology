@@ -246,3 +246,16 @@ footer.credit{max-width:860px;margin:14px auto 0;padding:14px 60px calc(16px + e
 .m-ne .step-num[style]{color:#fff}html[data-pt="night"].m-ne .step-num[style]{color:#16302A;background:var(--act)!important}
 .m-ne main p[style*="#8a9490"]{color:var(--pt-muted)!important}
 #journalDatePicker{border-color:var(--pt-border)!important;background:var(--pt-field)!important}html[data-pt="night"] #journalDatePicker{color-scheme:dark}
+/* כללי ההשקטה בטלפון: שורה אחת, והשאר בתפריט "עוד" (23.12.2026) */
+.m-list{display:contents}.m-more{display:none}
+@media(max-width:760px){
+  .m-kl nav#tabbar .row{position:relative;display:flex;flex-wrap:nowrap;gap:2px;width:100%;border-radius:999px}
+  .m-kl nav#tabbar .row button,.m-more{flex:1 1 auto;min-height:44px;padding:8px 6px;font-size:min(calc(17px * var(--pt-fs)),4.4vw)}
+  .m-more{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;color:var(--pt-ink);line-height:1.4;white-space:nowrap;cursor:pointer;user-select:none;-webkit-user-select:none}
+  .m-more::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .2s,margin .2s}
+  .m-more[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
+  .m-more.on{background:var(--ac);color:#fff}
+  .m-list{position:absolute;top:calc(100% + 8px);left:0;z-index:5;display:none;flex-direction:column;gap:2px;min-width:210px;padding:8px;border:1px solid var(--pt-border);border-radius:22px;background:var(--pt-card);box-shadow:0 14px 34px -12px rgba(20,35,30,.4)}
+  .m-list.open{display:flex}
+  .m-kl nav#tabbar .m-list button{flex:none;width:100%;min-height:50px;padding:8px 18px;text-align:start;font-size:calc(17.5px * var(--pt-fs))}
+}
