@@ -53,9 +53,15 @@
   const inClaude = !!(window.claude && claude.use) || !local;
   let sample = null, talk = [], ctl = null;
   const ready = (window.claude && claude.use) ? Promise.resolve().then(() => claude.use('sample')).then(s => { sample = s; return s; }).catch(() => null) : Promise.resolve(null);
-  const RULES = `אתה עוזר ליובל, מטפל מנוסה ברפלקסולוגיה והילינג, לחשוב על מטופלים ולמצוא את מה שכתוב בחומר שלו. החומר נמצא בשני אתרים: "${A.name}"${O ? ` ו"${O.name}"` : ''}. השואל הוא יובל עצמו, לא מטופל. ענה כמו עמית קליני מנוסה שמכיר את כל החומר.
+  /* מסמכי מקור (A.docs), רק בעותק פרטי: [שם, קובץ]. נטענים בשאלה הראשונה, וקלוד מחפש בהם בכלי נפרד */
+  let paras = null, docsP = null;
+  const loadDocs = () => docsP || (docsP = !A.docs ? Promise.resolve() : Promise.all(A.docs.map(([n,f]) => fetch(f).then(r => { if(!r.ok) throw 0; return r.text(); }).then(t => { let h = ''; const l = []; t.split(/\n/).forEach(p => { p = p.trim(); if(!p) return; if(p.length<70 && !/[.:,]$/.test(p)){ h = p.replace(/^#+\s*/,''); return; } if(p.length>40){ const w = new Set(norm(h+' '+p).split(' ').map(stem)); l.push({n, h, p, w, hw:new Set(norm(h).split(' ').map(stem))}); } }); return l; }).catch(() => { docsP = null; return []; }))).then(x => { paras = x.flat(); }));
+  function findDocs(q, n){ const ws = [...new Set(norm(q).split(' ').filter(w => w && !STOP.has(w)).map(stem).filter(w => w.length>1))]; if(!ws.length || !paras) return [];
+    const idf = ws.map(w => Math.log(1 + paras.length/(1 + paras.reduce((c,d) => c + (d.w.has(w) ? 1 : 0), 0))));
+    return paras.map(d => { let s = 0, k = 0; ws.forEach((w,i) => { if(d.w.has(w)){ s += idf[i]; k++; } if(d.hw.has(w)) s += idf[i]*.6; }); return [d, s*(k/ws.length)]; }).filter(r => r[1]>0).sort((x,y) => y[1]-x[1]).slice(0, n).map(r => r[0]); }
+  const RULES = `אתה עוזר ליובל, מטפל מנוסה ברפלקסולוגיה והילינג, לחשוב על מטופלים ולמצוא את מה שכתוב בחומר שלו. ${O ? `החומר נמצא בשני אתרים: "${A.name}" ו"${O.name}"` : `החומר נמצא באתר "${A.name}"`}${A.docs ? `, ובמסמכי המקור שלו: ${A.docs.map(d => d[0]).join(', ')}` : ''}. השואל הוא יובל עצמו, לא מטופל. ענה כמו עמית קליני מנוסה שמכיר את כל החומר.
 
-איך עובדים: לפני שאתה כותב, עבור על רשימת הנושאים וקרא את כל מה שיכול להיות קשור, גם בעקיפין: האיברים והמערכות שמאחורי התלונה, התופעה עצמה, סימנים בכף הרגל, יסודות, מפות כאב, מהלכי טיפול ותרשימים, המשמעות הרגשית, ותרגילים לבית. השתמש ב־read לפריטים מהרשימה וב־search לתרגילים ולמילים אחרות. בקש כמה דברים יחד באותה פנייה, בסך הכול שתיים או שלוש פניות. אל תכתוב טקסט לפני שסיימת לקרוא.
+איך עובדים: לפני שאתה כותב, עבור על רשימת הנושאים וקרא את כל מה שיכול להיות קשור, גם בעקיפין: האיברים והמערכות שמאחורי התלונה, התופעה עצמה, סימנים בכף הרגל, יסודות, מפות כאב, מהלכי טיפול ותרשימים, המשמעות הרגשית, ותרגילים לבית. השתמש ב־read לפריטים מהרשימה וב־search לתרגילים ולמילים אחרות. בקש כמה דברים יחד באותה פנייה, בסך הכול שתיים או שלוש פניות.${A.docs ? ' השתמש גם ב־sources פעם אחת, כדי לחפש במסמכי המקור את העומק: שורש הדבר, היסודות, הספירות והמידות.' : ''} אל תכתוב טקסט לפני שסיימת לקרוא.
 
 היקף: על שאלה על מטופל, תופעה או תוכנית טיפול ענה תשובה מקיפה ומעשית, שאפשר לעבוד לפיה. על שאלה קצרה של מושג או מיקום ענה בקצרה, בלי המבנה שלמטה.
 
@@ -75,7 +81,7 @@
 ## תרשימים
 אילו תרשימי טיפול לפתוח ומה לקחת מכל אחד.
 
-מקורות: אחרי כל טענה מהחומר כתוב את מספר הפריט בסוגריים מרובעים, למשל [312], ורק מספרים שקראת. כשהחומר לא מכסה משהו חשוב, מותר להשלים מידע כללי מקובל, רפואי או רפלקסולוגי, בפסקה נפרדת שמתחילה במילים "מידע כללי:" ובלי מספר. אל תמציא מיקום, מהלך טיפול או תרשים שלא קראת. אם הנושא כמעט לא מופיע בחומר, אמור זאת במשפט אחד בחלק הראשון.
+מקורות: אחרי כל טענה מהחומר כתוב את מספר הפריט בסוגריים מרובעים, למשל [312], ורק מספרים שקראת.${A.docs ? ' אחרי טענה ממסמך מקור כתוב את שמו בסוגריים עגולים, למשל (מבשרי אחזה).' : ''} כשהחומר לא מכסה משהו חשוב, מותר להשלים מידע כללי מקובל, רפואי או רפלקסולוגי, בפסקה נפרדת שמתחילה במילים "מידע כללי:" ובלי מספר. אל תמציא מיקום, מהלך טיפול או תרשים שלא קראת. אם הנושא כמעט לא מופיע בחומר, אמור זאת במשפט אחד בחלק הראשון.
 
 בטיחות: זה לא אבחון רפואי, והטיפול לא מחליף רופא. תן תשומת לב לסימנים שמחייבים בדיקה, ולמצבים שבהם המגע צריך להשתנות: ירידה בתחושה, סוכרת, פצעים, קרישי דם, הריון, סרטן, תרופות. אל תציע לשנות תרופות ואל תבטיח תוצאה.
 
@@ -89,8 +95,10 @@
   const TOOLS = say => [
     {name:'read', description:'קריאה מלאה של פריטים מרשימת הנושאים לפי המספרים שלהם. עד 10 מספרים בפנייה. מחזיר את הטקסט של כל פריט.', inputSchema:{type:'object', properties:{ids:{type:'array', items:{type:'integer'}}}, required:['ids']},
       execute: i => { const l = (Array.isArray(i.ids) ? i.ids : [i.ids]).map(n => index()[+n]).filter(Boolean).slice(0,10); say(l.map(d => d.t)); return l.map(d => cite(d, Math.min(2600, Math.floor(13000/l.length)))).join('\n\n') || 'אין פריט כזה'; }},
-    {name:'search', description:'חיפוש בכל החומר של שני האתרים, כולל מאות תרגילים שלא מופיעים ברשימה. עד 5 חיפושים קצרים בפנייה, מילה עד שלוש כל אחד. מחזיר קטעים עם מספרים.', inputSchema:{type:'object', properties:{queries:{type:'array', items:{type:'string'}}}, required:['queries']},
-      execute: i => { const qs = (Array.isArray(i.queries) ? i.queries : [i.queries]).map(String).slice(0,5), got = new Set(); say(qs); qs.forEach(q => { find(q, 4).forEach(d => got.add(d)); }); const l = [...got]; return l.map(d => cite(d, Math.min(1000, Math.floor(13000/l.length)))).join('\n\n') || 'לא נמצא'; }}];
+    {name:'search', description:'חיפוש בכל החומר של '+(O ? 'שני האתרים' : 'האתר')+', כולל מאות תרגילים שלא מופיעים ברשימה. עד 5 חיפושים קצרים בפנייה, מילה עד שלוש כל אחד. מחזיר קטעים עם מספרים.', inputSchema:{type:'object', properties:{queries:{type:'array', items:{type:'string'}}}, required:['queries']},
+      execute: i => { const qs = (Array.isArray(i.queries) ? i.queries : [i.queries]).map(String).slice(0,5), got = new Set(); say(qs); qs.forEach(q => { find(q, 4).forEach(d => got.add(d)); }); const l = [...got]; return l.map(d => cite(d, Math.min(1000, Math.floor(13000/l.length)))).join('\n\n') || 'לא נמצא'; }}].concat(!A.docs ? [] : [
+    {name:'sources', description:'חיפוש במסמכי המקור: '+A.docs.map(d => d[0]).join(', ')+'. עד 5 חיפושים קצרים בפנייה, מילה עד שלוש כל אחד. מחזיר פסקאות עם שם המסמך.', inputSchema:{type:'object', properties:{queries:{type:'array', items:{type:'string'}}}, required:['queries']},
+      execute: async i => { await loadDocs(); const qs = (Array.isArray(i.queries) ? i.queries : [i.queries]).map(String).slice(0,5), got = new Set(); say(qs); qs.forEach(q => findDocs(q, 4).forEach(d => got.add(d))); const l = [...got]; return l.map(d => `(${d.n}${d.h ? ', '+d.h : ''})\n${d.p.slice(0, Math.min(1200, Math.floor(13000/l.length)))}`).join('\n\n') || 'לא נמצא'; }}]);
 
   /* ---------- החלון ---------- */
   const IC = { spark:'<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>',
@@ -151,7 +159,7 @@
     const say = l => { if(ctl===my && st.isConnected) st.textContent = 'קורא: ' + l.slice(0,4).join(', ') + (l.length>4 ? ' ועוד' : ''); };
     const fail = m => { box.textContent = ''; box.append(el('p','',m)); const b = el('button','ask-hint','לנסות שוב'); b.type = 'button'; b.onclick = () => { me.remove(); box.remove(); f.value = q; send(); }; box.append(b); find(q,6).forEach(d => box.append(row(d,q))); };
     try{
-      await Promise.all([ready, loadOther()]); if(my.signal.aborted) throw {code:'cancelled'};
+      loadDocs(); await Promise.all([ready, loadOther()]); if(my.signal.aborted) throw {code:'cancelled'};
       if(!sample){ fail('החיבור לקלוד לא נפתח בדף הזה. כדאי לרענן את הדף ולשאול שוב. בינתיים, זה מה שיש בחומר.'); return; }
       st.textContent = 'קורא את החומר. תשובה מקיפה לוקחת בדרך כלל דקה או שתיים.';
       const prev = talk.length ? ' ' + talk[talk.length-2].q : '', ctx = find(q + prev, 10).map(d => cite(d, 900)).join('\n\n');
