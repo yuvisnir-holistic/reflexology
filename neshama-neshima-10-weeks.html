@@ -1029,5 +1029,40 @@ html body .fab-back:not(#x){border-color:var(--pt-border)!important;color:var(--
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 </script>
+
+<style id="nn-boxes">
+/* (23.12.2026) פתח דבר בקופסאות לבנות, שלבי הדרך בקופסאות, וארגז הכלים במרווחים שווים */
+html body #view-about .about:not(#x){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body #view-about .ab-sec{background:var(--pt-card);border:1px solid var(--pt-border);border-radius:20px;padding:22px 24px 10px;margin:0 0 16px}
+html body #view-about .ab-sec > h2:first-child{margin-top:0!important}
+html body #view-about .about hr{display:none!important}
+@media (max-width:640px){ html body #view-about .ab-sec{padding:18px 18px 6px} }
+/* שלבי הדרך */
+html body .steps li:not(#x){background:var(--pt-box);border:1px solid var(--pt-border);border-radius:16px;padding:14px 58px 12px 16px!important;margin:0 0 10px}
+html body .steps li::after{display:none!important}
+html body .steps li::before{right:16px!important;top:14px!important;border-color:var(--ys-acc)!important;color:var(--ys-acc)!important;background:var(--pt-card)}
+html body .steps li h3{margin:2px 0 4px!important}
+html body .steps li p{margin:0!important}
+/* ארגז הכלים */
+html body .later > h3{grid-column:1/-1;margin:0 0 2px!important}
+html body :is(#toolsOpen,.later):not(#x){gap:16px!important;column-gap:16px!important;row-gap:16px!important;align-items:stretch!important}
+html body details.tool:not([open]) > summary:not(#x){min-height:100%;box-sizing:border-box}
+html body details.tool .wk:not(#x){white-space:nowrap}
+html body details.tool:not(#x){margin:0!important;padding:0 22px!important;border:1px solid var(--pt-border)!important;box-shadow:none!important;background:var(--pt-card)!important;border-radius:18px!important}
+html body details.tool > summary:not(#x){padding:24px 0!important;font-family:'Assistant',sans-serif!important;font-size:calc(18.5px * var(--pt-fs,1))!important;font-weight:700!important;color:var(--pt-ink)!important;gap:12px;min-height:84px;box-sizing:border-box}
+html body details.tool .wk:not(#x){font-size:calc(14.5px * var(--pt-fs,1))!important;color:var(--pt-muted)!important}
+html body details.tool > summary::after{color:var(--ys-acc)!important}
+@media (max-width:640px){ html[data-pt] body > header#hdr .sub:not(#x){font-size:1.02rem!important} }
+</style>
+<script id="nn-boxes-js">
+(function(){
+  function split(){ var a=document.querySelector('#view-about .about'); if(!a || a.dataset.split) return; a.dataset.split=1;
+    var kids=[].slice.call(a.childNodes), box=null;
+    kids.forEach(function(n){ if(n.nodeType===1 && n.tagName==='H2'){ box=document.createElement('div'); box.className='ab-sec'; a.insertBefore(box,n); }
+      if(n.nodeType===1 && n.tagName==='HR'){ return; }
+      if(box) box.appendChild(n); }); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',split); else split();
+})();
+</script>
 </body>
 </html>
