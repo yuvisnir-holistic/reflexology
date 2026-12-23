@@ -106,9 +106,9 @@
   /* ---------- שיחות קודמות ----------
      נשמרות בשרת, בתיקייה הפרטית של המשתמש, רק בעותק פרטי שהוגדרו לו db ו־user. בכל מסמך שיחה אחת.
      המספרים בסוגריים משתנים כשהחומר משתנה, ולכן שומרים לצדם את שם הפריט ומתאימים מחדש בפתיחה */
-  let chats = null, chatId = '';
+  let chats = null, chatId = '', wantHist = false;
   const lim = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no({code:'timeout'}), ms))]);
-  if(window.claude && claude.use) Promise.all(['db','user'].map(n => Promise.resolve().then(() => claude.use(n)).catch(() => null))).then(async ([db, user]) => { if(!db || !user) return; const id = await user.id(); if(!id) return; chats = db.collection('data/users/'+id); if(W) $('.ask-old',W).hidden = false; }).catch(() => {});
+  if(window.claude && claude.use) Promise.all(['db','user'].map(n => Promise.resolve().then(() => claude.use(n)).catch(() => null))).then(async ([db, user]) => { if(!db || !user) return; const id = await user.id(); if(!id) return; chats = db.collection('data/users/'+id); if(W){ $('.ask-old',W).hidden = false; loadChats(); if(wantHist){ wantHist = false; histOn(); } } }).catch(() => {});
   const refs = t => { const o = {}; (t.match(/\[[\d,\s]+\]/g)||[]).join(' ').replace(/\d+/g, n => { const d = index()[+n]; if(d) o[n] = [d.k, d.t, d.site ? 1 : 0]; }); return o; };
   const reref = (t, o) => t.replace(/\s?\[([\d,\s]+)\]/g, (m, l) => { const x = l.split(',').map(n => (o||{})[n.trim()]).filter(Boolean).map(r => index().find(d => d.k===r[0] && d.t===r[1] && !!d.site===!!r[2])).filter(Boolean).map(d => d.id); return x.length ? ' ['+x.join(', ')+']' : ''; });
   async function keep(){ if(!chats || !talk.length) return; const id = chatId = chatId || 'c'+Date.now().toString(36), l = talk.slice(-24);
@@ -127,7 +127,7 @@
 
   /* ---------- החלון ---------- */
   const IC = { spark:'<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>',
-    x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', search:'<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>', old:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>' };
+    x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', search:'<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>', book:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>', chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>', old:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>' };
   const ic = k => `<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
   let W = null, opener = null;
   function build(){
@@ -139,12 +139,12 @@
       <div class="ask-body"><div class="ask-hist" hidden></div><div class="ask-hints"></div><div class="ask-talk" aria-live="polite"></div><div class="ask-res"></div></div></section>`;
     document.body.appendChild(W);
     const q = $('.ask-q',W);
-    (A.hints||[]).forEach(h => { const b = el('button','ask-hint',h); b.type = 'button'; b.onclick = () => { q.value = h; grow(); results(); q.focus(); }; $('.ask-hints',W).appendChild(b); });
+    if(!A.q) (A.hints||[]).forEach(h => { const b = el('button','ask-hint',h); b.type = 'button'; b.onclick = () => { q.value = h; grow(); results(); q.focus(); }; $('.ask-hints',W).appendChild(b); });
     let t; q.addEventListener('input', () => { grow(); clearTimeout(t); t = setTimeout(results, 120); });
-    q.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); if(inClaude || sites(q.value).length) send(); else { results(); q.blur(); } } });
+    q.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); if(inClaude || sites(q.value).length) send(); else { remember(q.value); results(); q.blur(); } } });
     $('.ask-stop',W).onclick = () => { if(ctl) ctl.abort(); };
     $('.ask-form',W).addEventListener('submit', e => { e.preventDefault(); send(); });
-    $('.ask-close',W).onclick = close; $('.ask-old',W).onclick = histOn; $('.ask-old',W).hidden = !chats; $('.ask-back',W).onclick = close;
+    $('.ask-close',W).onclick = close; $('.ask-old',W).onclick = () => { if(chats) histOn(); else if(A.look && A.url) window.open(A.url+'#'+A.look()+'--hist', '_blank', 'noopener'); }; $('.ask-old',W).hidden = !chats && !(A.look && A.url && !inClaude); if(A.look && !inClaude) $('.ask-old',W).title = 'שיחות קודמות עם קלוד'; $('.ask-back',W).onclick = close;
     $('.ask-new',W).onclick = () => { if(ctl) ctl.abort(); talk = []; chatId = ''; histOff(); order.length = 0; W.classList.remove('has-talk'); $('.ask-talk',W).textContent = ''; $('.ask-new',W).hidden = true; q.value = ''; grow(); results(); q.focus(); };
     W.addEventListener('keydown', e => { if(e.key==='Escape' && !document.querySelector('#lightbox.open')){ e.stopPropagation(); close(); } });
     /* בכתר השדה נגלל עם התוכן, ולמעלה נשאר רק "שאלה וחיפוש". לחיצה עליו מחזירה לשדה */
@@ -153,16 +153,30 @@
       B.addEventListener('scroll', min, {passive:true}); H.addEventListener('click', up); H.addEventListener('keydown', e => { if(W.classList.contains('min') && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); up(); q.focus({preventScroll:true}); } }); }
     paintMode(); results();
   }
+  /* חיפושים אחרונים, במכשיר הזה בלבד */
+  const LS = 'kt-searches', last = () => { try{ return JSON.parse(localStorage.getItem(LS)||'[]'); }catch(e){ return []; } };
+  function remember(q){ if(!A.q) return; q = String(q||'').replace(/\s+/g,' ').trim().slice(0,120); if(q.length<2) return; try{ localStorage.setItem(LS, JSON.stringify([q].concat(last().filter(x => x!==q)).slice(0,8))); }catch(e){} }
+  /* המסך הריק בכתר: חיפושים אחרונים, מה שנפתח לאחרונה, ובתוך Claude גם השיחות האחרונות. הכול בקטן, עם אייקון */
+  let recentChats = null;
+  function start(){ if(!A.q) return; const B = $('.ask-hints',W); B.textContent = ''; const q = $('.ask-q',W);
+    const part = (icon, name, list, clear) => { if(!list.length) return; const d = el('div','ask-last'), h = el('div','ask-lh'); h.innerHTML = ic(icon); h.append(el('span','',name)); if(clear){ const c = el('button','ask-lc','ניקוי'); c.type = 'button'; c.setAttribute('aria-label','ניקוי החיפושים האחרונים'); c.onclick = clear; h.append(c); } const g = el('div','ask-lg'); list.forEach(([t, go]) => { const b = el('button','ask-lb',t); b.type = 'button'; b.onclick = go; g.append(b); }); d.append(h, g); B.append(d); };
+    const put = h => () => { q.value = h; grow(); results(); if(matchMedia('(hover:hover)').matches) q.focus(); };
+    const S = last(), O2 = A.recent ? A.recent().slice(0,6) : [];
+    part('search','חיפושים אחרונים', S.slice(0,6).map(h => [h, put(h)]), () => { try{ localStorage.removeItem(LS); }catch(e){} start(); });
+    if(recentChats) part('chat','שיחות אחרונות עם קלוד', recentChats.slice(0,3).map(c => [c.title, () => openChat(c)]));
+    part('book','נפתחו לאחרונה', O2.map(([h, n]) => [n, () => { close(true); A.go(h); }]));
+    if(S.length<2) part('spark', inClaude ? 'אפשר לשאול למשל' : 'אפשר לחפש למשל', (A.hints||[]).map(h => [h, put(h)])); }
+  const loadChats = async () => { if(!A.q || !chats) return; try{ recentChats = (await lim(chats.orderBy('at','desc').limit(3).get(), 12000)).docs.map(d => d.data()).filter(d => d && d.msgs); if(W && !W.hidden && !$('.ask-hints',W).hidden) start(); }catch(e){} };
   const grow = () => { const q = $('.ask-q',W); q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight+2, 160)+'px'; };
   function paintMode(){ if(!W) return; $('.ask-go span',W).textContent = inClaude ? 'שאלה לקלוד' : 'לשאול את קלוד'; $('.ask-note',W).textContent = inClaude ? '' : (A.url ? 'התוצאות מהאתר מופיעות מיד. התשובה של קלוד נפתחת בתוך Claude.' : ''); $('.ask-go',W).hidden = !inClaude && !A.url; }
   /* יוצאים מהחלון אל פריט. תרשים נפתח מעל החלון, ושאר הפריטים שומרים את המקום כדי שכפתור החזרה יחזיר לכאן */
-  function leave(d){ if(d.key && window.openLightbox){ openLightbox(d.key, d.t.replace(/^תרשים טיפול: /,'')); return; }
+  function leave(d){ remember($('.ask-q',W).value); if(d.key && window.openLightbox){ openLightbox(d.key, d.t.replace(/^תרשים טיפול: /,'')); return; }
     const p = {q:$('.ask-q',W).value, top:$('.ask-body',W).scrollTop}; if(window.ysSnap) ysSnap({ask:p}); close(true); d.go(); }
   window.askRestore = p => { if(!W) return; W.hidden = false; document.body.classList.add('ask-on'); $('.ask-q',W).value = p.q; grow(); results(); $('.ask-body',W).scrollTop = p.top; };
   /* פריט מהאתר הזה נפתח במקום. פריט מהאתר השני הוא קישור */
-  function link(d, cls, txt){ let b; if(d.site || d.url){ b = el('a', cls, txt); b.href = d.url || href(d); b.target = '_blank'; b.rel = 'noopener'; } else { b = el('button', cls, txt); b.type = 'button'; b.onclick = () => leave(d); } return b; }
+  function link(d, cls, txt){ let b; if(d.site || d.url){ b = el('a', cls, txt); b.href = d.url || href(d); b.target = '_blank'; b.rel = 'noopener'; b.addEventListener('click', () => remember($('.ask-q',W).value)); } else { b = el('button', cls, txt); b.type = 'button'; b.onclick = () => leave(d); } return b; }
   function row(d, q){ const b = link(d,'ask-row'); b.dataset.g = d.k.split(' · ')[0]; b.append(el('span','ask-kind',(d.site ? d.site.name+' · ' : '')+d.k), el('strong','',d.t)); const s = snip(d,q||''); if(s) b.append(el('span','ask-snip',s)); return b; }
-  function results(){ if(!$('.ask-hist',W).hidden){ if(!$('.ask-q',W).value.trim()) return; histOff(); return; } const q = $('.ask-q',W).value.trim(), R = $('.ask-res',W); R.textContent = ''; $('.ask-hints',W).hidden = !!q || talk.length>0; if(!q) return;
+  function results(){ if(!$('.ask-hist',W).hidden){ if(!$('.ask-q',W).value.trim()) return; histOff(); return; } const q = $('.ask-q',W).value.trim(), R = $('.ask-res',W); R.textContent = ''; $('.ask-hints',W).hidden = !!q || talk.length>0; if(!q){ if(!talk.length) start(); return; }
     const s0 = sites(q), a = s0.concat(find(q, 12, d => !d.site && !s0.includes(d))), b = O ? find(q, 6, d => d.site) : [];
     if(!a.length && !b.length){ R.append(el('h3','','לא נמצא בחומר'), el('p','ask-none','אפשר לנסות מילה אחרת, למשל שם של איבר, סימן או תופעה.')); return; }
     if(a.length){ R.append(el('h3','','מהאתר')); a.forEach(d => R.append(row(d,q))); }
@@ -194,7 +208,7 @@
     const f = $('.ask-q',W), q = f.value.trim(); if(!q){ f.focus(); return; }
     const S = force===true ? [] : sites(q);
     if(S.length){ histOff(); if(ctl) ctl.abort(); const T = $('.ask-talk',W), me = el('p','ask-me',q), box = el('div','ask-ans'); box.append(el('p','', S.length>1 ? 'הנה, יש כמה גרסאות. לחיצה פותחת את האתר:' : 'הנה האתר. לחיצה פותחת אותו:')); S.forEach(d => box.append(row(d,''))); const b = el('button','ask-hint','לשאול על זה את קלוד'); b.type = 'button'; b.onclick = () => { me.remove(); box.remove(); f.value = q; send(true); }; box.append(b); T.append(me, box); f.value = ''; grow(); $('.ask-res',W).textContent = ''; $('.ask-hints',W).hidden = true; $('.ask-new',W).hidden = false; W.classList.add('has-talk'); me.scrollIntoView({block:'start'}); return; }
-    if(!inClaude){ if(A.url){ const e = A.q ? enc(q) : '', pass = !!e && e.length<=700; let ok = false; const p = navigator.clipboard && navigator.clipboard.writeText(q); window.open(A.url + (A.look ? '#'+A.look()+'-'+(pass ? e : '') : pass ? '#q-'+e : '#ask'), '_blank', 'noopener'); try{ await p; ok = !!p; }catch(e){} $('.ask-note',W).textContent = pass ? 'כתר נפתח בתוך Claude, והשאלה כתובה שם. לוחצים על "שאלה לקלוד".' + (ok ? ' אם השדה ריק, אפשר להדביק: השאלה הועתקה.' : '') : ok ? 'השאלה הועתקה. בחלון של Claude שנפתח מדביקים אותה ולוחצים על "שאלה לקלוד".' : 'נפתח חלון של Claude. שם כותבים את השאלה ולוחצים על "שאלה לקלוד".'; } return; }
+    if(!inClaude){ remember(q); if(A.url){ const e = A.q ? enc(q) : '', pass = !!e && e.length<=700; let ok = false; const p = navigator.clipboard && navigator.clipboard.writeText(q); window.open(A.url + (A.look ? '#'+A.look()+'-'+(pass ? e : '') : pass ? '#q-'+e : '#ask'), '_blank', 'noopener'); try{ await p; ok = !!p; }catch(e){} $('.ask-note',W).textContent = pass ? 'כתר נפתח בתוך Claude, והשאלה כתובה שם. לוחצים על "שאלה לקלוד".' + (ok ? ' אם השדה ריק, אפשר להדביק: השאלה הועתקה.' : '') : ok ? 'השאלה הועתקה. בחלון של Claude שנפתח מדביקים אותה ולוחצים על "שאלה לקלוד".' : 'נפתח חלון של Claude. שם כותבים את השאלה ולוחצים על "שאלה לקלוד".'; } return; }
     histOff(); if(ctl) ctl.abort(); const my = ctl = new AbortController(), stop = $('.ask-stop',W);
     const T = $('.ask-talk',W), me = el('p','ask-me',q); T.append(me); const box = el('div','ask-ans'), st = el('p','ask-st','מתחבר לקלוד…'); box.append(st); T.append(box); f.value = ''; grow(); $('.ask-note',W).textContent = ''; $('.ask-res',W).textContent = ''; $('.ask-hints',W).hidden = true; $('.ask-new',W).hidden = false; W.classList.add('has-talk'); stop.hidden = false; me.scrollIntoView({block:'start'});
     const say = l => { if(ctl===my && st.isConnected) st.textContent = 'קורא: ' + l.slice(0,4).join(', ') + (l.length>4 ? ' ועוד' : ''); };
@@ -212,13 +226,13 @@
       else fail(c==='rate_limited' ? 'יש כרגע עומס, או שהגעת למגבלת השימוש. אפשר לנסות שוב בעוד רגע.' : c==='not_granted' ? 'כדי לקבל תשובות צריך לאשר לדף לשאול את קלוד. אחרי רענון הדף אפשר לאשר.' : 'התשובה לא הגיעה הפעם.'); }
     finally{ if(ctl===my) stop.hidden = true; }
   }
-  function open(q, from){ if(!W){ index(); build(); } opener = from||null; W.hidden = false; document.body.classList.add('ask-on'); const f = $('.ask-q',W); if(q!=null){ f.value = q; } grow(); results(); loadOther(); setTimeout(() => f.focus({preventScroll:true}), 30); }
+  function open(q, from){ if(!W){ index(); build(); } opener = from||null; W.hidden = false; document.body.classList.add('ask-on'); const f = $('.ask-q',W); if(q!=null){ f.value = q; } grow(); results(); loadOther(); loadChats(); setTimeout(() => f.focus({preventScroll:true}), 30); }
   function close(silent){ if(!W) return; W.hidden = true; document.body.classList.remove('ask-on'); if(silent!==true && opener) opener.focus(); }
   window.askOpen = open;
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ask]'); if(b) open(null, b); });
   document.addEventListener('keydown', e => { if(e.key==='/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable){ e.preventDefault(); open(); } });
   /* שאלה שהגיעה מהאתר: ממלאים את השדה, והשליחה נשארת בלחיצה */
-  function fromHash(){ let h = location.hash; if(/^#(q|k\d[a-z]{2})-[a-z0-9-]*$/.test(h)){ h = h.replace(/^#k\w{3}-/,'#q-'); history.replaceState(null,'',location.pathname+location.search); const s = dec(h.slice(3)).slice(0,600); open(s); $('.ask-note',W).textContent = !inClaude ? '' : s ? 'השאלה מוכנה. לוחצים על "שאלה לקלוד".' : 'מדביקים או כותבים כאן את השאלה, ולוחצים על "שאלה לקלוד".'; return; } if(h==='#ask'){ history.replaceState(null,'',location.pathname+location.search); open(); $('.ask-note',W).textContent = 'מדביקים או כותבים כאן את השאלה, ולוחצים על "שאלה לקלוד".'; return; }
+  function fromHash(){ let h = location.hash; if(/^#k\d[a-z]{2}--hist$/.test(h)){ history.replaceState(null,'',location.pathname+location.search); open(); if(chats) histOn(); else wantHist = true; return; } if(/^#(q|k\d[a-z]{2})-[a-z0-9-]*$/.test(h)){ h = h.replace(/^#k\w{3}-/,'#q-'); history.replaceState(null,'',location.pathname+location.search); const s = dec(h.slice(3)).slice(0,600); open(s); $('.ask-note',W).textContent = !inClaude ? '' : s ? 'השאלה מוכנה. לוחצים על "שאלה לקלוד".' : 'מדביקים או כותבים כאן את השאלה, ולוחצים על "שאלה לקלוד".'; return; } if(h==='#ask'){ history.replaceState(null,'',location.pathname+location.search); open(); $('.ask-note',W).textContent = 'מדביקים או כותבים כאן את השאלה, ולוחצים על "שאלה לקלוד".'; return; }
     if(h.indexOf('#item:')===0){ h = h.slice(6); try{ h = decodeURIComponent(h); }catch(e){} const i = h.lastIndexOf('|'), d = index().find(x => !x.site && x.k===h.slice(0,i) && x.t===h.slice(i+1)) || index().find(x => !x.site && x.t===h.slice(i+1)); history.replaceState(null,'',location.pathname+location.search); if(d) setTimeout(() => d.go(), 60); return; } if(h.indexOf('#ask:')!==0) return; h = h.slice(5); try{ h = decodeURIComponent(h); }catch(e){} history.replaceState(null,'',location.pathname+location.search); open(h.slice(0,600)); }
   window.addEventListener('hashchange', fromHash); if(document.readyState==='complete') fromHash(); else window.addEventListener('load', fromHash);
 })();
