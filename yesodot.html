@@ -1950,5 +1950,19 @@ html[data-pt] body .tabnav button{padding:11px 26px!important}
 header#hdr .ys-today{margin-top:4px;font-size:.92rem;opacity:.85}
 </style>
 <script>(function(){var d=new Date(),e=document.getElementById('ysToday');if(e)e.textContent=d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();})();</script>
+
+<style id="ys-weeks-cards">
+/* (23.12.2026 ז) השבועות בקופסאות */
+html body .weeks{border-top:0!important;display:grid!important;grid-template-columns:1fr!important;gap:12px!important;column-gap:12px!important}
+@media (min-width:700px){ html body .weeks{grid-template-columns:1fr 1fr!important} }
+html body .weeks .week{background:var(--pt-card,#fff)!important;border:1px solid var(--pt-border,#E8E2D6)!important;border-radius:18px!important;padding:16px 18px!important;gap:14px!important;box-shadow:0 6px 18px -14px rgba(40,40,30,.35);transition:transform .15s,box-shadow .15s;text-align:right;width:100%;min-height:78px}
+html body .weeks .week:not(.soon):hover{transform:translateY(-1px);box-shadow:0 10px 22px -14px rgba(40,40,30,.45)}
+html body .weeks .week .num{width:44px!important;height:44px!important;font-size:1.1rem!important}
+html body .weeks .week h4{font-size:calc(18px * var(--pt-fs,1))!important;margin:0 0 2px!important}
+html body .weeks .week .what{font-size:calc(15.5px * var(--pt-fs,1))!important;color:var(--pt-muted,#55625C)!important}
+html body .weeks .week:not(.soon)::after{content:"";margin-inline-start:auto;width:9px;height:9px;border-left:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);opacity:.45;flex:none}
+html body .weeks .week .cur-tag + *{display:none}
+html body .weeks .week:has(.cur-tag)::after{margin-inline-start:10px}
+</style>
 </body>
 </html>
