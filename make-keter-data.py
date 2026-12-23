@@ -1,4 +1,5 @@
-# בונה את keter-data.js, החומר המאוחד של האתר החדש (keter-new.html), מתוך body-map.html ו־reflexology.html.
+# בונה את keter-data.js, החומר המאוחד של האתר החדש (keter-new.html), מתוך body-map.html ו־reflexology.html,
+# ומוסיף את הספירות והשבועות המלאים מ־midot.html ו־yesodot.html, את התרגולים המלאים מאתרי הכלים, ואת keter-sefirot.json (תמצית הספירות, נערך ידנית).
 # מריצים אחרי שינוי בתוכן של אחד מהם:  python3 make-keter-data.py
 # התרגילים לא נכנסים לכאן: האתר טוען את exercises.js ישירות.
 import json, re, os, base64, http.server, threading, functools
@@ -16,7 +17,9 @@ def grab(b, page, names):
     d = {n: g.evaluate(f'JSON.parse(JSON.stringify({n}))') for n in names}; dom = BS(g.content(), 'html.parser'); g.close(); return d, dom
 with sync_playwright() as p:
     b = p.chromium.launch(**({'executable_path': os.environ['CHROME']} if os.environ.get('CHROME') else {}))
-    B, bd = grab(b, 'body-map.html', BV); R, rd = grab(b, 'reflexology.html', RV); b.close()
+    B, bd = grab(b, 'body-map.html', BV); R, rd = grab(b, 'reflexology.html', RV)
+    M, _ = grab(b, 'midot.html', ['WEEKS']); Y, _ = grab(b, 'yesodot.html', ['WEEKS'])
+    TD = {n: grab(b, n + '.html', [])[1] for n in ('klalei-hashkata','shvil-hapiyus','tavnit-hitbonenut','gradual-breathing-exercise','yoman-hashkata','neshama-neshima')}; b.close()
 rsrc = open(os.path.join(here, 'reflexology.html'), encoding='utf-8').read(); bsrc = open(os.path.join(here, 'body-map.html'), encoding='utf-8').read()
 
 # ---------- תמונות: יוצאות מתוך הקוד לקבצים ----------
@@ -133,6 +136,117 @@ for k in ('fire','air','water','earth'):
         inv.append(dict(to=v['to'], t=v['title'], b=[bi.get('body','')] + [s for s in S(v['phys']) if new(s, [bi.get('body','')])], e=[bi.get('emotion','')] + [s for s in S(v['emo']) if new(s, [bi.get('emotion','')])], qa=v.get('qa','')))
     EL[k] = {f: e[f] for f in ('name','tagline','essence','balanced','positive','excess','deficiency','pathologies','defense','practice')} | dict(more=[s for s in S(r['psych']) if new(s, base)], inv=inv, foot=dict(loc=r['location'], phys=r['physical'], ex=r['excess'], de=r['deficit']), emo=[[x['name'], x['text']] for x in B['SPECIFIC_EMOTIONS'] if x['element'] == k])
 
+# ---------- ספירות: אתר המידות, מפת הגוף והתמצית ----------
+SX = json.load(open(os.path.join(here, 'keter-sefirot.json'), encoding='utf-8'))
+flat = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', h)).strip()
+ps = lambda l: ''.join(f'<p>{esc(x)}</p>' for x in l if x)
+def soft(h):   # מנקה את ה־HTML של אתרי המידות והיסודות
+    return clean(BS(h, 'html.parser'))
+def plus(h, extra):   # מוסיף משפטים ממפת הגוף רק אם הם לא כבר כתובים
+    base = S(flat(h)); add = [s for s in S(extra or '') if new(s, base)]
+    return h + ps([' '.join(add)])
+def week(w): return dict(d=w['daily'], days=[[x['l'], x['lens'], x['ex'], x['do'], x['look'], x.get('q') or ''] for x in w['days']], q=w['endQ'])
+MW = {w['name']: w for w in M['WEEKS'].values()}; YW = {'fire':Y['WEEKS']['esh'], 'air':Y['WEEKS']['ruach'], 'water':Y['WEEKS']['mayim'], 'earth':Y['WEEKS']['afar']}
+SEFS = []
+for s in B['SEFIROT']:
+    n = s['name']; x = SX[n]; o = {k: s.get(k) for k in ('name','quality','inner','force','body','colorName','color')} | dict(el=x['el'], ln=x['line'], opp=x['opp'], ask=x['ask'], stress=x.get('stress',''))
+    sec = []; w = MW.get(n)
+    if w:
+        g = {}
+        for q in w['sections']:
+            k = 'mean' if q['t'].startswith('משמעות') else 'bal' if q['t'].startswith('כש') and 'מאוזנ' in q['t'].replace('מאוזן','מאוזנ') else 'exc' if 'יותר מדי' in q['t'] else 'def' if q['t'].startswith('כשחסר') else 'body' if q['t'] == 'בגוף' else None
+            if k: g[k] = soft(q['html'])
+            else: sec.append([q['t'], soft(q['html'])])
+        sec = [['משמעות הספירה', plus(g['mean'], s.get('note'))]] + sec[:]
+        main = [['באיזון', plus(g['bal'], s.get('balanced'))], ['עודף', plus(g['exc'], s.get('excess'))], ['חוסר', plus(g['def'], s.get('deficiency'))]]
+        off = [[x['off2'][0], ps(x['off2'][1])]]; body = g['body']; o['week'] = week(w)
+    else:
+        sec = [[a, ps(b)] for a, b in x['sec']]; sec[0][1] = plus(sec[0][1], s.get('note'))
+        main = [['באיזון', plus(ps(x['bal']), s.get('balanced'))], ['עודף', ps(x['exc'])], ['חוסר', plus(ps(x['def']), s.get('imbalance'))]]
+        off = [[x['off'][0], ps(x['off'][1])]] if x.get('off') else []; body = ps(x['body']); o['week'] = None
+    o['sec'] = sec; o['main'] = main; o['off'] = off; o['bodyT'] = body; o['work'] = plus(ps(x.get('work') or []), s.get('practice')) if (x.get('work') or s.get('practice')) else ''
+    SEFS.append(o)
+for k, w in YW.items():
+    EL[k]['week'] = week(w); EL[k]['ext'] = [[q['t'], soft(q['html'])] for q in w['sections'] if q['t'] in ('המידה המתקנת','היסוד שמולו','הריאה והראייה')]
+
+# ---------- תרגולים מלאים, מתוך אתרי הכלים ----------
+def inner(e):
+    o = []
+    for c in e.children:
+        if isinstance(c, str):
+            if type(c).__name__ == 'NavigableString': o.append(esc(re.sub(r'\s+', ' ', c)))
+            continue
+        cl = c.get('class', [])
+        if c.name in ('script','style','svg','button','input','textarea','img','select','label') or 'tap-hint' in cl: continue
+        if 'g-m' in cl: o.append(inner(c) + '/'); continue
+        if c.name == 'br': o.append('<br>')
+        elif c.name in ('p','ul','ol','li','q','b','strong','em'): o.append(f'<{c.name}>{inner(c)}</{c.name}>')
+        elif c.name in ('div','section','article','details','table','tr','td','header','figure','blockquote'):
+            x = inner(c).strip()
+            if x: o.append(x if re.match(r'<(p|ul|ol)', x) else f'<p>{x}</p>')
+        else: o.append(inner(c))
+    return ''.join(o)
+def split(root, heads=('h1','h2','h3','h4','h5','summary')):
+    out = [['','']]
+    def walk(e):
+        for c in list(e.children):
+            if isinstance(c, str):
+                if type(c).__name__ == 'NavigableString' and c.strip(): out[-1][1] += f'<p>{esc(c.strip())}</p>'
+                continue
+            if c.name in ('script','style','svg','button','input','textarea','img','select','nav','label'): continue
+            if c.name in heads:
+                [x.extract() for x in c.select('svg,button')]; k = c.find(class_='kicker'); kt = k.get_text(' ', strip=True) if k else ''; k and k.extract()
+                t = re.sub(r'\s*[+‹›▾]\s*$', '', re.sub(r'\s+', ' ', c.get_text(' ', strip=True))); out.append([(kt + ': ' if kt else '') + t, '']); continue
+            if c.find(list(heads)): walk(c); continue
+            x = inner(c).strip()
+            if x: out[-1][1] += f'<{c.name}>{x}</{c.name}>' if c.name in ('p','ul','ol') else x if re.match(r'<(p|ul|ol)', x) else f'<p>{x}</p>'
+    walk(root); return [[t, h.replace('יהוָה','יהוָה')] for t, h in out if t or h]
+def tidy(h):
+    h = re.sub(r'\s*<p>\s*(?:לחץ לפתיחה|להעמקה נוספת[^<]*)\s*</p>', '', h); h = re.sub(r'(<p>[^<]*</p>)\s*\1', r'\1', h)
+    h = re.sub(r'<p>((?:שלב|חלק|דרך) [א-ת]+[׳\']?)</p>\s*<p>([^<]{2,70})</p>', r'<h4>\1: \2</h4>', h)
+    h = re.sub(r'<p>(להעמקה[^<]{0,40}|פסוקים? מומלצי?ם?|פסוק מומלץ|שם הוי"ה מומלץ|שלושה כלים חיצוניים|אומר/אומרת לעצמי)</p>', r'<h4>\1</h4>', h)
+    return h.replace(', לחץ לפתיחה', '').replace(' — ', ', ').replace('<br><br>', '</p><p>')
+def deep(id, n, d, f, sel, by=(), drop=(), group=None, page=None):
+    r = []
+    for q in sel.split(','): r += split(TD[f].select_one(q))
+    if group:
+        z = []
+        for t, h in r:
+            if z and group.search(t): z[-1][1] += f'<h4>{esc(t)}</h4>{h}'
+            else: z.append([t, h])
+        r = z
+    r = [[t, tidy(h)] for t, h in r if flat(h) and not any(t.startswith(x) for x in drop)]
+    DEEP.append(dict(id=id, n=n, d=d, by=list(by), p=page or f + '.html', s=r))
+DEEP = []
+deep('tavnit','תבנית ההתבוננות, צעד אחר צעד','שישה שלבים: הכנעה, הבדלה והמתקה','tavnit-hitbonenut','#steps,#life',['scatter','self'])
+deep('mood','השקטה לפי מצב','כעס, דאגה, עצבות, בלבול, תאווה ורצונות סוערים','klalei-hashkata','#tab-mood',['anger','worry','sad','scatter','craving'],drop=['לפי מצב'])
+deep('kelim','השקטה לפי כוחות הנפש','תאוות, רוח, נשמה, רצונות וכוח המדמה','klalei-hashkata','#tab-kelim',['craving','worry','scatter'],drop=['כלי העבודה'])
+deep('hit','הדומיה, שעת אמת והתבוננות הדבקות','התבוננויות מתוך כללי ההשקטה','klalei-hashkata','#tab-hit',['worry','scatter'],drop=['התבוננויות','תבנית ההתבוננות'])
+deep('guide','מדריך למטפל','איך עובדים עם השיטה בקליניקה','klalei-hashkata','#tab-guide')
+def pius(id, n, d, v, by):
+    e = TD['shvil-hapiyus'].select_one(v); s = []; pre = []
+    for c in e.select('.detail-hero-title,.detail-hero-desc,.step-card,.warn,.note,.callout,.tip-card,.info-card,.outro'):
+        if 'step-card' in c.get('class', []): s.append([c.select_one('.step-num').get_text(strip=True) + ': ' + c.select_one('.step-title').get_text(strip=True), '<p>' + inner(c.select_one('.step-body')).strip() + '</p>'])
+        elif not s: pre.append(f'<p>{inner(c).strip()}</p>')
+    for c in e.select('.step-card,.section-head,.detail-hero'): c.extract()
+    rest = split(e)
+    DEEP.append(dict(id=id, n=n, d=d, by=by, p='shvil-hapiyus.html', s=[[t, tidy(h)] for t, h in ([['לפני שמתחילים', ''.join(pre)]] if pre else []) + [['חשוב לדעת', h] for t, h in rest if flat(h)][:1] + s]))
+pius('pius-karov','שביל הפיוס: עם הקרובים','המסלול המלא, שלב אחר שלב','#view-karov',['relation','anger'])
+pius('pius-hashem','שביל הפיוס: עם הבורא','המסלול המלא, שלב אחר שלב','#view-hashem',['anger','sad'])
+pius('pius-atzmi','שביל הפיוס: עם עצמי','המסלול המלא, שלב אחר שלב','#view-atzmi',['self'])
+deep('neshima','נשמה ונשימה, התרגול המלא','נשימה על פי אותיות השם, בהדרגה','neshama-neshima','#practiceView',['worry','pain'],drop=['התרגול המלא','האלף בית'])
+MAJ = {'הוראות כלליות':'לפני שמתחילים: כללי התרגול','תרגול פתיחה':'','ליהנות ולהרגיש':'','ארבע שאיפות ברצף':'','שאיפה ונשיפה, ארבע':'','ארבע פעמים בכל אות':'','שלוש הטכניקות':'','מסע הנשימה':'','לפי איבר וכוח נפש':'','כיוון האוויר בתוך':'','סקירת כוחות':'','האותיות כמראה':'','תרגול הניקוד':'','תרגול האותיות הסופיות':'','עוררות כוחות':'','ראיית התגים':'','נשימה במילוי':'','שיעור קומה':'','פתיחת היום':'','ייחוד הנשימה':'','לרגע של לחץ':'נשימות קצרות לרגעים ביום'}
+z = []
+for t, h in DEEP[-1]['s']:
+    k = next((k for k in MAJ if t.startswith(k)), None)
+    if k or not z: z.append([MAJ.get(k) or t, h if len(flat(h)) > 20 else '']); 
+    if k and MAJ[k] and not k.startswith('הוראות'): z[-1][1] = f'<h4>{esc(t)}</h4>{h}'
+    if not k and z and z[-1][0] != t: z[-1][1] += (f'<h4>{esc(t)}</h4>' if t not in ('התבוננות','שלבי הלימוד') else '') + (h if len(flat(h)) > 20 else '')
+DEEP[-1]['s'] = z
+deep('gradual','תרגיל נשימה הדרגתי','ארבעת חלקי הנשימה, גרסה קצרה','gradual-breathing-exercise','main',['worry'])
+deep('yoman','יומן ההשקטה','איך כותבים, בבוקר, במהלך היום ולפני השינה','yoman-hashkata','#journal',['sleep','scatter'])
+deep('yomyom','ההתבוננות לאורך היום','לתרגל בשקט, ואז ברגע עצמו','yoman-hashkata','#contemplation',['anger','scatter'])
+
 # ---------- רקע, מפות כאב, מעגלי זמנים, התמחויות ----------
 def cards(sel): 
     out = []
@@ -169,8 +283,9 @@ def zo(q):
     return al[q['name']]
 ZONES = [[q['mapLabel'], zo(q), re.sub(r'(\d+\.\d)\d*', r'\1', q['shape'])] for q in Z if q['name'] in al]
 sv = bd.select_one('.bm-figure svg'); [x.extract() for x in sv.select('.bm-zone,defs,.bm-aura,.bm-chakra,.bm-glow')]
-data = dict(systems=SYS, organs=list(ORG.values()), conds=COND, condAlias=ALIAS, els=EL, sefs=[{k: v for k, v in s.items() if k in ('name','line','quality','inner','force','body','colorName','color','elementTag','balanced','excess','deficiency','imbalance','note','practice')} for s in B['SEFIROT']], bg=BG, hist=sect('view-ch1'), signs=[dict(k=c['key'], n=c['label'], it=c['items']) for c in R['SIGN_CATEGORIES']], toes=R['TOES'], pain=PAIN, ages=AGES, maps=MAPS, fert=FERT, kids=KIDS, charts=CHARTS, foot=ZONES, body=''.join(str(x) for x in sv.children))
+data = dict(systems=SYS, organs=list(ORG.values()), conds=COND, condAlias=ALIAS, els=EL, sefs=SEFS, deep=DEEP, bg=BG, hist=sect('view-ch1'), signs=[dict(k=c['key'], n=c['label'], it=c['items']) for c in R['SIGN_CATEGORIES']], toes=R['TOES'], pain=PAIN, ages=AGES, maps=MAPS, fert=FERT, kids=KIDS, charts=CHARTS, foot=ZONES, body=''.join(str(x) for x in sv.children))
 js = '/* נוצר אוטומטית על ידי make-keter-data.py. לא עורכים ידנית. */\nconst K = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(os.path.join(here, 'keter-data.js'), 'w', encoding='utf-8').write(js)
 print(len(js.encode())//1024, 'KB', '| organs', len(ORG), '| with foot', sum(bool(o['foot']) for o in ORG.values()), '| conds', len(COND), '| with both', sum(bool(c['foot'] and c['phys']) for c in COND), '| charts', len(CHARTS), '| signs', sum(len(c['it']) for c in data['signs']), '| foot zones', len(ZONES), 'of', len(Z), '| dropped', len(DROP))
+print('deep', [(d['id'], len(d['s']), sum(len(flat(h)) for _, h in d['s'])) for d in DEEP]); print('sefs', [(s['name'], sum(len(flat(h)) for _, h in s['sec'] + s['main'] + s['off'])) for s in SEFS])
 if os.environ.get('DROPLOG'): open(os.environ['DROPLOG'], 'w').write('\n'.join(f'{a}: {b}' for a, b in DROP))
