@@ -675,6 +675,9 @@ html,body{overflow-anchor:none}
   .tools-search .fchip.on{background:var(--forest);border-color:var(--forest);color:#fff;}
   .tools-search .fchip:focus-visible{outline:3px solid var(--air);outline-offset:2px;}
   .ts-count{font-size:0.85rem;color:#6B7A66;margin:10px 2px;}
+  .ts-safe{background:var(--ds-card,#fff);color:var(--ds-ink,var(--ink));border:1px solid var(--ds-border,var(--sage));border-radius:.9rem;padding:1rem 1.2rem;margin:12px 0 4px;line-height:1.65;}
+  .ts-safe h3{margin:0 0 .35rem;font-size:1.05rem;}
+  .ts-safe p{margin:0;}
   .ts-clear{border:none;background:none;color:var(--forest);text-decoration:underline;font:inherit;font-size:0.85rem;cursor:pointer;padding:0 6px;}
 </style>
 <style>
@@ -4882,8 +4885,13 @@ document.getElementById('tabnav').addEventListener('click', e=>{ if(e.target.clo
     const text = q.value.trim();
     view.querySelectorAll('.tools-search .fchip').forEach(b=>{ const on = b.dataset.sit===sit; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
     if(!text && !sit){ res.hidden = true; res.innerHTML=''; list.hidden = false; return; }
+    const topic = text && typeof exTopic==='function' ? exTopic(text) : null;
+    if(topic && topic.safe){
+      res.innerHTML = `<div class="ts-safe" role="note"><h3>${escH(topic.name)}</h3><p>${escH(topic.text)}</p></div><p class="ts-count"><button type="button" class="ts-clear" onclick="toolsSearchClear()">ניקוי</button></p>`;
+      res.hidden = false; list.hidden = true; return;
+    }
     const re = text && typeof exSearchRe==='function' ? exSearchRe(text) : null;
-    const score = e => { if(!re) return 1; if(re.test(e.title)) return 3; if(re.test((e.why||'')+' '+(e.fit||''))) return 2; if(re.test(e.text+' '+e.srcLabel)) return 1; return 0; };
+    const score = e => { if(topic){ const i = topic.ids.indexOf(e.id); return i<0 ? 0 : 100-i; } if(!re) return 1; if(re.test(e.title)) return 3; if(re.test((e.why||'')+' '+(e.fit||''))) return 2; if(re.test(e.text+' '+e.srcLabel)) return 1; return 0; };
     const hits = Object.values(EXR)
       .filter(e=>!sit || (typeof exTags==='function' && exTags(e.id).sit.includes(sit)))
       .map(e=>[e, score(e)]).filter(x=>x[1]>0)
@@ -5304,6 +5312,7 @@ document.getElementById('tabnav').addEventListener('click', e=>{ if(e.target.clo
       SEFIROT.forEach(s => { const {name, color, colors, line, ...r} = s; add(name,'ספירה',flat(r),() => jumpToSefirah(name)); });
       Object.entries(WTOOLS).forEach(([id,t]) => { const {name, ...r} = t; add(name,'כלי',flat(r).slice(0,3000),() => jumpToTool(id)); });
       Object.values(EXR).forEach(e => { if(typeof EX_ARCHIVE!=='undefined' && EX_ARCHIVE.has(e.id)) return; add(e.title,'תרגיל'+(e.srcLabel ? ' · '+tidy(e.srcLabel) : ''),[e.text,e.why,e.fit].filter(Boolean).map(tidy).join(' '),() => { document.querySelector('#tabnav [data-tab="tools"]').click(); const q = document.getElementById('toolsQ'); toolsSearchClear(); q.value = e.title; q.dispatchEvent(new Event('input')); q.blur(); mark(document.getElementById('toolsResults')); }); });
+      if(typeof EX_TOPICS!=='undefined') EX_TOPICS.forEach(t => add(t.name,'נושא',t.safe ? t.text : 'תרגילים שמתאימים להרס עצמי ולחבלה עצמית: '+t.ids.filter(id => EXR[id]).map(id => EXR[id].title).join(', '),() => { document.querySelector('#tabnav [data-tab="tools"]').click(); const q = document.getElementById('toolsQ'); toolsSearchClear(); q.value = t.name; q.dispatchEvent(new Event('input')); q.blur(); mark(document.getElementById('toolsResults')); }));
       document.querySelectorAll('#backgroundView .tg-body .organ-card').forEach(c => { const b = c.querySelector('.organ-body'); add(c.querySelector('h3').textContent,'רקע',b.textContent.slice(0,3500),() => openBg(c.id)); });
       return out; } };
 })();

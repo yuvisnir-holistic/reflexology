@@ -523,11 +523,22 @@ const EX_SYN = {
 };
 function exSearchRe(q){
   q = String(q||'').trim(); if(!q) return null;
+  if(/^ערך( עצמי?)?$/.test(q)) q = 'ביטחון עצמי';
   const key = Object.keys(EX_SYN).find(k=>k===q || k.startsWith(q) || q.startsWith(k));
   const esc = q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   return new RegExp(key ? EX_SYN[key]+'|'+esc : esc);
 }
+/* נושאים שבהם מילים נרדפות לא מספיקות: רשימה קבועה של תרגילים, לפי הסדר (23.12.2026).
+   safe: נושא שלא מקבל תרגילים אלא הודעה בלבד. */
+const EX_TOPICS = [
+  {name:'פגיעה עצמית', re:/פגיעה עצמית|פגיעות עצמיות|(לפגוע|פוגע|פוגעת|פגעתי|פגע|פגעה) בעצמ|אובדני|אובדנות|התאבד|מתאבד/, safe:true,
+   text:'כאן לא בוחרים תרגיל לבית. כשעולות פגיעה עצמית או מחשבות אובדניות, שואלים על זה ישירות וברוגע, ומפנים לגורם מקצועי. ער״ן, עזרה ראשונה נפשית, בטלפון 1201. בסכנה מיידית לא נשארים לבד, ומתקשרים 101 או 100.'},
+  {name:'הרס עצמי', re:/^הרס( עצמי?)?$|הרס עצמי|הרסני|חבלה עצמית|(לחבל|מחבל|מחבלת) בעצמ|(להרוס|הורס|הורסת) ל?(עצמ|לעצמ)/,
+   ids:['tool-hatara:3','el:fire:regesh:1','tool-pius-atzmi:1','tool-pius-atzmi:2','tool-hashkata:11','tool-omek:44','tool-hashkata:26']}
+];
+function exTopic(q){ q = String(q||'').trim().replace(/\s+/g,' '); return q ? EX_TOPICS.find(t=>t.re.test(q)) || null : null; }
 function exSearch(q){
+  const tp = exTopic(q); if(tp) return tp.safe ? [] : tp.ids.filter(id=>EXR[id]);
   const re = exSearchRe(q); if(!re) return [];
   return Object.values(EXR).filter(e=>re.test(e.title+' '+e.text+' '+(e.why||'')+' '+(e.fit||'')+' '+e.srcLabel)).map(e=>e.id);
 }
