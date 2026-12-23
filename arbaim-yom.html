@@ -730,7 +730,7 @@ html[data-theme="night"][data-tone="sand"]{--background:#1E1912;--foreground:#F0
 html[data-tone="sky"]{--background:#FFFFFF;--muted:#F1F5F8}
 html[data-tone="lilac"]{--background:#FFFFFF;--muted:#F4F1F7}
 html[data-tone="sand"]{--background:#FFFFFF;--muted:#F7F3EA;--border:#ECE4D3}
-.ay-main,.ay-bottom{background:#FFFFFF}
+.ay-main,.ay-bottom{background:var(--background)}
 .ay-ex,.ay-set section{border-radius:18px}
 .tones button{border-radius:18px}
 .themes,.themes button{border-radius:999px}
@@ -751,6 +751,18 @@ body.ay-plain .ay-top{background:var(--background);border-bottom-color:transpare
 .ay-ex .ay-ex-body,.ay-ex .ay-ex-body>div{border-radius:0 0 24px 24px}
 @media (prefers-reduced-motion:reduce){.ay-calm .ay-plant{animation:none!important}}
 .ay-main{padding-bottom:calc(185px + env(safe-area-inset-bottom))}
+
+/* רקע לבחירה */
+:root{--tint:#F3F7F2}
+html[data-tone="sky"]{--tint:#F1F6F9} html[data-tone="lilac"]{--tint:#F6F3F9} html[data-tone="sand"]{--tint:#F8F4EC}
+html[data-bg="cream"]{--background:#FBF8F1}
+html[data-bg="tint"]{--background:var(--tint)}
+html[data-bg="stone"]{--background:#F4F3F0}
+html[data-bg="mist"]{--background:#F5F7F8}
+.bgs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.bgs button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;border-radius:18px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:.8rem;color:var(--muted-foreground)}
+.bgs button i{width:30px;height:30px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.12)}
+.bgs button[aria-pressed="true"]{border-color:var(--primary);color:var(--primary)}
 </style>
 </head>
 <body class="ay">
@@ -956,8 +968,10 @@ function applyFs(){ const i=fsIdx(); document.documentElement.style.setProperty(
 if($("#fsBtn")) $("#fsBtn").onclick=()=>{ setPref("arbaim-yom-fsz",(fsIdx()+1)%3); applyFs(); };
 function themePref(){ return pref("arbaim-yom-theme","auto"); }
 function themeNow(){ return "day"; }
+function bgPref(){ const b=pref("arbaim-yom-bg","white"); return ["white","cream","tint","stone","mist"].includes(b)?b:"white"; }
+function setBg(b){ setPref("arbaim-yom-bg",b); applyTheme(); render(true); }
 function tonePref(){ const t=pref("arbaim-yom-tone","sage"); return ["sage","sky","lilac","sand"].includes(t)?t:"sage"; }
-function applyTheme(){ const t=themeNow(); document.documentElement.dataset.theme=t; document.documentElement.dataset.tone=tonePref(); const bg=getComputedStyle(document.documentElement).getPropertyValue("--head").trim(); $('meta[name="theme-color"]').setAttribute("content",bg||(t==="night"?"#0F221E":"#FBF8F1")); }
+function applyTheme(){ const t=themeNow(); document.documentElement.dataset.theme=t; document.documentElement.dataset.tone=tonePref(); document.documentElement.dataset.bg=bgPref(); const bg=getComputedStyle(document.documentElement).getPropertyValue("--head").trim(); $('meta[name="theme-color"]').setAttribute("content",bg||(t==="night"?"#0F221E":"#FBF8F1")); }
 $("#setBtn").innerHTML=ic("gear",21); $("#setBtn").onclick=()=>{ if(screen!=="settings") go("settings"); else if(NAV.length) goBack(); else tab("today"); };
 function setTheme(t){ setPref("arbaim-yom-theme",t); applyTheme(); render(true); }
 setInterval(()=>{ if(themePref()==="auto") applyTheme(); },60000);
@@ -1331,10 +1345,13 @@ function programHTML(){
 }
 function togglePrep(el,i){ state.prep=state.prep||{}; state.prep[i]=!state.prep[i]; save(); el.setAttribute("aria-pressed",state.prep[i]); }
 function displaySet(){
-  const t=themePref(), fi=fsIdx(), tn=tonePref();
+  const t=themePref(), fi=fsIdx(), tn=tonePref(), bg=bgPref();
   const TONES=[["sage","מרווה","#3D5E4A"],["sky","תכלת","#2F6690"],["lilac","לילך","#5B4C82"],["sand","חול","#8A7046"]];
   return `<section><h3 class="ty-h2">תצוגה</h3>
-    <div class="tones" role="group" aria-label="גוון">${TONES.map(([k,l,c])=>`<button type="button" aria-pressed="${tn===k}" onclick="setTone('${k}')"><i style="background:${c}"></i>${l}</button>`).join("")}</div>
+    <p class="ty-small ty-strong">גוון</p><div class="tones" role="group" aria-label="גוון">${TONES.map(([k,l,c])=>`<button type="button" aria-pressed="${tn===k}" onclick="setTone('${k}')"><i style="background:${c}"></i>${l}</button>`).join("")}</div>
+    <p class="ty-small ty-strong" style="margin-top:4px">רקע</p>
+    <div class="bgs" role="group" aria-label="רקע">${[["white","לבן","#FFFFFF"],["cream","שמנת","#FBF8F1"],["tint","בגוון","var(--tint)"],["stone","אבן","#F4F3F0"],["mist","ערפל","#F5F7F8"]].map(([k,l,c])=>`<button type="button" aria-pressed="${bg===k}" onclick="setBg('${k}')"><i style="background:${c}"></i>${l}</button>`).join("")}</div>
+    <p class="ty-small ty-strong" style="margin-top:4px">גודל טקסט</p>
     <div class="themes" style="margin:0">${["קטן","רגיל","גדול"].map((l,k)=>`<button type="button" aria-pressed="${fi===k}" style="font-size:${[.85,.95,1.08][k]}rem" onclick="setFs(${k})">${l}</button>`).join("")}</div></section>`;
 }
 function settingsLite(){ return `<div class="ay-set">${displaySet()}<section><p class="ty-small is-muted">הפרטים של התוכנית נקבעים במסך ההתחלה, ואפשר לשנות אותם כאן אחרי שמתחילים.</p><button class="btn small primary" style="align-self:flex-start" onclick="if(NAV.length) goBack(); else { screen='setup'; render(); }">חזרה למסך ההתחלה</button></section></div>`; }
