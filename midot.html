@@ -1612,8 +1612,8 @@ html[data-yshead]:not([data-pt="night"]) body :is(header,#hdr,.pt-bar,.tabbar){b
 </style>
 <script id="ys-head-js">
 (function(){
-  var K='ys-head', O=[['sand','חול'],['sage','מרווה'],['lilac','לילך']];
-  function get(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'lilac'; }
+  var K='md-head', O=[['sand','חול'],['sage','מרווה'],['lilac','לילך']];
+  function get(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sage'; }
   function apply(v){ if(v==='sand') document.documentElement.removeAttribute('data-yshead'); else document.documentElement.setAttribute('data-yshead', v); }
   apply(get());
   function add(pn){ if(!pn || pn.querySelector('.ys-head-seg')) return; var cur=get();
