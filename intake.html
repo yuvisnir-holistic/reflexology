@@ -1646,5 +1646,65 @@ html[data-pt] body .iq-paper :is(input,textarea),html[data-pt] body .iq-opts .iq
 html[data-pt] body .iq-lbl,html[data-pt] body .iq-details label,html[data-pt] body .iq-paper label:not(.iq-opt),html[data-pt] body .iq-item > .iq-lbl{color:var(--pt-q)!important;font-weight:500!important}
 @media print{ html[data-pt] body .iq-paper{box-shadow:none!important} }
 </style>
+<style id="pq-pt">
+/* (23.12.2026) צבע הכותרת לבחירה והאדר גדול יותר, כמו באתרים למטופלים */
+html:not([data-pt="night"]){--ys-acc:#6B5634}
+html[data-pqhead="sage"]:not([data-pt="night"]){--pt-head:#E4ECE1;--ys-acc:#3D5E4A}
+html[data-pqhead="sky"]:not([data-pt="night"]){--pt-head:#DFE8ED;--ys-acc:#2F6690}
+html[data-pqhead="lilac"]:not([data-pt="night"]){--pt-head:#E9E4F0;--ys-acc:#5B4C82}
+html[data-pt="night"]{--ys-acc:#2F6358}
+html[data-pqhead]:not([data-pt="night"]){--pt-primary:color-mix(in srgb, var(--ys-acc) 70%, #1F2E29)}
+/* האדר גדול יותר */
+html[data-pt] body > header.pt-head:not(#x){padding-top:calc(42px + env(safe-area-inset-top,0px))!important;padding-bottom:36px!important;border-bottom:0!important}
+html[data-pt] body > header.pt-head h1:not(#x){font-size:2.35rem!important}
+html[data-pt] body > header.pt-head .pt-tree:not(#x){width:58px;height:58px;margin-bottom:10px}
+html[data-pt] body > header.pt-head :is(.sub,.when):not(#x){font-size:1.15rem!important;margin-top:10px!important}
+@media (max-width:760px){
+  html[data-pt] body > header.pt-head:not(#x){padding-top:calc(32px + env(safe-area-inset-top,0px))!important;padding-bottom:28px!important}
+  html[data-pt] body > header.pt-head h1:not(#x){font-size:1.95rem!important}
+  html[data-pt] body > header.pt-head .pt-tree:not(#x){width:50px;height:50px}
+  html[data-pt] body > header.pt-head :is(.sub,.when):not(#x){font-size:1.05rem!important}
+}
+/* כפתורים בצבע הכותרת */
+html:not([data-pt="night"]) body :is(.bm-btn:not(.ghost),button.next,.next-btn,.pt-btn):not(#x):not(#y){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important}
+html:not([data-pt="night"]) body .bm-btn.ghost:not(#x):not(#y){color:var(--ys-acc)!important;border-color:var(--ys-acc)!important}
+/* שאלון: טקסט גדול וברור יותר */
+html body #app :is(.iq-intro):not(#x){font-size:calc(18.5px * var(--pt-fs,1))!important;line-height:1.7}
+html body #app :is(.iq-lbl):not(#x){font-size:calc(20px * var(--pt-fs,1))!important;font-weight:600!important;color:var(--pt-ink)!important;line-height:1.45}
+html body #app label.iq-opt.iq-lbl:not(#x){font-size:calc(18px * var(--pt-fs,1))!important;font-weight:400!important}
+html body #app :is(.iq-hint,.iq-sub,.iq-sub2):not(#x){font-size:calc(16.5px * var(--pt-fs,1))!important;line-height:1.6}
+html body #app .iq-opt:not(#x){font-size:calc(17.5px * var(--pt-fs,1))!important}
+html body #app :is(input,textarea,select):not([type=checkbox]):not([type=radio]):not(#x){font-size:calc(18px * var(--pt-fs,1))!important;padding:12px 14px!important}
+html body #app .iq-item:not(#x){margin:22px 0!important}
+html body #app h2:not(#x),html body #app .iq-acc-h .t:not(#x){font-family:'Assistant',system-ui,sans-serif!important;font-weight:700!important;color:var(--pt-ink)!important}
+html body #app h2:not(#x){font-size:calc(27px * var(--pt-fs,1))!important}
+html body #app .ys-steps button:not(#x){font-size:calc(14.5px * var(--pt-fs,1))!important}
+@media (max-width:640px){ html body #app .iq-lbl:not(#x){font-size:calc(19px * var(--pt-fs,1))!important} }
+/* בחירות וסימונים בצבע הכותרת */
+html:not([data-pt="night"]) body #app .iq-opts:not(.col):not(.iq-grid2) .iq-opt.on:not(#x){border-color:var(--ys-acc)!important;background:color-mix(in srgb, var(--ys-acc) 12%, #fff)!important}
+html:not([data-pt="night"]) body #app .iq-opt input:not(#x){accent-color:var(--ys-acc)!important}
+html:not([data-pt="night"]) body #app .ys-prog-fill:not(#x){background:var(--ys-acc)!important}
+html:not([data-pt="night"]) body #app .iq-opt:has(input:focus-visible):not(#x){outline-color:color-mix(in srgb, var(--ys-acc) 55%, #fff)!important}
+
+</style>
+<script id="pq-pt-js">
+(function(){
+  var de=document.documentElement;
+  var K='iq-head', O=[['sand','חול'],['sage','מרווה'],['sky','תכלת'],['lilac','לילך']];
+  function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sky'; }
+  function applyH(v){ if(v==='sand') de.removeAttribute('data-pqhead'); else de.setAttribute('data-pqhead', v); }
+  applyH(getH());
+  function add(pn){ if(!pn || pn.querySelector('.pq-h')) return;
+    var p=document.createElement('p'); p.textContent='רקע הכותרת'; p.className='pq-h-lbl';
+    var g=document.createElement('div'); g.className='pt-seg pq-h'; g.setAttribute('role','group'); g.setAttribute('aria-label','רקע הכותרת');
+    var cur=getH();
+    O.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.setAttribute('aria-pressed', String(o[0]===cur));
+      b.onclick=function(ev){ ev.stopPropagation(); try{ localStorage.setItem(K,o[0]); }catch(e){} applyH(o[0]); g.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); }); }; g.appendChild(b); });
+    pn.appendChild(p); pn.appendChild(g); }
+  var st=document.createElement('style'); st.textContent='html[data-pt="night"] .pt-panel :is(.pq-h,.pq-h-lbl){display:none!important}'; document.head.appendChild(st);
+  function watch(){ var pn=document.querySelector('.pt-panel'); if(!pn){ setTimeout(watch,300); return; } add(pn); new MutationObserver(function(){ add(pn); }).observe(pn,{childList:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',watch); else watch();
+})();
+</script>
 </body>
 </html>
