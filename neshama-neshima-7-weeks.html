@@ -1020,6 +1020,11 @@ html body details.tool > summary::after{color:var(--ys-acc)!important}
 html body details.tool:not([open]) > summary:not(#x){min-height:118px!important;flex-wrap:wrap;align-content:center;row-gap:6px}
 html body details.tool[open]{grid-column:1/-1}
 html body details.tool:not([open]) > summary .wk:not(#x){flex:1 0 calc(100% - 44px);margin-inline-start:0!important}
+
+/* (23.12.2026) מסגרת דקה בצבע של רקע הכותרת לקופסאות ארגז הכלים */
+html:not([data-pt="night"]) body details.tool:not(#x):not(#y){border:1px solid color-mix(in srgb, var(--ys-acc) 38%, #fff)!important}
+html:not([data-pt="night"]) body details.tool[open]:not(#x):not(#y){border-color:color-mix(in srgb, var(--ys-acc) 60%, #fff)!important}
+html:not([data-pt="night"]) body details.tool > summary::after{border-color:color-mix(in srgb, var(--ys-acc) 45%, #fff)!important;color:var(--ys-acc)!important}
 </style>
 <script id="nn-boxes-js">
 (function(){
