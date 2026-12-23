@@ -113,13 +113,17 @@
     $('.ask-form',W).addEventListener('submit', e => { e.preventDefault(); send(); });
     $('.ask-x',W).onclick = close; $('.ask-back',W).onclick = close;
     $('.ask-new',W).onclick = () => { if(ctl) ctl.abort(); talk = []; order.length = 0; W.classList.remove('has-talk'); $('.ask-talk',W).textContent = ''; $('.ask-new',W).hidden = true; q.value = ''; grow(); results(); q.focus(); };
-    W.addEventListener('keydown', e => { if(e.key==='Escape'){ e.stopPropagation(); close(); } });
+    W.addEventListener('keydown', e => { if(e.key==='Escape' && !document.querySelector('#lightbox.open')){ e.stopPropagation(); close(); } });
     paintMode(); results();
   }
   const grow = () => { const q = $('.ask-q',W); q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight+2, 160)+'px'; };
   function paintMode(){ if(!W) return; $('.ask-go span',W).textContent = inClaude ? 'שאלה לקלוד' : 'לשאול את קלוד'; $('.ask-note',W).textContent = inClaude ? '' : (A.url ? 'התוצאות מהאתר מופיעות מיד. התשובה של קלוד נפתחת בתוך Claude.' : ''); $('.ask-go',W).hidden = !inClaude && !A.url; }
+  /* יוצאים מהחלון אל פריט. תרשים נפתח מעל החלון, ושאר הפריטים שומרים את המקום כדי שכפתור החזרה יחזיר לכאן */
+  function leave(d){ if(d.key && window.openLightbox){ openLightbox(d.key, d.t.replace(/^תרשים טיפול: /,'')); return; }
+    const p = {q:$('.ask-q',W).value, top:$('.ask-body',W).scrollTop}; if(window.ysSnap) ysSnap({ask:p}); close(true); d.go(); }
+  window.askRestore = p => { if(!W) return; W.hidden = false; document.body.classList.add('ask-on'); $('.ask-q',W).value = p.q; grow(); results(); $('.ask-body',W).scrollTop = p.top; };
   /* פריט מהאתר הזה נפתח במקום. פריט מהאתר השני הוא קישור */
-  function link(d, cls, txt){ let b; if(d.site){ b = el('a', cls, txt); b.href = href(d); b.target = '_blank'; b.rel = 'noopener'; } else { b = el('button', cls, txt); b.type = 'button'; b.onclick = () => { close(true); d.go(); }; } return b; }
+  function link(d, cls, txt){ let b; if(d.site){ b = el('a', cls, txt); b.href = href(d); b.target = '_blank'; b.rel = 'noopener'; } else { b = el('button', cls, txt); b.type = 'button'; b.onclick = () => leave(d); } return b; }
   function row(d, q){ const b = link(d,'ask-row'); b.append(el('span','ask-kind',(d.site ? d.site.name+' · ' : '')+d.k), el('strong','',d.t)); const s = snip(d,q||''); if(s) b.append(el('span','ask-snip',s)); return b; }
   function results(){ const q = $('.ask-q',W).value.trim(), R = $('.ask-res',W); R.textContent = ''; $('.ask-hints',W).hidden = !!q || talk.length>0; if(!q) return;
     const a = find(q, 12, d => !d.site), b = O ? find(q, 6, d => d.site) : [];

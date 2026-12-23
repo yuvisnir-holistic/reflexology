@@ -228,6 +228,11 @@ html[data-ds="forest"] .ys-foot-original{background:#fff}
 .dx-chip{display:inline-flex;align-items:center;gap:.6rem;min-height:3.4rem;padding:.35rem .5rem .35rem .9rem;padding-inline:.45rem .9rem;border:1px solid var(--ds-line);border-radius:.75rem;background:var(--ds-card);color:var(--ds-link);font-size:.9rem;font-weight:600;text-align:start;cursor:pointer}
 .dx-chip:hover{background:var(--ds-active)}
 .dx-chip img{width:2.6rem;height:2.6rem;border-radius:.5rem;object-fit:contain;background:#fff}
+/* קישורים מכל איבר */
+.og-links{gap:.5rem}
+.og-p{display:inline-flex;align-items:center;min-height:2.4rem;padding:.25rem 1rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font:600 .92rem/1.4 var(--ds-sans);text-align:start;text-decoration:none;cursor:pointer}
+.og-p:hover{background:var(--ds-active)}
+@media (max-width:760px){.og-p{min-height:44px}}
 /* פריון, הריון ולידה */
 .fert-howto{margin:0 0 1rem}
 .fert-sub{margin:1rem 0 .3rem;font:600 1.05rem/1.4 var(--ds-sans)}
@@ -1876,26 +1881,26 @@ document.addEventListener('click', e => {
 
 <button class="ys-back" id="ysBack" type="button" aria-label="חזרה">חזרה ›</button>
 <script>
-/* כפתור חזרה אחיד: חוזר ללשונית הקודמת באתר, ואם אין, לעמוד הקודם באתרי הקליניקה */
+/* כפתור חזרה: חוזר בדיוק למקום הקודם באתר (מסך, מה שהיה פתוח, הגלילה, וחלון החיפוש אם יצאו ממנו), ואם אין, לעמוד הקודם באתרי הקליניקה */
 (function(){
-  const btn = document.getElementById('ysBack');
-  const SEL = '#tabnav button, nav.tabs button, .tabnav button, .tab-btn, nav.mainnav button';
-  const tabs = () => [...document.querySelectorAll(SEL)];
-  const isActive = b => b.classList.contains('active') || b.getAttribute('aria-selected') === 'true';
-  const stack = []; let current = tabs().find(isActive) || null; let fromBack = false;
+  const btn = document.getElementById('ysBack'), stack = []; let busy = false, now = false, touched = false;
   let sameOrigin = false; try { sameOrigin = !!document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1; } catch(e){}
+  ['pointerdown','keydown','click'].forEach(n => window.addEventListener(n, () => { touched = true; }, true));
+  const view = () => document.querySelector('.view.shown');
   function update(){ btn.classList.toggle('show', stack.length > 0 || sameOrigin); }
-  function check(){
-    const now = tabs().find(isActive) || null;
-    if(now && now !== current){ if(!fromBack && current) stack.push(current); current = now; update(); }
-  }
-  const mo = new MutationObserver(check);
-  function watch(){ tabs().forEach(b => mo.observe(b, {attributes:true, attributeFilter:['class','aria-selected']})); }
-  watch();
-  btn.addEventListener('click', () => {
-    if(stack.length){ const prev = stack.pop(); fromBack = true; prev.click(); setTimeout(() => { check(); fromBack = false; update(); }, 60); }
-    else if(sameOrigin){ history.back(); }
-  });
+  function state(){ const v = view(); return {v:v.id, sub:[...v.querySelectorAll('.elem-panel.shown,.sign-category.shown')].map(e => e.id), open:[...v.querySelectorAll('details')].map((d,i) => d.open ? i : -1).filter(i => i>=0), y:scrollY, ask:null}; }
+  /* שומרים את המקום לפני כל מעבר. כמה קריאות באותו רגע נחשבות למעבר אחד */
+  function snap(p){ if(busy || now || !touched || !view()) return; const s = state(); if(p && p.ask) s.ask = p.ask; stack.push(s); if(stack.length>40) stack.shift(); now = true; setTimeout(() => { now = false; }, 0); update(); }
+  window.ysSnap = snap;
+  const nav = navigateTo;
+  window.navigateTo = function(id){ const e = document.getElementById(id); if(e && !e.classList.contains('shown')) snap(); return nav.apply(this, arguments); };
+  function restore(s){ busy = true;
+    if(view().id !== s.v) nav(s.v); s.sub.forEach(id => nav(id));
+    try{ if(location.hash) history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    const v = view(); [...v.querySelectorAll('details')].forEach((d,i) => { const o = s.open.includes(i); if(d.open !== o) d.open = o; });
+    if(s.ask && window.askRestore) askRestore(s.ask);
+    const y = () => window.scrollTo({top:s.y, behavior:'instant'}); y(); setTimeout(y, 60); setTimeout(() => { y(); busy = false; }, 260); }
+  btn.addEventListener('click', () => { if(stack.length){ const s = stack.pop(); restore(s); update(); } else if(sameOrigin) history.back(); });
   update();
 })();
 </script>
@@ -2386,6 +2391,50 @@ document.addEventListener('click', e => {
   put('#kids-list > .system-card', ['hands','home','chat','palette','steps','baby','list','feather','focus','puzzle','plan']);
   put('#stress-list > .system-card', ['zap','nervous','foot','hands','home']);
   document.querySelectorAll('.elem-tab').forEach(b => { const k = ['earth','water','fire','air'].find(x => b.classList.contains(x)); b.insertAdjacentHTML('afterbegin', DS_IC[k]); });
+  /* מה קשור לכל איבר: תופעות וטיפולים באתר, תרשימי טיפול, ופתולוגיות במפת הגוף. לפי הטקסטים של שני האתרים */
+  const ORGAN_LINKS = {
+    'הטחול':[['טחורים בהריון ואחרי לידה'],['digest_flow','fert_t_hemorrhoids'],['זיהומים חוזרים וחולשה חיסונית']],
+    'הכבד':[['יתר לחץ דם','עצירות'],['digest_flow'],['לחץ דם גבוה']],
+    'הקיבה':[['בעיות עיכול כלליות (נפיחות, צרבות, גזים)','עצירות','בחילות והקאות בהריון','עצירות וצרבת בהריון','ריפלוקס אצל תינוקות'],['digest_flow','fert_t_nausea','kid_reflux'],['צרבת וחומציות']],
+    'הלבלב':[['בעיות עיכול כלליות (נפיחות, צרבות, גזים)','סוכרת הריון'],['digest_flow','hormone_flow'],['סוכרת','נוירופתיה']],
+    'המעי הדק והמעי הגס':[['עצירות','שלשולים','בעיות עיכול כלליות (נפיחות, צרבות, גזים)','עצירות וצרבת בהריון','גזים אצל תינוקות','עצירות אצל ילדים','שלשול אצל ילדים'],['digest_flow','kid_gas','kid_constipation'],['מעי רגיז ושלשולים','קרוהן וקוליטיס','נפיחות וגזים']],
+    'כיס המרה':[['בעיות עיכול כלליות (נפיחות, צרבות, גזים)'],['digest_flow'],[]],
+    'המוח':[['מיגרנות וכאבי ראש','נדודי שינה והפרעות שינה','הרטבה'],['nerves_flow'],['סחרחורות, ערפול וקשיי ריכוז','בעיות זיכרון וקושי להתמקד']],
+    'ההיפותלמוס וההיפופיזה':[['עייפות כרונית','דיכאון ותחושת דכדוך','וסת לא סדירה וחוסר מחזוריות','קשיי פוריות'],['hormone_flow','fert_t_cycle'],['חוסר איזון הורמונלי כללי','תסמיני גיל המעבר']],
+    'האצטרובל':[['נדודי שינה והפרעות שינה','דיכאון ותחושת דכדוך'],['hormone_flow'],['קשיי שינה והפרעות שינה']],
+    'בלוטת התריס':[['תת פעילות ויתר פעילות של בלוטת התריס','עייפות כרונית'],['hormone_flow'],['בעיות בבלוטת התריס','נשירת שיער']],
+    'הטימוס':[['אלרגיות','תת פעילות ויתר פעילות של בלוטת התריס'],['immune_flow'],['מחלות אוטואימוניות','זיהומים חוזרים וחולשה חיסונית']],
+    'הכליות':[['הרטבה','רעלת הריון','קושי במתן שתן אחרי לידה'],['urinary_loc','fert_t_urine'],['אבנים בכליות','דלקות בדרכי השתן','בצקות והצטברות נוזלים לימפתית']],
+    'שלפוחית השתן':[['הרטבה','קושי במתן שתן אחרי לידה','כאבי גב תחתון'],['urinary_loc','kid_bedwetting','fert_t_urine'],['דלקות בדרכי השתן','תכיפות או קושי במתן שתן']],
+    'הלב':[['יתר לחץ דם'],['cardio_flow'],['דופק לא סדיר וחרדת לב','לחץ דם נמוך וחוסר חיוניות']],
+    'הריאות':[['אסתמה וקוצר נשימה','עצירות'],['respiratory_flow'],['נשימה שטחית ולחוצה','שיעול כרוני']],
+    'מחזור הדם':[['יתר לחץ דם','טחורים בהריון ואחרי לידה','רירית רחם דקה'],['cardio_flow','fert_t_lining'],['זרימת דם לקויה','אנמיה']],
+    'מערכת העצבים המרכזית וההיקפית (כללי)':[['נדודי שינה והפרעות שינה','חרדה','מיגרנות וכאבי ראש','פיברומיאלגיה וכאבים נודדים'],['nerves_flow'],['נוירופתיה','טרשת נפוצה','כאב כרוני']],
+    'העיניים':[['עיניים אצל ילדים'],['nerves_flow','kid_eyes'],['בעיות ראייה']],
+    'האוזניים':[['דלקות אוזניים ונוזלים','הרטבה'],['nerves_flow','kid_ears'],['ירידה בשמיעה וטנטון','סחרחורות, ערפול וקשיי ריכוז']],
+    'חוש הריח והאף':[['אלרגיות','נזלת ואף סתום'],['respiratory_flow','kid_nose'],['גודש ונזלת כרונית']],
+    'האשכים והפין':[['פוריות הגבר: ספירת זרע ותנועתיות נמוכות','קשיי פוריות'],['fert_t_male','sexual_loc'],['קשיים באינטימיות ובתפקוד המיני']],
+    'השחלות, החצוצרות והרחם':[['קשיי פוריות','שחלות פוליציסטיות','אנדומטריוזיס','רירית רחם דקה','וסת לא סדירה וחוסר מחזוריות','משכב לידה: התאוששות, חולשה ודכדוך'],['fert_t_pcos','fert_t_endo','fert_t_lining','fert_t_cycle'],['כאבי מחזור ו-PMS','תסמיני גיל המעבר']],
+    'המחזור הנשי':[['וסת לא סדירה וחוסר מחזוריות','שחלות פוליציסטיות','רירית רחם דקה'],['fert_t_cycle'],['כאבי מחזור ו-PMS','מחזור לא סדיר']],
+    'השדיים':[['משכב לידה: התאוששות, חולשה ודכדוך'],['fert_t_puerperium','lymph_flow'],['בצקות והצטברות נוזלים לימפתית']],
+    'בלוטות לימפה':[['אלרגיות'],['lymph_flow','immune_flow'],['בצקות והצטברות נוזלים לימפתית','זיהומים חוזרים וחולשה חיסונית']],
+    'הוואגוס':[['נדודי שינה והפרעות שינה','חרדה','עצירות','קשיי פוריות','ריפלוקס אצל תינוקות'],['emotional_flow','nerves_flow'],['אי שקט, חרדה ולחץ כרוני']],
+    'בלוטת האדרנל':[['חרדה','נדודי שינה והפרעות שינה','כאבי גב עליון, כתפיים וצוואר','אסתמה וקוצר נשימה'],['emotional_flow','hormone_flow'],['שחיקה ועייפות אדרנלית','טראומה ופוסט טראומה']],
+    'מקלעת השמש (סולר פלקסוס)':[['חרדה','אלרגיות','ריפלוקס אצל תינוקות'],['emotional_flow'],['אי שקט, חרדה ולחץ כרוני','נשימה שטחית ולחוצה']],
+    'עמוד השדרה':[['כאבי גב תחתון','כאבי גב עליון, כתפיים וצוואר','הרטבה'],['spine','movement_flow'],['פריצת דיסק וסיאטיקה','כאבי צוואר']],
+    'מקלעת מותני':[['כאבי גב תחתון'],['movement_flow','emotional_flow'],['פריצת דיסק וסיאטיקה']],
+    'עוטף הלב (פריקרד)':[['כאבי גב עליון, כתפיים וצוואר'],['emotional_flow','cardio_flow'],['דופק לא סדיר וחרדת לב','טראומה ופוסט טראומה']],
+    'הסרעפת':[['אסתמה וקוצר נשימה','עצירות','בעיות עיכול כלליות (נפיחות, צרבות, גזים)','ריפלוקס אצל תינוקות'],['respiratory_flow'],['נשימה שטחית ולחוצה']]
+  };
+  const PATHBM = [["כאבי צוואר", "פתולוגיה · מערכת התנועה (שלד ושרירים)"], ["פריצת דיסק וסיאטיקה", "פתולוגיה · מערכת התנועה (שלד ושרירים)"], ["סחרחורות, ערפול וקשיי ריכוז", "פתולוגיה · מערכת העצבים"], ["בעיות זיכרון וקושי להתמקד", "פתולוגיה · מערכת העצבים"], ["קשיי שינה והפרעות שינה", "פתולוגיה · מערכת העצבים"], ["כאב כרוני", "פתולוגיה · מערכת העצבים"], ["טרשת נפוצה", "פתולוגיה · מערכת העצבים"], ["נוירופתיה", "פתולוגיה · מערכת העצבים"], ["נשירת שיער", "פתולוגיה · מערכת החושים והעור"], ["בעיות ראייה", "פתולוגיה · מערכת החושים והעור"], ["ירידה בשמיעה וטנטון", "פתולוגיה · מערכת החושים והעור"], ["גודש ונזלת כרונית", "פתולוגיה · מערכת החושים והעור"], ["שחיקה ועייפות אדרנלית", "פתולוגיה · המערכת ההורמונלית והרגשית"], ["בעיות בבלוטת התריס", "פתולוגיה · המערכת ההורמונלית והרגשית"], ["חוסר איזון הורמונלי כללי", "פתולוגיה · המערכת ההורמונלית והרגשית"], ["סוכרת", "פתולוגיה · המערכת ההורמונלית והרגשית"], ["זיהומים חוזרים וחולשה חיסונית", "פתולוגיה · מערכת החיסון והלימפה"], ["מחלות אוטואימוניות", "פתולוגיה · מערכת החיסון והלימפה"], ["בצקות והצטברות נוזלים לימפתית", "פתולוגיה · מערכת החיסון והלימפה"], ["דופק לא סדיר וחרדת לב", "פתולוגיה · מערכת הלב וכלי הדם"], ["לחץ דם גבוה", "פתולוגיה · מערכת הלב וכלי הדם"], ["לחץ דם נמוך וחוסר חיוניות", "פתולוגיה · מערכת הלב וכלי הדם"], ["אנמיה", "פתולוגיה · מערכת הלב וכלי הדם"], ["זרימת דם לקויה", "פתולוגיה · מערכת הלב וכלי הדם"], ["שיעול כרוני", "פתולוגיה · מערכת הנשימה"], ["נשימה שטחית ולחוצה", "פתולוגיה · מערכת הנשימה"], ["נפיחות וגזים", "פתולוגיה · מערכת העיכול"], ["צרבת וחומציות", "פתולוגיה · מערכת העיכול"], ["מעי רגיז ושלשולים", "פתולוגיה · מערכת העיכול"], ["קרוהן וקוליטיס", "פתולוגיה · מערכת העיכול"], ["דלקות בדרכי השתן", "פתולוגיה · מערכת השתן"], ["אבנים בכליות", "פתולוגיה · מערכת השתן"], ["תכיפות או קושי במתן שתן", "פתולוגיה · מערכת השתן"], ["כאבי מחזור ו-PMS", "פתולוגיה · מערכת הרבייה והמיניות"], ["קשיים באינטימיות ובתפקוד המיני", "פתולוגיה · מערכת הרבייה והמיניות"], ["מחזור לא סדיר", "פתולוגיה · מערכת הרבייה והמיניות"], ["תסמיני גיל המעבר", "פתולוגיה · מערכת הרבייה והמיניות"], ["אי שקט, חרדה ולחץ כרוני", "פתולוגיה · תופעות כלליות (לא איבר ספציפי)"], ["טראומה ופוסט טראומה", "פתולוגיה · תופעות כלליות (לא איבר ספציפי)"]];
+  const PATH = new Map(); document.querySelectorAll('#pathology-list .organ-block').forEach(e => PATH.set(e.querySelector('h4').textContent.trim(), e));
+  const CAPS = new Map(); GALLERY_GROUPS.forEach(g => g.images.forEach(im => CAPS.set(im.key, g.title+', '+(/^רצף/.test(im.cap) ? 'רצף עבודה' : im.cap)))); document.querySelectorAll('.fert-fig').forEach(f => CAPS.set(f.querySelector('img').dataset.key, f.querySelector('figcaption').textContent.replace('תרשים טיפול: ','')));
+  const BM = {}; PATHBM.forEach(([n,k]) => BM[n] = k);
+  document.querySelectorAll('#system-list .organ-block').forEach(o => { const L = ORGAN_LINKS[o.querySelector('h4').textContent.trim()]; if(!L) return; const body = o.querySelector('.body');
+    const group = (t, l) => { if(!l.length) return; const d = document.createElement('div'); d.className = 'dx-links og-links'; const s = document.createElement('span'); s.className = 'dx-l'; s.textContent = t; d.append(s, ...l); body.append(d); };
+    group('תופעות וטיפולים', L[0].filter(n => PATH.has(n)).map(n => { const b = document.createElement('button'); b.type = 'button'; b.className = 'og-p'; b.textContent = n; b.onclick = () => { ysSnap(); reveal(PATH.get(n)); }; return b; }));
+    group('תרשימי טיפול', L[1].filter(k => IMG[k]).map(k => { const b = document.createElement('button'); b.type = 'button'; b.className = 'dx-chip'; b.dataset.key = k; b.textContent = CAPS.get(k) || k; return b; }));
+    group('עוד על זה במפת הגוף', L[2].filter(n => BM[n]).map(n => { const a = document.createElement('a'); a.className = 'og-p'; a.target = '_blank'; a.rel = 'noopener'; a.href = 'https://tools.yuvalsnir.co.il/body-map.html#item:'+encodeURIComponent(BM[n]+'|'+n); a.textContent = n; return a; })); });
   /* תמונה קטנה ליד כל קישור לתרשים */
   function thumbs(){ document.querySelectorAll('.dx-chip').forEach(b => { if(b.querySelector('img') || !IMG[b.dataset.key]) return; const i = new Image(); i.loading = 'lazy'; i.alt = ''; i.src = IMG[b.dataset.key]; b.prepend(i); }); }
   thumbs(); window.addEventListener('load', () => { thumbs(); setTimeout(thumbs, 1600); });
@@ -2450,7 +2499,7 @@ document.addEventListener('click', e => {
   gather(); window.addEventListener('load', gather); setTimeout(gather, 1600);
 })();
 </script>
-<script src="ask.js?v=2"></script>
+<script src="ask.js?v=3"></script>
 <script src="fontsize.js"></script>
 <script src="navfold.js?v=2"></script>
 </body>

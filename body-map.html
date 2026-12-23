@@ -4360,7 +4360,7 @@ renderPathologies();
 <script>
 /* ===== כפתור חזרה למקום הקודם, בכל מעבר במפת הגוף ===== */
 (function(){
-  const stack = []; let busy = false;
+  const stack = []; let busy = false, now = false;
   const view = () => document.getElementById(currentView);
   const openables = v => v ? [...v.querySelectorAll('*')].filter(el=>el.firstElementChild && /toggle\('open'\)/.test(el.firstElementChild.getAttribute('onclick')||'')) : [];
   const activeTab = () => { const b=document.querySelector('#tabnav button.active'); return b ? b.dataset.tab : ''; };
@@ -4370,13 +4370,16 @@ renderPathologies();
             q:(document.getElementById('search')||{}).value||'', y:window.scrollY, open:ops.map((e,i)=>e.classList.contains('open')?i:-1).filter(i=>i>=0)};
   }
   function same(a,b){ return a && b && a.tab===b.tab && a.view===b.view && a.sys===b.sys && a.el===b.el && a.q===b.q && Math.abs(a.y-b.y)<8 && a.open.join()===b.open.join(); }
-  function snap(){
-    if(busy) return; const s = state(); if(same(s, stack[stack.length-1])) return;
+  /* panel: מצב חלון החיפוש, כשהמעבר נעשה ממנו. החזרה פותחת אותו שוב באותו מקום */
+  window.ysSnap = p => snap(p);
+  function snap(panel){
+    if(busy || now) return; const s = state(); s.ask = panel && panel.ask ? panel.ask : null; if(!s.ask && same(s, stack[stack.length-1])) return;
+    if(s.ask){ now = true; setTimeout(() => now = false, 0); }
     stack.push(s); try{ history.pushState({bm:stack.length}, ''); }catch(e){}
     btn();
   }
   function restore(s){
-    busy = true;
+    busy = true; if(s.ask && window.askRestore) askRestore(s.ask);
     try{
       setActiveTab(s.tab);
       if(s.view==='systemView' && s.sys) openSystem(s.sys);
@@ -5358,7 +5361,7 @@ document.getElementById('tabnav').addEventListener('click', e=>{ if(e.target.clo
   gather(); window.addEventListener('load', gather); setTimeout(gather, 1600);
 })();
 </script>
-<script src="ask.js?v=2"></script>
+<script src="ask.js?v=3"></script>
 <script src="fontsize.js"></script>
 <script src="navfold.js?v=2"></script>
 </body>
