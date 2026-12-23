@@ -1581,10 +1581,10 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
       <button class="ysj-done ${done?'on':''}" id="ysjDone" aria-pressed="${done}"><span class="box">${done?'✓':''}</span>${done?'עשיתי היום':'סמנו שעשיתם'}</button>
       ${p.w===0?'<button class="ysj-link" id="ysjEdit">לשנות את יום ההתחלה</button>':''}<button class="ysj-link" id="ysjReset">להתחיל מחדש</button></div></div>`;}
   function path(p){const j=getJ();
-    return `<div class="ysj-path"><h3>המסלול שלי</h3><p class="hint">כל פס הוא יום. פס מלא הוא יום שסימנתם שעשיתם.</p>`+ORDER.map((id,n)=>{
+    return `<div class="ysj-path"><h3>המסלול שלי</h3><p class="hint">כל עיגול הוא יום. עיגול מלא, עם ✓, הוא יום שסימנתם שעשיתם.</p>`+ORDER.map((id,n)=>{
       const w=WEEKS[id];if(!w)return '';const st=W(id);const cur=p&&p.w===n,past=p&&(p.finished||(p.w!=null&&n<p.w)),fut=!cur&&!past;
       const s=j.start?add(j.start,7*n):null;
-      const dots=w.days.map((x,k)=>`<span class="ysj-dot ${st.days[k]&&st.days[k].done?'done':''} ${cur&&k===p.i?'today':''}"></span>`).join('');
+      const nd=w.days.filter((x,k)=>st.days[k]&&st.days[k].done).length;const dots=w.days.map((x,k)=>`<span class="ysj-dot ${st.days[k]&&st.days[k].done?'done':''} ${cur&&k===p.i?'today':''}" title="יום ${k+1}">${st.days[k]&&st.days[k].done?'✓':k+1}</span>`).join('')+`<span class="ysj-cnt">${nd} מתוך 7</span>`;
       return `<button class="ysj-wk ${cur?'cur':''} ${past?'past':''} ${fut&&j.start?'future':''}" style="${elv(id)}" data-go="week:${id}" aria-label="שבוע ${n+1}, ${w.name}">
         <span class="ysj-num">${n+1}</span>
         <span class="ysj-head"><span class="ysj-name">${w.name}<small>${w.plain}</small></span>${cur?'<span class="ysj-tag">השבוע</span>':(s?`<span class="ysj-dates">${nice(s)} – ${nice(add(s,6))}</span>`:'')}</span>
@@ -2026,6 +2026,24 @@ html body .bk-step > span{font-size:calc(17px * var(--pt-fs,1))!important}
   html body .start-box .t{font-size:calc(20px * var(--pt-fs,1))!important}
   html body .start-box .muted{font-size:calc(18px * var(--pt-fs,1))!important}
 }
+</style>
+
+<style id="ys-path-2312">
+/* (23.12.2026 יא) המסלול: כתב ברור, והימים כעיגולים ממוספרים */
+html body .ysj-wk .ysj-name{font-size:calc(21px * var(--pt-fs,1))!important;font-weight:700!important;color:var(--pt-ink)!important}
+html body .ysj-wk .ysj-name small{font-size:calc(17px * var(--pt-fs,1))!important;color:var(--pt-ink)!important;opacity:.78;font-weight:400}
+html body .ysj-wk.future{opacity:.92!important}
+html body .ysj-dots{display:flex!important;align-items:center;gap:7px!important;flex-wrap:wrap;margin-top:8px}
+html body .ysj-dot{flex:none!important;max-width:none!important;width:30px!important;height:30px!important;border-radius:50%!important;display:grid;place-items:center;font:600 13px/1 'Assistant',sans-serif;background:var(--elbg,#F1ECE1)!important;color:var(--el,#6B5634);box-shadow:none!important;border:1.5px solid transparent}
+html body .ysj-dot.done{background:var(--el)!important;color:#fff!important;font-size:14px}
+html body .ysj-dot.today{border-color:var(--el)!important;background:var(--pt-card,#fff)!important;font-weight:800}
+html body .ysj-cnt{margin-inline-start:6px;font-size:calc(14.5px * var(--pt-fs,1));color:var(--pt-muted,#55625C);white-space:nowrap}
+@media (max-width:640px){
+  html body .ysj-dot{width:28px!important;height:28px!important;font-size:12.5px}
+  html body .ysj-dots{gap:6px!important}
+  html body .ysj-wk .ysj-name small{display:block}
+}
+html[data-pt="night"] body .ysj-dot:not(.done){background:rgba(255,255,255,.08)!important;color:var(--pt-ink)!important}
 </style>
 </body>
 </html>
