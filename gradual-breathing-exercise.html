@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" class="pt-warm">
 <head>
+<script>window.PT_FS_SAME=true;</script>
+<script>/* העיצוב המשותף לדפים למטופלים, תמיד בגרסה האחרונה */document.write('<script src="pt.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
 <meta name="theme-color" content="#173A30">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -131,10 +133,8 @@ details.card[open]>summary{border-bottom:1px solid rgba(184,154,94,.25)}
 <body>
 
 <header>
-  <a class="ys-logo" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><img src="logo-white.png" alt="יובל שניר"></a>
-  <h1>נשמה ונשימה</h1>
-  <div class="tradition">על פי תורתו של הבעש״ט</div>
-  <div class="exercise">תרגיל נשימה הדרגתי</div>
+  <h1>תרגיל נשימה הדרגתי</h1>
+  <div class="sub">נשמה ונשימה, על פי תורתו של הבעש״ט</div>
 </header>
 
 <main>
@@ -289,5 +289,60 @@ details.card[open]>summary{border-bottom:1px solid rgba(184,154,94,.25)}
 </script>
 <script id="ys-logo-js">(function(){function go(){var l=document.querySelector('.ys-logo');if(!l)return;var c=l.closest('header,.header,.top');if(!c)return;if(l.parentNode!==c)c.insertBefore(l,c.firstChild);var busy=false;function txtRect(e){var r=document.createRange();r.selectNodeContents(e);var a=r.getClientRects(),o=null;for(var i=0;i<a.length;i++){var q=a[i];if(!q.width||!q.height)continue;if(!o)o={left:q.left,right:q.right,top:q.top,bottom:q.bottom};else{o.left=Math.min(o.left,q.left);o.right=Math.max(o.right,q.right);o.top=Math.min(o.top,q.top);o.bottom=Math.max(o.bottom,q.bottom)}}if(o)o.height=o.bottom-o.top;return o}function place(){if(busy)return;busy=true;if(getComputedStyle(c).position==='static')c.style.position='relative';if(c.dataset.ysPad==null)c.dataset.ysPad=c.style.paddingTop||'';c.style.paddingTop=c.dataset.ysPad;var cr=c.getBoundingClientRect(),W=document.documentElement.clientWidth;if(innerWidth<900){l.style.top='10px';l.style.right=(14-(W-cr.right))+'px';var lr=l.getBoundingClientRect(),need=0;[].forEach.call(c.querySelectorAll('*'),function(e){if(l.contains(e))return;var has=false;for(var k=e.firstChild;k;k=k.nextSibling){if(k.nodeType===3&&k.nodeValue.trim()){has=true;break}}if(!has&&!/^(INPUT|BUTTON|SELECT)$/i.test(e.tagName))return;var q=has?txtRect(e):e.getBoundingClientRect();if(!q||!q.height)return;if(q.left<lr.right+6&&q.right>lr.left-6&&q.top<lr.bottom+6)need=Math.max(need,lr.bottom+6-q.top)});if(need>0)c.style.paddingTop=(parseFloat(getComputedStyle(c).paddingTop)+need)+'px'}else{var bt=cr.bottom;[].forEach.call(c.querySelectorAll('nav,.tabnav,.tabs,.tabbar,.search-wrap'),function(e){var q=e.getBoundingClientRect();if(q.height&&q.top>cr.top+20&&q.top<bt)bt=q.top});l.style.top=Math.max(8,(bt-cr.top)/2-l.offsetHeight/2)+'px';var d=Math.min(190,Math.max(24,innerWidth*.08));l.style.right=(d-(W-cr.right))+'px'}busy=false}place();setTimeout(place,300);setTimeout(place,1500);addEventListener("resize",place);addEventListener('load',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);var im=l.querySelector('img');if(im&&!im.complete)im.addEventListener('load',place);new MutationObserver(function(){if(!busy)place()}).observe(c,{attributes:true,attributeFilter:['class']})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
 <script src="fontsize.js"></script>
+<style id="pq-pt">
+/* (23.12.2026) צבע הכותרת לבחירה והאדר גדול יותר, כמו באתרים למטופלים */
+html:not([data-pt="night"]){--ys-acc:#6B5634}
+html[data-pqhead="sage"]:not([data-pt="night"]){--pt-head:#E4ECE1;--ys-acc:#3D5E4A}
+html[data-pqhead="sky"]:not([data-pt="night"]){--pt-head:#DFE8ED;--ys-acc:#2F6690}
+html[data-pqhead="lilac"]:not([data-pt="night"]){--pt-head:#E9E4F0;--ys-acc:#5B4C82}
+html[data-pt="night"]{--ys-acc:#2F6358}
+html[data-pqhead]:not([data-pt="night"]){--pt-primary:color-mix(in srgb, var(--ys-acc) 70%, #1F2E29)}
+/* האדר גדול יותר */
+html[data-pt] body > header.pt-head:not(#x){padding-top:calc(42px + env(safe-area-inset-top,0px))!important;padding-bottom:36px!important;border-bottom:0!important}
+html[data-pt] body > header.pt-head h1:not(#x){font-size:2.35rem!important}
+html[data-pt] body > header.pt-head .pt-tree:not(#x){width:58px;height:58px;margin-bottom:10px}
+html[data-pt] body > header.pt-head :is(.sub,.when):not(#x){font-size:1.15rem!important;margin-top:10px!important}
+@media (max-width:760px){
+  html[data-pt] body > header.pt-head:not(#x){padding-top:calc(32px + env(safe-area-inset-top,0px))!important;padding-bottom:28px!important}
+  html[data-pt] body > header.pt-head h1:not(#x){font-size:1.95rem!important}
+  html[data-pt] body > header.pt-head .pt-tree:not(#x){width:50px;height:50px}
+  html[data-pt] body > header.pt-head :is(.sub,.when):not(#x){font-size:1.05rem!important}
+}
+/* כפתורים בצבע הכותרת */
+html:not([data-pt="night"]) body :is(.bm-btn:not(.ghost),button.next,.next-btn,.pt-btn):not(#x):not(#y){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important}
+html:not([data-pt="night"]) body .bm-btn.ghost:not(#x):not(#y){color:var(--ys-acc)!important;border-color:var(--ys-acc)!important}
+/* תרגיל הנשימה: קופסאות וטקסט כמו באתרים למטופלים */
+html body main :is(p,li):not(#x){font-size:calc(17.5px * var(--pt-fs,1))!important;line-height:1.8}
+html body main details.card:not(#x){background:var(--pt-card)!important;border:1px solid color-mix(in srgb, var(--ys-acc) 30%, #fff)!important;box-shadow:none!important;border-radius:18px!important}
+html body main > details.card:not(#x){margin:0 0 8px!important}
+html body main details.card details.card:not(#x){border:0!important;border-top:1px solid var(--pt-border)!important;border-radius:0!important}
+html body main details.card > summary:not(#x){padding:20px 22px!important;min-height:68px;box-sizing:border-box}
+html body main .title:not(#x){font-family:'Assistant',system-ui,sans-serif!important;font-weight:700!important;font-size:calc(19px * var(--pt-fs,1))!important;color:var(--pt-ink)!important}
+html:not([data-pt="night"]) body main .kicker:not(#x){color:var(--ys-acc)!important;font-size:calc(14.5px * var(--pt-fs,1))!important}
+html:not([data-pt="night"]) body main strong:not(#x){color:var(--ys-acc)!important}
+html:not([data-pt="night"]) body main details.card summary::after{border-color:var(--ys-acc)!important}
+html:not([data-pt="night"]) body main .note:not(#x){border-right-color:var(--ys-acc)!important;color:var(--pt-ink)!important}
+html body main .small:not(#x),html body main .hint:not(#x){font-size:calc(15.5px * var(--pt-fs,1))!important}
+
+</style>
+<script id="pq-pt-js">
+(function(){
+  var de=document.documentElement;
+  var K='gb-head', O=[['sand','חול'],['sage','מרווה'],['sky','תכלת'],['lilac','לילך']];
+  function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sky'; }
+  function applyH(v){ if(v==='sand') de.removeAttribute('data-pqhead'); else de.setAttribute('data-pqhead', v); }
+  applyH(getH());
+  function add(pn){ if(!pn || pn.querySelector('.pq-h')) return;
+    var p=document.createElement('p'); p.textContent='רקע הכותרת'; p.className='pq-h-lbl';
+    var g=document.createElement('div'); g.className='pt-seg pq-h'; g.setAttribute('role','group'); g.setAttribute('aria-label','רקע הכותרת');
+    var cur=getH();
+    O.forEach(function(o){ var b=document.createElement('button'); b.type='button'; b.textContent=o[1]; b.setAttribute('aria-pressed', String(o[0]===cur));
+      b.onclick=function(ev){ ev.stopPropagation(); try{ localStorage.setItem(K,o[0]); }catch(e){} applyH(o[0]); g.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); }); }; g.appendChild(b); });
+    pn.appendChild(p); pn.appendChild(g); }
+  var st=document.createElement('style'); st.textContent='html[data-pt="night"] .pt-panel :is(.pq-h,.pq-h-lbl){display:none!important}'; document.head.appendChild(st);
+  function watch(){ var pn=document.querySelector('.pt-panel'); if(!pn){ setTimeout(watch,300); return; } add(pn); new MutationObserver(function(){ add(pn); }).observe(pn,{childList:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',watch); else watch();
+})();
+</script>
 </body>
 </html>
