@@ -269,6 +269,13 @@ html[data-ds=forest] .h-n .dot{stroke:color-mix(in oklab,var(--c) 60%,var(--ds-i
 .h-panel{min-height:0}.h-panel h2{font-size:2.4rem}.h-q{margin:.5rem 0 .8rem;font-size:1.2rem}.h-panel .h-orb{width:7.5rem;height:7.5rem}.h-strip{margin-top:1.3rem}
 .h-panel .k-chips{gap:.4rem}.h-panel .k-chip{padding-inline:.8rem}
 }
+/* כפתור חזרה בכל עמוד, ליד הכותרת. הכפתור שבתוך העמוד מיותר עכשיו */
+.k-hb{display:inline-flex;align-items:center;gap:.3rem;min-height:2.4rem;margin-inline-end:.8rem;padding:.2rem .7rem .2rem 1.1rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.95rem;font-weight:600;cursor:pointer}.k-hb .ds-ic{width:1.1rem;height:1.1rem}
+.k-hb:hover{background:var(--ds-active)}.k-ishome .k-hb,#main>.k-back,#main :not(#kBox)>.k-back{display:none}
+@media (max-width:760px){.k-hb{justify-content:center;flex:none;width:42px;min-height:42px;margin-inline-end:.35rem;padding:0;border-radius:50%}.k-hb span{display:none}.k-hb .ds-ic{width:22px;height:22px}.ds-title h1{font-size:min(1.5rem,6.3vw)!important}}
+@media (max-width:760px){html[data-ys-font="2"] .h-main{grid-template-columns:min(165px,44vw) minmax(0,1fr);gap:1rem 12px}html[data-ys-font="2"] .h-panel .k-chip{padding-inline:12px;font-size:min(.95rem,4.5vw);white-space:nowrap}}
+.h-head .k-search.priv{display:flex}
+@media (max-width:760px){.h-head .k-search.priv{width:100%;max-width:none;min-height:46px;margin:1rem 0 0}}
 /* קווים מפרידים בבית: זהב עדין שנעלם בקצוות. בטלפון ראש המסך בצבע, ולכן אין קו מתחת לתאריך */
 html{--kh:var(--ds-active)}html[data-kh=lilac]{--kh:#E9E4F0}html[data-kh=lilac][data-ds=forest]{--kh:#4A4466}
 @media (max-width:760px){html[data-kh=lilac]:not([data-ds=forest]) :is(.h-head .k-date,.k-clin){color:#5B4C82}html[data-kh=lilac]:not([data-ds=forest]) .k-ishome .k-clin{border-color:#B9AFD0}html[data-kh=lilac][data-ds=forest] .h-head .k-date{color:#E6DBF7}html[data-kh=lilac][data-ds=forest] .k-ishome .k-clin{background:#5A5379;border-color:#8E84B0}}
@@ -500,7 +507,7 @@ html body #dsFloat button{width:44px!important;height:44px!important}
 <nav class="ds-nav" id="dsNav" aria-label="ניווט ראשי"></nav>
 <nav class="ds-tabbar" id="dsTabbar" aria-label="ניווט ראשי"></nav>
 <div class="shell" id="shell">
-  <div class="ds-head"><div class="ds-title"><h1 id="dsTitle"></h1>
+  <div class="ds-head"><div class="ds-title"><button type="button" class="k-hb" data-back aria-label="חזרה"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg><span>חזרה</span></button><h1 id="dsTitle"></h1>
     <a class="ds-icon-btn k-clin" href="https://claude.ai/artifact/T3wyisUhZnVbU5BxDnhjM1" target="_blank" rel="noopener" aria-label="הקליניקה"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg><span>הקליניקה</span></a>
     <button type="button" class="ds-icon-btn" data-find aria-label="חיפוש"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg></button>
     <button type="button" class="ds-icon-btn" data-set aria-label="הגדרות" aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg></button></div></div>
@@ -635,7 +642,7 @@ const LTI = {'י':9, 'ה':4, 'ו':5}, ltSVG = l => { const g = K.stam[LTI[l]], [
 const ORB = '<div class="h-orb" aria-hidden="true"><div class="h-rings"><i></i><i></i><i></i></div><b></b></div>';
 const SIX = ['חסד','גבורה','תפארת','נצח','הוד','יסוד'];
 let hSel = null, br = null, exOff = 0;
-const homeHTML = () => `<div class="h-head"><span class="k-tree" aria-hidden="true"></span><div><h1 class="k-verse">רוֹפֵא כָל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת</h1><p class="k-date">${dates()}</p></div><button type="button" class="k-search" data-find>${IC.search}<span>${PRIV ? 'שאלה לקלוד, או חיפוש בחומר' : 'חיפוש איבר, תופעה, סימן או תרגיל'}</span></button></div><div id="kDay"></div>`;
+const homeHTML = () => `<div class="h-head"><span class="k-tree" aria-hidden="true"></span><div><h1 class="k-verse">רוֹפֵא כָל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת</h1><p class="k-date">${dates()}</p></div><button type="button" class="k-search${PRIV ? ' priv' : ''}" data-find>${IC.search}<span>${PRIV ? 'שאלה לקלוד, או חיפוש בחומר' : 'חיפוש איבר, תופעה, סימן או תרגיל'}</span></button></div><div id="kDay"></div>`;
 const sefC = s => /^#f{6}$/i.test(s.color) ? '#A9B0B8' : s.color;
 function treeSVG(){
   return `<svg class="h-tree" viewBox="8 0 284 526" role="group" aria-label="אילן הספירות">${TPATH.map(([a,b]) => `<line x1="${TREE[a][0]}" y1="${TREE[a][1]}" x2="${TREE[b][0]}" y2="${TREE[b][1]}"/>`).join('')}${SEFN.map(n => { const s = K.sefs.find(x => x.name===n), [x,y] = TREE[n]; return `<g class="h-n${n==='דעת' ? ' daat' : ''}" data-sf="${n}" style="--c:${sefC(s)}" tabindex="0" role="button" aria-label="${n}"><circle class="hal" cx="${x}" cy="${y}" r="30"/><circle class="dot" cx="${x}" cy="${y}" r="${n==='דעת' ? 22 : 29}"/><text x="${x}" y="${y+5}" text-anchor="middle">${n}</text></g>`; }).join('')}</svg>`;
@@ -1003,7 +1010,7 @@ const pos = {}, opn = {}; let prev = null, clicked = false, depth = 0, run = 0;
 history.scrollRestoration = 'manual';
 async function show(){
   const raw = location.hash.slice(1), i = raw.indexOf(':'); let t = i<0 ? raw : raw.slice(0,i), a = i<0 ? null : raw.slice(i+1); try{ a = a && decodeURIComponent(a); }catch(e){}
-  if(t==='ask' || t==='item') return; const me = ++run, fwd = clicked; clicked = false; if(prev !== null){ pos[prev] = scrollY; opn[prev] = [...document.querySelectorAll('#main details')].map(d => d.open); }
+  if(t==='ask' || t==='item' || /^q-[a-z0-9-]+$/.test(raw)){ if(!$('main').firstChild){ $('main').innerHTML = homeHTML(); $('shell').classList.add('k-ishome'); $('shell').dataset.a = 'home'; prev = 'home'; homeFill(); } if(!window.askOpen) loadAsk().catch(() => {}); return; } const me = ++run, fwd = clicked; clicked = false; if(prev !== null){ pos[prev] = scrollY; opn[prev] = [...document.querySelectorAll('#main details')].map(d => d.open); }
   if(t==='chart'){ try{ await needK(); if(me===run){ if(!$('main').firstChild) treat('treat'); openChart(a); } }catch(e){ fail(); } prev = prev || 'treat'; return; }
   if(t==='nsh'){ if(prev===null || !$('main').firstChild){ $('main').innerHTML = homeHTML(); $('shell').classList.add('k-ishome'); $('shell').dataset.a = 'home'; prev = 'home'; homeFill(); } openNsh(a); return; }
   if(t==='shem' && a){ try{ await needK(); if(me===run){ if(prev!=='shem'){ learnView('shem'); prev = prev || 'tools:learn'; } if(!openShem(a)) location.replace('#shem'); } }catch(e){ fail(); } return; }
@@ -1016,7 +1023,7 @@ async function show(){
   if(k==='home'){ hSel = null; $('main').innerHTML = homeHTML(); await homeFill(); if(me!==run) return; }
   else { try{ if(k!=='patients' && k!=='more' && k!=='mine') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = VIEW[k](t, a) || ''; fillEx(); if(/^(organ|cond|sef|el|deep|tool|ex|bg|cat|topic)$/.test(t) && a){ const e = t==='ex' ? EXR[a] : t==='el' ? {title:'יסוד ה'+ELN[a]} : t==='sef' ? {title:'ספירת '+a} : null, hd = $('main').querySelector('.k-h'); const n = e ? e.title : hd && hd.textContent; if(n) seen('#'+raw, n); } }
   if(k==='elements' && t!=='bg' && !(t==='sef' || a==='sef')) $('shell').dataset.a = lastEl; if(t==='sef' || a==='sef'){ const s = K.sefs.find(x => x.name===lastSef); $('shell').dataset.a = ELH[s.el] || 'elements'; }
-  $('kFloat').dataset.d = how==='detail' || how==='keep' ? 1 : ''; float();
+  $('kFloat').dataset.d = k==='home' ? '' : 1; float();
   if(!fwd && pos[raw] != null){ const d = document.querySelectorAll('#main details'), o = opn[raw]||[]; if(d.length===o.length) d.forEach((x,i) => { x.open = o[i]; }); scrollTo(0, pos[raw]); return; }
   if(how==='keep') return;
   if(how==='stay' && from != null) return;
@@ -1026,8 +1033,8 @@ async function show(){
 }
 const fail = () => { $('main').innerHTML = `<div class="k-boxes one">${box('', '<p>החומר לא נטען. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.</p><p><button type="button" class="k-chip" data-retry>לנסות שוב</button></p>')}</div>`; prev = null; };
 addEventListener('hashchange', () => { if(clicked) depth++; else depth = Math.max(0, depth-1); show(); });
-const goBack = () => { if(depth>0) history.back(); else { const t = location.hash.slice(1).split(':')[0]; location.hash = PART[t] || 'home'; } };
-function float(){ const f = $('kFloat'), d = !!f.dataset.d && scrollY>200, u = scrollY>500; f.hidden = !d && !u; f.children[0].hidden = !d; f.children[1].hidden = !u; }
+const goBack = () => { if(depth>0) history.back(); else { const r = location.hash.slice(1), p = PART[r.split(':')[0]] || (r.includes(':') ? r.split(':')[0] : 'home'); location.hash = p===r ? 'home' : p; } };
+function float(){ const f = $('kFloat'), d = !!f.dataset.d && scrollY>110, u = scrollY>500; f.hidden = !d && !u; f.children[0].hidden = !d; f.children[1].hidden = !u; }
 addEventListener('scroll', float, {passive:true});
 /* הבית בטלפון: בגלילה נשאר האדר קטן עם הפסוק */
 const mini = () => { const h = document.querySelector('.h-head'); $('kMini').classList.toggle('on', innerWidth<=760 && $('shell').classList.contains('k-ishome') && !!h && h.getBoundingClientRect().bottom < 56); };
@@ -1087,10 +1094,12 @@ function docs(){
   return L;
 }
 let asking = null;
-function find(from){
-  asking = asking || Promise.all([needK(), needX()]).then(() => { window.ASK = {name:'כתר', items:docs, hints:PRIV ? ['מה מהלך הטיפול בכאבי גב תחתון?','מה אומר צבע אדום באזור הכריות?','מה הקשר בין כבד וכעס?','איזה תרגיל מתאים לחרדה בלילה?'] : ['כבד','כאבי גב תחתון','חרדה','צבע אדום','נשימה'],
+const loadAsk = () => {
+  asking = asking || Promise.all([needK(), needX()]).then(() => { window.ASK = {name:'כתר', q:1, items:docs, hints:PRIV ? ['מה מהלך הטיפול בכאבי גב תחתון?','מה אומר צבע אדום באזור הכריות?','מה הקשר בין כבד וכעס?','איזה תרגיל מתאים לחרדה בלילה?'] : ['כבד','כאבי גב תחתון','חרדה','צבע אדום','נשימה'],
     img:k => K.charts[k] && K.charts[k].src, url:PRIV ? '' : 'https://claude.ai/artifact/XG81WispeEVDpjKQn3Nt8j',
-    docs:PRIV ? [['מבשרי אחזה','kb/mevasrei.txt'],['קורס האבחון','kb/course.txt'],['המשמעות של איברי הגוף','kb/organs.txt'],['הסימבוליקה של מערכות הגוף','kb/symbolism.txt']] : null}; return need('ask.js'); });
+    docs:PRIV ? [['מבשרי אחזה','kb/mevasrei.txt'],['קורס האבחון','kb/course.txt'],['המשמעות של איברי הגוף','kb/organs.txt'],['הסימבוליקה של מערכות הגוף','kb/symbolism.txt']] : null}; return need('ask.js'); }); return asking; };
+function find(from){
+  loadAsk();
   asking.then(() => askOpen(null, from)).catch(() => { asking = null; toast('החיפוש לא נטען, כדאי לנסות שוב'); });
 }
 function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback(() => needK().catch(() => {}), {timeout:3000}); else setTimeout(() => needK().catch(() => {}), 1200); }
@@ -1100,7 +1109,7 @@ function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback
   const mob = () => matchMedia('(max-width:760px)').matches, BG = {white:'white', beige:'cream', forest:'forest'}; let from = null;
   const row = (l, s, o, c) => `<p class="ds-label">${l}</p><div class="ds-seg" role="group" aria-label="${l}">${o.map(([k,t]) => `<button type="button" data-s="${s}" data-v="${k}" aria-pressed="${k===c}">${t}</button>`).join('')}</div>`;
   const paint = () => { $('dsPanel').innerHTML = '<p class="ds-sheet-title">הגדרות</p>'
-    + row('גודל כתב','font', mob() ? [['1','רגיל'],['2','גדול'],['3','גדול מאוד']] : [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font')||'1')
+    + row('גודל כתב','font', mob() ? [['1','קטן'],['2','רגיל'],['3','גדול']] : [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font')||'1')
     + (mob() ? '' : row('רוחב המסך','w',[['narrow','צר'],['wide','רחב']], de.getAttribute('data-ds-w')))
     + row('רקע','bg',[['tint','לבן בצבע'],['white','לבן'],['beige','קרם'],['forest','כהה']], de.getAttribute('data-ds')==='white' && de.hasAttribute('data-tint') ? 'tint' : Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds')))
     + (mob() ? row('צבע ההאדר בבית','kh',[['','רגיל'],['lilac','לילך']], de.getAttribute('data-kh')||'') : ''); };
@@ -1118,6 +1127,7 @@ function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback
 })();
 boot();
 </script>
+<script>window.YS_FONT_DEFAULT = matchMedia('(max-width:760px)').matches ? '2' : '1';</script>
 <script src="fontsize.js"></script>
 <script src="navfold.js"></script>
 <script>

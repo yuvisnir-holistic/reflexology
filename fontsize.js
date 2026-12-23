@@ -2,7 +2,7 @@
 (function(){
   if (window.__ysFont) return; window.__ysFont = true;
   var KEY = 'ys-font', SIZES = window.YS_FONT_SIZES || [['0','קטן',0.9],['1','רגיל',1],['2','גדול',1.12],['3','גדול מאוד',1.25]];
-  function get(){ var v; try{ v = localStorage.getItem(KEY) || '1'; }catch(e){ v = '1'; } return SIZES.some(function(x){ return x[0]===v; }) ? v : (v > SIZES[SIZES.length-1][0] ? SIZES[SIZES.length-1][0] : '1'); }
+  function get(){ var v, D = window.YS_FONT_DEFAULT || '1'; try{ v = localStorage.getItem(KEY) || D; }catch(e){ v = D; } return SIZES.some(function(x){ return x[0]===v; }) ? v : (v > SIZES[SIZES.length-1][0] ? SIZES[SIZES.length-1][0] : '1'); }
   function apply(k){
     var s = SIZES.filter(function(x){ return x[0]===k; })[0] || SIZES[0];
     var de = document.documentElement; de.style.zoom = s[2] === 1 ? '' : String(s[2]);
