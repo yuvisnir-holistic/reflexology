@@ -18,7 +18,8 @@
     + '}'
     + '@media print{.nf-tgl{display:none!important}}'
     /* קו תחתון דק ועדין לכל הקישורים (כלל לכל האתרים) */
-    + 'html body *:not(#x){text-decoration-thickness:1px!important;text-underline-offset:.22em;text-decoration-color:color-mix(in oklab,currentColor 45%,transparent)!important}';
+    + 'html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text-underline-offset:.22em!important;text-decoration-color:var(--ds-border,rgba(120,110,95,.45))!important}'
+    + '@supports (color: color-mix(in oklab, red 50%, blue)){html body *:not(#a):not(#b):not(#c){text-decoration-color:color-mix(in oklab,currentColor 40%,transparent)!important}}';
   function apply(){
     document.documentElement.classList.toggle('nf-off', off);
     var b = document.getElementById('nfTgl');

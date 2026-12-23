@@ -80,7 +80,8 @@ html[data-pt]:not(.pt-own-fs) body{font-size:calc(17px * var(--pt-fs))!important
 /* בלי הבזק של העיצוב הישן: הדף מוצג רק אחרי שהמעטפת מוכנה */
 html:not(.pt-ready) body{visibility:hidden}
 /* קו תחתון דק ועדין לכל הקישורים (כלל לכל האתרים) */
-html body *:not(#x){text-decoration-thickness:1px!important;text-underline-offset:.22em;text-decoration-color:color-mix(in oklab,currentColor 45%,transparent)!important}
+html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text-underline-offset:.22em!important;text-decoration-color:var(--pt-border)!important}
+@supports (color: color-mix(in oklab, red 50%, blue)){html body *:not(#a):not(#b):not(#c){text-decoration-color:color-mix(in oklab,currentColor 40%,transparent)!important}}
 `;
   var st = document.createElement('style'); st.id = 'pt-css'; st.textContent = css;
   (document.head || de).appendChild(st);
