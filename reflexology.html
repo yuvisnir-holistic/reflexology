@@ -358,6 +358,33 @@ body.ask-on{overflow:hidden}
 @media print{.ask-wrap,.ask-open{display:none!important}}
 
 @media screen{.ds-claude{width:.95rem!important;height:.95rem!important}.ds-icon-btn .ds-claude{width:1.3rem!important;height:1.3rem!important}.ask-go .ds-ic{width:.95rem;height:.95rem}}
+
+/* ask2 */
+@media screen{
+@media (min-width:761px){.ask-wrap.has-talk .ask{width:min(48rem,calc(100vw - var(--nav-w)))}}
+.ask-wrap.has-talk .ask-hints{display:none}
+.ask-row,.ask-hint,.ask-chart{text-decoration:none}
+.ask-res h3:not(:first-child){margin-top:1.2rem!important}
+.ask-stop{min-height:2.4rem;padding:.2rem 1.1rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.9rem;font-weight:600;justify-self:center}
+.ask-stop[hidden]{display:none}
+.ask-me{scroll-margin-top:.5rem}
+.ask-ans .ask-h{margin:1.5rem 0 .5rem!important;font:500 1.2rem/1.35 var(--ds-serif)!important;color:var(--ds-ink)!important}
+.ask-ans .ask-h:first-child{margin-top:0!important}
+.ask-list{display:grid;gap:.55rem;margin:0 0 .8rem!important;padding:0 1.6rem 0 0!important}
+.ask-list li{font-size:1rem;line-height:1.7;color:var(--ds-ink);padding-inline-start:.2rem}
+.ask-list li::marker{color:var(--ds-link);font-weight:600}
+.ask-ans p.ask-gen{padding:.6rem .85rem;border-radius:.75rem;background:var(--ds-box);border:1px dashed var(--ds-line)}
+.ask-ans p.ask-st{color:var(--ds-muted)!important}
+a.ask-ref{display:inline-grid;place-items:center;text-decoration:none}
+.ask-charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(9.5rem,45%),1fr));gap:.6rem;margin-bottom:.4rem}
+.ask-chart{display:grid;align-content:start;gap:.4rem;padding:.5rem;border:1px solid var(--ds-border);border-radius:.75rem;background:var(--ds-box);color:var(--ds-link);font-size:.9rem;font-weight:600;line-height:1.4;text-align:start}
+.ask-chart img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:.5rem;background:#fff}
+.ask-chart:hover{border-color:var(--ds-primary)}
+.ask-mini{grid-template-columns:auto minmax(0,1fr);column-gap:.7rem;align-items:center;margin-bottom:.4rem;padding:.5rem .8rem;background:var(--ds-box)}
+.ask-mini .ask-kind{grid-column:2}
+.ask-num{grid-row:1/span 2;display:grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:.85rem;background:var(--ds-active);color:var(--ds-active-ink);font-size:.82rem;font-weight:600}
+.ask-copy{margin-top:.9rem}
+}
 /* חזרה, למעלה וסגירה: גלולה אחת קטנה עם אייקונים בלבד */
 @media screen{
 #dsFloat{position:fixed;left:1rem;bottom:1rem;z-index:55;display:flex;align-items:center;padding:.15rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-card);box-shadow:0 3px 12px rgb(0 0 0/.07);direction:ltr}
@@ -2391,21 +2418,21 @@ document.addEventListener('click', e => {
     let d = el; while(d){ if(d.tagName==='DETAILS') d.open = true; d = d.parentElement; }
     setTimeout(() => { window.scrollTo({top:Math.max(0, el.getBoundingClientRect().top + scrollY - 16)}); el.classList.add('foot-target'); setTimeout(() => el.classList.add('fade'), 1500); setTimeout(() => el.classList.remove('foot-target','fade'), 3200); }, 250); }
   const go2 = id => { if(!$(id).classList.contains('shown')) navigateTo(id); };
-  window.ASK = { name:'רפלקסולוגיה', url:window.ASK_URL||'', hints:['מה אומר חריץ באזור הלב?','מה אומר 0 במקלעת השמש?','איך נראה עודף מים בכף הרגל?','כאבי גב תחתון','על מה עובדים בחרדה?'],
+  window.ASK = { name:'רפלקסולוגיה', img:k => IMG[k], other:{name:'מפת הגוף', page:'body-map.html', index:'ask-body-map.json'}, url:window.ASK_URL||'', hints:['מה אומר חריץ באזור הלב?','מה אומר 0 במקלעת השמש?','איך נראה עודף מים בכף הרגל?','כאבי גב תחתון','על מה עובדים בחרדה?'],
     syn:[['לחץ','סטרס','מתח','חרדה'],['ואגוס','וגוס'],['סולר','מקלעת'],['אדרנל','יותרת'],['עצירות','יציאות'],['שינה','להירדם','נדודי'],['הריון','הריונית','היריון'],['פריון','פוריות'],['כבד','כעס'],['ראש','מיגרנה','מיגרנות'],['אדמה','עקב'],['אש','כריות'],['אוויר','בהונות','אצבעות'],['מים','קשת']],
-    items(){ const out = [], tx = e => { const c = e.cloneNode(true); c.querySelectorAll('summary,.dx-links,h2,figcaption').forEach(x => x.remove()); return c.textContent; }, add = (e,t,k,x) => out.push({t, k, x:x==null?tx(e):x, go:()=>reveal(e)});
+    items(){ const out = [], tx = e => { const c = e.cloneNode(true); c.querySelectorAll('summary,.dx-links,h2,figcaption').forEach(x => x.remove()); return c.textContent; }, add = (e,t,k,x,key) => out.push({t, k, x:x==null?tx(e):x, key, go:()=>reveal(e)});
       document.querySelectorAll('#signs-content .sign-accordion').forEach(e => add(e, e.querySelector('summary').textContent, 'סימן · '+e.closest('.sign-category').querySelector('h2').textContent));
       document.querySelectorAll('.elem-panel').forEach(p => { const n = p.querySelector('.elem-hero h2').textContent; p.querySelectorAll('.card').forEach(c => { const h = c.querySelector('h2').textContent; const inv = c.querySelectorAll('.invasion-card'); if(inv.length) inv.forEach(i => add(i, i.querySelector('b').textContent, n)); else add(c, h.includes(n.replace('יסוד ה','')) ? h : n+': '+h, 'יסודות'); }); });
       document.querySelectorAll('#system-list .organ-block').forEach(e => add(e, e.querySelector('h4').textContent, 'איבר · '+e.closest('.system-card').querySelector('h3').textContent));
       document.querySelectorAll('#pathology-list .organ-block').forEach(e => add(e, e.querySelector('h4').textContent, 'תופעה · '+e.closest('.system-card').querySelector('h3').textContent));
       document.querySelectorAll('.fert-card').forEach(c => { const n = c.querySelector('h3').textContent; let t = null, buf = ''; const st = c.querySelector('.body'); const flush = () => { if(t && buf.trim()) add(t, t===c ? n : t.textContent, TITLE[c.closest('.view').id], buf); buf = ''; }; t = c;
         [...st.children].forEach(x => { if(x.matches('.fert-sub')){ flush(); t = x; } else if(!x.matches('.fert-figs')) buf += ' '+x.textContent; }); flush();
-        c.querySelectorAll('.fert-fig').forEach(f => add(f, f.querySelector('figcaption').textContent, 'מהלך טיפול', [...f.querySelectorAll('li')].map((l,i) => (i+1)+'. '+l.textContent).join(' '))); });
+        c.querySelectorAll('.fert-fig').forEach(f => add(f, f.querySelector('figcaption').textContent, 'מהלך טיפול', [...f.querySelectorAll('li')].map((l,i) => (i+1)+'. '+l.textContent).join(' '), f.querySelector('img').dataset.key)); });
       document.querySelectorAll('#view-pain .card,#view-pain .sign-accordion').forEach(e => add(e, 'מפת כאב: '+e.querySelector('h2,summary').textContent, 'מפות כאב'));
       document.querySelectorAll('#view-ch1 .card').forEach(e => add(e, e.querySelector('h2').textContent, 'רקע'));
       document.querySelectorAll('.map-card').forEach(e => add(e, e.querySelector('h3').textContent, 'מפה'));
       AGE_ZONES.forEach(a => add($('svg-age-map').closest('.map-card'), a.label.replace(/\s*—\s*/,', ')+': '+a.growth, 'מעגלי זמנים', a.desc+' '+(a.echoes||'')));
-      GALLERY_GROUPS.forEach(g => g.images.forEach(im => out.push({t:g.title+', '+im.cap, k:'תרשים', x:'תרשים. '+g.elems, go:()=>openLightbox(im.key, g.title+' · '+im.cap)})));
+      GALLERY_GROUPS.forEach(g => g.images.forEach(im => out.push({t:g.title+', '+im.cap, k:'תרשים', key:im.key, x:'תרשים. '+g.elems, go:()=>openLightbox(im.key, g.title+' · '+im.cap)})));
       return out; } };
 })();
 /* כפתורי הניווט הצפים נאספים לגלולה אחת. הלוגיקה של מתי הם מופיעים לא השתנתה */
@@ -2422,7 +2449,7 @@ document.addEventListener('click', e => {
   gather(); window.addEventListener('load', gather); setTimeout(gather, 1600);
 })();
 </script>
-<script src="ask.js"></script>
+<script src="ask.js?v=2"></script>
 <script src="fontsize.js"></script>
 <script src="navfold.js?v=1"></script>
 </body>

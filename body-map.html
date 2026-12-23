@@ -1567,6 +1567,33 @@ body.ask-on{overflow:hidden}
 @media print{.ask-wrap,.ask-open{display:none!important}}
 
 @media screen{.ds-claude{width:.95rem!important;height:.95rem!important}.ds-icon-btn .ds-claude{width:1.3rem!important;height:1.3rem!important}.ask-go .ds-ic{width:.95rem;height:.95rem}}
+
+/* ask2 */
+@media screen{
+@media (min-width:761px){.ask-wrap.has-talk .ask{width:min(48rem,calc(100vw - var(--nav-w)))}}
+.ask-wrap.has-talk .ask-hints{display:none}
+.ask-row,.ask-hint,.ask-chart{text-decoration:none}
+.ask-res h3:not(:first-child){margin-top:1.2rem!important}
+.ask-stop{min-height:2.4rem;padding:.2rem 1.1rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.9rem;font-weight:600;justify-self:center}
+.ask-stop[hidden]{display:none}
+.ask-me{scroll-margin-top:.5rem}
+.ask-ans .ask-h{margin:1.5rem 0 .5rem!important;font:500 1.2rem/1.35 var(--ds-serif)!important;color:var(--ds-ink)!important}
+.ask-ans .ask-h:first-child{margin-top:0!important}
+.ask-list{display:grid;gap:.55rem;margin:0 0 .8rem!important;padding:0 1.6rem 0 0!important}
+.ask-list li{font-size:1rem;line-height:1.7;color:var(--ds-ink);padding-inline-start:.2rem}
+.ask-list li::marker{color:var(--ds-link);font-weight:600}
+.ask-ans p.ask-gen{padding:.6rem .85rem;border-radius:.75rem;background:var(--ds-box);border:1px dashed var(--ds-line)}
+.ask-ans p.ask-st{color:var(--ds-muted)!important}
+a.ask-ref{display:inline-grid;place-items:center;text-decoration:none}
+.ask-charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(9.5rem,45%),1fr));gap:.6rem;margin-bottom:.4rem}
+.ask-chart{display:grid;align-content:start;gap:.4rem;padding:.5rem;border:1px solid var(--ds-border);border-radius:.75rem;background:var(--ds-box);color:var(--ds-link);font-size:.9rem;font-weight:600;line-height:1.4;text-align:start}
+.ask-chart img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:.5rem;background:#fff}
+.ask-chart:hover{border-color:var(--ds-primary)}
+.ask-mini{grid-template-columns:auto minmax(0,1fr);column-gap:.7rem;align-items:center;margin-bottom:.4rem;padding:.5rem .8rem;background:var(--ds-box)}
+.ask-mini .ask-kind{grid-column:2}
+.ask-num{grid-row:1/span 2;display:grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:.85rem;background:var(--ds-active);color:var(--ds-active-ink);font-size:.82rem;font-weight:600}
+.ask-copy{margin-top:.9rem}
+}
 /* חזרה, למעלה וסגירה: גלולה אחת קטנה עם אייקונים בלבד */
 @media screen{
 #dsFloat{position:fixed;left:1rem;bottom:1rem;z-index:55;display:flex;align-items:center;padding:.15rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-card);box-shadow:0 3px 12px rgb(0 0 0/.07);direction:ltr}
@@ -5300,7 +5327,7 @@ document.getElementById('tabnav').addEventListener('click', e=>{ if(e.target.clo
   const L = o => Object.entries(o).map(([k,v]) => v ? k+': '+flat(v)+'.' : '').join(' ');
   const mark = el => { if(!el) return; setTimeout(() => window.scrollTo({top:Math.max(0, el.getBoundingClientRect().top + scrollY - 16)}), 260); };
   const EL = k => (ELEMENTS[k]||{}).name || k;
-  window.ASK = { name:'מפת הגוף', url:window.ASK_URL||'', hints:['מה המשמעות של הכבד?','איזה תרגיל מתאים לכעס?','מיגרנות וכאבי ראש','מה זה עודף אש?'],
+  window.ASK = { name:'מפת הגוף', other:{name:'רפלקסולוגיה', page:'reflexology.html', index:'ask-reflexology.json'}, url:window.ASK_URL||'', hints:['מה המשמעות של הכבד?','איזה תרגיל מתאים לכעס?','מיגרנות וכאבי ראש','מה זה עודף אש?'],
     syn:(typeof EX_SYN!=='undefined' ? Object.values(EX_SYN).filter(v => typeof v==='string').map(v => v.split('|').filter(x => /^[\u05D0-\u05EA ]+$/.test(x)).slice(0,10)) : []).concat([['לחץ','סטרס','מתח','חרדה'],['ראש','מיגרנה','מיגרנות'],['עצירות','יציאות']]),
     items(){ const out = [], add = (t,k,x,go) => out.push({t,k,x,go});
       SYSTEMS.forEach(s => { add(s.name,'מערכת',s.desc,() => { openSystem(s.id); scrollTo(0,0); });
@@ -5330,7 +5357,7 @@ document.getElementById('tabnav').addEventListener('click', e=>{ if(e.target.clo
   gather(); window.addEventListener('load', gather); setTimeout(gather, 1600);
 })();
 </script>
-<script src="ask.js"></script>
+<script src="ask.js?v=2"></script>
 <script src="fontsize.js"></script>
 <script src="navfold.js?v=1"></script>
 </body>
