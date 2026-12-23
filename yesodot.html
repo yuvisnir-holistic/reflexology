@@ -1850,5 +1850,50 @@ html[data-yshead]:not([data-pt="night"]) body :is(header,#hdr,.pt-bar,.tabbar){b
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 })();
 </script>
+<style id="ys-onerow">
+/* (23.12.2026 ג) בגלילה: הכותרת באותה שורה עם הלשוניות, בלי פס נפרד ובלי קו */
+html body .pt-bar{display:none!important}
+html[data-pt].pt-bar-on body .tabbar{top:0!important}
+.ys-tbt{display:none;align-items:center;gap:8px;text-decoration:none;color:var(--pt-primary,#1E3B35);font:500 1.15rem 'Frank Ruhl Libre',Georgia,serif;white-space:nowrap;cursor:pointer;background:none;border:0;padding:0}
+.ys-tbt i{width:26px;height:26px;flex:none;background:var(--pt-primary,#1E3B35);-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
+html.pt-bar-on .ys-tbt{display:flex}
+@media (min-width:980px){
+  html body .tabbar{position:sticky}
+  .ys-tbt{position:absolute;right:max(24px,calc(50% - 560px));top:50%;transform:translateY(-50%)}
+  html.ys-scrolled body .tabbar{padding-top:10px!important;padding-bottom:10px!important}
+}
+@media (max-width:979px){
+  .ys-tbt{justify-content:center;margin:0 auto 8px;font-size:1.05rem}
+  .ys-tbt i{width:22px;height:22px}
+}
+/* האנימציה יורדת עד הקו התחתון של ההאדר, מתחת לשורת הלשוניות */
+html body header#hdr{padding-bottom:calc(30px + var(--ys-tbh,70px))!important;margin-bottom:calc(-1 * var(--ys-tbh,70px))!important;overflow:hidden}
+@media (max-width:640px){ html body header#hdr{padding-bottom:calc(22px + var(--ys-tbh,62px))!important} }
+html:not(.ys-scrolled) body .tabbar{background:transparent!important;box-shadow:none!important}
+html body .bk-scene svg{bottom:-2px!important}
+/* פחות רווח בסוף הדף */
+html body main{min-height:0!important;padding-bottom:20px!important}
+html body footer.ys-sign{margin-top:18px!important}
+</style>
+<script id="ys-onerow-js">
+(function(){
+  var de=document.documentElement;
+  function setH(){ var t=document.getElementById('tabbar'); if(!t) return;
+    var a=de.classList.contains('pt-bar-on'), b=de.classList.contains('ys-scrolled');
+    de.classList.remove('pt-bar-on','ys-scrolled'); var h=t.offsetHeight;
+    de.classList.add('pt-bar-on','ys-scrolled'); window.__ysTbStuck=t.offsetHeight;
+    if(!a) de.classList.remove('pt-bar-on'); if(!b) de.classList.remove('ys-scrolled');
+    de.style.setProperty('--ys-tbh', h+'px'); }
+  function go(){ var t=document.getElementById('tabbar'); if(!t) return;
+    if(!t.querySelector('.ys-tbt')){ var a=document.createElement('button'); a.type='button'; a.className='ys-tbt'; a.setAttribute('aria-label','הכרת היסודות, לראש הדף');
+      a.innerHTML='<i aria-hidden="true"></i><span>הכרת היסודות</span>';
+      a.addEventListener('click',function(){ scrollTo({top:0,behavior:'smooth'}); });
+      t.insertBefore(a,t.firstChild); }
+    setH(); addEventListener('resize',setH); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(setH); setTimeout(setH,600);
+    window.ysOff=function(absY){ return (window.__ysTbStuck||t.offsetHeight)+12; };
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
+</script>
 </body>
 </html>
