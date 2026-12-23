@@ -301,7 +301,11 @@ html[data-pt] body > header.pt-head :is(.sub,.when):not(#x){font-size:1.15rem!im
 /* כפתורים בצבע הכותרת */
 html:not([data-pt="night"]) body :is(.bm-btn:not(.ghost),button.next,.next-btn,.pt-btn):not(#x):not(#y){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important}
 html:not([data-pt="night"]) body .bm-btn.ghost:not(#x):not(#y){color:var(--ys-acc)!important;border-color:var(--ys-acc)!important}
+html:not([data-pt="night"]) body button.btn:not(.ghost):not(#x):not(#y){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important}
+html:not([data-pt="night"]) body button.btn.ghost:not(#x):not(#y){color:var(--ys-acc)!important;border-color:color-mix(in srgb, var(--ys-acc) 45%, #fff)!important}
 
+/* סיכום המפגש נשאר בצד בזמן הגלילה, כדי שלא יישאר רווח ריק מתחתיו */
+@media (min-width:900px){ html body main .grid > .note-col:not(#x){position:sticky;top:76px;align-self:start} }
 </style>
 <script id="pq-pt-js">
 (function(){

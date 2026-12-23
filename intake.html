@@ -1668,6 +1668,8 @@ html[data-pt] body > header.pt-head :is(.sub,.when):not(#x){font-size:1.15rem!im
 /* כפתורים בצבע הכותרת */
 html:not([data-pt="night"]) body :is(.bm-btn:not(.ghost),button.next,.next-btn,.pt-btn):not(#x):not(#y){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important}
 html:not([data-pt="night"]) body .bm-btn.ghost:not(#x):not(#y){color:var(--ys-acc)!important;border-color:var(--ys-acc)!important}
+html:not([data-pt="night"]) body button.btn:not(.ghost):not(#x):not(#y){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important}
+html:not([data-pt="night"]) body button.btn.ghost:not(#x):not(#y){color:var(--ys-acc)!important;border-color:color-mix(in srgb, var(--ys-acc) 45%, #fff)!important}
 /* שאלון: טקסט גדול וברור יותר */
 html body #app :is(.iq-intro):not(#x){font-size:calc(18.5px * var(--pt-fs,1))!important;line-height:1.7}
 html body #app :is(.iq-lbl):not(#x){font-size:calc(20px * var(--pt-fs,1))!important;font-weight:600!important;color:var(--pt-ink)!important;line-height:1.45}
@@ -1680,6 +1682,12 @@ html body #app h2:not(#x),html body #app .iq-acc-h .t:not(#x){font-family:'Assis
 html body #app h2:not(#x){font-size:calc(27px * var(--pt-fs,1))!important}
 html body #app .ys-steps button:not(#x){font-size:calc(14.5px * var(--pt-fs,1))!important}
 @media (max-width:640px){ html body #app .iq-lbl:not(#x){font-size:calc(19px * var(--pt-fs,1))!important} }
+/* אפשרויות בשתי עמודות: בגובה שווה בכל שורה, בלי רווחים */
+html body #app :is(.iq-opts.col,.iq-opts.iq-grid2):not(.ys-closed):not(#x){align-items:stretch!important}
+html body #app :is(.iq-opts.col,.iq-opts.iq-grid2) .iq-opt:not(#x){height:100%;box-sizing:border-box}
+html:not([data-pt="night"]) body #app{--v3-acc:var(--ys-acc);--v3-sel:color-mix(in srgb, var(--ys-acc) 12%, #fff)}
+/* חצים קטנים בכפתורים */
+.pq-arr{display:inline-block;font-size:.72em;line-height:1;vertical-align:.08em;margin:0 .15em}
 /* בחירות וסימונים בצבע הכותרת */
 html:not([data-pt="night"]) body #app .iq-opts:not(.col):not(.iq-grid2) .iq-opt.on:not(#x){border-color:var(--ys-acc)!important;background:color-mix(in srgb, var(--ys-acc) 12%, #fff)!important}
 html:not([data-pt="night"]) body #app .iq-opt input:not(#x){accent-color:var(--ys-acc)!important}
@@ -1704,6 +1712,19 @@ html:not([data-pt="night"]) body #app .iq-opt:has(input:focus-visible):not(#x){o
   var st=document.createElement('style'); st.textContent='html[data-pt="night"] .pt-panel :is(.pq-h,.pq-h-lbl){display:none!important}'; document.head.appendChild(st);
   function watch(){ var pn=document.querySelector('.pt-panel'); if(!pn){ setTimeout(watch,300); return; } add(pn); new MutationObserver(function(){ add(pn); }).observe(pn,{childList:true}); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',watch); else watch();
+})();
+</script>
+<script id="pq-arrows">
+/* חצים קטנים יותר בכפתורי המשך והקודם */
+(function(){
+  function fix(root){ (root||document).querySelectorAll('button, a.bm-btn').forEach(function(b){
+    if(b.querySelector('.pq-arr')) return;
+    for(var i=0;i<b.childNodes.length;i++){ var n=b.childNodes[i]; if(n.nodeType!==3 || !/[←→]/.test(n.nodeValue)) continue;
+      var parts=n.nodeValue.split(/([←→])/), frag=document.createDocumentFragment();
+      parts.forEach(function(t){ if(!t) return; if(t==='←'||t==='→'){ var sp=document.createElement('span'); sp.className='pq-arr'; sp.setAttribute('aria-hidden','true'); sp.textContent=t; frag.appendChild(sp); } else frag.appendChild(document.createTextNode(t)); });
+      b.replaceChild(frag,n); break; } }); }
+  function go(){ fix(); new MutationObserver(function(){ fix(); }).observe(document.body,{childList:true,subtree:true,characterData:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 </script>
 </body>
