@@ -50,6 +50,7 @@
   .note .rd p{margin:0 0 10px;white-space:pre-line;line-height:1.8}
   .note .rd h4{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.12rem;margin:14px 0 4px;color:var(--forest)}
   .note .rd h4:first-child{margin-top:4px}
+  .note-h{display:none}
   .sec-h{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.25rem;margin:22px 4px 10px;color:var(--forest)}
   @media (min-width:900px){ .grid .exs .sec-h{margin-top:0} }
   @media print{ .note .rd{display:block!important} .note summary .chev{display:none} }
@@ -100,7 +101,10 @@
     header h1{font-size:2rem}
     main{max-width:1088px;padding:28px 24px 80px}
     .grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:0 32px;align-items:start;margin-bottom:16px}
-    .grid .note{grid-column:1;grid-row:1 / span 20;margin:0}
+    .grid .note-col{grid-column:1;grid-row:1 / span 20}
+    .grid .note{margin:0}
+    .grid .note-h{display:block;margin-top:0}
+    .grid .note > summary{display:none}
     .grid .exs{grid-column:2}
     .ex{padding:24px;border-radius:20px}
     .days{grid-template-columns:repeat(7,44px);gap:8px}
@@ -213,7 +217,7 @@
     var seen = load('ys-tirgul-seen', {}), firstView = !seen[dk] || dk === 'demo';
     if(!seen[dk] && dk !== 'demo'){ seen[dk] = 1; save('ys-tirgul-seen', seen); }
     var wide = window.matchMedia && matchMedia('(min-width:900px)').matches;
-    html += '<details class="card note"' + (firstView || wide ? ' open' : '') + '><summary><h3>סיכום המפגש</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="rd">' + rich(note.trim()) + '</div><p class="sig">יובל</p></details>';
+    html += '<div class="note-col"><h2 class="sec-h note-h">סיכום המפגש</h2><details class="card note"' + (firstView || wide ? ' open' : '') + '><summary><h3>סיכום המפגש</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="rd">' + rich(note.trim()) + '</div><p class="sig">יובל</p></details></div>';
   }
   html += '<div class="exs">' + (hasSum && ex.length ? '<h2 class="sec-h">התרגול עד המפגש הבא</h2>' : '');
   ex.forEach(function(e, i){
