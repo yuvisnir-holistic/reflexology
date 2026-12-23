@@ -269,15 +269,16 @@ html[data-ds=forest] .h-n .dot{stroke:color-mix(in oklab,var(--c) 60%,var(--ds-i
 .h-panel{min-height:0}.h-panel h2{font-size:2.4rem}.h-q{margin:.5rem 0 .8rem;font-size:1.2rem}.h-panel .h-orb{width:7.5rem;height:7.5rem}.h-strip{margin-top:1.3rem}
 .h-panel .k-chips{gap:.4rem}.h-panel .k-chip{padding-inline:.8rem}
 }
-/* קווים מפרידים בבית: זהב עדין שנעלם בקצוות. מתחת לתאריך, בטלפון, עם מעוין קטן באמצע */
+/* קווים מפרידים בבית: זהב עדין שנעלם בקצוות. בטלפון ראש המסך בצבע, ולכן אין קו מתחת לתאריך */
 .k-ishome{--gl:#B08D4C;--fade:linear-gradient(90deg,transparent,color-mix(in oklab,var(--gl) 75%,transparent) 50%,transparent)}html[data-ds=forest] .k-ishome{--gl:#E3C88D}
 .h-mid .h-b,.h-list .h-b+.h-b,.h-strip{border-top:0;background:var(--fade) top/100% 1px no-repeat}
 @media (min-width:761px) and (max-width:1180px){.h-list .h-b+.h-b{background:none}}
 @media (max-width:760px){
 .h-list>.h-b:first-child{padding-top:1.2rem;background:var(--fade) top/100% 1px no-repeat}
 .k-ishome .ds-title{position:relative}.k-ishome .k-clin{position:absolute;top:0;left:50%;margin:0;transform:translateX(-50%)}
-.h-head{position:relative;margin-bottom:1.35rem;padding-bottom:1.35rem;background:var(--fade) bottom/100% 1px no-repeat}.h-head .k-tree{margin-bottom:1.05rem}.h-head .k-date{margin-top:.25rem}
-.h-head::after{content:"";position:absolute;left:50%;bottom:-3px;width:7px;height:7px;background:var(--gl);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 0 5px var(--ds-page)}
+.k-ishome .ds-title{z-index:1}
+.h-head{position:relative;isolation:isolate;margin-bottom:1.5rem;padding-bottom:1.15rem}.h-head .k-tree{margin-bottom:1.05rem}.h-head .k-date{margin-top:.25rem}
+.h-head::before{content:"";position:absolute;z-index:-1;inset:-8rem -.8rem 0;background:var(--ds-active)}
 }
 /* נשימה ושעון על מסך מלא */
 #kBox.k-nsh{grid-template-rows:auto minmax(0,1fr)}#kBox.k-nsh header{justify-content:space-between;border:0;background:none}.k-nsh .k-seg{margin:0}.k-nsh .k-back{margin:0}
@@ -1090,7 +1091,8 @@ function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback
     + row('גודל כתב','font', mob() ? [['1','רגיל'],['2','גדול'],['3','גדול מאוד']] : [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font')||'1')
     + (mob() ? '' : row('רוחב המסך','w',[['narrow','צר'],['wide','רחב']], de.getAttribute('data-ds-w')))
     + row('רקע','bg',[['tint','לבן בצבע'],['white','לבן'],['beige','קרם'],['forest','כהה']], de.getAttribute('data-ds')==='white' && de.hasAttribute('data-tint') ? 'tint' : Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds'))); };
-  const tone = () => { document.querySelector('meta[name="theme-color"]').content = getComputedStyle(de).getPropertyValue('--ds-page').trim(); };
+  const tone = () => { const v = getComputedStyle($('shell')).getPropertyValue(innerWidth<=760 && $('shell').classList.contains('k-ishome') ? '--ds-active' : '--ds-page').trim(), x = document.createElement('canvas').getContext('2d'); x.fillStyle = v; x.fillRect(0,0,1,1); document.querySelector('meta[name="theme-color"]').content = 'rgb(' + [...x.getImageData(0,0,1,1).data].slice(0,3).join(',') + ')'; };
+  new MutationObserver(tone).observe($('shell'), {attributes:true, attributeFilter:['class']});
   const close = () => { const w = $('dsPanelWrap'); if(!w) return; w.remove(); if(from){ from.setAttribute('aria-expanded','false'); from.focus({preventScroll:true}); } };
   document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
   document.addEventListener('click', e => {
