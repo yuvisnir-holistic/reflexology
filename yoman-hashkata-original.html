@@ -467,7 +467,9 @@ html body main .yh-where:not(#x){background:var(--pt-head);border-radius:18px;pa
 html body main .yh-where p:not(#x){margin:0}
 header#hdr .sub{text-wrap:balance}
 @media (max-width:640px){ html[data-pt] body > header#hdr .sub:not(.tv-kick){font-size:min(1.05rem, 4.3vw)!important} }
-/* (23.12.2026) קופסאות מקופלות גבוהות יותר בכל המסכים */
+/* (23.12.2026) קופסאות מקופלות גבוהות יותר בכל המסכים, ומרווח קטן ביניהן */
+html body main .acc:not(#x){gap:8px!important}
+html body main .acc > details:not(#x):not(#y){margin:0!important}
 html body main details > summary:not(#x):not(#y){padding:22px 22px!important;min-height:72px;box-sizing:border-box;align-items:center}
 @media (max-width:640px){ html body main details > summary:not(#x):not(#y){padding:20px 18px!important;min-height:68px} }
 /* שלבי ההתבוננות וכותרות קטנות בצבע הכותרת */
