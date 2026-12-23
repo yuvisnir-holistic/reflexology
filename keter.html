@@ -508,7 +508,7 @@ const IT = {
   midot:{f:'midot.html', n:'עבודת המידות', d:'שבע הספירות', i:'scale', s:1},
   tavnit:{f:'tavnit-hitbonenut.html', n:'תבנית ההתבוננות', d:'גרסה לאתה ולאת', i:'eye', s:1},
   iqHome:{f:'intake.html?part=home', n:'שאלון היכרות', d:'החלקים למילוי בבית', i:'sheet', s:1},
-  iqFull:{f:'intake.html?part=full', n:'שאלון היכרות מלא', d:'למילוי יחד במפגש', i:'sheet', s:1},
+  iqFull:{f:'intake.html?part=full', n:'שאלון היכרות מלא', d:'כל עשרת החלקים', i:'sheet', s:1},
   avTpl:{f:'a.html#demo', n:'אבחון, תבנית', d:'איך האבחון נראה אצל המטופל', i:'book'},
   tgTpl:{f:'tirgul.html#demo', n:'סיכום מפגש ותרגול, תבנית', d:'מה שנשלח אחרי כל מפגש', i:'cal'},
   card:{f:'https://card.yuvalsnir.co.il', n:'כרטיס ביקור', d:'כל דרכי ההתקשרות', i:'card', s:1},
@@ -947,7 +947,7 @@ function fillEx(){ document.querySelectorAll('[data-ex]').forEach(d => needX().t
 /* ===== לשלוח למטופלים =====  אתר חדש: מוסיפים אותו ב־IT, ואז כאן. src: 1 עם מקורות, 0 בלי, null לא רלוונטי.
    כשיש כמה גרסאות: v = [[מפתח ב־IT, שם הגרסה, src, תוספת לכתובת]] */
 const SEND = [
-  ['לפני הטיפול', '', [{k:'iqHome'}, {k:'card'}, {k:'site'}]],
+  ['לפני הטיפול', '', [{n:'שאלון היכרות', d:'לפני הטיפול הראשון', i:'sheet', a:'map', v:[['iqHome','5 חלקים, למילוי בבית',null],['iqFull','10 חלקים, השאלון המלא',null]]}, {k:'card'}, {k:'site'}]],
   ['תוכניות', '', [
     {n:'נשמה ונשימה', d:'תוכנית נשימה שבועית', i:'wind', a:'cond', v:[['nn10','10 שבועות, עם האותיות',1],['nn7','7 שבועות, עם כוונות',0]]},
     {n:'יומן השקטה', d:'יומן, התבוננות וחיזוק', i:'book', a:'elements', v:[['yoman1','עם פסוקים',1],['yoman2','בלי פסוקים',0]]},
@@ -958,8 +958,8 @@ const SEND = [
 ];
 const SRC = [['','הכול'],['1','עם מקורות'],['0','בלי מקורות']];
 let srcF = ''; try{ srcF = localStorage.getItem('kt-src') || ''; }catch(e){}
-const sendCard = x => { if(x.k) return pageCard(x.k); const vs = x.v.filter(v => !srcF || String(v[2])===srcF); return `<div class="k-card k-vs" data-a="${x.a}"><div class="k-vh"><span class="k-av">${IC[x.i]}</span>${tx(x.n, x.d)}</div>${vs.map(v => `<div class="k-v"><a href="${esc(IT[v[0]].f+(v[3]||''))}" target="_blank" rel="noopener">${esc(v[1])}</a><button type="button" class="k-share" data-share="${v[0]}" data-q="${esc(v[3]||'')}" aria-label="שיתוף ${esc(x.n+', '+v[1])}">שיתוף</button></div>`).join('')}</div>`; };
-const hasSrc = (x, f) => x.v ? x.v.some(v => String(v[2])===f) : x.src==null || String(x.src)===f;
+const sendCard = x => { if(x.k) return pageCard(x.k); const vs = x.v.filter(v => !srcF || v[2]==null || String(v[2])===srcF); return `<div class="k-card k-vs" data-a="${x.a}"><div class="k-vh"><span class="k-av">${IC[x.i]}</span>${tx(x.n, x.d)}</div>${vs.map(v => `<div class="k-v"><a href="${esc(IT[v[0]].f+(v[3]||''))}" target="_blank" rel="noopener">${esc(v[1])}</a><button type="button" class="k-share" data-share="${v[0]}" data-q="${esc(v[3]||'')}" aria-label="שיתוף ${esc(x.n+', '+v[1])}">שיתוף</button></div>`).join('')}</div>`; };
+const hasSrc = (x, f) => x.v ? x.v.some(v => v[2]==null || String(v[2])===f) : x.src==null || String(x.src)===f;
 function patients(){
   const miss = srcF==='0' ? SEND.flatMap(g => g[2]).filter(x => !hasSrc(x,'0')).map(x => x.n || IT[x.k].n) : [];
   $('main').innerHTML = `<div class="ds-seg k-seg" role="group" aria-label="מקורות">${SRC.map(([k,n]) => `<button type="button" data-src="${k}" aria-pressed="${srcF===k}">${n}</button>`).join('')}</div>`
@@ -967,7 +967,7 @@ function patients(){
     + (miss.length ? sec('עוד אין גרסה בלי מקורות', `<p class="k-lead">${esc(miss.join(', '))}.</p>`) : '');
 }
 /* ===== שלי: מה שלא שולחים ===== */
-function mine(){ $('main').innerHTML = sec('לעבודה', grid(['clinic','iqFull'].map(pageCard))) + sec('האתרים המלאים', '<p class="k-lead">כל התוכן שלהם כבר נמצא בתוך כתר. כאן האתרים המקוריים.</p>' + grid(['neshama','klalei','shvil'].map(pageCard))) + sec('לבנייה', grid(['icons'].map(pageCard))); }
+function mine(){ $('main').innerHTML = sec('לעבודה', grid(['clinic'].map(pageCard))) + sec('האתרים המלאים', '<p class="k-lead">כל התוכן שלהם כבר נמצא בתוך כתר. כאן האתרים המקוריים.</p>' + grid(['neshama','klalei','shvil'].map(pageCard))) + sec('לבנייה', grid(['icons'].map(pageCard))); }
 
 /* ===== ניווט: כל דבר באתר הוא כתובת, ולכן כפתור החזרה עובד ===== */
 const VIEW = {more, mine, map:mapView, foot:footDx, elements, cond:conds, treat, tools, patients};
