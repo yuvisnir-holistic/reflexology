@@ -1,337 +1,1054 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head><script>window.YS_FONT_SIZES=[['1','קטן',1],['2','רגיל',1.12],['3','גדול',1.25]];(function(){var p=new URLSearchParams(location.search).get('pal');if(!p){try{p=localStorage.getItem('keter-pal');}catch(e){}}document.documentElement.setAttribute('data-pal',/^(sand|sage|earth|petrol|forest|cream|white)$/.test(p||'')?p:'petrol');if(document.documentElement.getAttribute('data-pal')==='forest')document.documentElement.removeAttribute('data-pal');})();</script>
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F1EA">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="אתרי הקליניקה">
-<meta name="theme-color" content="#16332D">
-<link rel="apple-touch-icon" sizes="180x180" href="keter-icon-180.png?v=4">
+<meta name="apple-mobile-web-app-title" content="כתר">
 <link rel="manifest" href="keter.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFXklEQVR4nMWXa0wUVxTHz52ZlZ0x4MI+hH0ACygsD+UlmlhlCyYlrEXrowVSaeoLRCP6pbamlto0TZooJoq1Dz/4qBLjB61WW0OiKFYhRInigrpQtLC7QOOSsLC7w8zc2w90GxKxzKa0/Sc3M7lz5pzfPXfm3HsRTC3yiv5/KjRdx78V+JVxJwPICk7TtIQQIuVl61vi42LFZ89/Y842nF9CCEGSJNGhQlByglMUhQEAGIYRJUmiOZb1R4SHS599/qU1Ijxc4ljWL0kSzTCMONl+GpHJAH8rjDHFcaxPFEVGrY7ylJetbzcnxKN33l57x5wQj8rL1rer1VEeURQZjmN9GGNZfgEm0jBt6stK1/2i18eIfp8fEULg5q3b+s6uJ0n7a/c21e7/wmpJSe6x5r/mRAgBy7HE7R5gzjacXyoHQBZpdPRc8WDdkXxzQjwJU4aRjIz0oU0bK5p1Oi29aWNF84IF6YNhyjBiNseRg3VH8qOj54py/AIAMHINS0qKW58/74MLFy/PBwAghKDISNXjn35uTEEIEQCAt1a/+bSkpLhVrk8AmRk4dboho7DAyjMMDU6nK8bpdMW4XO7oFy88tMvljg72MQwNhQVW/tTphvQZBRgbG+MaG68rHY4edkWh9R4AgEKhEBiGJgqFQgAAWFFovedw9LCNjdeVo6Ojs2cUIBDglVqthr9y9Vpebm62l+NYHwAAhSZe5zjWl5ub7b1y9VqeVqvhAwFeOaMAhQX59/MW5UCqJbn78uWrxuXLltoFQVCMCwISBEGxfNlS+6VLV4xpqSndeYty4HXrsvYZBcjKWjhSs3vPYputqD821jRcVrpOWLtm1d3MzAVk7ZpVd8tK1wlxcbHDxcVv9Nfs3rM4OztzZEYBGIYBo0E/MC8pkTEZDf4TJ8+wmQsz+KdPHCRzYQZ/4uQZ1mQ0+OclJTJGg36AYRjZa4qsQpSeZnFUVW4a+OrYdzFpaalDNE2TxESzYDTo6X6nS+rp6VVIkoQ6O7t026o2u499fTzG3vk4SS4EkdM2vFvaHLzPycmy76/de0OlUg1/+slHN3Jzsx9NZSenya7Zk4UQIkplGEIIEZZVIkLIS+u8XMmqhOlpFsfivFzS3v7AkZpq+V2hYMi58xd0+z7+oOP7M+d0lpT5ngRz/J3Ozi5d0O6RvWueHN+yMmCzFTnrDtXHbavaPBAVqRI7OuzacZ5nvCNePM7zTEeHXauOihSrt21x1x2qj7PZipxy/ALIzADGGFxut87r9fYSQpBWqxnlOFbgZnPIbI7z+Hx+BSEEvF4vdrndOozxr3IBZGWgre3+nJqd1S0YExgdG6MBAJpvtyQTjCeuhIB3dJQmBKBmZ3VLW9v9OXIBAEL4Yis2lDUbDHrXSltRa/3hA7dycrLs9YcP3FppK2o1GPSu9yrKQ/oD/mzTG9E0LSKEsMlkdFZuef8mAJAd2yubJl+rtm68aTIZnQghTNO0KBdA1hRIkkRTFIX7+vr1/kCASrUkdz940KE6euRg88OHj+akWpK7/YEA1dfXr6coCoe4OZVHihDCCCGsUqmGd9VUT4y+emsTAJDdu7Y3qVSq4aBNKFMgqxQHRdO0JEkSvXrVypaRkZFZGBNEUYhERESMX/zhxyXB56GMPiQAgIktt0LBCDu2V7Zo1Gp44fGQ+qPfLBkfF2aFshv+yx9McVyaThgTSpIk6O19hkRRRJKEQxr1JKGQiBFCBGNMaTRqT8AfQN8eP7GcD/BIo1F7MMZUcHMaioIAsrJACEEUReHBwSFtgOdR7b4Pm/yBABocHNJSFIVDXJTQVIH/18PpfwHyUrw/ACB1piGeYHRrAAAAAElFTkSuQmCC">
-<link rel="icon" type="image/png" sizes="16x16" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAcUlEQVR4nK2SMQ7AIAwDL2xInfv/9zEjMdKptAISWsASC8aOjSI8yPyDALhJcdHIpLjAWWSKgRSDadBNoIn8cY4TWBM1LtcnxfDpDshNhVHnukZTodfT4pb/YH8C7aFmrC7SW2Cl2rLKsqCXu8KMiQBc5fw1CCSz78cAAAAASUVORK5CYII=">
-<title>אתרי הקליניקה</title>
+<link rel="apple-touch-icon" sizes="180x180" href="keter-icon-180.png?v=4">
+<link rel="icon" type="image/png" href="keter-icon-192.png?v=4">
+<title>כתר | יובל שניר</title>
+<script>(function(){var d=document.documentElement,b="beige",w="narrow";try{b=localStorage.getItem("ys-bg-choice")||b;w=localStorage.getItem("ys-width")||w}catch(e){}d.setAttribute("data-ds",b==="white"?"white":b==="forest"?"forest":"cream");d.setAttribute("data-ds-w",w);try{if(localStorage.getItem("kt-white")!=="plain")d.setAttribute("data-tint","1")}catch(e){d.setAttribute("data-tint","1")}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+/* שפת העיצוב של הקליניקה, אותם ערכים כמו במפת הגוף וברפלקסולוגיה */
+:root,html[data-ds="cream"]{
+  --ds-page:#F4F1EA;--ds-card:#FFFFFF;--ds-box:#FAF8F3;--ds-field:#FFFFFF;--ds-border:#E0DED5;--ds-ink:#24352F;--ds-muted:#55625C;
+  --ds-primary:#1E3B35;--ds-primary-ink:#FCFBF7;--ds-link:#1E3B35;--ds-ring:#1E3B35;--ds-active:#E4EDE2;--ds-active-ink:#1E3B35;
+  --fire:#8A3A1E;--fire-bg:#F3DFD6;--water:#1F4A73;--water-bg:#DCE7F2;--air:#5E4710;--air-bg:#F0E4C4;--earth:#1F4D33;--earth-bg:#DCEBDD;--sefirah:#4A3578;--sefirah-bg:#E7E0F3;
+  --fire-solid:#8A3A1E;--water-solid:#1F4A73;--air-solid:#6F5415;--earth-solid:#1F4D33;--on-solid:#FFFFFF;
+  --bm-skin:#E4EDE2;--bm-edge:#A9BFAD;--bm-org:#3F6257;--bm-lung:rgba(255,255,255,.6);--bm-heart:#E9C3B3;--bm-heart-l:#8A3A1E;--bm-hl:rgba(38,112,84,.34);
+}
+html[data-ds="white"]{
+  --ds-page:#FFFFFF;--ds-card:#FFFFFF;--ds-box:#F5F6F8;--ds-field:#FFFFFF;--ds-border:#D5D9E0;--ds-ink:#1F2430;--ds-muted:#566070;
+  --ds-primary:#0F5A62;--ds-primary-ink:#FFFFFF;--ds-link:#0F5A62;--ds-ring:#0F5A62;--ds-active:#E1F0F1;--ds-active-ink:#0B4A51;
+  --fire:#93350F;--fire-bg:#FFE0D1;--water:#0A4C96;--water-bg:#D9EAFD;--air:#5C4500;--air-bg:#FFEFB3;--earth:#00613A;--earth-bg:#D3F1E1;--sefirah:#5A2A9C;--sefirah-bg:#EBDFFB;
+  --fire-solid:#B5561A;--water-solid:#0068D6;--air-solid:#8A6A00;--earth-solid:#00854D;--on-solid:#FFFFFF;
+  --bm-skin:#E1F0F1;--bm-edge:#9CC4C8;--bm-org:#0F5A62;--bm-lung:rgba(255,255,255,.65);--bm-heart:#FFC9B0;--bm-heart-l:#B5561A;--bm-hl:rgba(15,90,98,.28);
+}
+html[data-ds="forest"]{color-scheme:dark;
+  --ds-page:#16332D;--ds-card:#1E4039;--ds-box:#244A42;--ds-field:#295047;--ds-border:#3F695E;--ds-ink:#F3EFE4;--ds-muted:#C6D4CD;
+  --ds-primary:#BFD8C2;--ds-primary-ink:#12302A;--ds-link:#CFE3CF;--ds-ring:#CFE3CF;--ds-active:#2B5349;--ds-active-ink:#F3EFE4;
+  --fire:#FCE6D6;--fire-bg:#7C4A26;--water:#E2EEFA;--water-bg:#2A5B86;--air:#FBEFC8;--air-bg:#6B5720;--earth:#E3F5E6;--earth-bg:#2C6B48;--sefirah:#EDE6FB;--sefirah-bg:#564585;
+  --fire-solid:#8F4F22;--water-solid:#2F6CA3;--air-solid:#7D6623;--earth-solid:#317A51;--on-solid:#FFFFFF;
+  --bm-skin:#2F5A4F;--bm-edge:#6F9A8D;--bm-org:#CFE3CF;--bm-lung:rgba(255,255,255,.08);--bm-heart:#9A5A3C;--bm-heart-l:#FCE6D6;--bm-hl:rgba(207,227,207,.34);
+}
 :root{
-  --forest:oklch(0.29 0.04 172); --forest-soft:oklch(0.45 0.05 172);
-  --gold:oklch(0.69 0.08 82); --gold-light:oklch(0.82 0.07 85); --gold-deep:oklch(0.55 0.07 78);
-  --sage:oklch(0.8 0.035 160);
-  --bg:oklch(0.975 0.008 85); --fg:oklch(0.32 0.025 165); --muted:oklch(0.5 0.025 165);
-  --border:oklch(0.9 0.02 85); --on-dark:oklch(0.98 0.01 85);
-  --shadow-card:0 1px 2px color-mix(in oklab,var(--forest) 8%,transparent),0 12px 28px -18px color-mix(in oklab,var(--forest) 45%,transparent);
-  --shadow-card-hover:0 2px 4px color-mix(in oklab,var(--forest) 8%,transparent),0 22px 40px -20px color-mix(in oklab,var(--forest) 55%,transparent);
+  --ds-fs:1rem;--ds-tap:max(44px,2.75rem);--ds-r:.9rem;--ds-pill:1.7rem;--ds-line:color-mix(in oklab,var(--ds-link) 40%,transparent);--ds-soft:color-mix(in oklab,var(--ds-link) 25%,var(--ds-border));
+  --ds-serif:"Frank Ruhl Libre",Georgia,serif;--ds-sans:"Assistant",system-ui,sans-serif;--nav-w:11.5rem;
+  --forest:var(--ds-link);--forest-dark:var(--ds-link);--forest-deep:var(--ds-link);--ink:var(--ds-ink);--sage:var(--ds-soft);
+  --cream:var(--ds-page);--cream-soft:var(--ds-card);--paper:var(--ds-card);--surface-page:var(--ds-page);--surface-reading:var(--ds-card);
+  --line:var(--ds-border);--border-reading:var(--ds-border);--muted-ink:var(--ds-muted);--text-secondary:var(--ds-muted);
+  --gold:var(--ds-link);--gold-soft:var(--ds-link);--gold-deep:var(--ds-link);--serif:var(--ds-serif);
+  --radius:.9rem;--shadow:none;--shadow-hover:none;--shadow-reading:none;
+  --reflect:var(--ds-ink);--reflect-bg:var(--ds-box);--practice:var(--ds-ink);--practice-bg:var(--ds-box);
 }
 *{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:'Assistant',sans-serif;background:var(--bg);color:var(--fg);min-height:100dvh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
-.serif{font-family:'Frank Ruhl Libre',serif}
+html{font-size:17px}
+html,html[data-ys-font]{zoom:1!important;width:auto!important}
+@media screen{
+html[data-ys-font="0"]{font-size:15.5px}
+html[data-ys-font="2"]{font-size:19px}
+html[data-ys-font="3"]{font-size:21px}
+#ysFontBtn,#ysFontMenu,.topbar{display:none!important}
+}
+body{margin:0;padding:0 var(--nav-w) 0 0;background:var(--ds-page);color:var(--ds-ink);font:400 1rem/1.5 var(--ds-sans);overflow-wrap:anywhere}
+button,input,textarea{font-family:var(--ds-sans)}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0;padding:0}
 a{color:inherit}
-.hero{position:relative;overflow:hidden;color:var(--on-dark);
-  background:radial-gradient(120% 90% at 50% -20%,color-mix(in oklab,var(--gold-light) 32%,transparent),transparent 60%),linear-gradient(180deg,var(--forest),oklch(0.25 0.035 172))}
-.hero-mark{display:none!important;pointer-events:none;position:absolute;bottom:-6rem;left:50%;width:30rem;height:30rem;transform:translateX(-50%);color:var(--gold-light);opacity:.15}
-.hero-mark svg{width:100%;height:100%}
-.hero-mark circle{fill:var(--forest)}
-.hero::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--gold-light) 60%,transparent),transparent)}
-.hero-in{position:relative;max-width:64rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem}
-.hero-logo{display:inline-block;line-height:0}.hero-logo img{height:28px;width:auto}
-.hero-c{margin-top:2rem;text-align:center}
-.hero-tree{display:block;width:max-content;margin:0 auto .7rem;line-height:0}
-.hero-tree span{display:block;width:64px;height:64px;background:#fff;-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
-@media(min-width:768px){.hero-tree span{width:76px;height:76px}}
-html[data-pal="sand"] .hero-tree span,html[data-pal="sage"] .hero-tree span{background:#1F3A33}
-
-.dates{min-height:1.5rem;font-size:15px;letter-spacing:.02em;color:color-mix(in oklab,var(--gold-light) 90%,transparent);margin:0}
-.dates .dot{margin:0 .5rem;opacity:.5}
-h1{margin:.5rem 0 0;font-family:'Frank Ruhl Libre',serif;font-weight:400;font-size:3rem;line-height:1.15}
-.motto{margin:.75rem 0 0;font-family:'Frank Ruhl Libre',serif;font-size:1.125rem;letter-spacing:.05em;color:color-mix(in oklab,var(--gold-light) 85%,transparent)}
-.tabs{margin:2rem auto 0;display:flex;gap:4px;max-width:24rem;padding:6px;border-radius:999px;background:color-mix(in oklab,var(--on-dark) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--gold-light) 20%,transparent);backdrop-filter:blur(4px)}
-.tabs button{flex:1;min-height:44px;border:0;border-radius:999px;padding:0 1.25rem;font:inherit;font-size:17px;cursor:pointer;background:transparent;color:color-mix(in oklab,var(--on-dark) 90%,transparent);transition:background .2s,color .2s}
-.tabs button:hover{background:color-mix(in oklab,var(--on-dark) 10%,transparent)}
-.tabs button[aria-selected="true"]{background:var(--on-dark);color:var(--forest);box-shadow:0 4px 10px rgba(0,0,0,.15)}
-.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-main{flex:1;width:100%;max-width:64rem;margin:0 auto;padding:2.5rem 1rem}
-.group+.group{margin-top:2.5rem}
-.gtitle{display:flex;align-items:center;gap:.75rem;margin:0 0 1rem;padding:0 .25rem;font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.5rem;color:var(--forest)}
-.gtitle .bul{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:var(--gold)}
-.group.sage .gtitle .bul{background:var(--sage)}
-.gtitle .ln{height:1px;flex:1;background:linear-gradient(to left,color-mix(in oklab,var(--gold) 40%,transparent),transparent)}
-.grid{display:grid;gap:.75rem}
-.card{position:relative;display:flex;align-items:center;border-radius:1.5rem;background:#fff;box-shadow:var(--shadow-card),0 0 0 1px color-mix(in oklab,var(--border) 70%,transparent);transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-card-hover),0 0 0 1px color-mix(in oklab,var(--gold) 50%,transparent)}
-.card a{display:flex;flex:1;min-width:0;align-items:center;gap:1rem;padding:1rem;border-radius:1.5rem;text-decoration:none;outline:none}
-.card a:focus-visible{box-shadow:0 0 0 3px var(--gold)}
-.tile{display:grid;place-items:center;width:56px;height:56px;flex-shrink:0;border-radius:1.5rem;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--gold-light) 30%,transparent);background:linear-gradient(160deg,var(--forest-soft),var(--forest));color:var(--gold-light);transition:transform .3s}
-.tile.gold{background:linear-gradient(160deg,var(--gold-light),var(--gold));color:var(--forest)}
-.card:hover .tile{transform:scale(1.05)}
-.tile svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tile svg.ic-foot{width:40px;height:40px;fill:currentColor;stroke-width:1}
-.txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.name{font-size:1.125rem;font-weight:600;line-height:1.35;color:var(--fg)}
-.desc{font-size:15px;line-height:1.35;color:var(--muted)}
-.chev{margin-inline-start:auto;font-size:1.5rem;color:var(--gold);transition:transform .2s}
-.card:hover .chev{transform:translateX(-4px)}
-.share{margin-inline-end:1rem;flex-shrink:0;border-radius:999px;border:1px solid color-mix(in oklab,var(--gold) 50%,transparent);background:color-mix(in oklab,var(--gold-light) 15%,transparent);padding:6px 16px;font:inherit;font-size:.875rem;color:var(--gold-deep);cursor:pointer;transition:background .2s,color .2s}
-.share:hover{background:color-mix(in oklab,var(--gold-light) 35%,transparent);color:var(--forest)}
-.share:focus-visible{outline:3px solid var(--gold)}
-footer{width:100%;max-width:64rem;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;border-top:1px solid color-mix(in oklab,var(--gold) 20%,transparent);padding:1.5rem 1rem;text-align:center;font-size:.875rem;color:var(--muted)}
-footer .me{color:var(--fg)} footer .sep{color:color-mix(in oklab,var(--gold) 60%,transparent)}
-footer .site{color:var(--gold-deep);text-decoration:underline dotted;text-underline-offset:4px}
-footer .site:hover{color:var(--gold)}
-.soc{display:flex;flex-basis:100%;justify-content:center;gap:8px}
-.soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid color-mix(in oklab,var(--gold) 35%,transparent);color:var(--gold-deep);transition:background .2s}
-.soc a:hover{background:color-mix(in oklab,var(--gold) 10%,transparent);color:var(--gold)}
-.soc svg{width:18px;height:18px}
-#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--forest);color:var(--on-dark);padding:10px 18px;border-radius:12px;font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:640px){.grid{gap:1rem}.card a{padding:1.25rem}.tile{width:64px;height:64px}.soc{flex-basis:auto;margin-inline-start:8px}}
-@media(min-width:768px){.hero-mark{left:12%;width:34rem;height:34rem}.hero-in{padding:2rem 1.25rem 3.5rem}.hero-logo img{height:44px}.hero-c{margin-top:2.5rem}h1{font-size:3.75rem}.motto{font-size:1.25rem}main{padding:3.5rem 1.25rem}.grid{grid-template-columns:1fr 1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-/* כותרת נמוכה יותר */
-.hero-in{padding:1rem 1.25rem 1.6rem}
-.hero-c{margin-top:1.1rem}
-h1{font-size:2.6rem;margin-top:.3rem}
-.motto{margin-top:.4rem}
-.tabs{margin-top:1.2rem}
-@media(min-width:768px){
-  .hero-in{padding:1.4rem 1.25rem 1.9rem}
-  .hero-logo{position:absolute;top:50%;right:clamp(1.25rem,2vw,2rem);transform:translateY(-50%)}
-  .hero-logo img{height:48px}
-  .hero-c{margin-top:0}
-  h1{font-size:3.25rem}
-  .motto{font-size:1.15rem}
-  .tabs{margin-top:1.25rem}
-  .hero-mark{width:26rem;height:26rem;bottom:-7rem}
+img{max-width:100%}
+:is(button,a,summary,[tabindex]):focus-visible{outline:2px solid var(--ds-ring);outline-offset:2px}
+::selection{background:var(--ds-active)}
+.ds-ic{display:block;width:1.2em;height:1.2em;flex-shrink:0}
+.shell{max-width:66rem;margin:0 auto;padding:1.5rem 1.75rem 5rem}
+html[data-ds-w="wide"] .shell{max-width:none}
+/* תפריט צד */
+.ds-nav{position:fixed;top:0;bottom:0;right:0;z-index:60;display:flex;flex-direction:column;gap:.25rem;width:var(--nav-w);padding:1rem .6rem;border-inline-end:1px solid var(--ds-border);background:var(--ds-card);overflow-y:auto}
+.ds-nav-brand{padding:.2rem .9rem .8rem;font:500 1.2rem/1.5 var(--ds-serif)}
+.ds-nav button:not(.ask-open),.ds-nav-link{display:flex;align-items:center;gap:.5rem;width:100%;min-height:var(--ds-tap);padding:.2rem .9rem;border:0;border-radius:var(--ds-r);background:none;color:var(--ds-muted);font-size:1rem;font-weight:600;text-align:start;text-decoration:none;cursor:pointer}
+.ds-nav .ds-nav-link{min-height:2.2rem;font-size:.85rem;font-weight:400}
+.ds-nav :is(button,a):hover{color:var(--ds-ink)}
+.ds-nav-link:hover,.ds-nav-end button:is(:hover,[aria-expanded="true"]){background:var(--ds-active)}
+.ds-nav button[aria-current],.ds-tabbar button[aria-current]{background:var(--ds-active)!important;color:var(--ds-active-ink)!important;font-weight:700!important}
+.ds-nav-end{margin-top:auto;padding-top:.6rem;border-top:1px solid var(--ds-border)}
+.ds-tabbar{display:none}
+/* כותרת */
+.ds-head{display:grid;gap:.9rem;margin-bottom:1.4rem}
+.ds-title{display:flex;align-items:center;gap:.3rem;min-height:2.2rem}
+.ds-title h1{flex:1;font:500 1.7rem/1.25 var(--ds-serif)}
+.ds-icon-btn{display:none;place-items:center;min-width:var(--ds-tap);min-height:var(--ds-tap);padding:0;border:0;border-radius:50%;background:none;color:var(--ds-muted);cursor:pointer}
+.ds-icon-btn .ds-ic{width:1.45rem;height:1.45rem}
+.ds-seg{display:flex;flex-wrap:wrap;gap:.2rem;width:fit-content;max-width:100%;padding:.25rem;border:1px solid var(--ds-border);border-radius:1.15rem;background:var(--ds-box)}
+.ds-seg[hidden]{display:none}
+.ds-seg button{flex:0 1 auto;min-height:var(--ds-tap);padding:.2rem 1rem;border:0;border-radius:var(--ds-r);background:none;color:var(--ds-muted);font-size:.95rem;font-weight:600;cursor:pointer}
+.ds-seg button:hover{color:var(--ds-ink)}
+.ds-seg button[aria-pressed="true"]{background:var(--ds-active);color:var(--ds-active-ink);font-weight:700}
+/* הגדרות */
+.ds-label{margin:.9rem 0 .3rem;font-size:.875rem;font-weight:700;color:var(--ds-muted)}
+.ds-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:var(--ds-tap);padding:.4rem 1.25rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer}
+#dsPanel{position:fixed;right:calc(var(--nav-w) + .8rem);bottom:.8rem;z-index:1601;width:20rem;padding:.8rem 1rem 1rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);box-shadow:0 .8rem 2rem rgb(0 0 0/.14)}
+#dsPanel .ds-seg{width:auto}
+#dsPanel .ds-seg button{flex:1 1 auto;padding-inline:.6rem}
+.ds-sheet-title{font:500 1.2rem/1.4 var(--ds-serif)}
+.ds-backdrop{display:none}
+@media (max-width:760px){
+body{padding:0}
+.shell{padding:1.1rem .8rem calc(9rem + env(safe-area-inset-bottom,0px))}
+.ds-head{margin-bottom:1.1rem}
+.ds-nav{display:none}
+.ds-icon-btn{display:grid}
+.ds-seg{width:auto}.ds-seg button{flex:1 1 auto;padding-inline:.5rem}
+.ds-tabbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.15rem;padding:.4rem .4rem max(.4rem,calc(env(safe-area-inset-bottom,0px) - 16px));border-top:1px solid var(--ds-border);background:var(--ds-card)}
+.ds-tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;min-width:0;min-height:max(52px,3.25rem);padding:.3rem .1rem;border:0;border-radius:var(--ds-r);background:none;color:var(--ds-muted);font-size:max(12.75px,.75rem);font-weight:600;line-height:1.3;white-space:nowrap;cursor:pointer}
+html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
+.ds-tabbar .ds-ic{width:1.25rem;height:1.25rem}
+.ds-backdrop{display:block;position:fixed;inset:0;z-index:1600;background:rgb(0 0 0/.35)}
+#dsPanel{inset-inline:0;right:0;bottom:0;width:auto;padding:1rem 1rem calc(1.4rem + env(safe-area-inset-bottom,0px));border-width:1px 0 0;border-radius:1.4rem 1.4rem 0 0;box-shadow:none}
 }
 
-/* ===== כיווני צבע לבדיקה: ?pal=sand / sage / earth / petrol ===== */
-html[data-pal="sand"]{--hero1:#EFE5D1;--hero2:#E4D6BB;--hfg:#1F3A33;--hmut:#6B5A3C;--t1:#2F5A4D;--t2:#1E3B35;--tfg:#EBD9AE}
-html[data-pal="sage"]{--hero1:#E3ECE1;--hero2:#CFDDCB;--hfg:#1F3A33;--hmut:#4F6B5D;--t1:#4E7A66;--t2:#2F5A4D;--tfg:#F1EAD8}
-html[data-pal="earth"]{--hero1:#5A4636;--hero2:#43342A;--hfg:#F7EFE2;--hmut:#E2C79A;--t1:#7A6048;--t2:#5A4636;--tfg:#F0D9AE}
-html[data-pal="petrol"]{--hero1:#24434B;--hero2:#1A3238;--hfg:#FFFFFF;--hmut:#EEF4F2;--t1:#3C6670;--t2:#24434B;--tfg:#E9D8AE}
-html[data-pal] .hero{background:radial-gradient(120% 90% at 50% -20%,rgba(255,255,255,.18),transparent 60%),linear-gradient(180deg,var(--hero1),var(--hero2));color:var(--hfg)}
-html[data-pal] .hero .dates,html[data-pal] .hero .motto{color:var(--hmut)}
-html[data-pal] .hero-mark{color:var(--hmut)}
-html[data-pal] .hero-mark circle{fill:var(--hero2)}
-html[data-pal] .tile:not(.gold){background:linear-gradient(160deg,var(--t1),var(--t2));color:var(--tfg)}
-html[data-pal="sand"] .tabs,html[data-pal="sage"] .tabs{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(31,58,51,.12)}
-html[data-pal="sand"] .tabs button,html[data-pal="sage"] .tabs button{color:#1F3A33}
-html[data-pal="sand"] .tabs button[aria-selected="true"],html[data-pal="sage"] .tabs button[aria-selected="true"]{background:#1F3A33;color:#fff}
-html[data-pal="earth"] .tabs button[aria-selected="true"]{color:#43342A}
-html[data-pal="petrol"] .tabs button[aria-selected="true"]{color:#1A3238}
-html[data-pal="sand"] .hero-logo img,html[data-pal="sage"] .hero-logo img{filter:none}
-html[data-pal="petrol"] .hero .dates,html[data-pal="petrol"] .hero .motto{color:#EEF4F2;opacity:1}
-html[data-pal="petrol"] .hero .dates .dot{opacity:.7}
-html[data-pal="petrol"] .hero-mark{color:#9FBDB8}
-html[data-pal="petrol"] .tabs{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
-html[data-pal="petrol"] .tabs button{color:#FFFFFF;font-weight:500}
-html[data-pal="petrol"] .tabs button[aria-selected="true"]{background:#FFFFFF;color:#1A3238;font-weight:600}
+/* האתר המאוחד */
+:root{--nav-w:13.4rem}
+.shell{max-width:63rem}
+.ds-nav{padding:1rem .95rem}
+.ds-nav :is(button,a):focus-visible{outline-offset:-2px}
+@media screen and (min-width:761px){html:not(.nf-off) body .nf-tgl{right:calc(var(--nav-w) - 50px)!important}}
+.ds-nav-brand{display:flex;align-items:center;gap:.5rem;padding:.35rem .9rem 0;margin-bottom:1.5rem}
+.ds-nav .ask-open{margin-bottom:1.1rem}
+.ds-nav button:not(.ask-open){white-space:nowrap}
+.k-tree{flex:none;width:1.7rem;height:1.7rem;background:var(--ds-link);-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
+.k-hero{display:grid;justify-items:center;gap:.15rem;margin:0 0 1.1rem;text-align:center}
+.k-hero .k-tree{width:3.3rem;height:3.3rem}
+.k-date{margin-top:.5rem;color:#75560F;font-weight:600}html[data-ds=white] .k-date{color:#0F6B75}html[data-ds=forest] .k-date{color:#E9CF97}
+.k-verse{font:500 1.35rem/1.5 var(--ds-serif)}
+.k-search{display:flex;align-items:center;gap:.6rem;width:100%;min-height:3.1rem;margin-bottom:1.6rem;padding:.6rem 1.1rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-field);color:var(--ds-muted);font-size:1rem;text-align:start;cursor:pointer}
+.k-search:hover{border-color:var(--ds-ring)}
+.k-sec{margin-bottom:1.9rem}
+.k-sec>h2{margin-bottom:.75rem;font:500 1.3rem/1.35 var(--ds-serif)}
+.k-lead{margin-bottom:1.2rem;line-height:1.65}
+.k-grid{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:.8rem}
+.k-card{display:flex;align-items:center;gap:.4rem;min-width:0;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card)}
+.k-card:hover{border-color:var(--ds-soft)}
+.k-main{display:flex;flex:1;align-items:center;gap:.8rem;min-width:0;min-height:4.6rem;padding:.8rem 1rem;border:0;border-radius:var(--ds-r);background:none;color:var(--ds-ink);font-size:1rem;text-align:start;text-decoration:none;cursor:pointer}
+.k-av{display:grid;flex:none;place-items:center;width:2.7rem;height:2.7rem;border-radius:50%;background:var(--ds-active);color:var(--ds-active-ink)}
+.k-tx{display:grid;gap:.05rem;min-width:0}
+.k-tx b{font-weight:600;line-height:1.35}
+.k-tx span{color:var(--ds-muted);font-size:.9rem;line-height:1.4}
+.k-card .n{flex:none;margin-inline-end:1.1rem;color:var(--ds-muted);font-size:.9rem}
+.k-share{flex:none;min-height:2.4rem;margin-inline-end:.9rem;padding:.2rem .9rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:none;color:var(--ds-link);font-size:.9rem;font-weight:600;cursor:pointer}
+.k-share:hover{background:var(--ds-active)}
+@media (min-width:761px){
+.home .k-head,.k-ishome .ds-head{display:none}
+.k-tiles .k-card{flex-direction:column;align-items:stretch;gap:0;padding-bottom:0}
+.k-tiles .k-main{flex-direction:column;justify-content:center;gap:.55rem;padding:1rem .9rem .95rem;text-align:center}
+.k-tiles .k-tx{justify-items:center}
+.k-tiles .k-share{align-self:center;margin:0 0 .95rem;padding-inline:1.4rem}
+.k-tiles .k-card:has(.k-share) .k-main{padding-bottom:.8rem}
+}
+/* קופסאות קריאה */
+.k-boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-bottom:1.6rem}
+.k-boxes.one{grid-template-columns:minmax(0,1fr)}
+.k-box{min-width:0;padding:1.05rem 1.25rem 1.15rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);line-height:1.7}
+.k-box.w{grid-column:1/-1}
+.k-box>h3{margin-bottom:.35rem;font:500 1.15rem/1.4 var(--ds-serif)}
+.k-box>h3 .ds-ic{display:inline-block;width:1.05em;height:1.05em;margin-inline-end:.4rem;vertical-align:-.15em}
+.k-box h4{margin:.9rem 0 .2rem;font-size:1rem;font-weight:600}
+.k-box h4:first-child{margin-top:0}
+.k-box p+p,.k-box ul+p,.k-box p+ul,.k-body p+p{margin-top:.6rem}
+.k-box :is(ul,ol),.k-body :is(ul,ol){margin-top:.35rem;padding-inline-start:1.2rem}
+.k-box li,.k-body li{margin-bottom:.25rem}
+.k-box strong,.k-body strong,.k-box b,.k-body b{font-weight:600}
+.k-box a:not(.k-chip),.k-body a:not(.k-chip){color:var(--ds-link);text-decoration:underline}
+.k-foot-box{background:var(--ds-active);border-color:transparent}
+.k-foot-box,.k-foot-box>h3{color:var(--ds-active-ink)}
+.k-ask{font-family:var(--ds-serif);font-size:1.1rem}
+.k-body h4,.k-body h3{margin:1rem 0 .25rem;font:500 1.1rem/1.4 var(--ds-serif)}
+.k-body{padding:.1rem 1.25rem 1.2rem;line-height:1.7}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.6rem}
+.boxes .box{padding:.8rem 1rem;border-radius:var(--ds-r);background:var(--ds-box)}
+.boxes .box h4{margin:0 0 .2rem;font:600 1rem/1.4 var(--ds-sans)}
+.sw{display:inline-block;width:.85rem;height:.85rem;margin-inline-end:.45rem;border:1px solid var(--ds-border);border-radius:50%;vertical-align:-.08em}
+.dg{overflow-x:auto;margin:.8rem 0}
+.dg table{border-collapse:collapse;min-width:40rem;font-size:.95rem}
+.dg :is(td,th){padding:.5rem .7rem;border:1px solid var(--ds-border);font-weight:400;text-align:start;vertical-align:top}
+.dg th{background:var(--ds-box);font-weight:600}
+.k-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:-.6rem 0 1.1rem}
+.k-tag{display:inline-flex;align-items:center;min-height:1.9rem;padding:.1rem .8rem;border-radius:var(--ds-pill);background:var(--sefirah-bg);color:var(--sefirah);font-size:.92rem;font-weight:600;text-decoration:none}
+.k-tag.fire{background:var(--fire-bg);color:var(--fire)}.k-tag.water{background:var(--water-bg);color:var(--water)}.k-tag.air{background:var(--air-bg);color:var(--air)}.k-tag.earth{background:var(--earth-bg);color:var(--earth)}
+.k-back{display:inline-flex;align-items:center;gap:.35rem;min-height:2.4rem;margin-bottom:.7rem;padding:.2rem 1rem .2rem 1.1rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.92rem;font-weight:600;cursor:pointer}
+.k-back .ds-ic{transform:scaleX(-1)}
+.k-h{margin-bottom:.9rem;font:500 1.6rem/1.3 var(--ds-serif)}
+.k-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-bottom:1.1rem}
+.k-tabs a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.2rem;padding:.4rem;border:2px solid transparent;border-radius:var(--ds-r);font-size:1.05rem;font-weight:600;text-decoration:none}
+.k-tabs a[aria-current]{border-color:currentColor}
+.k-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem}
+.k-pills .k-chip[aria-current]{background:var(--ds-primary);border-color:var(--ds-primary);color:var(--ds-primary-ink)}
+.k-acc{margin-bottom:.6rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card)}
+.k-acc>summary{display:flex;align-items:center;gap:.6rem;min-height:3.2rem;padding:.6rem 1.1rem;border-radius:var(--ds-r);font-weight:600;list-style:none;cursor:pointer}
+.k-acc>summary::-webkit-details-marker{display:none}
+.k-acc>summary .n{margin-inline-start:auto;color:var(--ds-muted);font-size:.9rem;font-weight:400}
+.k-acc>summary .ds-ic{flex:none;color:var(--ds-muted);transition:transform .2s}
+.k-acc>summary>.ds-ic:last-child{margin-inline-start:auto}
+.k-acc>summary .n+.ds-ic:last-child{margin-inline-start:0}
+.k-acc[open]>summary .ds-ic{transform:rotate(180deg)}
+.k-acc small{display:block;color:var(--ds-muted);font-size:.9rem;font-weight:400}
+.k-two-acc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;align-items:start}
+.k-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.k-acc>.k-chips{padding:.2rem 1.1rem 1.1rem}
+.k-chip{display:inline-flex;align-items:center;min-height:2.4rem;padding:.25rem 1rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.95rem;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer}
+.k-chip:hover{background:var(--ds-active)}
+.k-seg{margin-bottom:1.2rem}
+.k-seg a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ds-tap);padding:.2rem 1rem;border-radius:var(--ds-r);color:var(--ds-muted);font-size:.95rem;font-weight:600;text-decoration:none}
+.k-seg a[aria-current]{background:var(--ds-active);color:var(--ds-active-ink);font-weight:700}
+/* לבן בצבע: לכל אזור בתפריט גוון משלו, במסגרות, בכותרות ובקופסאות. רק באתר הזה, והלבן הנקי נשאר לבחירה */
+html[data-ds=white][data-tint] [data-a]{--ds-link:var(--ds-ink);--ds-ring:var(--a);--ds-primary:var(--a);--ds-active-ink:var(--ds-ink);--ds-active:color-mix(in oklab,var(--t,var(--a)) 16%,#fff);--ds-box:color-mix(in oklab,var(--t,var(--a)) 7%,#fff);--ds-border:color-mix(in oklab,var(--t,var(--a)) 46%,#fff);--ds-line:color-mix(in oklab,var(--t,var(--a)) 60%,#fff);--ds-soft:color-mix(in oklab,var(--t,var(--a)) 80%,#fff)}
+[data-a=more]{--a:#0F5A62;--t:#14939E}[data-a=home]{--a:#0F5A62;--t:#14939E}[data-a=map]{--a:#0F6B75;--t:#14939E}[data-a=foot]{--a:#B45F06;--t:#F28C1E}[data-a=elements]{--a:#4B4BB5;--t:#4B4BB5}[data-a=cond]{--a:#0B6FA8;--t:#0B6FA8}[data-a=treat]{--a:#7A3E9D;--t:#9A4FD0}[data-a=tools]{--a:#2B6B3C;--t:#2F9E55}[data-a=patients]{--a:#7A5600;--t:#D9A21B}[data-a=fire]{--a:#A8431C;--t:#A8431C}[data-a=water]{--a:#0A55A8;--t:#0A55A8}[data-a=air]{--a:#7A5600;--t:#7A5600}[data-a=earth]{--a:#1B6B45;--t:#1B6B45}
+html[data-ds=white][data-tint] [data-a] :is(.k-av,.k-foot-box>h3 .ds-ic,.k-fold.foot>summary span>.ds-ic),html[data-ds=white][data-tint] :is(.ds-nav,.ds-tabbar) [data-a][aria-current] .ds-ic{color:var(--a)}html[data-ds=white][data-tint] .shell :is(.k-pl::before,.k-pl::after){background:var(--a)}html[data-ds=white][data-tint] .shell :is(.k-seg a,.k-tx span){color:var(--ds-ink)}
+html[data-ds=white][data-tint] .ds-nav .ask-open{color:var(--ds-ink)!important}
+/* כותרות מתקפלות, עם פלוס שהופך לסגירה */
+.k-pl{position:relative;flex:none;width:1.5rem;height:1.5rem;margin-inline-start:auto;border:1px solid var(--ds-line);border-radius:50%;transition:transform .2s}
+.k-pl::before,.k-pl::after{content:"";position:absolute;top:50%;left:50%;width:.6rem;height:1.5px;background:var(--ds-link);transform:translate(-50%,-50%)}
+.k-pl::after{transform:translate(-50%,-50%) rotate(90deg)}
+.k-acc>summary .n+.k-pl{margin-inline-start:0}
+.k-acc[open]>summary>.k-pl{transform:rotate(45deg)}
+.k-folds{margin-bottom:1.6rem}.k-boxes .k-folds,.k-boxes>.k-acc{margin-bottom:0}.k-folds>.k-acc:last-child{margin-bottom:0}
+.k-fold>summary{font:500 1.12rem/1.4 var(--ds-serif)}.k-fold>summary .n{font-family:var(--ds-sans)}
+.k-fold>summary span>.ds-ic{display:inline-block;width:1.05em;height:1.05em;margin-inline-end:.45rem;color:inherit;vertical-align:-.15em}
+.k-fold.foot{background:var(--ds-active);border-color:transparent;color:var(--ds-active-ink)}
+.k-boxes.in{gap:.6rem;margin:0;padding:.1rem .9rem .95rem}
+.k-boxes.in .k-box{border:0;background:var(--ds-box)}
+.k-fold.foot .k-box{background:var(--ds-card);color:var(--ds-ink)}
+.k-in{padding:.1rem .9rem .95rem;line-height:1.7}.k-in>p{margin:0 .3rem .8rem}.k-in>h4{margin:1rem .3rem .2rem;font-weight:600;font-size:1rem}.k-in .k-acc{background:var(--ds-page)}.k-in>.k-charts{margin-top:0}
+.k-box a.k-tag{color:inherit;text-decoration:none}.k-box a.k-tag.fire{color:var(--fire)}.k-box a.k-tag.water{color:var(--water)}.k-box a.k-tag.air{color:var(--air)}.k-box a.k-tag.earth{color:var(--earth)}
+.k-tags.in{margin:0 0 .7rem}
+.k-long{max-width:44rem}.k-long:has(>.k-in){max-width:none;padding:0}
+.k-q{cursor:text}.k-q input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ds-ink);font:inherit}.k-q input::placeholder{color:var(--ds-muted)}.k-q:focus-within{border-color:var(--ds-ring)}
+[hidden]{display:none!important}
+/* הבית: אילן היום */
+.h-head{display:flex;align-items:center;gap:.9rem;margin-bottom:1.5rem}.h-head .k-tree{width:3.1rem;height:3.1rem}.h-head .k-date{margin-top:.1rem}.h-head .k-search{flex:1;width:auto;max-width:26rem;margin:0 auto 0 0}
+.h-main{display:grid;grid-template-columns:17.5rem minmax(0,1fr) minmax(0,1.02fr);gap:2.2rem;align-items:center}
+.h-tree{display:block;width:100%;height:auto;max-height:32rem;overflow:visible}
+.h-tree line{stroke:var(--ds-border);stroke-width:1.5}
+.h-n{cursor:pointer;outline:none}.h-n .dot{fill:color-mix(in oklab,var(--c) 13%,var(--ds-card));stroke:var(--c);stroke-width:1.6;transition:fill .5s,stroke-width .3s}.h-n.daat .dot{stroke-dasharray:3 4}
+.h-n text{fill:var(--ds-ink);font:500 17px var(--ds-serif);pointer-events:none}.h-n.daat text{font-size:15px}
+.h-n .hal{fill:var(--c);opacity:0;transform-box:fill-box;transform-origin:center}
+.h-n:hover .dot,.h-n:focus-visible .dot{stroke-width:3}.h-n.sel .dot{stroke-width:3;fill:color-mix(in oklab,var(--c) 26%,var(--ds-card))}
+.h-n.today .hal{opacity:.2;animation:hB 9s ease-in-out infinite}.h-n.lit .dot{fill:color-mix(in oklab,var(--c) 45%,var(--ds-card));stroke-width:3}.h-n.lit .hal{opacity:.28;transform:scale(1.35);transition:transform 1.2s,opacity 1.2s}
+html[data-ds=forest] .h-n .dot{stroke:color-mix(in oklab,var(--c) 60%,var(--ds-ink))}
+@keyframes hB{0%,100%{transform:scale(1.02)}50%{transform:scale(1.42)}}
+.h-lb{display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;font-size:.95rem}.h-lb i{flex:none;width:.6rem;height:.6rem;border-radius:50%;background:var(--c)}
+.h-panel{min-height:17.5rem}.h-panel h2{font:500 3.1rem/1.15 var(--ds-serif)}.h-q{margin:.8rem 0 1.1rem;font:500 1.4rem/1.45 var(--ds-serif)}
+.h-panel .tone{border-color:var(--c);background:color-mix(in oklab,var(--c) 14%,var(--ds-card))}
+.h-panel.br{display:grid;justify-items:center;align-content:center;gap:.25rem;text-align:center}
+.h-orb{position:relative;display:grid;place-items:center;width:9.5rem;height:9.5rem;margin-bottom:.5rem}.h-rings{position:absolute;inset:0;transform:scale(.8);animation:h-idle 9s ease-in-out infinite alternate}.h-orb.run .h-rings{animation:none}
+.h-rings i{--tl:oklch(.606 .1 204);position:absolute;inset:0;border:1px solid color-mix(in oklab,var(--tl) 55%,#fff);background:color-mix(in oklab,var(--tl) 6%,transparent);border-radius:47% 53% 51% 49%/52% 47% 53% 48%;animation:h-drift 46s linear infinite}.h-rings i:nth-child(2){inset:13%;border-radius:53% 47% 48% 52%/47% 53% 47% 53%;animation-duration:34s;animation-direction:reverse}.h-rings i:nth-child(3){inset:27%;border-radius:49% 51% 54% 46%/53% 48% 52% 47%;animation-duration:26s}
+.h-orb b{position:relative;display:block;width:32%;height:32%}.h-orb b svg{display:block;width:100%;height:100%}
+@keyframes h-idle{from{transform:scale(.8)}to{transform:scale(.94)}}@keyframes h-drift{to{transform:rotate(360deg)}}
+.h-now{font:500 1.25rem/1.4 var(--ds-serif)}.h-panel.br .k-chips{justify-content:center;margin-top:.7rem}
+.h-mid .h-b{margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid var(--ds-border)}.h-list .h-b+.h-b{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--ds-border)}
+.h-v{display:block;color:var(--ds-ink);font:500 1.3rem/1.7 var(--ds-serif);text-decoration:none}
+.h-list h3,.h-ex summary span{font:500 1.25rem/1.4 var(--ds-serif)}.h-list p{line-height:1.6}
+.h-ex summary{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;list-style:none;cursor:pointer}.h-ex summary::-webkit-details-marker{display:none}.h-ex[open] .k-pl{transform:rotate(45deg)}.h-ex div p+p{margin-top:.6rem}
+.h-lbr{display:flex;justify-content:space-between;align-items:center;gap:.6rem}.h-alt,.h-more{min-height:2.2rem;padding:0;border:0;background:none;color:var(--ds-link);font:600 .95rem/2.2rem var(--ds-sans);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;cursor:pointer}
+.h-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1.6rem;margin-top:1.7rem;padding-top:1.3rem;border-top:1px solid var(--ds-border)}.h-strip .h-lb{margin-bottom:.6rem}
+#kDay{min-height:34rem}
+@media (min-width:761px) and (max-width:1180px){.h-main{grid-template-columns:15rem minmax(0,1fr)}.h-list{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}.h-list .h-b+.h-b{margin:0;padding:0;border:0}}
+@media (max-width:760px){
+.h-head{display:block;margin-bottom:1.2rem}.h-head .k-tree{display:block;width:3rem;height:3rem;margin-bottom:.5rem}.h-head .k-verse{font-size:1.3rem}.h-head .k-search{display:none}
+.h-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 1rem;align-items:start}.h-mid{display:contents}#hPanel{align-self:center;min-width:0}.h-list,.h-mid .h-b{grid-column:1/-1}.h-mid .h-b{margin-top:0}
+.h-n text{font-size:22px}.h-n.daat text{font-size:19px}.h-n .dot{r:36px}.h-n.daat .dot{r:27px}.h-n .hal{r:37px}.h-tree line{stroke-width:2}
+.h-alt,.h-more{min-height:44px;line-height:44px}.h-main{grid-template-columns:minmax(0,10.5rem) minmax(0,1fr)}.h-tw{overflow:hidden;padding:2px}html[data-ys-font="3"] .h-main{grid-template-columns:minmax(0,1fr)}html[data-ys-font="3"] .h-tw{width:13rem;max-width:100%;margin:0 auto}html[data-ys-font="3"] #hPanel{text-align:center}html[data-ys-font="3"] #hPanel :is(.h-lb,.k-chips){justify-content:center}
+.h-panel{min-height:0}.h-panel h2{font-size:2.4rem}.h-q{margin:.5rem 0 .8rem;font-size:1.2rem}.h-panel .h-orb{width:7.5rem;height:7.5rem}.h-strip{margin-top:1.3rem}
+.h-panel .k-chips{gap:.4rem}.h-panel .k-chip{padding-inline:.8rem}
+}
+/* נשימה ושעון על מסך מלא */
+#kBox.k-nsh{grid-template-rows:auto minmax(0,1fr)}#kBox.k-nsh header{justify-content:space-between;border:0;background:none}.k-nsh .k-seg{margin:0}.k-nsh .k-back{margin:0}
+.n-in{display:flex;flex-direction:column;align-items:center;gap:1.1rem;overflow:auto;padding:.5rem 1rem calc(1.6rem + env(safe-area-inset-bottom,0px))}.n-in>:first-child{margin-top:auto}.n-in>:last-child{margin-bottom:auto}
+.n-br{display:grid;justify-items:center;gap:.2rem;text-align:center}.k-nsh .h-orb{width:min(78vw,46vh,30rem);height:min(78vw,46vh,30rem);margin-bottom:.9rem}
+/* ההסבר מופיע רק במעבר עכבר על העיגול או השעון, ובטלפון בנגיעה */
+.k-nsh .h-now{min-height:1.4em;font-size:2rem;line-height:1.4}.k-nsh .h-cnt{min-height:1.5em}.k-nsh .h-cnt,.n-note{opacity:0;transition:opacity .4s}.k-nsh .h-orb,.n-ck{cursor:pointer;-webkit-tap-highlight-color:transparent}.k-nsh.hint :is(.h-cnt,.n-note){opacity:1}
+@media (hover:hover){.k-nsh .h-orb:hover~.h-cnt,.n-ck:hover+.n-note{opacity:1}}
+.k-nsh .h-now{font-size:1.7rem}.k-nsh .h-cnt{font-size:1.25rem}
+.n-go{justify-content:center;min-width:9rem;min-height:3.1rem;background:var(--ds-active);font-size:1.1rem}
+.n-set{width:min(27rem,100%);margin-bottom:0}.n-steps{padding:.1rem 1.1rem 1.1rem}.n-pre{margin-bottom:.8rem}.n-pre [aria-pressed=true]{background:var(--ds-primary);border-color:var(--ds-primary);color:var(--ds-primary-ink)}
+.n-st{display:flex;align-items:center;gap:.7rem;padding:.35rem 0}.n-st span{flex:1}.n-st b{min-width:2.4rem;font-weight:600;text-align:center}.n-st button{width:2.75rem;height:2.75rem;border:1px solid var(--ds-line);border-radius:50%;background:var(--ds-card);color:var(--ds-ink);font-size:1.35rem;line-height:1;cursor:pointer}.n-st button:disabled{opacity:.35;cursor:default}.n-steps p{margin-top:.6rem;line-height:1.55}
+#kBox.k-dark.ck{background:#000;color:#fff}.n-ck{width:min(88vw,66vh,38rem);height:auto;color:#fff}.n-ck g{transform-box:view-box;transform-origin:150px 150px}.n-ck .hh,.n-ck .mm{fill:#fff}.n-ck .ss{stroke:#fff;stroke-width:2;stroke-linecap:round;transition:transform .22s cubic-bezier(.34,1.8,.64,1)}.n-ck .ss circle{fill:#000}.n-cw{position:relative;display:grid}.n-note{position:absolute;top:calc(100% + 1.2rem);left:50%;width:min(24rem,88vw);transform:translateX(-50%);pointer-events:none;font-size:1.1rem;line-height:1.6;text-align:center}
+#kBox.ck .ds-seg{border-color:#444;background:#161616}#kBox.ck .ds-seg button{color:#ddd}#kBox.ck .ds-seg button[aria-pressed=true]{background:#3a3a3a;color:#fff}
+@media (orientation:landscape) and (max-height:500px){.n-in{gap:.6rem;padding-top:0}.n-br{position:relative}.k-nsh .h-orb{width:52vh;height:52vh;margin:0}.k-nsh .h-now,.k-nsh .h-cnt{position:absolute;top:32%;inset-inline-start:calc(100% + 1.5rem);white-space:nowrap}.k-nsh .h-cnt{top:52%}.n-ck{width:62vh}.n-note{top:calc(100% + .3rem);width:min(44rem,92vw);font-size:1rem}}
+/* לימוד, פסוקים, שמות ויומן */
+.k-row{margin:-.5rem 0 1.1rem}
+.k-fav .ds-ic{width:1rem;height:1rem;margin-inline-end:.4rem}.k-fav[aria-pressed=true]{background:var(--ds-active)}.k-fav[aria-pressed=true] .ds-ic{fill:currentColor}
+.k-pasuk{margin:0;padding:1rem 1.1rem;border-radius:var(--ds-r);background:var(--ds-box);text-align:center}.k-pasuk+.k-pasuk{margin-top:.6rem}
+.k-pasuk blockquote{margin:0;font:500 1.35rem/1.75 var(--ds-serif)}.k-pasuk figcaption{margin-top:.3rem;font-size:.95rem}
+.k-in>.k-say{margin:0;padding:.75rem .3rem;font:500 1.15rem/1.6 var(--ds-serif)}.k-say+.k-say{border-top:1px solid var(--ds-border)}
+.k-shem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-bottom:1.9rem}
+.k-shem a{display:grid;justify-items:center;gap:.6rem;padding:1.2rem 1rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);color:var(--ds-ink);text-decoration:none}.k-shem a:hover{background:var(--ds-box)}
+.k-shem svg{width:100%;max-width:11rem;height:4.6rem}.k-shem span{font:500 1.1rem/1.4 var(--ds-serif)}
+.k-ot{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.5rem}.k-ot a{display:grid;place-items:center;aspect-ratio:1;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);color:var(--ds-ink)}.k-ot a:hover{background:var(--ds-box)}.k-ot svg{width:62%;height:62%}
+#kBox.k-dark{grid-template-rows:auto minmax(0,1fr) auto;background:#101513;color:#F3EFE4}#kBox.k-dark header{border-color:#33403B;background:none}
+.k-stage{display:grid;place-items:center;min-height:0;padding:1.5rem}.k-stage svg{width:min(56rem,100%);max-height:100%;height:100%;filter:drop-shadow(0 0 1.6rem rgb(255 244 214/.35));animation:kGlow 9s ease-in-out infinite}.k-stage.ot svg{width:min(24rem,80%)}
+@keyframes kGlow{50%{filter:drop-shadow(0 0 2.8rem rgb(255 244 214/.7))}}
+.k-cap{max-width:40rem;margin:0 auto;padding:0 1.3rem 1.8rem;font-size:1.1rem;line-height:1.7;text-align:center}.k-step{display:flex;justify-content:center;gap:.7rem;padding:0 1rem 1.8rem}
+#kBox.k-dark :is(.k-back,.k-chip){border-color:#6B7A73;background:none;color:#F3EFE4}
+.k-date-in{display:flex;align-items:center;gap:.7rem;margin-bottom:1.1rem}.k-date-in input{min-height:2.75rem;padding:.3rem .9rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-field);color:var(--ds-ink);font:inherit}
+.k-yq{display:grid;gap:.4rem;margin:.4rem .3rem 1.1rem}.k-yq textarea{width:100%;padding:.7rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-field);color:var(--ds-ink);font:inherit;line-height:1.6;resize:vertical;field-sizing:content;min-height:5.4rem}
+@media (max-width:760px){.k-shem{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.k-ot{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* המפות */
+.k-map{display:grid;grid-template-columns:22rem minmax(0,1fr);gap:1rem;align-items:start}
+.k-map.foot{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.k-fig{position:sticky;top:1rem;padding:1rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);text-align:center}
+.k-fig>svg{display:block;height:min(32rem,calc(100vh - 11rem));margin:0 auto;max-width:100%}
+.k-lab{min-height:1.6rem;margin-top:.5rem;font-weight:600}
+.bm-body path{fill:var(--bm-skin);stroke:var(--bm-edge);stroke-width:1.2;stroke-linejoin:round}
+.bm-organs{fill:none;stroke:var(--bm-org);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.bm-organs .o-lungs path{fill:var(--bm-lung)}.bm-organs .o-heart{fill:var(--bm-heart);stroke:var(--bm-heart-l)}
+.kz{cursor:pointer;outline:none}
+.kz :is(path,ellipse,rect){fill:transparent;stroke:transparent;transition:fill .15s}
+.kz:is(:hover,:focus-visible,.on) :is(path,ellipse,rect){fill:var(--bm-hl);stroke:var(--ds-link);stroke-width:1.2}
+.kz rect.t{stroke:none!important;fill:transparent!important}
+.k-ft{position:relative}
+.k-ft img{display:block;width:100%;height:auto;border-radius:.6rem;background:#fff}
+.k-ft svg{position:absolute;inset:0;width:100%;height:100%}
+.k-ft .kz:is(:hover,:focus-visible,.on) path{fill:rgba(38,112,84,.38);stroke:#1E3B35;stroke-width:2}
+.k-side .k-boxes{grid-template-columns:minmax(0,1fr)}
+.k-side .k-grid{--c:2!important;gap:.6rem}
+/* תרשימים */
+.k-charts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.k-side .k-charts,.k-box .k-charts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.8rem}
+.k-chart{display:grid;gap:.45rem;align-content:start;padding:.6rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);color:var(--ds-ink);font-size:.92rem;font-weight:600;line-height:1.35;text-align:center;text-decoration:none}
+.k-chart:hover{border-color:var(--ds-ring)}
+.k-chart img{width:100%;height:9rem;object-fit:contain;border-radius:.5rem;background:#fff}
+.k-body>.k-chart,.k-body [data-chart] .k-chart{max-width:15rem;margin-top:.7rem}
+#kBox{position:fixed;inset:0;z-index:1850;display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--ds-page)}
+#kBox header{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid var(--ds-border);background:var(--ds-card)}
+#kBox h2{flex:1;font:500 1.2rem/1.3 var(--ds-serif)}
+#kBox .in{display:grid;grid-template-columns:minmax(0,1fr);overflow:auto;padding:1rem;gap:1rem;align-items:start;touch-action:pan-x pan-y pinch-zoom}
+#kBox .in.st{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#kBox img{display:block;max-width:100%;max-height:calc(100vh - 7rem);margin:0 auto;border-radius:.6rem;background:#fff;cursor:zoom-in}
+#kBox.z .in{grid-template-columns:auto}#kBox.z img{max-width:none;max-height:none;width:200%;cursor:zoom-out}#kBox.z .k-box{display:none}
+.k-svg svg{display:block;max-width:100%;height:auto;margin:0 auto}
+#kFloat{position:fixed;left:1rem;bottom:1rem;z-index:55;display:flex;padding:.15rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-card);box-shadow:0 .2rem .8rem rgb(0 0 0/.1)}
+#kFloat[hidden],#kFloat [hidden]{display:none}
+#kFloat button{display:grid;place-items:center;width:2.2rem;height:2.2rem;border:0;border-radius:50%;background:none;color:var(--ds-link);cursor:pointer}
+#kFloat button:hover{background:var(--ds-active)}
+#kFloat .ds-ic{width:1.05rem;height:1.05rem}
+#kFloat [data-back] .ds-ic{transform:scaleX(-1)}
+.only-mob{display:none}
+#kToast{position:fixed;bottom:1.6rem;left:50%;z-index:1900;display:flex;align-items:center;gap:.6rem;max-width:calc(100vw - 2rem);padding:.6rem 1.1rem .6rem 1.3rem;border:1px solid var(--ds-border);border-radius:1.2rem;background:var(--ds-card);color:var(--ds-ink);box-shadow:0 .5rem 1.6rem rgb(0 0 0/.12);opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .2s,transform .2s,visibility .2s}
+#kToast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#kToast i{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ds-active);color:var(--ds-active-ink)}
+@media (max-width:1180px){.k-map,.k-map.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k-charts{grid-template-columns:repeat(3,minmax(0,1fr))}.k-grid{--c:2!important}.k-tiles .k-grid{--c:3!important}}
+@media (max-width:760px){
+.k-grid,.k-tiles .k-grid{--c:1!important;gap:.6rem}
+.k-side .k-grid,.k-duo .k-grid,.only-mob .k-grid{--c:2!important}
+section.only-mob{display:block}
+.k-ishome .ds-head{margin-bottom:-3.1rem}
+.k-hero .k-tree{width:3.6rem;height:3.6rem}
+:is(.only-mob,.k-duo,.k-side) .k-main{min-height:4rem;padding:.6rem .7rem;gap:.55rem}
+:is(.only-mob,.k-duo,.k-side) .k-av{width:2.2rem;height:2.2rem}
+:is(.only-mob,.k-duo) .k-tx b,.k-side .k-tx b{font-size:.95rem}
+.k-duo .k-tx span{display:none}
+.k-duo .k-card{flex-direction:column;align-items:stretch}.k-duo .k-share{margin:0 .7rem .7rem}
+.k-chip,.k-share,.k-back{min-height:44px}
+.k-boxes,.k-two-acc,.boxes,.k-map,.k-map.foot,#kBox .in.st{grid-template-columns:minmax(0,1fr)}
+.k-box{padding:1rem 1.05rem 1.1rem}
+.k-tabs{gap:.4rem}.k-tabs a{font-size:1rem;white-space:nowrap}.k-tabs .ds-ic{display:none}
+.k-cats .k-grid{--c:2!important}.k-cats .k-main{min-height:3.5rem;padding:.5rem .8rem}.k-cats .k-card .n{margin-inline-end:.8rem}.k-cats .k-tx b{font-size:.95rem}
+.k-fig{position:static;padding:.7rem}
+.k-fig>svg{height:26rem}
+.k-map.det .k-fig{display:none}
+.k-charts,.k-box .k-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.k-seg a{flex:1 1 auto;padding-inline:.6rem;text-align:center}
+#kFloat{left:.7rem;bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}#kFloat button{width:44px;height:44px}
+#kToast{bottom:calc(5.6rem + env(safe-area-inset-bottom,0px));width:max-content}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.h-n.today .hal{opacity:.25;transform:scale(1.25)}}
+@media print{.ds-nav,.ds-tabbar,#kToast,#kFloat{display:none!important}body{padding:0}}
+/* שאלה וחיפוש */
+@media screen{
+.ask-open{display:flex;align-items:center;gap:.5rem;width:100%;min-height:var(--ds-tap);margin:0 0 .5rem;padding:.4rem .9rem;border:1px solid var(--ds-line)!important;border-radius:var(--ds-pill)!important;background:var(--ds-box)!important;color:var(--ds-link)!important;font:600 .95rem/1.4 var(--ds-sans);cursor:pointer}
+.ask-open:hover{background:var(--ds-active)!important}
+.ask-wrap[hidden]{display:none}
+.ask-back{position:fixed;inset:0;z-index:1700;background:rgb(0 0 0/.28)}
+.ask{position:fixed;z-index:1701;top:0;bottom:0;right:var(--nav-w);width:min(30rem,calc(100vw - var(--nav-w)));display:flex;flex-direction:column;background:var(--ds-page);color:var(--ds-ink);border-inline-end:1px solid var(--ds-border);box-shadow:0 0 2rem rgb(0 0 0/.12);font:400 1rem/1.6 var(--ds-sans);text-align:start;animation:askIn .18s ease}
+@keyframes askIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.ask *{box-sizing:border-box}
+.ask button{font-family:var(--ds-sans);cursor:pointer}
+.ask-top{display:flex!important;align-items:center;gap:.5rem;padding:1rem 1.2rem .4rem;background:none!important;position:static!important;border:0!important}
+.ask-top h2{flex:1;margin:0;font:500 1.4rem/1.3 var(--ds-serif)!important;color:var(--ds-ink)!important}
+.ask-x{display:grid;place-items:center;width:var(--ds-tap);height:var(--ds-tap);border:0;border-radius:50%;background:none;color:var(--ds-muted)}
+.ask-x:hover{background:var(--ds-active);color:var(--ds-active-ink)}
+.ask-new{min-height:2.4rem;padding:.2rem .9rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.9rem;font-weight:600}
+.ask-new[hidden],.ask-go[hidden],.ask-hints[hidden]{display:none!important}
+.ask-form{display:grid;gap:.6rem;padding:.4rem 1.2rem 1rem;border-bottom:1px solid var(--ds-border)}
+.ask-field{position:relative}
+.ask-field .ds-ic{position:absolute;right:.9rem;top:.95rem;color:var(--ds-muted)}
+.ask-q{display:block;width:100%;min-height:3.1rem;padding:.7rem 2.8rem .7rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-field);color:var(--ds-ink);font:400 max(16px,1rem)/1.6 var(--ds-sans);resize:none;outline:none}
+.ask-q:focus{border-color:var(--ds-ring)}
+.ask-q::placeholder{color:var(--ds-muted);opacity:1}
+.ask-go{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:var(--ds-tap);padding:.4rem 1.25rem;border:0;border-radius:var(--ds-pill);background:var(--ds-primary);color:var(--ds-primary-ink);font-size:.95rem;font-weight:600}
+.ask-go:hover{background:color-mix(in oklab,var(--ds-primary) 88%,var(--ds-card))}
+.ask-note{margin:0!important;color:var(--ds-muted);font-size:.85rem!important;line-height:1.5!important}
+.ask-note:empty{display:none}
+.ask-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:1rem 1.2rem 1.5rem}
+.ask-hints,.ask-src{display:flex;flex-wrap:wrap;gap:.5rem}
+.ask-hint{min-height:2.4rem;padding:.25rem .9rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.9rem;font-weight:600;text-align:start}
+.ask-hint:hover{background:var(--ds-active)}
+.ask-res h3{margin:0 0 .6rem!important;font:500 1.2rem/1.3 var(--ds-serif)!important;color:var(--ds-ink)!important}
+.ask-none{color:var(--ds-muted)}
+.ask-row{display:grid;gap:.1rem;width:100%;margin:0 0 .6rem;padding:.75rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);color:var(--ds-ink);text-align:start}
+.ask-row:hover{background:var(--ds-active)}
+.ask-row strong{font-size:1rem;font-weight:600}
+.ask-kind{color:var(--ds-muted);font-size:.85rem}
+.ask-snip{color:var(--ds-ink);font-size:.9rem;line-height:1.55}
+.ask-me{width:fit-content;max-width:88%;margin:0 0 .7rem!important;padding:.55rem .9rem;border-radius:var(--ds-r);background:var(--ds-active);color:var(--ds-active-ink);white-space:pre-wrap}
+.ask-ans{margin:0 0 1.1rem;padding:.9rem 1rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card)}
+.ask-ans p{margin:0 0 .7rem!important;font-size:1rem!important;line-height:1.7!important;color:var(--ds-ink)!important}
+.ask-ans p:last-child{margin-bottom:0!important}
+.ask-ref{min-width:1.45rem;height:1.45rem;margin:0 .15rem;padding:0 .3rem;border:0;border-radius:.75rem;background:var(--ds-active);color:var(--ds-active-ink);font-size:.78rem;font-weight:600;line-height:1;vertical-align:.1em}
+.ask-src{margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--ds-border)}
+}
+@media screen and (max-width:760px){
+.ask-back{display:none}
+.ask{inset:0;width:auto;right:0;border:0;box-shadow:none;padding-top:env(safe-area-inset-top,0px)}
+.ask-body{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
+body.ask-on{overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){.ask{animation:none}}
+@media print{.ask-wrap,.ask-open{display:none!important}}
 
-/* ===== שני עיצובים בהירים, כמו אתר הקליניקה ===== */
-html[data-pal="cream"]{--bg:#F1ECE1;--fg:#24352F;--muted:#55625C;--border:#E0DED5;--hero1:#FBF8F1;--hero2:#FBF8F1;--hfg:#1E3B35;--hmut:#55625C;--t1:#2C5148;--t2:#1E3B35;--tfg:#F1E4BF}
-html[data-pal="sage"]{--bg:#F1ECE1;--fg:#24352F;--muted:#55625C;--border:#D6DBD2;--hero1:#E1E6DE;--hero2:#E1E6DE;--hfg:#1E3B35;--hmut:#4A5A50;--t1:#2C5148;--t2:#1E3B35;--tfg:#F1E4BF}
-html[data-pal="white"]{--bg:#FFFFFF;--fg:#1F2430;--muted:#566070;--border:#D5D9E0;--forest:#0F5A62;--hero1:#E4EFF0;--hero2:#CBDFE1;--hfg:#0F3D43;--hmut:#566070;--t1:#1C7079;--t2:#0F5A62;--tfg:#FFFFFF}
-html[data-pal="white"] .card{box-shadow:0 0 0 1px #D5D9E0,0 10px 24px -20px rgba(15,90,98,.5)}
-html[data-pal="white"] .gtitle{color:#0F3D43}
-html:is([data-pal="cream"],[data-pal="white"],[data-pal="sage"]) .hero{background:linear-gradient(180deg,var(--hero1),var(--hero2));color:var(--hfg);border-bottom:1px solid var(--border)}
-html:is([data-pal="cream"],[data-pal="white"],[data-pal="sage"]) .hero-tree span{background:var(--hfg)}
-html:is([data-pal="cream"],[data-pal="white"],[data-pal="sage"]) .hero-mark{color:var(--hfg);opacity:.09}
-html:is([data-pal="cream"],[data-pal="white"],[data-pal="sage"]) .tabs{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--border)}
-html:is([data-pal="cream"],[data-pal="white"],[data-pal="sage"]) .tabs button{color:var(--hfg)}
-html:is([data-pal="cream"],[data-pal="sage"]) .tabs button[aria-selected="true"]{background:#1E3B35;color:#fff}
-html[data-pal="white"] .tabs button[aria-selected="true"]{background:#0F5A62;color:#fff}
-/* כפתור הגדרות */
-#ysFontBtn,#ysFontMenu{display:none!important}
-.kset{position:absolute;top:.9rem;left:.9rem;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--hmut,#EEF4F2);display:grid;place-items:center;cursor:pointer}
-.kset:hover{background:rgba(255,255,255,.12)}
-.kset svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-html:is([data-pal="cream"],[data-pal="white"],[data-pal="sand"],[data-pal="sage"]) .kset:hover{background:rgba(0,0,0,.06)}
-.kpanel{position:absolute;top:3.6rem;left:.9rem;z-index:30;width:min(19rem,calc(100vw - 1.8rem));background:#fff;color:#1F3A33;border-radius:16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06);padding:1rem;display:none;text-align:right}
-.kpanel.open{display:block}
-.kpanel p{margin:0 0 .45rem;font-weight:600;font-size:.95rem}
-.kpanel .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border:1px solid #E0DED5;border-radius:14px;background:#F6F4EE;margin-bottom:1rem}
-.kpanel .seg:last-child{margin-bottom:0}
-.kpanel .seg button{min-height:44px;border:0;border-radius:10px;background:none;font:inherit;font-size:.95rem;color:#55625C;cursor:pointer}
-.kpanel .seg button[aria-pressed="true"]{background:#fff;color:#1F3A33;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media screen{.ds-claude{width:.95rem!important;height:.95rem!important}.ds-icon-btn .ds-claude{width:1.3rem!important;height:1.3rem!important}.ask-go .ds-ic{width:.95rem;height:.95rem}}
 
-/* פס קטן של הלשוניות כשגוללים */
-.ktabs{position:fixed;top:0;inset-inline:0;z-index:40;display:flex;justify-content:center;padding:.45rem 1rem calc(.45rem);background:var(--hero2,#1A3238);box-shadow:0 6px 18px -10px rgba(0,0,0,.35);transform:translateY(-110%);transition:transform .22s ease}
-.ktabs.on{transform:none}
-.ktabs .tabs{margin:0;max-width:20rem;width:100%;padding:4px}
-.ktabs .tabs button{min-height:36px;font-size:15px}
-html:not([data-pal]) .ktabs{background:var(--forest)}
-html:is([data-pal="cream"],[data-pal="white"],[data-pal="sand"],[data-pal="sage"]) .ktabs{background:var(--hero1,#fff);border-bottom:1px solid var(--border)}
-@media (prefers-reduced-motion:reduce){.ktabs{transition:none}}
+/* ask2 */
+@media screen{
+@media (min-width:761px){.ask-wrap.has-talk .ask{width:min(48rem,calc(100vw - var(--nav-w)))}}
+.ask-wrap.has-talk .ask-hints{display:none}
+.ask-row,.ask-hint,.ask-chart{text-decoration:none}
+.ask-res h3:not(:first-child){margin-top:1.2rem!important}
+.ask-stop{min-height:2.4rem;padding:.2rem 1.1rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-link);font-size:.9rem;font-weight:600;justify-self:center}
+.ask-stop[hidden]{display:none}
+.ask-me{scroll-margin-top:.5rem}
+.ask-ans .ask-h{margin:1.5rem 0 .5rem!important;font:500 1.2rem/1.35 var(--ds-serif)!important;color:var(--ds-ink)!important}
+.ask-ans .ask-h:first-child{margin-top:0!important}
+.ask-list{display:grid;gap:.55rem;margin:0 0 .8rem!important;padding:0 1.6rem 0 0!important}
+.ask-list li{font-size:1rem;line-height:1.7;color:var(--ds-ink);padding-inline-start:.2rem}
+.ask-list li::marker{color:var(--ds-link);font-weight:600}
+.ask-ans p.ask-gen{padding:.6rem .85rem;border-radius:.75rem;background:var(--ds-box);border:1px dashed var(--ds-line)}
+.ask-ans p.ask-st{color:var(--ds-muted)!important}
+a.ask-ref{display:inline-grid;place-items:center;text-decoration:none}
+.ask-charts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(9.5rem,45%),1fr));gap:.6rem;margin-bottom:.4rem}
+.ask-chart{display:grid;align-content:start;gap:.4rem;padding:.5rem;border:1px solid var(--ds-border);border-radius:.75rem;background:var(--ds-box);color:var(--ds-link);font-size:.9rem;font-weight:600;line-height:1.4;text-align:start}
+.ask-chart img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:.5rem;background:#fff}
+.ask-chart:hover{border-color:var(--ds-primary)}
+.ask-mini{grid-template-columns:auto minmax(0,1fr);column-gap:.7rem;align-items:center;margin-bottom:.4rem;padding:.5rem .8rem;background:var(--ds-box)}
+.ask-mini .ask-kind{grid-column:2}
+.ask-num{grid-row:1/span 2;display:grid;place-items:center;min-width:1.7rem;height:1.7rem;border-radius:.85rem;background:var(--ds-active);color:var(--ds-active-ink);font-size:.82rem;font-weight:600}
+.ask-copy{margin-top:.9rem}
+}
+/* חזרה, למעלה וסגירה: גלולה אחת קטנה עם אייקונים בלבד */
+@media screen{
+#dsFloat{position:fixed;left:1rem;bottom:1rem;z-index:55;display:flex;align-items:center;padding:.15rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-card);box-shadow:0 3px 12px rgb(0 0 0/.07);direction:ltr}
+#dsFloat:not(:has(#navBack:not([hidden]),#fabTools:not([hidden]),.ys-back.show,.scroll-top.show)){display:none}
+#dsFloat #fabTools{position:static!important;display:contents!important}
+#dsFloat #fabTools[hidden]{display:none!important}
+html body #dsFloat button{position:static!important;display:grid!important;place-items:center;width:2.2rem!important;height:2.2rem!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:none!important;box-shadow:none!important;color:var(--ds-muted)!important;font-size:0!important;opacity:1;transform:none!important;cursor:pointer}
+html body #dsFloat button:hover{background:var(--ds-active)!important;color:var(--ds-active-ink)!important}
+html body #dsFloat button[hidden],html body #dsFloat :is(.ys-back,.scroll-top):not(.show){display:none!important}
+#dsFloat svg{width:1.05rem;height:1.05rem;stroke-width:2;margin:0}
+#dsFloat .fab-t,#dsFloat .nav-back span{display:none!important}
+}
+@media screen and (max-width:760px){
+#dsFloat{left:.7rem;bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}
+html body #dsFloat button{width:44px!important;height:44px!important}
+}
+@media print{#dsFloat{display:none}}
 
-/* קבוצות מקופלות: עוד כלים, לי בלבד */
-details.group.fold > summary{list-style:none;cursor:pointer;user-select:none}
-details.group.fold > summary::-webkit-details-marker{display:none}
-details.group.fold > summary .cnt{font-family:'Assistant',sans-serif;font-size:.85rem;color:var(--muted,#55625C);border:1px solid var(--border,#E0DED5);border-radius:999px;padding:0 .6rem;line-height:1.6}
-details.group.fold > summary .fch{width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .2s;margin-inline-start:.25rem;opacity:.7;flex:none}
-details.group.fold[open] > summary .fch{transform:rotate(135deg)}
-details.group.fold > summary:focus-visible{outline:2px solid var(--forest);outline-offset:4px;border-radius:8px}
-details.group.small > summary{font-size:1.15rem}
-details.group.small .card{min-height:0}
-@media (min-width:1000px){ .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))!important} }
-@media (min-width:1000px) and (max-width:1279px){ .grid.g3 .card .share{padding-inline:.7rem} .grid.g3 .card .desc{font-size:.85rem} }
-
-/* פס עליון דק כשהכותרת יוצאת מהמסך: הכותרת, ומימינה העץ בקטן */
-.kbar{position:fixed;top:0;inset-inline:0;z-index:40;height:calc(52px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 60px 0;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--hero1,#16332D);color:var(--hfg,#F7F4EA);border-bottom:1px solid var(--border,rgba(255,255,255,.15));box-shadow:0 6px 18px -14px rgba(0,0,0,.4);transform:translateY(-100%);transition:transform .22s ease;pointer-events:none}
-.kbar.on{transform:none;pointer-events:auto}
-.kbar .t{width:26px;height:26px;flex:none;background:currentColor;-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
-.kbar b{font:500 1.2rem 'Frank Ruhl Libre',Georgia,serif;white-space:nowrap}
-.kbar .kg{position:absolute;left:10px;top:calc(4px + env(safe-area-inset-top,0px));width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
-.kbar .kg svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:reduce){.kbar{transition:none}}
-@media print{.kbar{display:none}}
-
-/* קו תחתון דק ועדין לכל הקישורים */
-html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text-underline-offset:.22em!important;text-decoration-color:rgba(120,110,95,.45)!important}
-@supports (color: color-mix(in oklab, red 50%, blue)){html body *:not(#a):not(#b):not(#c){text-decoration-color:color-mix(in oklab,currentColor 40%,transparent)!important}}
 </style>
+<style id="ysPre">html:not(.ys-ready) body{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add("ys-ready")},1500)</script>
 </head>
 <body>
-<header class="hero">
-  <button type="button" class="kset" id="kset" aria-label="הגדרות" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-  <div class="hero-in">
-    <div class="hero-c">
-      <a class="hero-tree" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" aria-label="יובל שניר, לאתר"><span></span></a>
-      <p class="dates" id="dates"></p>
-      <h1>אתרי הקליניקה</h1>
-      <p class="motto">עֵץ חַיִּים הִיא לַמַּחֲזִיקִים בָּהּ</p>
-    </div>
-  </div>
-</header>
-<div class="kpanel" id="kpanel" role="dialog" aria-label="הגדרות"></div>
-
-<main id="panel"></main>
-<footer>
-  <span class="me">יובל שניר</span><span class="sep">·</span><span>רפלקסולוג ומטפל הוליסטי</span><span class="sep">·</span>
-  <a class="site" href="https://www.yuvalsnir.co.il" target="_blank" rel="noopener" dir="ltr">yuvalsnir.co.il</a>
-  <span class="soc">
-    <a href="https://www.instagram.com/yuvalsnir.holistic" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
-    <a href="https://www.facebook.com/yuvalsnir.holistic" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M14.5 8.5h2.2V5.4h-2.6c-2.2 0-3.6 1.4-3.6 3.7v1.6H8v3.1h2.5v6.3h3.3v-6.3h2.4l.4-3.1h-2.8V9.4c0-.6.3-.9.7-.9Z"/></svg></a>
-  </span>
-</footer>
-<div id="toast" role="status" aria-live="polite"></div>
+<nav class="ds-nav" id="dsNav" aria-label="ניווט ראשי"></nav>
+<nav class="ds-tabbar" id="dsTabbar" aria-label="ניווט ראשי"></nav>
+<div class="shell" id="shell">
+  <div class="ds-head"><div class="ds-title"><h1 id="dsTitle"></h1>
+    <button type="button" class="ds-icon-btn" data-find aria-label="חיפוש"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg></button>
+    <button type="button" class="ds-icon-btn" data-set aria-label="הגדרות" aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg></button></div></div>
+  <main id="main"></main>
+</div>
+<div id="kFloat" class="no-print" hidden><button type="button" data-back aria-label="חזרה"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button><button type="button" data-up aria-label="לראש הדף"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg></button></div>
+<div id="kToast" role="status" aria-live="polite"></div>
 <script>
-const IC = {"globe": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M3.6 12h16.8M12 3.4c2.3 2.4 3.4 5.3 3.4 8.6s-1.1 6.2-3.4 8.6c-2.3-2.4-3.4-5.3-3.4-8.6s1.1-6.2 3.4-8.6z\"/></svg>", "idcard": "<svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5.2\" width=\"18\" height=\"13.6\" rx=\"2.6\"/><circle cx=\"8.6\" cy=\"10.6\" r=\"2\"/><path d=\"M5.8 15.6c.5-1.6 1.6-2.4 2.8-2.4s2.3.8 2.8 2.4M13.6 10h4.4M13.6 13.4h3.2\"/></svg>", "users": "<svg viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.4 19.2c0-3.1 2.5-4.8 5.6-4.8s5.6 1.7 5.6 4.8\"/><circle cx=\"17.2\" cy=\"9.4\" r=\"2.4\"/><path d=\"M16 14.6c2.7.3 4.6 1.8 4.6 4.4\"/></svg>", "body": "<svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"4.8\" r=\"2.2\"/><path d=\"M12 7.4v6.2M12 10.2 8 12.6M12 10.2l4 2.4M12 13.6l-2.6 5.2M12 13.6l2.6 5.2\"/></svg>", "sheet": "<svg viewBox=\"0 0 24 24\"><rect x=\"6\" y=\"4.4\" width=\"12\" height=\"16\" rx=\"2.6\"/><path d=\"M9.6 4.4V3.3h4.8v1.1M9 10h6M9 13.4h6M9 16.8h3.4\"/></svg>", "leaf": "<svg viewBox=\"0 0 24 24\"><path d=\"M20 4.2C10.4 4.2 4.4 9 4.4 15c0 3 2 5 5 5 6 0 10.6-6 10.6-15.8Z\"/><path d=\"M4.2 20c3.8-6 8.4-10 13.4-12.2\"/></svg>", "heart": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 20.2s-6.4-4-6.4-8.9a3.7 3.7 0 0 1 6.4-2.6 3.7 3.7 0 0 1 6.4 2.6c0 4.9-6.4 8.9-6.4 8.9Z\"/></svg>", "lungs": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 3.8v7.4\"/><path d=\"M12 11.2c0-3-2.4-4.6-4.9-4.6S3 8.6 3 11.6c0 3 2.4 4.1 4.9 4.1 2.1 0 4.1-1.6 4.1-4.5Z\"/><path d=\"M12 11.2c0-3 2.4-4.6 4.9-4.6s4.1 2 4.1 5c0 3-2.4 4.1-4.9 4.1-2.1 0-4.1-1.6-4.1-4.5Z\"/></svg>", "grid": "<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2.2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2.2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2.2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2.2\"/></svg>", "flame": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 3.2c1.6 4.1 5 5.7 5 9.6a5 5 0 0 1-10 0c0-3.9 3.4-5.5 5-9.6Z\"/><path d=\"M12 20a2.6 2.6 0 0 1-2.6-2.6c0-1.6 1.6-2.4 2.6-4 1 1.6 2.6 2.4 2.6 4A2.6 2.6 0 0 1 12 20Z\"/></svg>", "scale": "<svg viewBox=\"0 0 24 24\"><path d=\"M12 4v16M7.2 20h9.6M12 7 6 9.2l3 5.2L12 9.2l3 5.2 3-5.2L12 7\"/></svg>", "wind": "<svg viewBox=\"0 0 24 24\"><path d=\"M3 8h11a3 3 0 1 0-3-3\"/><path d=\"M3 13h15a3 3 0 1 1-3 3\"/><path d=\"M3 18h8\"/></svg>", "cal": "<svg viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"5.4\" width=\"16\" height=\"15.2\" rx=\"2.6\"/><path d=\"M8 3.4v4M16 3.4v4M4 10h16\"/></svg>", "eye": "<svg viewBox=\"0 0 24 24\"><path d=\"M2.6 12S6.2 6 12 6s9.4 6 9.4 6-3.6 6-9.4 6-9.4-6-9.4-6Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "book": "<svg viewBox=\"0 0 24 24\"><path d=\"M5 4.6h11.2A2.8 2.8 0 0 1 19 7.4v12.6H7.8A2.8 2.8 0 0 1 5 17.2V4.6Z\"/><path d=\"M5 17.2a2.8 2.8 0 0 1 2.8-2.8H19\"/></svg>", "book2": "<svg viewBox=\"0 0 24 24\"><path d=\"M5 4.6h11.2A2.8 2.8 0 0 1 19 7.4v12.6H7.8A2.8 2.8 0 0 1 5 17.2V4.6Z\"/><path d=\"M5 17.2a2.8 2.8 0 0 1 2.8-2.8H19\"/><path d=\"M12 7.6v5.2M9.6 9.9h4.8\"/></svg>", "foot": "<svg class=\"ic-foot\" viewBox=\"0 0 75 75\"><path d=\"m40.8234863 65.2352982c.1259766-.1367188 3.0976563-3.3808632 3.7539063-7.9531288.2783203-1.9345703.6518555-4.2060547 1.3149414-6.3808594.1210938-.3964844-.1025391-.8154297-.4985352-.9365234-.3950195-.1171875-.8154297.1025391-.9360352.4990234-.6928711 2.2724609-1.0791016 4.6142578-1.3647461 6.6054688-.5874023 4.0878906-3.3325195 7.1054726-3.3291016 7.104496-4.1046104 3.8012695-7.6452065 3.0868378-10.4360371-1.7109413-.2084961-.3583984-.6689453-.4804688-1.0253906-.2714844-.3583984.2080078-.4794922.6669922-.2714844 1.0253906 3.2516061 5.5888328 7.890978 6.5607948 12.7924825 2.0185585z\"/><path d=\"m64.4294434 46.1561928c.3022461-.2822266.3188477-.7568359.0356445-1.0595703l-3.1196289-3.3398438-1.1323242-9.9540997c-.3774414-2.1376953-5.1455078-5.9492188-6.0976563-6.6914063-.3261719-.2539063-.7978516-.1953125-1.0522461.1308594-.2548828.3261719-.1962891.7978516.1298828 1.0527344 2.1787109 1.6992188 5.3388672 4.6113281 5.5361328 5.7226543 1.258236 10.6084138 1.0312424 10.2408792 1.3510743 10.5820314l3.2890625 3.5205078c.2818985.3024368.7570266.3197822 1.0600586.0361328z\"/><path d=\"m24.7336407 40.4452553-7.3779297 4.9501953c-.6953125.546875-1.1889648 1.3222656-1.390625 2.1826172-.4960938 2.1201172-2.3525391 9.2773438-5.4116211 12.3359375-.4748325.4748344-.1306896 1.2802734.5302734 1.2802734.1918945 0 .3837891-.0732422.5302734-.2197266 3.2485352-3.2480469 5.1464844-10.2119141 5.8120117-13.0546875.1259766-.5380859.4223633-1.0039063.8110352-1.3125l7.331543-4.9160156c.3442383-.2304688.4360352-.6962891.2055664-1.0410156-.2314453-.3447266-.6982422-.4365234-1.0405273-.2050781z\"/><path d=\"m21.2531719 49.6005287c.074707.4082031.4638672.6816406.8730469.6025391.1904297-.0341797 4.7387695-.9462891 10.3354511-8.8349609.5029297-.7089844 1.4628906-.9042969 2.1860352-.4404297.7900696.5019531.9841156 1.5721703.409668 2.3164063-2.512207 3.2529297-5.5322285 7.5869141-5.7524433 9.8671875-.7439671 2.6632271-2.2219887 6.4969482-3.7949219 8.8984375-1.905386 2.9083443-2.644104 2.1427879-6.4038086 5.1484413-.7520409.5962906-1.4694042 1.1444778-1.887207 2.015625-.2406387.500946.1304798 1.0742188.6757813 1.0742188.2792969 0 .5478516-.15625.6767578-.4257813.2824898-.5890656.9055119-1.0434265 1.4716797-1.4921875 3.6004753-2.882515 4.5842419-2.2383423 6.7216797-5.4980507 2.0735378-3.1661644 3.9853268-8.8765678 4.0297852-9.5371094.0986328-1.4462891 2.0849628-4.7763672 5.4501972-9.1347656 1.1079597-1.4356384.7454681-3.5187798-.7905273-4.4970703-1.3984375-.8935547-3.2504883-.5253906-4.2163105.8378906-5.1679688 7.2841797-9.3081055 8.2119141-9.387207 8.2275391-.4042971.0771483-.6718752.4667968-.5976565.8720702z\"/><path d=\"m35.8723145 24.29389c.3828125-.1425781.5810547-.5683594.4433594-.9541016-.1396484-.3896484-.5678711-.5966797-.9589844-.4541016-.112793.0400391-2.7617188 1.0371094-2.4008789 5.3730469.0327148.3916016.3608398.6875.746582.6875.4390144 0 .7847862-.3743668.7485352-.8125-.2587891-3.1054687 1.3295898-3.8017578 1.4213867-3.8398437z\"/><path d=\"m37.6237793 47.7050209c.3784561.1822205.8238335.0206795 1.0019531-.3476563 3.4995117-7.2197266-1.0878906-9.7167969-1.1347656-9.7412109-.3637695-.1904297-.8105469-.0488281-1.0048828.3134766-.1938477.3623047-.0556641.8154297.3051758 1.0126953.1367188.0751953 3.3232422 1.9042969.4848633 7.7607422-.1806641.3730469-.0249024.821289.3476562 1.0019531z\"/><path d=\"m62.567627 63.8934975c.1147461.0634766.2382813.0927734.3603516.0927734.7756538 0 1.0372162-1.0365753.3613281-1.4072266-.159668-.0878906-16.0078125-8.9150391-18.4892578-20.8271484-.0185547-.1513672-.46875-3.7197266-1.9501953-6.1279297l-4.340332-5.6621075c-.7294006-.9517403-.5570259-2.3196468.4067383-3.0566406.909668-.6972656 2.2109375-.5683594 2.9628906.2939453 5.3374023 6.1191387 9.1020508 9.3095684 11.1899414 9.4833965.4194336.046875.7758789-.2714844.8100586-.6845703s-.2724609-.7753906-.6850586-.8095703c-1.5913086-.1328125-5.3984375-3.4882793-10.184082-8.975584-1.2705078-1.4570313-3.4692383-1.6777344-5.0087891-.4970703-1.613781 1.2360878-1.9199142 3.5435276-.6821289 5.1582031l4.2963867 5.5976543c1.2651367 2.0644531 1.6914063 5.4287109 1.7055664 5.5234375 2.6333007 12.6552735 18.5693359 21.5273438 19.246582 21.8984376z\"/><path d=\"m49.6315918 15.3026791c-.8427124-1.1633301-2.1375732-1.3007813-2.491333-1.3110352-.2129669-1.8984747-1.822979-3.0135565-3.5840454-2.7006836-.502739-1.4592648-1.989624-2.3560457-3.8642578-1.6140137-.2812195-4.9958391-4.9190445-6.1945038-7.8035297-3.5793457-1.4247093 1.2914076-2.1622734 3.7120066-2.5585938 5.5996094-.1130295.5290737-.4977646 5.4996624-1.2324219 6.4140625-2.8515625 3.5458984-2.1069336 7.6621094-1.4091797 9.7998047.5029297 1.5410156.7363281 3.0546875.6948242 4.4990215l-.2260742 7.7900391c-.012207.4140625.3134766.7587891.7275391.7714844h.0224609c.4038086 0 .7373047-.3212891.7490234-.7285156l.2260742-7.7900391c.046875-1.6171856-.2114258-3.3017559-.7680664-5.006834-.7368164-2.2597656-1.1357422-5.5498047 1.1523438-8.3955078 1.0885258-1.3545761 1.4178638-6.4692688 1.53125-7.0449219.3142471-1.4983807.9566021-3.7624273 2.0986347-4.796875 1.6814308-1.5250206 4.1431274-1.2469969 4.9926758.9824219.7612305 1.9970703.0322266 4.8769531-.605957 6.2226563-.0388794.0820313-.0550537.1679688-.0628662.2532959-.769104-.276001-1.27771-.4417725-1.3814697-.4749756-.3984375-.1259766-.8168945.0898438-.9433594.484375-.1269531.3945313.090332.8173828.484375.9433594 3.8729858 1.2431641 14.0393677 5.3215332 15.4308472 9.4217529-.2521362.609375-.9197998 2.1712646-1.5001831 3.0509033-.2280273.3457031-.1328125.8105469.2128906 1.0390625.3484459.2296276.8131332.1302109 1.0390625-.2128906.8115234-1.2304688 1.7138672-3.4951172 1.7568359-3.6035156.9575119-2.5507813 1.0717773-4.4912109.3383789-5.765625-.4965363-.8621826-1.3698082-1.3802681-2.3210449-1.5041504.0327148-1.1237794-.1981201-2.0439454-.704834-2.74292zm-1.2036133.8955078c.3982544.5629883.6887817 1.7106934.0290527 4.0141602-.6449585-.4682617-1.3366699-.916626-2.0534058-1.3431396.000061-.0003662.0003662-.0007324.0004272-.0010986.7391853-3.8426533.5161896-2.4036961.6751099-3.3758545.0500489.0001219.8586427.0135497 1.348816.7059325zm-3.1572265-2.9628907c.8057442.9405432.2003746 2.4536362-.0615234 3.8574219l-.18573.9956055c-.6323242-.340332-1.2705688-.6633301-1.9016724-.9663086.1816711-1.3625431.4070969-2.9872618.5765991-4.3254395.6100464-.1467285 1.2077637.0119629 1.5723267.4387207zm-6.6323243 1.8212891c.4133301-.87146.8286133-2.2261963.9920044-3.6702881.6032104-.3763428 1.4923706-.7479248 2.1193237-.2037354.3662109.3232422.543457.8818359.4614258 1.4638672l-.513855 3.8167725c-1.1482544-.5115967-2.2261963-.9483643-3.1394653-1.2989502.0264283-.0366211.0605469-.0654297.0805664-.107666zm12.8098145 8.0083008c-.4588623-.6416016-1.0471191-1.2636719-1.7337036-1.8597412.1907349-.5891113.3434448-1.1497803.4460449-1.6724854 1.6358223.3002816 1.6618805 1.9094258 1.2876587 3.5322266z\"/></svg>"};
+const IC = {"home": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /></svg>", "map": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 8v6\" /> <path d=\"m16 21-.59-1.27A32.6 32.6 0 0 0 12 14a32.6 32.6 0 0 0-3.41 5.73L8 21\" /> <path d=\"M5 6s3.5 2 7 2 7-2 7-2\" /> <circle cx=\"12\" cy=\"4\" r=\"1\" fill=\"currentColor\" /></svg>", "foot": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\" /> <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\" /> <path d=\"M16 17h4\" /> <path d=\"M4 13h4\" /></svg>", "elements": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" /> <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" /> <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" /></svg>", "cond": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 2v2\" /> <path d=\"M5 2v2\" /> <path d=\"M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1\" /> <path d=\"M8 15a6 6 0 0 0 12 0v-3\" /> <circle cx=\"20\" cy=\"10\" r=\"2\" /></svg>", "treat": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16\" /> <path d=\"m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95\" /> <path d=\"m2 15 6 6\" /> <path d=\"m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91\" /></svg>", "tools": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" /> <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" /> <path d=\"M5 21h14\" /></svg>", "patients": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" /> <path d=\"M20.7 3.3 9.34 14.66\" /></svg>", "clinic": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /></svg>", "site": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" /></svg>", "card": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M16 2v2\" /> <path d=\"M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2\" /> <path d=\"M8 2v2\" /> <circle cx=\"12\" cy=\"10\" r=\"3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /></svg>", "set": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "search": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" /></svg>", "flame": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" /></svg>", "scale": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v18\" /> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M7 21h10\" /></svg>", "eye": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /></svg>", "sheet": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"M12 11h4\" /> <path d=\"M12 16h4\" /> <path d=\"M8 11h.01\" /> <path d=\"M8 16h.01\" /></svg>", "book": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /></svg>", "cal": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" /></svg>", "leaf": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20\" /> <path d=\"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13\" /></svg>", "heart": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762\" /></svg>", "wind": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" /> <path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" /> <path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" /></svg>", "grid": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" /></svg>", "down": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\" /></svg>", "go": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\" /></svg>", "check": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\" /></svg>", "up": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 12 7-7 7 7\" /> <path d=\"M12 19V5\" /></svg>", "water": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05\" /> <path d=\"M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\" /></svg>", "air": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" /> <path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" /> <path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" /></svg>", "fire": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\" /></svg>", "earth": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\" /></svg>", "x": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" /></svg>", "more": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" /></svg>", "mark": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\" /></svg>", "play": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" /></svg>", "pause": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /> <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /></svg>", "shuffle": "<svg class=\"ds-ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m18 14 4 4-4 4\" /> <path d=\"m18 2 4 4-4 4\" /> <path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" /> <path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" /> <path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" /></svg>"};
+/* ===== התפריט =====  mob: מופיע בסרגל התחתון בטלפון */
+const MENU = [
+  {k:'home', n:'בית', mob:'בית'},
+  {k:'map', n:'מפה ואיברים', mob:'מפה'},
+  {k:'foot', n:'אבחון בכף הרגל', mob:'אבחון'},
+  {k:'elements', n:'יסודות וספירות'},
+  {k:'cond', n:'מצבים ותופעות'},
+  {k:'treat', n:'טיפול והתמחויות'},
+  {k:'tools', n:'כלים ותרגול', mob:'כלים'},
+  {k:'patients', n:'למטופלים'},
+  {k:'more', n:'עוד', mob:'עוד'}
+];
+/* ===== כל הדפים =====  s: יש כפתור שיתוף */
 const IT = {
-  clinic:{f:'clinic.html', n:'מעקב מטופלים', d:'היום, משימות ולידים', i:'users', gold:true},
-  body:{f:'body-map.html', n:'מפת הגוף', d:'מערכות, איברים ותרגילים', i:'body'},
-  refl:{f:'reflexology.html', n:'אבחון רפלקסולוגי', d:'מפת כף הרגל', i:'foot'},
+  clinic:{f:'clinic.html', n:'הקליניקה', d:'היום, מטופלים ולידים', i:'clinic'},
   yesodot:{f:'yesodot.html', n:'הכרת היסודות', d:'אש, רוח, מים ועפר', i:'flame', s:1},
   midot:{f:'midot.html', n:'עבודת המידות', d:'שבע הספירות', i:'scale', s:1},
-  tavnit:{f:'tavnit-hitbonenut.html', n:'תבנית התבוננות', d:'גרסה לאתה ולאת', i:'eye', s:1},
-  iqHome:{f:'intake.html?part=home', n:'שאלון היכרות', d:'חמשת החלקים למילוי בבית', i:'sheet', s:1},
-  iqFull:{f:'intake.html?part=full', n:'שאלון היכרות מלא', d:'כל עשרת החלקים, כולל מה שממלאים במפגש', i:'sheet', s:1},
-  avTpl:{f:'a.html#demo', n:'אבחון, תבנית', d:'איך האבחון והתרגילים נראים אצל המטופל', i:'book'},
+  tavnit:{f:'tavnit-hitbonenut.html', n:'תבנית ההתבוננות', d:'גרסה לאתה ולאת', i:'eye', s:1},
+  iqHome:{f:'intake.html?part=home', n:'שאלון היכרות', d:'החלקים למילוי בבית', i:'sheet', s:1},
+  iqFull:{f:'intake.html?part=full', n:'שאלון היכרות מלא', d:'כולל מה שממלאים במפגש', i:'sheet', s:1},
+  avTpl:{f:'a.html#demo', n:'אבחון, תבנית', d:'איך האבחון נראה אצל המטופל', i:'book'},
   tgTpl:{f:'tirgul.html#demo', n:'סיכום מפגש ותרגול, תבנית', d:'מה שנשלח אחרי כל מפגש', i:'cal'},
-  card:{f:'https://card.yuvalsnir.co.il', n:'כרטיס ביקור', d:'כל דרכי ההתקשרות במקום אחד', i:'idcard', s:1},
-  site:{f:'https://www.yuvalsnir.co.il', n:'האתר שלי', d:'yuvalsnir.co.il', i:'globe', s:1},
-  klalei:{f:'klalei-hashkata.html', n:'כללי ההשקטה', d:'כללים ופסוקים', i:'leaf'},
+  card:{f:'https://card.yuvalsnir.co.il', n:'כרטיס ביקור', d:'כל דרכי ההתקשרות', i:'card', s:1},
+  site:{f:'https://yuvalsnir.co.il/', n:'האתר שלי', d:'yuvalsnir.co.il', i:'site', s:1},
+  klalei:{f:'klalei-hashkata.html', n:'כללי ההשקטה', d:'כללים, מצבים ופסוקים', i:'leaf'},
   shvil:{f:'shvil-hapiyus.html', n:'שביל הפיוס', d:'מסלולי פיוס', i:'heart'},
-  neshama:{f:'neshama-neshima.html', n:'נשמה ונשימה', d:'שלבי התרגול', i:'lungs'},
-  tools:{f:'body-map.html#tools', n:'אוסף התרגילים', d:'כל התרגילים במקום אחד', i:'grid'},
+  neshama:{f:'neshama-neshima.html', n:'נשמה ונשימה', d:'לימוד ותרגול', i:'wind'},
   breath:{f:'gradual-breathing-exercise.html', n:'תרגיל נשימה הדרגתי', d:'נשימה צעד אחר צעד', i:'wind', s:1},
   nn10:{f:'neshama-neshima-10-weeks.html', n:'נשמה ונשימה, עשרה שבועות', d:'תוכנית שבועית', i:'cal', s:1},
   yoman1:{f:'yoman-hashkata-original.html', n:'יומן השקטה, גרסה רגילה', d:'יומן, התבוננות ופסוקים', i:'book', s:1},
-  yoman2:{f:'yoman-hashkata.html', n:'יומן השקטה, גרסה מתקדמת', d:'יומן, התבוננות וחוזק', i:'book2', s:1},
+  yoman2:{f:'yoman-hashkata.html', n:'יומן השקטה, גרסה מתקדמת', d:'יומן, התבוננות וחוזק', i:'book', s:1},
   arbaim:{f:'arbaim-yom.html', n:'ארבעים יום', d:'תוכנית לשחרור מהרגל', i:'leaf', s:1},
-  arbaim2:{f:'arbaim-yom-chiloni.html', n:'ארבעים יום, בלי מקורות', d:'אותה תוכנית בלי פסוקים ואותיות', i:'leaf', s:1},
-  icons:{f:'icons.html', n:'ספריית האייקונים', d:'כל האייקונים לבנייה ולעיצוב', i:'grid'}
+  arbaim2:{f:'arbaim-yom-chiloni.html', n:'ארבעים יום, בלי מקורות', d:'בלי פסוקים ואותיות', i:'leaf', s:1},
+  icons:{f:'icons.html', n:'ספריית האייקונים', d:'לבנייה ולעיצוב', i:'grid'}
 };
-/* סדר לפי שימוש: מה שבשימוש יומיומי למעלה, מה שעוד לא בשימוש מקופל למטה. כלי שמתחיל להיות בשימוש עובר לקבוצה העליונה */
-const GROUPS = [
-  {title:'העבודה שלי', tone:'gold', items:['clinic','body','refl']},
-  {title:'שולח הכי הרבה', tone:'sage', items:['yesodot','midot','tavnit']},
-  {title:'לשליחה למטופלים', tone:'gold', items:['iqHome','iqFull','avTpl','tgTpl','card','site']},
-  {title:'עוד כלים', tone:'sage', fold:true, items:['klalei','shvil','neshama','tools','breath','nn10','yoman1','yoman2','arbaim','arbaim2']},
-  {title:'לי בלבד', tone:'gold', fold:true, small:true, items:['icons']}
-];
+const MOST = ['yesodot','midot','tavnit'];
+/* איזה חלק בתפריט פעיל בכל כתובת */
+const PART = {organ:'map', sys:'map', zone:'map', el:'elements', sef:'elements', bg:'elements', cond:'cond', tool:'tools', ex:'tools', cat:'tools', topic:'tools', deep:'tools', learn:'tools', psuk:'tools', strong:'tools', shem:'tools', yoman:'tools', nsh:'home', sign:'foot', chart:'treat'};
+const $ = id => document.getElementById(id), de = document.documentElement;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
+const H = (t, a) => '#' + t + (a == null ? '' : ':' + encodeURIComponent(a));
 
-const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const urlOf = f => new URL(f, location.href).href;
+/* ===== טעינת החומר: keter-data.js (מפת הגוף והרפלקסולוגיה יחד) ו־exercises.js המשותף ===== */
+const JS = {};
+const need = f => JS[f] || (JS[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = f + '?t=' + Math.floor(Date.now()/600000); s.onload = ok; s.onerror = () => { delete JS[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
+const needK = () => need('keter-data.js'), needX = () => need('exercises.js');
 
-/* תאריכים: יום, תאריך עברי ולועזי */
-(function(){
-  const LE={1:'א',2:'ב',3:'ג',4:'ד',5:'ה',6:'ו',7:'ז',8:'ח',9:'ט',10:'י',20:'כ',30:'ל',40:'מ',50:'נ',60:'ס',70:'ע',80:'פ',90:'צ',100:'ק',200:'ר',300:'ש',400:'ת'};
-  const heb = n => { const o=n%10, t=(n%100)-o, h=(n%1000)-t-o; const l=('ת'.repeat(Math.floor(h/400))+(LE[h%400]||'')+(LE[t]||'')+(LE[o]||'')).replace('יה','טו').replace('יו','טז'); return l.length>1 ? l.slice(0,-1)+'״'+l.slice(-1) : l ? l+'׳' : ''; };
-  const now=new Date(), out=[];
-  try{ out.push(new Intl.DateTimeFormat('he-IL',{weekday:'long'}).format(now)); }catch(e){}
-  try{ const p=new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).formatToParts(now); const g=t=>(p.find(x=>x.type===t)||{}).value||'';
-    out.push(`${heb(Number(g('day')))} ${g('month').replace(/^ב/,'')} ${heb(Number(g('year'))%1000)}`); }catch(e){}
-  out.push(now.getDate()+'.'+(now.getMonth()+1)+'.'+now.getFullYear());
-  document.getElementById('dates').innerHTML = out.map(esc).join('<span class="dot">·</span>');
-})();
-const cardHTML = it => `
-        <div class="card">
-          <a href="${esc(it.f)}" target="_blank" rel="noopener">
-            <span class="tile${it.gold ? ' gold' : ''}" aria-hidden="true">${IC[it.i] || ''}</span>
-            <span class="txt"><span class="name">${esc(it.n)}</span><span class="desc">${esc(it.d||'')}</span></span>
-            ${it.s ? '' : '<span class="chev" aria-hidden="true">‹</span>'}
-          </a>${it.s ? `<button type="button" class="share" data-f="${esc(it.f)}" data-n="${esc(it.n)}" aria-label="שיתוף ${esc(it.n)}">שיתוף</button>` : ''}
-        </div>`;
-function render(){
-  document.getElementById('panel').innerHTML = GROUPS.map(g => {
-    const inner = `<div class="grid${g.items.length===3?' g3':''}">${g.items.map(k=>cardHTML(IT[k])).join('')}</div>`;
-    return g.fold
-      ? `<details class="group fold ${g.tone}${g.small?' small':''}"><summary class="gtitle"><span class="bul"></span>${esc(g.title)}<span class="cnt">${g.items.length}</span><span class="ln"></span><span class="fch" aria-hidden="true"></span></summary>${inner}</details>`
-      : `<section class="group ${g.tone}"><h2 class="gtitle"><span class="bul"></span>${esc(g.title)}<span class="ln"></span></h2>${inner}</section>`;
-  }).join('');
+/* ===== תפריטים ===== */
+const ext = (k, n) => `<a class="ds-nav-link" href="${esc(IT[k].f)}" target="_blank" rel="noopener">${n}</a>`;
+$('dsNav').innerHTML = `<p class="ds-nav-brand"><span class="k-tree" aria-hidden="true"></span>כתר</p><button type="button" class="ask-open" data-find>${IC.search}<span>חיפוש</span></button>`
+  + MENU.filter(m => m.k!=='more').map(m => `<button type="button" data-k="${m.k}" data-a="${m.k}">${IC[m.k]}<span>${m.n}</span></button>`).join('')
+  + `<div class="ds-nav-end">${ext('clinic','הקליניקה')}${ext('site','האתר שלי')}${ext('card','כרטיס ביקור')}<button type="button" data-set aria-haspopup="dialog">${IC.set}<span>הגדרות</span></button></div>`;
+$('dsTabbar').innerHTML = MENU.filter(m => m.mob).map(m => `<button type="button" data-k="${m.k}" data-a="${m.k}">${IC[m.k]}<span>${m.mob}</span></button>`).join('');
+
+/* ===== חלקים קטנים ===== */
+const cols = n => n%3===0 ? 3 : n>4 && n%4===0 ? 4 : n%2===0 ? 2 : 3;
+const grid = a => `<div class="k-grid" style="--c:${cols(a.length)}">${a.join('')}</div>`;
+const sec = (t, inner, cls) => `<section class="k-sec${cls ? ' '+cls : ''}">${t ? `<h2>${t}</h2>` : ''}${inner}</section>`;
+const tx = (n, d) => `<span class="k-tx"><b>${esc(n)}</b>${d ? `<span>${esc(d)}</span>` : ''}</span>`;
+const AREA = {yesodot:'foot', midot:'elements', tavnit:'water', clinic:'home', card:'patients', site:'map', shvil:'treat', klalei:'tools', neshama:'cond', breath:'cond', nn10:'cond', yoman1:'elements', yoman2:'elements', arbaim:'tools', arbaim2:'tools', iqHome:'map', iqFull:'map', avTpl:'patients', tgTpl:'patients', icons:'map'};
+const pageCard = k => { const i = IT[k]; return `<div class="k-card" data-a="${AREA[k] || i.i}"><a class="k-main" href="${esc(i.f)}" target="_blank" rel="noopener"><span class="k-av">${IC[i.i]}</span>${tx(i.n, i.d)}</a>${i.s ? `<button type="button" class="k-share" data-share="${k}" aria-label="שיתוף ${esc(i.n)}">שיתוף</button>` : ''}</div>`; };
+const linkCard = (h, n, d, ic, cnt) => `<div class="k-card"${ic ? ` data-a="${ic}"` : ''}><a class="k-main" href="${esc(h)}">${ic ? `<span class="k-av">${IC[ic]}</span>` : ''}${tx(n, d)}</a>${cnt != null ? `<span class="n">${cnt}</span>` : ''}</div>`;
+const viewCard = (k, d) => linkCard('#'+k, MENU.find(m => m.k===k).n, d, k);
+const chip = (h, t, on) => `<a class="k-chip" href="${esc(h)}"${on ? ' aria-current="true"' : ''}>${esc(t)}</a>`;
+const chips = a => `<div class="k-chips">${a.join('')}</div>`;
+const box = (t, inner, cls) => inner ? `<div class="k-box${cls ? ' '+cls : ''}">${t ? `<h3>${t}</h3>` : ''}${inner}</div>` : '';
+const P = (...a) => a.flat().filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
+const acc = (t, n, inner, open, id) => `<details class="k-acc"${open ? ' open' : ''}${id ? ` id="${esc(id)}"` : ''}><summary><span>${t}</span>${n != null ? `<span class="n">${n}</span>` : ''}<i class="k-pl" aria-hidden="true"></i></summary>${inner}</details>`;
+/* התרגול שלי, ומה שנפתח לאחרונה. נשמר במכשיר הזה בלבד */
+const jget = k => { try{ const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; }catch(e){ return []; } };
+const favs = () => jget('kt-fav'), isFav = h => favs().some(x => x[0]===h);
+const favBtn = (h, n) => `<button type="button" class="k-chip k-fav" data-fav="${esc(h)}" data-n="${esc(n)}" aria-pressed="${isFav(h)}">${IC.mark}<span>${isFav(h) ? 'בתרגול שלי' : 'לתרגול שלי'}</span></button>`;
+const seen = (h, n) => { const l = jget('kt-recent').filter(x => x[0]!==h); l.unshift([h,n]); store('kt-recent', JSON.stringify(l.slice(0,8))); };
+/* כותרת מתקפלת עם קופסאות בתוכה. מה שנפתח נשאר פתוח גם במעבר ליסוד, לספירה או לסימן הבא */
+const OPEN = new Set();
+const fold = (t, inner, o = {}) => { if(!inner) return ''; const k = o.k || t; return `<details class="k-acc k-fold${o.foot ? ' foot' : ''}" data-k2="${esc(k)}"${OPEN.has(k) ? ' open' : ''}><summary><span>${o.foot ? IC.foot : ''}${t}</span>${o.n != null ? `<span class="n">${o.n}</span>` : ''}<i class="k-pl" aria-hidden="true"></i></summary>${inner}</details>`; };
+const bxs = (...a) => { const h = a.flat().filter(Boolean); return h.length ? `<div class="k-boxes in${h.length<2 ? ' one' : ''}">${h.join('')}</div>` : ''; };
+const hb = (t, h, cls) => h ? `<div class="k-box${cls ? ' '+cls : ''}">${t ? `<h3>${esc(t)}</h3>` : ''}${h}</div>` : '';
+const folds = a => `<div class="k-folds">${a.filter(Boolean).join('')}</div>`;
+document.addEventListener('toggle', e => { const k = e.target.dataset && e.target.dataset.k2; if(k) e.target.open ? OPEN.add(k) : OPEN.delete(k); }, true);
+const seg = (a, cur) => `<div class="ds-seg k-seg" role="group">${a.map(([h,n]) => `<a href="${esc(h)}"${h===cur ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</div>`;
+const chart = k => { const c = K.charts[k]; return c ? `<a class="k-chart" href="${H('chart',k)}"><img src="${esc(c.src)}" alt="" loading="lazy">${esc(c.t)}</a>` : ''; };
+const chartsRow = a => a && a.length ? `<div class="k-charts">${a.map(chart).join('')}</div>` : '';
+const rich = h => h.replace(/<div data-chart="([^"]+)"><\/div>/g, (m,k) => chart(k));
+const back = () => `<button type="button" class="k-back" data-back>${IC.go}<span>חזרה</span></button>`;
+
+/* ===== בית ===== */
+const LE = {1:'א',2:'ב',3:'ג',4:'ד',5:'ה',6:'ו',7:'ז',8:'ח',9:'ט',10:'י',20:'כ',30:'ל',40:'מ',50:'נ',60:'ס',70:'ע',80:'פ',90:'צ',100:'ק',200:'ר',300:'ש',400:'ת'};
+const heb = n => { const o = n%10, t = (n%100)-o, h = (n%1000)-t-o, l = ('ת'.repeat(Math.floor(h/400))+(LE[h%400]||'')+(LE[t]||'')+(LE[o]||'')).replace('יה','טו').replace('יו','טז'); return l.length>1 ? l.slice(0,-1)+'״'+l.slice(-1) : l ? l+'׳' : ''; };
+function dates(){
+  const n = new Date(), out = [];
+  try{ out.push(new Intl.DateTimeFormat('he-IL',{weekday:'long'}).format(n)); }catch(e){}
+  try{ const p = new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).formatToParts(n), g = t => (p.find(x => x.type===t)||{}).value||''; out.push(`${heb(+g('day'))} ב${g('month').replace(/^ב/,'')} ${heb(+g('year')%1000)}`); }catch(e){}
+  out.push(n.getDate()+'.'+(n.getMonth()+1)+'.'+n.getFullYear()); return out.join(' · ');
 }
-render();
-const toastEl = document.getElementById('toast'); let tt;
-function toast(m){ toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(()=>toastEl.classList.remove('show'), 2000); }
-document.getElementById('panel').addEventListener('click', async e => {
-  const b = e.target.closest('.share'); if(!b) return;
-  const url = urlOf(b.dataset.f);
-  if(navigator.share && matchMedia('(pointer:coarse)').matches){ try{ await navigator.share({title:b.dataset.n, url}); }catch(err){} return; }
-  try{ await navigator.clipboard.writeText(url); toast('הקישור הועתק'); }catch(err){ prompt('להעתקת הקישור:', url); }
+/* אילן היום, לפי ההצעה של Lovable: ספירה לכל יום בשבוע, והנשימה יורדת באילן. יום ראשון חסד, ועד שבת מלכות */
+const TREE = {'כתר':[150,40],'חכמה':[240,105],'בינה':[60,105],'דעת':[150,158],'חסד':[240,215],'גבורה':[60,215],'תפארת':[150,270],'נצח':[240,345],'הוד':[60,345],'יסוד':[150,410],'מלכות':[150,485]};
+const TPATH = 'כתר-חכמה כתר-בינה כתר-תפארת חכמה-בינה חכמה-חסד חכמה-תפארת בינה-גבורה בינה-תפארת חסד-גבורה חסד-תפארת חסד-נצח גבורה-תפארת גבורה-הוד תפארת-נצח תפארת-הוד תפארת-יסוד נצח-הוד נצח-יסוד נצח-מלכות הוד-יסוד הוד-מלכות יסוד-מלכות'.split(' ').map(x => x.split('-'));
+const DAYSEF = ['חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'], DAYN = ['יום ראשון','יום שני','יום שלישי','יום רביעי','יום חמישי','יום שישי','שבת'];
+const dayNo = () => { const n = new Date(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())/864e5); };
+/* הנשימה לפי נשמה ונשימה: שואפים כמה שנוח, ורק כשהאוויר בפנים משהים. ו׳ עוברת בשש הספירות. הזמנים נשמרים במכשיר */
+const BDEF = {i:4, h1:10, h2:6, e:8, r:0}, BLIM = {i:[2,12], h1:[0,20], h2:[0,20], e:[3,24], r:[0,12]}, BNAME = {i:'שאיפה', h1:'השהייה באות י׳, במוח', h2:'השהייה באות ו׳, בסרעפת', e:'נשיפה', r:'מנוחה אחרי הנשיפה'};
+const BPRE = [['לפי השם', BDEF], ['קל, להתחלה', {i:3, h1:3, h2:3, e:6, r:0}], ['בלי השהייה', {i:4, h1:0, h2:0, e:7, r:0}]];
+/* הנשיפה תמיד ארוכה מהשאיפה, לפחות בשנייה */
+const bfix = c => { const o = {}; Object.keys(BDEF).forEach(k => { const v = Math.round(+c[k]); o[k] = Math.min(BLIM[k][1], Math.max(BLIM[k][0], Number.isFinite(v) ? v : BDEF[k])); }); o.e = Math.max(o.e, o.i+1); return o; };
+let BC; try{ BC = bfix(JSON.parse(localStorage.getItem('kt-breath')) || BDEF); }catch(e){ BC = bfix(BDEF); }
+const bseq = c => [{l:'י',w:'שאיפה',t:'שואפים אל המוח',n:c.i,s:1},{l:'י',w:'השהייה',t:'משהים במוח',n:c.h1,s:1,on:['חכמה']},{l:'ה',w:'נשיפה',t:'נושפים לאט, בהודיה',n:c.e,s:.6,on:['בינה']},{l:'ה',w:'מנוחה',t:'נחים רגע',n:c.r,s:.6,on:['בינה']},{l:'ו',w:'שאיפה',t:'שואפים אל הסרעפת',n:c.i,s:1,six:c.h2<1},{l:'ו',w:'השהייה',t:'משהים בסרעפת',n:c.h2,s:1,six:1},{l:'ה',w:'נשיפה',t:'נושפים לאט, בהודיה',n:c.e,s:.6,on:['מלכות']},{l:'ה',w:'מנוחה',t:'נחים רגע',n:c.r,s:.6,on:['מלכות']}].filter(x => x.n>0);
+let BR = bseq(BC);
+/* העיגול של Lovable: שלוש טבעות לא מושלמות שמסתובבות לאט. האות בכתב סת״ם, מאותן צורות כמו האלף בית האשורי */
+const LTI = {'י':9, 'ה':4, 'ו':5}, ltSVG = l => { const g = K.stam[LTI[l]], [x,y,w,h] = g[1]; return `<svg viewBox="${x+w/2-750} ${y+h/2-750} 1500 1500" fill="currentColor"><path d="${g[2]}"/></svg>`; };
+const ORB = '<div class="h-orb" aria-hidden="true"><div class="h-rings"><i></i><i></i><i></i></div><b></b></div>';
+const SIX = ['חסד','גבורה','תפארת','נצח','הוד','יסוד'];
+let hSel = null, br = null, exOff = 0;
+const homeHTML = () => `<div class="h-head"><span class="k-tree" aria-hidden="true"></span><div><h1 class="k-verse">רוֹפֵא כָל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת</h1><p class="k-date">${dates()}</p></div><button type="button" class="k-search" data-find>${IC.search}<span>חיפוש איבר, תופעה, סימן או תרגיל</span></button></div><div id="kDay"></div>`;
+const sefC = s => /^#f{6}$/i.test(s.color) ? '#A9B0B8' : s.color;
+function treeSVG(){
+  return `<svg class="h-tree" viewBox="8 0 284 526" role="group" aria-label="אילן הספירות">${TPATH.map(([a,b]) => `<line x1="${TREE[a][0]}" y1="${TREE[a][1]}" x2="${TREE[b][0]}" y2="${TREE[b][1]}"/>`).join('')}${SEFN.map(n => { const s = K.sefs.find(x => x.name===n), [x,y] = TREE[n]; return `<g class="h-n${n==='דעת' ? ' daat' : ''}" data-sf="${n}" style="--c:${sefC(s)}" tabindex="0" role="button" aria-label="${n}"><circle class="hal" cx="${x}" cy="${y}" r="30"/><circle class="dot" cx="${x}" cy="${y}" r="${n==='דעת' ? 22 : 29}"/><text x="${x}" y="${y+5}" text-anchor="middle">${n}</text></g>`; }).join('')}</svg>`;
+}
+const today = () => DAYSEF[new Date().getDay()];
+function panelHTML(){
+  if(br){ const f = BR[br.p]; return `<div class="h-panel br">${ORB}<p class="h-now" aria-live="polite">${f.t}</p><p class="h-cnt">${br.c+' מתוך '+f.n}</p><div class="k-chips"><button type="button" class="k-chip" data-breath>לסיים</button><a class="k-chip" href="#nsh">מסך מלא וזמנים</a></div></div>`; }
+  const n = hSel || today(), s = K.sefs.find(x => x.name===n), t = n===today(), d = DAYSEF.indexOf(n), q = s.ask[0].split('?')[0]+'?';
+  return `<div class="h-panel" style="--c:${sefC(s)}"><p class="h-lb"><i></i>${t ? 'ספירת '+DAYN[d] : d>=0 ? DAYN[d] : 'מהספירות העליונות'}</p><h2>${n}</h2><p>${esc(s.quality)}</p><p class="h-q">${esc(q)}</p><div class="k-chips"><a class="k-chip tone" href="${H('sef',n)}">לפתוח את הספירה</a>${t ? '<button type="button" class="k-chip" data-breath>לנשום רגע</button><a class="k-chip" href="#nsh:clock">שעון</a>' : '<button type="button" class="k-chip" data-today>חזרה להיום</button>'}</div></div>`;
+}
+const lb = (c, n) => `<p class="h-lb" style="--c:${c}"><i></i>${n}</p>`;
+function dayBits(){
+  const N = dayNo(), V = K.verses.flatMap(g => g[1]), v = V[N % V.length], E = live().filter(e => e.src==='sf:'+today()), e = E[(Math.floor(N/7)+exOff) % E.length];
+  const sg = K.signs.flatMap(c => c.it.map((it,i) => ({n:it.title.replace(' — ',', '), l:'סימן היום', k:c.n, x:it.body, h:H('sign',c.k), op:c.k+i}))), og = K.organs.filter(o => o.mean).map(o => ({n:o.n, l:'איבר היום', k:'', x:o.mean, h:H('organ',o.n)})), L = N%2 ? og : sg, g = L[Math.floor(N/2)*7 % L.length], first = (g.x.match(/^.{25,}?[.](?=\s|$)/) || [g.x])[0];
+  return {verse:lb('#D9A21B','פסוק היום') + `<a class="h-v" href="#psuk">${v[0]}</a><p>${esc(v[1])}</p>`,
+    ex:e ? `<div class="h-lbr">${lb('#2F9E55','תרגיל היום, מספירת '+today())}${E.length>1 ? '<button type="button" class="h-alt" data-alt>אחר</button>' : ''}</div><details class="h-ex"><summary><span>${esc(e.title)}</span><i class="k-pl" aria-hidden="true"></i></summary><div>${esc(e.text).split('\n').map(x => `<p>${x}</p>`).join('')}<p>${favBtn(H('ex',e.id), e.title)}</p></div></details>` : '',
+    sign:lb('#F28C1E', g.l) + `<h3>${g.k ? esc(g.k)+': ' : ''}${esc(g.n)}</h3><p>${esc(first)}</p><a class="h-more" href="${g.h}"${g.op ? ` data-op="${g.op}"` : ''}>לקרוא עוד</a>`};
+}
+const strip = (c, n, l, empty) => l.length || empty ? `<div>${lb(c, n)}${l.length ? chips(l.map(x => chip(x[0], x[1]))) : `<p>${empty}</p>`}</div>` : '';
+async function homeFill(){
+  try{ await Promise.all([needK(), needX()]); }catch(e){ const d = $('kDay'); if(d) d.innerHTML = '<p class="k-lead">החומר של היום לא נטען. כדאי לבדוק את החיבור לאינטרנט.</p><p><button type="button" class="k-chip" data-retry>לנסות שוב</button></p>'; return; }
+  const m = $('kDay'); if(!m) return; const b = dayBits(), rc = jget('kt-recent').slice(0,4), fv = favs().slice(0,6);
+  m.innerHTML = `<div class="h-main"><div class="h-tw">${treeSVG()}</div><div class="h-mid"><div id="hPanel"></div><div class="h-b">${b.verse}</div></div><div class="h-list"><div class="h-b" id="hEx">${b.ex}</div><div class="h-b">${b.sign}</div></div></div><div class="h-strip">${strip('#0B6FA8','להמשיך מאיפה שהפסקתי', rc)}${strip('#9A4FD0','התרגול שלי', fv, 'תרגיל שמסומן בכפתור "לתרגול שלי" יחכה כאן.')}</div>`;
+  homePaint();
+}
+const SIXN = f => SIX.slice(0, Math.max(1, Math.ceil(br.c/f.n*6)));
+/* הגודל מחושב מהזמן שעבר בשלב, ולכן העיגול גדל בשאיפה וקטן בנשיפה גם כשהמחשב מוגדר להפחתת תנועה, וגם כשעוברים למסך מלא באמצע */
+function orbPaint(el){
+  const f = br && BR[br.p]; if(!el) return; const o = el.querySelector('.h-orb'), g = o.querySelector('.h-rings'), full = el.classList.contains('n-br'); o.classList.toggle('run', !!f);
+  if(!f){ if(g._a){ g._a.cancel(); g._a = null; } g._t = 0; }
+  else if(g._t!==br.t){ g._t = br.t; const from = BR[(br.p+BR.length-1) % BR.length].s; if(g._a) g._a.cancel(); g._a = g.animate([{transform:`scale(${from})`},{transform:`scale(${f.s})`}], {duration:f.n*1000, easing:'ease-in-out', fill:'both'}); g._a.currentTime = Math.min(f.n*1000, performance.now()-br.t); }
+  const L = o.querySelector('b'), l = f ? f.l : ''; if(L.dataset.l!==l){ L.dataset.l = l; L.innerHTML = l ? ltSVG(l) : ''; }
+  const w = el.querySelector('.h-now'), x = f ? (full ? f.w : f.t) : ''; if(w.textContent!==x) w.textContent = x;
+  el.querySelector('.h-cnt').textContent = f ? (full ? f.t+' · ' : '')+br.c+' מתוך '+f.n : '';
+}
+function homePaint(){
+  const f = br && BR[br.p]; const nb = document.querySelector('.k-nsh .n-br'); if(nb){ orbPaint(nb); const g = document.querySelector('.n-go'); if(g) g.textContent = br ? 'לעצור' : 'התחלה'; }
+  const p = $('hPanel'); if(!p) return; const old = p.querySelector('.h-panel.br');
+  if(f && old) orbPaint(old);
+  else { p.innerHTML = panelHTML(); if(f){ orbPaint(p.querySelector('.h-panel')); } }
+  const on = f ? (f.six ? SIXN(f) : f.on || []) : [];
+  document.querySelectorAll('.h-n').forEach(g => { const n = g.dataset.sf; g.classList.toggle('lit', on.includes(n)); g.classList.toggle('today', !f && n===today()); g.classList.toggle('sel', !f && n===(hSel||today())); g.setAttribute('aria-pressed', !f && n===(hSel||today())); });
+  const T = document.querySelector('.h-tree'); if(T) T.classList.toggle('br', !!f);
+}
+/* מסך מלא: עיגול נשימה עם זמנים שאפשר לכוון, או שעון עם מחוג שניות */
+let wl = null, ckT = 0;
+const awake = async on => { try{ if(on && !wl && navigator.wakeLock) wl = await navigator.wakeLock.request('screen'); else if(!on && wl){ const w = wl; wl = null; await w.release(); } }catch(e){ wl = null; } };
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible' && document.querySelector('.k-nsh')){ wl = null; awake(true); } });
+const stepsHTML = () => `<div class="k-chips n-pre">${BPRE.map((x,i) => `<button type="button" class="k-chip" data-bp="${i}" aria-pressed="${JSON.stringify(bfix(x[1]))===JSON.stringify(BC)}">${x[0]}</button>`).join('')}</div>${Object.keys(BNAME).map(k => { const lo = k==='e' ? Math.max(BLIM.e[0], BC.i+1) : BLIM[k][0]; return `<div class="n-st"><span>${BNAME[k]}</span><button type="button" data-bs="${k}" data-v="-1" aria-label="פחות, ${BNAME[k]}"${BC[k]<=lo ? ' disabled' : ''}>−</button><b aria-live="polite">${BC[k] || 'בלי'}</b><button type="button" data-bs="${k}" data-v="1" aria-label="יותר, ${BNAME[k]}"${BC[k]>=BLIM[k][1] ? ' disabled' : ''}>+</button></div>`; }).join('')}<p>הזמנים בשניות. הנשיפה תמיד ארוכה מהשאיפה. אם משהו לא נוח, מקצרים.</p>`;
+const clockSVG = () => `<svg class="n-ck" viewBox="0 0 300 300" role="img" aria-label="שעון עם מחוג שניות"><g fill="currentColor">${[...Array(12)].map((x,h) => `<rect x="144" y="${h%3 ? 12 : 10}" width="12" height="${h%3 ? 24 : 30}" rx="1" transform="rotate(${h*30} 150 150)"/>`).join('')}</g><g class="hh"><rect x="144" y="78" width="12" height="80" rx="2"/></g><g class="mm"><rect x="145" y="34" width="10" height="124" rx="2"/></g><circle cx="150" cy="150" r="12" fill="currentColor"/><g class="ss"><line x1="150" y1="176" x2="150" y2="26"/><circle cx="150" cy="150" r="5"/></g></svg>`;
+function openNsh(a){
+  const ck = a==='clock', keep = br && !ck; const o = $('kBox'); if(o) o.remove(); clearInterval(ckT); if(!keep && br) breath(false);
+  document.body.insertAdjacentHTML('beforeend', `<div id="kBox" class="k-nsh${ck ? ' k-dark ck' : ''}" role="dialog" aria-label="${ck ? 'שעון' : 'נשימה'}"><header><div class="ds-seg k-seg" role="group" aria-label="תצוגה"><button type="button" data-nv="" aria-pressed="${!ck}">נשימה</button><button type="button" data-nv="clock" aria-pressed="${ck}">שעון</button></div><button type="button" class="k-back" data-back>${IC.x}<span>סגירה</span></button></header><div class="n-in">${ck ? `<div class="n-cw">${clockSVG()}<p class="n-note">להביט במחוג השניות, שנייה ועוד שנייה. התנועה המדודה מאיטה את הקצב שבפנים.</p></div>` : `<div class="n-br">${ORB}<p class="h-now" aria-live="polite"></p><p class="h-cnt"></p></div><button type="button" class="k-chip n-go"></button><details class="k-acc n-set"><summary><span>זמני הנשימה</span><i class="k-pl" aria-hidden="true"></i></summary><div class="n-steps">${stepsHTML()}</div></details>`}</div></div>`);
+  document.body.style.overflow = 'hidden'; awake(true); const el = $('kBox'); el.querySelector('[data-back]').focus({preventScroll:true});
+  if(matchMedia('(max-width:760px)').matches && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  if(ck){ let b = null; const tick = () => { const s = $('kBox') && $('kBox').querySelector('.n-ck'); if(!s){ clearInterval(ckT); return; } const d = new Date(), n = Math.floor(d/1000); if(b===null) b = n-d.getSeconds(); const m = d.getMinutes()+d.getSeconds()/60; s.querySelector('.ss').style.transform = `rotate(${(n-b)*6}deg)`; s.querySelector('.mm').style.transform = `rotate(${m*6}deg)`; s.querySelector('.hh').style.transform = `rotate(${(d.getHours()%12)*30+m/2}deg)`; }; tick(); ckT = setInterval(tick, 200); }
+  else homePaint();
+}
+/* יציאה ממסך מלא בטלפון סוגרת גם את החלון */
+document.addEventListener('fullscreenchange', () => { const x = !document.fullscreenElement && document.querySelector('.k-nsh [data-back]'); if(x) x.click(); });
+function endNsh(){ clearInterval(ckT); awake(false); if(br) breath(false); if(document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+function setB(c){ BC = bfix(c); store('kt-breath', JSON.stringify(BC)); BR = bseq(BC); if(br) br = {p:0, c:1, t:performance.now()}; const s = document.querySelector('.n-steps'); if(s) s.innerHTML = stepsHTML(); homePaint(); }
+let brT; function breath(on){ clearInterval(brT); br = on ? {p:0, c:1, t:performance.now()} : null; hSel = null; homePaint(); if(on) brT = setInterval(() => { if(!$('hPanel') && !document.querySelector('.n-br')){ clearInterval(brT); br = null; return; } br.c < BR[br.p].n ? br.c++ : (br = {p:(br.p+1) % BR.length, c:1, t:performance.now()}); homePaint(); }, 1000); }
+document.addEventListener('click', e => { const q = s => e.target.closest && e.target.closest(s); let x;
+  if(x = q('.h-n')){ if(br) breath(false); hSel = x.dataset.sf; homePaint(); }
+  else if(q('[data-breath]')) { breath(!br); const b = $('hPanel') && $('hPanel').querySelector('[data-breath]'); if(b) b.focus({preventScroll:true}); }
+  else if(q('.k-nsh .h-orb') || q('.n-ck')) $('kBox').classList.toggle('hint');
+  else if(q('.n-go')) breath(!br);
+  else if(x = q('[data-nv]')){ history.replaceState(null, '', x.dataset.nv ? '#nsh:clock' : '#nsh'); openNsh(x.dataset.nv); }
+  else if(x = q('[data-bp]')) { setB(BPRE[x.dataset.bp][1]); const y = document.querySelector(`[data-bp="${x.dataset.bp}"]`); if(y) y.focus({preventScroll:true}); }
+  else if(x = q('[data-bs]')){ const k = x.dataset.bs, v = x.dataset.v; setB(Object.assign({}, BC, {[k]:BC[k]+ +v})); const y = document.querySelector(`[data-bs="${k}"][data-v="${v}"]`); if(y) y.focus({preventScroll:true}); }
+  else if(q('[data-today]')){ hSel = null; homePaint(); }
+  else if(q('[data-alt]')){ exOff++; $('hEx').innerHTML = dayBits().ex; }
+  else if(x = q('[data-op]')) OPEN.add(x.dataset.op); });
+document.addEventListener('keydown', e => { const g = (e.key==='Enter' || e.key===' ') && e.target.closest && e.target.closest('.h-n'); if(g){ e.preventDefault(); if(br) breath(false); hSel = g.dataset.sf; homePaint(); } });
+/* טלפון: כל מה שלא נכנס לסרגל התחתון */
+function more(){ $('main').innerHTML = grid(['elements','cond','treat','patients'].map(k => viewCard(k))) + sec('','') + grid(['clinic','site','card'].map(pageCard)); }
+
+/* ===== מפה ואיברים ===== */
+const ELN = {fire:'אש', air:'אוויר', water:'מים', earth:'אדמה'}, ELO = ['fire','air','water','earth'];
+const BZ = [
+  {n:'ראש ומוח', o:['מוח','היפותלמוס','היפופיזה (בלוטת יותרת המוח)','האצטרובל (בלוטת האצטרובל)','גולגולת','קרקפת ושיער','עיניים','אוזניים','אף','לשון ופה (חוש הטעם)','שיניים'], s:'<ellipse cx="100" cy="38" rx="21" ry="25"/>'},
+  {n:'צוואר וגרון', o:['צוואר','בלוטת התריס והפאראתריס','קנה הנשימה','ושט','שקדים','עצב הוואגוס'], s:'<rect x="89" y="62" width="22" height="18" rx="6"/><rect class="t" x="80" y="56" width="40" height="30"/>'},
+  {n:'חזה', o:['הלב','עוטף הלב (פריקרד)','ריאות','בלוטת התימוס (עוטף הלב-תימוס)','הסרעפת','עצם החזה (סטרנום)','השדיים','גב עליון'], s:'<path d="M66 84 Q100 76 134 84 L132 128 Q100 136 68 128 Z"/>'},
+  {n:'בטן עליונה', o:['קיבה','כבד','כיס המרה','לבלב ותריסריון','הטחול','מקלעת השמש','כליות','בלוטת האדרנל','גב אמצעי'], s:'<path d="M68 130 Q100 138 132 130 L130 168 Q100 174 70 168 Z"/>'},
+  {n:'אגן ובטן תחתונה', o:['מעי דק','המעי הגס','התוספתן (אפנדיקס)','שלפוחית השתן','רחם','שחלות','המחזור החודשי','אשכים וערמונית','מיניות ואינטימיות','מקלעת מותני','אגן','גב תחתון','עצם הזנב (קוקסיס)'], s:'<path d="M70 170 Q100 176 130 170 L134 204 Q100 222 66 204 Z"/>'},
+  {n:'ידיים', o:['כתפיים','ידיים וזרועות','מרפקים','כפות ידיים'], s:'<path d="M64 86 L50 92 L36 170 L30 228 L42 230 L52 172 L66 118 Z"/><path d="M136 86 L150 92 L164 170 L170 228 L158 230 L148 172 L134 118 Z"/>'},
+  {n:'רגליים', o:['ירכיים','ברכיים','קרסוליים','כפות רגליים'], s:'<path d="M68 208 Q84 218 98 216 L96 300 L92 380 L76 380 L72 300 Z"/><path d="M132 208 Q116 218 102 216 L104 300 L108 380 L124 380 L128 300 Z"/>'}
+];
+const organ = n => K.organs.find(o => o.n===n);
+let mode = 'body';
+const oChip = n => chip(H('organ',n), n.replace(/ \((בלוטת .*|עוטף .*|פריקרד|סטרנום|קוקסיס|אפנדיקס|חוש .*)\)$/,''));
+function figHTML(){
+  return mode==='foot'
+    ? `<div class="k-ft"><img src="${K.charts.foot_master.src}" width="820" height="722" alt="מפת האיברים על סוליית כף הרגל"><svg viewBox="0 0 820 722" aria-label="אזורי האיברים בכף הרגל">${K.foot.map(z => `<g class="kz" data-o="${esc(z[1])}" data-l="${esc(z[0])}" tabindex="0" role="button" aria-label="${esc(z[0])}">${z[2]}</g>`).join('')}</svg></div><p class="k-lab" id="kLab"></p><a class="k-chip" href="${H('chart','foot_master')}">הגדלת המפה</a>`
+    : `<svg viewBox="0 0 200 395" aria-label="מפת הגוף">${K.body}${BZ.map((z,i) => `<g class="kz" data-z="${i}" data-l="${z.n}" tabindex="0" role="button" aria-label="${z.n}">${z.s}</g>`).join('')}</svg><p class="k-lab" id="kLab"></p>`;
+}
+function sideHTML(t, a){
+  if(t==='organ' && organ(a)) return back() + organHTML(organ(a));
+  if(t==='zone' && BZ[a]) return `<h2 class="k-h">${BZ[a].n}</h2>` + chips(BZ[a].o.map(oChip));
+  if(t==='sys'){ const s = K.systems.find(x => x.id===a); if(s) return back() + `<h2 class="k-h">${esc(s.n)}</h2><div class="k-boxes">${box('', P(s.d))}${box('איברים', chips(K.organs.filter(o => o.sys===a).map(o => oChip(o.n))))}${s.foot.map(f => box(IC.foot + 'בכף הרגל: ' + esc(f[0]), P(f[1], f[2]), 'k-foot-box')).join('')}</div>`; }
+  if(mode==='foot') return `<p class="k-lead">לחיצה על איבר, במפה או כאן, פותחת את הכרטיס שלו.</p>` + chips([...new Set(K.foot.map(z => z[1]))].map(oChip));
+  return `<p class="k-lead">לחיצה על אזור בגוף מראה את האיברים שבו. אפשר גם לבחור מערכת.</p>` + grid(K.systems.map(s => linkCard(H('sys',s.id), s.n, K.organs.filter(o => o.sys===s.id).length + ' איברים')));
+}
+function organHTML(o){
+  const s = K.systems.find(x => x.id===o.sys);
+  const foot = box(IC.foot + 'בכף הרגל', (P(o.foot.join(' ')) + (o.qa.length ? '<h4>מה לשאול</h4>' + P(o.qa.join(' ')) : '') + chartsRow(o.ch)), 'k-foot-box');
+  const sides = o.sides ? P(o.sides.right, o.sides.left) : '';
+  const top = box('תפקיד בגוף', P(o.func)) + box('המשמעות', P(o.mean, o.more.join(' ')) + sides);
+  const rest = folds([fold('כשיש חוסר איזון', bxs(box('', P(o.path) + (o.pl ? `<h4>תלונות אופייניות</h4>${P(o.pl)}` : '')))), fold('כיוונים לעבודה', bxs(box('', P(o.extra, o.prac)))), o.refl ? fold('שאלה להתבוננות', bxs(box('', `<p class="k-ask">${esc(o.refl)}</p>`))) : '']);
+  return `<h2 class="k-h">${esc(o.n)}</h2><div class="k-tags">${o.el.map(e => `<a class="k-tag ${e}" href="${H('el',e)}">${ELN[e]}</a>`).join('')}${sefTags(o.sef)}<a class="k-tag" style="background:var(--ds-box);color:var(--ds-ink)" href="${H('sys',o.sys)}">${esc(s.n)}</a></div>
+    <div class="k-boxes">${mode==='foot' ? foot + top : top + foot}${rest}${o.cond && o.cond.length ? box('מצבים ותופעות קשורים', chips(o.cond.map(c => chip(H('cond',c), c)))) : ''}<div data-ex="organ" data-n="${esc(o.n)}" hidden></div></div>`;
+}
+const SEFN = ['כתר','חכמה','בינה','דעת','חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'];
+const sefTags = t => [...new Set((t||'').split(/[,\s()]+/).filter(w => SEFN.includes(w)))].map(w => `<a class="k-tag" href="${H('sef',w)}">${w}</a>`).join('');
+function mapView(t, a){
+  if(t==='map'){ if(a==='foot' || a==='body') mode = a; else if(!a) mode = 'body'; }
+  if(t==='zone' || t==='sys') mode = 'body';
+  if(t==='organ' && mode==='foot' && !K.foot.some(z => z[1]===a)) mode = 'body';
+  const m = $('main'), old = m.querySelector('.k-map'), det = t==='organ' || t==='sys';
+  if(!old || old.dataset.m !== mode) m.innerHTML = seg([['#map:body','גוף'],['#map:foot','כף הרגל']], '#map:'+mode) + `<div class="k-map ${mode}" data-m="${mode}"><div class="k-fig">${figHTML()}</div><div class="k-side"></div></div>`;
+  const mp = m.querySelector('.k-map'); mp.classList.toggle('det', det); mp.querySelector('.k-side').innerHTML = sideHTML(t, a);
+  const on = z => t==='zone' ? z.dataset.z===a : t==='organ' ? (z.dataset.o===a || (z.dataset.z && BZ[z.dataset.z].o.includes(a))) : false;
+  mp.querySelectorAll('.kz').forEach(z => z.classList.toggle('on', !!on(z))); lab();
+  if(t==='zone' && matchMedia('(max-width:760px)').matches) setTimeout(() => mp.querySelector('.k-side').scrollIntoView({behavior:'smooth', block:'start'}), 30);
+  return det ? 'detail' : t==='zone' ? 'stay' : '';
+}
+function lab(z){ const l = $('kLab'); if(!l) return; const on = z || document.querySelector('.k-fig .kz.on'); l.textContent = on ? on.dataset.l : (mode==='foot' ? 'בחרו איבר בכף הרגל' : 'בחרו אזור בגוף'); }
+const pickZ = z => { location.hash = z.dataset.o ? H('organ', z.dataset.o) : H('zone', z.dataset.z); };
+document.addEventListener('mouseover', e => { const z = e.target.closest && e.target.closest('.kz'); if(z) lab(z); else if(e.target.closest && e.target.closest('.k-fig')) lab(); });
+
+/* ===== יסודות וספירות ===== */
+let lastEl = 'fire', lastSef = 'כתר';
+const bgHTML = () => sec('רקע', `<div class="k-two-acc">${K.bg.map((g,gi) => acc(`${esc(g[0])}<small>${esc(g[1])}</small>`, null, chips(g[2].map((c,i) => chip(H('bg',gi+'.'+i), c[0]))))).join('')}</div>`);
+function elements(t, a){
+  if(t==='bg'){ const [g,i] = String(a).split('.'), c = K.bg[g] && K.bg[g][2][i]; if(c){ $('main').innerHTML = back() + `<h2 class="k-h">${esc(c[0])}</h2><p class="k-lead">${esc(c[1])}</p><div class="k-boxes one">${box('', rich(c[2]))}</div>`; return 'detail'; } }
+  const sf = t==='sef' || a==='sef'; if(t==='el' && K.els[a]) lastEl = a; if(t==='sef' && SEFN.includes(a)) lastSef = a;
+  $('main').innerHTML = bgHTML() + `<div id="kEl"></div>` + seg([[H('el',lastEl),'ארבעת היסודות'],[H('sef',lastSef),'הספירות']], sf ? H('sef',lastSef) : H('el',lastEl)) + (sf ? sefHTML(lastSef) : elHTML(lastEl))
+    + sec('לעבודה עם מטופלים', grid(MOST.map(pageCard)));
+  return t==='elements' ? '' : 'anchor';
+}
+const ELH = {'אש':'fire','רוח':'air','מים':'water','עפר':'earth'};
+/* שבעת הימים של השבוע, מתוך אתרי היסודות והמידות */
+const weekHTML = w => w ? `<div class="k-in">${P(w.d)}${w.days.map((d,i) => acc(`יום ${'אבגדהוז'[i]}׳: ${esc(d[0])}<small>${esc(d[1])}</small>`, null, `<div class="k-body">${P(d[2])}<h4>התרגיל</h4>${P(d[3])}${d[4] ? `<h4>לשים לב</h4>${P(d[4])}` : ''}${d[5] ? P(d[5]) : ''}</div>`)).join('')}${w.q ? `<h4>שאלה לסוף השבוע</h4><p>${w.q}</p>` : ''}</div>` : '';
+function elHTML(k){
+  const e = K.els[k], q = P;
+  return `<div class="k-tabs">${ELO.map(x => `<a href="${H('el',x)}" style="background:var(--${x}-bg);color:var(--${x})"${x===k ? ' aria-current="true"' : ''}>${IC[x]}${ELN[x]}</a>`).join('')}</div>`
+    + `<div class="k-boxes one">${box(`יסוד ה${esc(e.name)}: ${esc(e.tagline)}`, P(e.essence, e.more.join(' ')))}</div>`
+    + folds([
+      fold('באיזון, עודף וחוסר', bxs(box('באיזון', P(e.balanced, e.positive), 'w'), box('עודף', P(e.excess)), box('חוסר', P(e.deficiency)))),
+      fold('ביטוי בגוף ומנגנון ההגנה', bxs(box('ביטוי בגוף', P(e.pathologies)), box('מנגנון ההגנה', P(e.defense)))),
+      fold('בכף הרגל', bxs(box(esc(e.foot.loc), P(e.foot.phys), 'w'), box('עודף בכף הרגל', P(e.foot.ex)), box('חוסר בכף הרגל', P(e.foot.de))), {foot:1}),
+      fold('כשהיסוד יוצא מהתחום שלו', bxs(e.inv.map(v => box(esc(v.t), `<h4>בגוף</h4>${P(v.b.join(' '))}<h4>ברגש</h4>${P(v.e.join(' '))}${v.qa ? `<h4>מה לשאול</h4>${P(v.qa)}` : ''}`))), {n:e.inv.length}),
+      fold('הרגשות של היסוד', bxs(e.emo.map(x => box(esc(x[0]), P(x[1])))), {n:e.emo.length || null}),
+      fold('המידה המתקנת והיסוד שמולו', bxs((e.ext||[]).map(x => hb(x[0], x[1], (e.ext.length%2 && x===e.ext[2]) ? 'w' : '')))),
+      fold('עבודה פנימית', bxs(box('', P(e.practice) + `<p>${chip(H('cat','el:'+k), 'כל התרגילים ליסוד ה'+e.name)}</p>`))),
+      fold('תרגול שבועי, יום אחר יום', weekHTML(e.week), {n:'7 ימים'})]);
+}
+function sefHTML(n){
+  const s = K.sefs.find(x => x.name===n), off = s.sec.slice(1).concat(s.off), el = ELH[s.el];
+  const opp = s.opp ? `<p>הספירה שמולה היא ${chip(H('sef',s.opp), s.opp)}. עודף מאזנים דרך הספירה שמנגד, וחוסר מחזקים בעבודה ישירה על ${esc(n)}.</p>` : '';
+  return `<div class="k-pills">${SEFN.map(x => chip(H('sef',x), x, x===n)).join('')}</div>`
+    + `<div class="k-boxes one">${hb(`${s.name}: ${s.quality}`, `<div class="k-tags in">${el ? `<a class="k-tag ${el}" href="${H('el',el)}">${ELN[el]}</a>` : ''}<span class="k-tag">${esc(s.ln)}</span></div>` + s.sec[0][1])}</div>`
+    + folds([
+      fold('באיזון, עודף וחוסר', bxs(hb(s.main[0][0], s.main[0][1], 'w'), hb(s.main[1][0], s.main[1][1]), hb(s.main[2][0], s.main[2][1]))),
+      fold('להעמיק בספירה', bxs(off.map((x,i) => hb(x[0], x[1], off.length%2 && i===off.length-1 ? 'w' : ''))), {n:off.length}),
+      fold('בגוף ובאבחון', bxs(hb('בגוף', s.bodyT + (s.body && !plain(s.bodyT).includes(s.body) ? P(s.body) : '')), box('מה לשאול', P(s.ask)), box('איך זה נראה במצוקה', P(s.stress.replace('בזמן מצוקה: ',''))), box('איך מאזנים', opp))),
+      fold('הפנימיות, הכוח והצבע', bxs(box('הפנימיות', P(s.inner)), box('הכוח', P(s.force)), box('הצבע', s.colorName ? `<p><i class="sw" style="background:${esc(s.color)}"></i>${esc(s.colorName)}</p>${s.ln==='קו ימין' ? '<p>כל צד ימין, ציר החסד, שייך ללבן.</p>' : s.ln==='קו שמאל' ? '<p>כל צד שמאל, ציר הדין, שייך לאדום.</p>' : ''}` : ''))),
+      fold('עבודה פנימית', bxs(hb('', (s.work||'') + `<p>${chip(H('cat','sf:'+n), 'כל התרגילים לספירת '+n)}</p>`, 'w'), s.tools.map((x,i) => box(esc(x[0]), P(x[1]), s.tools.length%2 && i===s.tools.length-1 ? 'w' : '')))),
+      fold('תרגול שבועי, יום אחר יום', weekHTML(s.week), {n:'7 ימים'})]);
+}
+
+/* ===== מצבים ותופעות ===== */
+function conds(t, a){
+  const c = t==='cond' && K.conds.find(x => x.n===a || x.n===K.condAlias[a]);
+  if(c){
+    const foot = c.foot.map(f => box(IC.foot + 'בכף הרגל', P(f.t) + (f.s.length ? `<h4>מה מחפשים</h4><ul>${f.s.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''), 'w k-foot-box')).join('');
+    $('main').innerHTML = back() + `<h2 class="k-h">${esc(c.n)}</h2><div class="k-boxes">${box('מה מרגישים', P(c.sym), 'w')}${box('מה קורה בגוף', P(c.phys))}${box('מה זה מספר', P(c.emo))}${foot}<div class="w">${folds([c.tools.length ? fold('מה אפשר לתרגל', bxs(c.tools.map(x => box(esc(x[0]), P(x[1])))), {n:c.tools.length}) : '', c.ch.length ? fold('תרשימי טיפול', `<div class="k-in">${chartsRow(c.ch)}</div>`, {n:c.ch.length}) : ''])}</div><div class="w" data-ex="cond" data-n="${esc(c.n)}" hidden></div></div>`; return 'detail'; }
+  const g = new Map(); K.conds.forEach(x => { if(!g.has(x.g)) g.set(x.g, []); g.get(x.g).push(x.n); });
+  $('main').innerHTML = `<p class="k-lead">בכל מצב נמצאים יחד הגוף, הרגש, מה שרואים בכף הרגל והתרגול.</p>` + [...g].map(([n,l]) => acc(esc(n), l.length, chips(l.map(x => chip(H('cond',x), x))))).join('') + sec('', '');
+}
+
+/* ===== אבחון בכף הרגל ===== */
+const FT = [['#foot','סימנים'],['#foot:pain','מפות כאב'],['#foot:ages','מעגלי זמנים'],['#foot:back','רקע ומפות']];
+const CSW = {'לבן':'#F7F4EE','אדום':'#C0503C','כחול':'#4C78A8','סגול':'#7A5C9E','ירוק':'#6E8F5E','צהוב וכתום':'#D9A03A','חום':'#7B5A3C','אפור':'#9A9A96','שחור':'#2A2A2A'};
+let lastSign = '';
+function footDx(t, a){
+  const v = t==='sign' || !a ? '' : a; let h = '';
+  const rb = (x, o) => fold(esc(x[0]), `<div class="k-body">${rich(x[1])}</div>`, o);
+  if(v==='pain') h = `<p class="k-lead">${esc(K.pain.lead)}</p>` + sec('איך קוראים את המפה', folds(K.pain.how.map((x,i) => rb(x)))) + sec('קריאה לפי איברים', folds(K.pain.org.map(x => rb(x))));
+  else if(v==='ages') h = `<p class="k-lead">${esc(K.ages.lead)}</p>` + folds(K.ages.z.map((z,i) => fold(esc(z.label.replace(' — ',', ')), `<div class="k-body">${P(z.growth, z.desc)}<h4>חוזר בגילאים</h4>${P(z.echoes)}</div>`))) + chartsRow(K.ages.ch);
+  else if(v==='back') h = folds(K.maps.map((m,i) => fold(esc(m[0]), `<div class="k-body">${P(m[1])}${chartsRow(m[3])}</div>`)).concat(K.hist.map(x => rb(x))));
+  else { const c = K.signs.find(x => x.k===(t==='sign' ? a : lastSign)) || K.signs[0]; lastSign = c.k;
+    h = `<div class="k-pills">${K.signs.map(x => chip(H('sign',x.k), x.n, x===c)).join('')}</div>` + folds(c.it.map((i,n) => fold((c.k==='colors' && CSW[i.title] ? `<i class="sw" style="background:${CSW[i.title]}"></i>` : '') + esc(i.title.replace(' — ',', ')), `<div class="k-body">${P(i.body)}${i.emo ? `<h4>ברגש</h4>${P(i.emo)}` : ''}</div>`, {k:c.k+n}))); }
+  $('main').innerHTML = `<div class="k-grid" style="--c:1;margin-bottom:1rem">${linkCard('#map:foot','מפת כף הרגל','לחיצה על איבר במפה פותחת את הכרטיס שלו','foot')}</div>` + seg(FT, v ? '#foot:'+v : '#foot') + h;
+  return t==='sign' ? 'stay' : '';
+}
+
+/* ===== טיפול והתמחויות ===== */
+const TT = [['#treat','תרשימי טיפול'],['#treat:fert','פריון, הריון ולידה'],['#treat:kids','ילדים']];
+function treat(t, a){
+  const list = a==='fert' ? K.fert : a==='kids' ? K.kids : null; let h;
+  if(list) h = list.map(x => acc(esc(x[0]), null, `<div class="k-body">${rich(x[1])}</div>`)).join('') + sec('', '') + sec('מצבים ותופעות קשורים', chips(K.conds.filter(c => c.sys===a).map(c => chip(H('cond',c.n), c.n))));
+  else { const all = Object.entries(K.charts), gen = ['מפת האיברים המלאה','מעגלי זמנים'], put = (n, f, o) => { const l = all.filter(([k,c]) => f(c.g)); return fold(esc(n), `<div class="k-in"><div class="k-charts">${l.map(([k]) => chart(k)).join('')}</div></div>`, Object.assign({n:l.length, k:'ch'+n}, o)); };
+    h = folds([put('מפות כלליות', g => gen.includes(g))].concat([...new Set(all.map(x => x[1].g))].filter(g => !gen.includes(g)).map(g => put(g.replace(/ \(.*/,''), x => x===g)))); }
+  $('main').innerHTML = seg(TT, a ? '#treat:'+a : '#treat') + h;
+}
+function openChart(k){
+  closeChart(); const c = K.charts[k]; if(!c) return;
+  document.body.insertAdjacentHTML('beforeend', `<div id="kBox" role="dialog" aria-label="${esc(c.t)}"><header><h2>${esc(c.t)}</h2><button type="button" class="k-back" data-back style="margin:0">${IC.x}<span>סגירה</span></button></header><div class="in${c.st ? ' st' : ''}"><img src="${esc(c.src)}" alt="${esc(c.t)}">${c.st ? box('מהלך הטיפול', c.st) : ''}</div></div>`);
+  $('kBox').querySelector('img').onclick = () => $('kBox').classList.toggle('z'); document.body.style.overflow = 'hidden'; $('kBox').querySelector('button').focus({preventScroll:true});
+}
+const closeChart = () => { const b = $('kBox'); if(b){ const n = b.classList.contains('k-nsh'); b.remove(); document.body.style.overflow = ''; if(n) endNsh(); } };
+
+/* ===== כלים ותרגול ===== */
+const T_SRC = ['tool-hachnaa','tool-neshima','tool-hashkata','tool-pius','tool-pius-bore','tool-pius-atzmi','tool-marot','tool-gadlut','tool-hester','tool-tashlich','tool-hishtavut','tool-medame','tool-hatara','tool-avanim','tool-maslul'];
+const T_TOP = ['tool-omek','tool-emuna','tool-hitmakrut','tool-evarim','tool-dibur','tool-dumiya','tool-guf-neshama'];
+const TV = [['#tools','לפי מצב'],['#tools:deep','תרגולים מלאים'],['#tools:topic','לפי נושא'],['#tools:type','לפי סוג'],['#tools:src','כלים מהמקורות'],['#tools:mid','יסודות וספירות'],['#tools:learn','לימוד ופסוקים']];
+/* נושאים: רשימה ערוכה של שמות תרגילים מהמאגר. להוספת תרגיל לנושא מוסיפים את השם שלו */
+const TOPX = [
+  ['toda','הכרת הטוב ותודה','הכרת הטוב|רגע תודה לפני האוכל|תודה מפורשת|מכתב תודה|הודאה בלי האשמה|מה קיבלתי בחינם|כתיבת בוקר: לפנות ולהודות|תודה לאיברים|שלושה רגעים טובים|עכשיו זמן גדלות'],
+  ['slicha','סליחה ופיוס','לפני הפיוס: שלוש שאלות|חמש המדרגות של הפיוס|רשימת הפיוס|על מה אני כועס|לבקש ולא לדרוש|להוציא את הכעס|אחרי הפיוס: לשים לב|פיוס של כמה שניות|דף חדש עם הבורא|על מה אני כועס על עצמי|נוסחת הסליחה העצמית|לתקן במעשה|לומר את מה שמפריע'],
+  ['gvul','גבולות','הגבול שלי|גבול אחד|הגבול שבתוכי|לא אחד ביום|נתינה בגבול|רחמים עם גבול|לא באהבה|לא בקול, וכן לטוב|לומר את מה שמפריע|לדעת מתי די|להאיר דעת|הנשימה לא משקרת'],
+  ['ahava','אהבה ונתינה','אהבה שמתרחבת|אהבה שלא משתנה|אהבה עם יראה|משפט חיזוק: אהבה וחמלה|מי אוהב אותי|מאהבה או מפחד|נתינה לעצמי|לקבל בלי להחזיר|מחמאה אמיתית|חיבוק שנותן|משהו בידיים בשביל אחר|לשמוח בשמחת אחר'],
+  ['horut','הורות ומשפחה','ברגעים עם ילדים קטנים|מי למעלה ומי למטה|מול דמות סמכות|אהבה עם יראה|לא באהבה|רחמים עם גבול|לבקש ולא לדרוש|דמיון מודרך לשורשים|שלוש המידות של הבוקר'],
+  ['simcha','שמחה ועונג','שמחה בלי סיבה|שמחה בלי סיבה, בנשימה|שלושה רגעים טובים|שמחה במה שהושג|שמחה בחלקו|השמח בחלקו|לשמוח בצעד, לא ביעד|לשמוח בשמחת אחר|מה מענג אותי באמת|עונג פשוט|תענוג נכון ומכוון|ארבע שאלות על התענוג|עבדו בשמחה|ניגון|יום של קלילות|כתפיים שנושאות שמחה|ללכת עם חיוך|לנוח בלי סיבה'],
+  ['dibur','דיבור והקשבה','הקשבה בלי תגובה|עוד שאלה אחת|סקרנות, לא חקירה|לומר את מה שמפריע|אמת ורחמים יחד|מה שאמרתי בכעס|דיבור נקי|לדבר טוב|שמירת הדיבור|המילה שלי|לומר ולעשות באותו יום|חמשת מקומות הדיבור|המילים על הנשיפה|הקשבה לצלילים'],
+  ['yeud','עבודה, ייעוד והגשמה','ארבעה מבחנים לעבודה ולייעוד|הכישרונות שלי|המקום הנכון לי|צעד ביום לכיוון|מה הניע אותי היום|על מה שווה להילחם|לעשות בכוונה|מכתב מהשנה הבאה|הצעד הראשון|לשמוח בצעד, לא ביעד|עבדו בשמחה'],
+  ['bchira','בחירה והחלטות','להכריע בקטן|שני רצונות|הרצון שמתחת לרצון|שערי הבחירה|רגעים שבהם בחרתי|בזמן קטנות לא מחליטים|מה רוצים ממני כאן|כן שלם ולא שלם|עצור, הבחן, בחר|השקטת הרצונות: לבחור ולהשתוות|רצונות סוערים: מי מדבר ראשון|בלבול ולחץ: להאט ולבחור דבר אחד|למי שאין להם רצון|דחיית סיפוק קטנה'],
+  ['avar','ילדות ודפוסים מהעבר','מחברת הדפוסים|כשעולה משהו מהעבר|מאיפה התמונה הזאת באה|חוויה מתקנת|להיכנס לסרט ולצאת ממנו|לחיות מחדש את הרגע|התבוננות בדיעבד|הכנעה, הבדלה והמתקה על סיטואציה|מי נותן לי גב|מה שאמרו עליי אינו אני|אני יכול להשתנות|עד היום, ומהיום'],
+  ['shchrur','שחרור ושליטה','לשחרר שליטה|לשחרר באמת|נשימת שחרור|אנחה מכוונת|שחרור האגן|השחרור בקול|מה אני משליך היום|להשליך ליד המים|לסיים לא מושלם|להתפנות|איפה אני מרגיש חנוק'],
+  ['prida','אכזבה, פרידה ושינוי','כשהציפייה התאכזבה|ציפיות שהתאכזבו|דמעות שמותר להן לצאת|רגע של מעבר|להכיר, להיפרד, לכוון|לבנות את האמון בעצמי מחדש|מגיע לי, מאת השם, לטובתי|עוד שלושה חודשים|עצבות וריקנות: לתת מקום'],
+  ['anava','ענווה וקבלה','שפלות רוח וענווה|להוריד את הראש|תמימות|להודות שאני לא יודע|שירות בשקט|יש מעליי מישהו|לקבל ביקורת|לכבד את מקומי|מבט מלמעלה|להביט בשמיים'],
+  ['dimyon','דמיון ותמונות פנימיות','תמונה חדשה|ארבעת שלבי הדמיון|השקטת כוח המדמה: דימוי חדש|הפער בין התמונה למציאות|זו אפשרות, לא מציאות|אור חדש על התמונה|אותיות השם מעל הראש|דמיון מודרך לשורשים|דמיון מודרך, רגש ומחשבה|נקודת אור מעל ומולי|מכתב מהשנה הבאה|מעל התקרה|השלמות הדמיונית'],
+  ['yom','לפתוח ולסגור את היום','כתיבת בוקר: לפנות ולהודות|נשמה טהורה בכל בוקר|שלוש המידות של הבוקר|יקדש כל התחלותיו|מחשבה אחת טובה|שלוש נשימות פתיחה|מה הניע אותי היום|שלושה רגעים טובים|סריקת היום לפני השינה'],
+  ['kristal','קריסטלים', /: (התבוננות בשכיבה|תרגול ביום יום)$/]
+];
+const topIds = x => { const L = live(); return x[2] instanceof RegExp ? L.filter(e => x[2].test(e.title)).map(e => e.id) : x[2].split('|').map(n => (L.find(e => e.title===n)||{}).id).filter(Boolean); };
+const live = () => Object.values(EXR).filter(e => !exArchived(e.id));
+const toolIds = id => [...new Set([...live().filter(e => e.src===id).map(e => e.id), ...toolRefIds(id)])];
+const SRC_DEEP = {'tool-neshima':['neshima','gradual'], 'tool-hachnaa':['tavnit'], 'tool-hashkata':['tavnit','mood','kelim','hit','yoman','yomyom'], 'tool-dumiya':['hit'], 'tool-pius':['pius-karov'], 'tool-pius-bore':['pius-hashem'], 'tool-pius-atzmi':['pius-atzmi'], 'tool-medame':['kelim']};
+const exHTML = (id, note) => { const e = EXR[id]; return e ? acc(esc(e.title), null, `<div class="k-body">${esc(e.text).split('\n').map(x => `<p>${x}</p>`).join('')}${e.why ? `<h4>למה זה עוזר</h4>${P(e.why)}` : ''}${e.fit ? `<h4>למי זה מתאים</h4>${P(e.fit)}` : ''}${note ? `<h4>למה בארכיון</h4>${P(note)}` : ''}${(SRC_DEEP[e.src]||[]).length===1 ? `<p>${chip(H('deep',SRC_DEEP[e.src][0]), 'לתרגול המלא')}</p>` : ''}<p>${favBtn(H('ex',id), e.title)}</p><p style="color:var(--ds-muted)">${esc(e.srcLabel)}</p></div>`, false, 'ex-'+id) : ''; };
+const exList = a => a.map(x => exHTML(x)).join('');
+function catOf(a){
+  const [t,...r] = a.split(':'), k = r.join(':');
+  if(t==='sit'){ const s = EX_SITS.find(x => x[0]===k); return s && {n:s[1], ids:live().filter(e => exTags(e.id).sit.includes(k)).map(e => e.id)}; }
+  if(t==='st'){ const s = EX_STYLES.find(x => x[0]===k); return s && {n:s[1], ids:live().filter(e => exTags(e.id).st.includes(k)).map(e => e.id)}; }
+  if(t==='el' && ELN[k]) return {n:'יסוד ה'+ELN[k], w:WEEK_EL[k], ids:live().filter(e => e.src===a).map(e => e.id)};
+  if(t==='sf' && SEFN.includes(k)) return {n:'ספירת '+k, w:WEEK_SF[k] || UPPER_WEEKS[k], ids:live().filter(e => e.src===a).map(e => e.id)};
+  if(t==='top'){ const x = TOPX.find(x => x[0]===k); return x && {n:x[1], ids:topIds(x)}; }
+  if(t==='gen') return {n:'תרגילים כלליים', ids:live().filter(e => e.src==='gen').map(e => e.id)};
+}
+function byLens(ids){ return EX_LENS.map(([k,n]) => { const l = ids.filter(i => exTags(i).len===k); return l.length ? fold(n, `<div class="k-in">${exList(l)}</div>`, {n:l.length, k:'len'+k}) : ''; }).join(''); }
+/* התרגולים המלאים: הטקסט השלם מאתרי הכלים */
+const DEEP_AT = {anger:['mood',0], worry:['mood',1], sad:['mood',2], scatter:['mood',3], craving:['mood',4]};
+/* פסוקים לשינון, משפטי חיזוק, שמות ואותיות, יומן */
+const verse = (v, big) => `<figure class="k-pasuk${big ? ' big' : ''}"><blockquote>${v[0]}</blockquote><figcaption>${esc(v[1])}</figcaption></figure>`;
+function learnView(t, a){
+  const head = (n, l) => back() + `<h2 class="k-h">${n}</h2>` + (l ? `<p class="k-lead">${l}</p>` : '');
+  if(t==='psuk') $('main').innerHTML = head('פסוקים לשינון', 'לומר בקול, במתינות ובנעימה רכה, פעמים רבות.') + folds(K.verses.map((g,i) => fold(g[0], `<div class="k-in">${g[1].map(v => verse(v)).join('')}</div>`, {n:g[1].length, k:'ps'+i})));
+  else if(t==='strong') $('main').innerHTML = head('משפטי חיזוק', '') + folds([fold('איך עובדים עם משפט', `<div class="k-body k-long">${K.strong.lead}</div>`)].concat(K.strong.g.map(g => fold(esc(g[0]), `<div class="k-in">${g[1].map(x => `<p class="k-say">${x}</p>`).join('')}</div>`, {n:g[1].length}))));
+  else if(t==='shem') $('main').innerHTML = head('שמות ואותיות', 'לראות את אותיות השם מעל הראש, בגובה מקום התפילין, גדולות ומאירות. לחיצה פותחת על כל המסך.')
+    + `<div class="k-shem">${K.shem.map(s => `<a href="${H('shem',s.k)}" aria-label="${esc(s.n)}">${shemSVG(s)}<span>${s.n}</span></a>`).join('')}</div>`
+    + sec('האלף בית האשורי, כתב סת״ם', `<div class="k-ot">${K.stam.map((s,i) => `<a href="${H('shem','ot.'+i)}" aria-label="${esc(s[0])}">${otSVG(s, 60)}</a>`).join('')}</div>`)
+    + folds(K.shemB.map(x => fold(esc(x[0]), `<div class="k-body k-long">${x[1]}</div>`))) + sec('','') + chips([chip(H('deep','neshima'), 'נשמה ונשימה, התרגול המלא')]);
+  else { const d = /^\d{4}-\d\d-\d\d$/.test(a||'') ? a : iso(new Date()), val = k => { try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }, ds = jget('ns_journal_dates').filter(x => /^\d{4}-\d\d-\d\d$/.test(x) && x!==d).sort().reverse();
+    $('main').innerHTML = head('יומן התרגול', 'נשמר אוטומטית, במכשיר הזה בלבד. זה אותו יומן של אתר נשמה ונשימה.') + `<label class="k-date-in"><span>תאריך</span><input type="date" id="yDate" value="${d}"></label>`
+      + folds(K.yoman.map((g,gi) => { const f = g[1].filter((q,qi) => val(`ns_journal_${d}_${gi}_${qi}`).trim()).length; return fold(esc(g[0]), `<div class="k-in">${g[1].map((q,qi) => `<label class="k-yq"><span>${esc(q)}</span><textarea rows="3" data-y="ns_journal_${d}_${gi}_${qi}" data-d="${d}">${esc(val(`ns_journal_${d}_${gi}_${qi}`))}</textarea></label>`).join('')}</div>`, {n:f ? f+' מתוך '+g[1].length : g[1].length, k:'yo'+gi}); }))
+      + (ds.length ? sec('ימים קודמים', chips(ds.map(x => chip(H('yoman',x), x.split('-').reverse().map(Number).join('.'))))) : ''); }
+  return 'detail';
+}
+const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.y; if(!k) return; let ok = true; try{ localStorage.setItem(k, e.target.value); if(e.target.value.trim()){ const l = jget('ns_journal_dates'), d = e.target.dataset.d; if(!l.includes(d)) localStorage.setItem('ns_journal_dates', JSON.stringify(l.concat(d).sort().reverse())); } }catch(x){ ok = false; } if(!ok) toast('השמירה לא הצליחה'); });
+document.addEventListener('change', e => { if(e.target.id==='yDate' && e.target.value){ clicked = true; location.hash = H('yoman', e.target.value); } });
+/* ציור השם והאותיות בכתב סת״ם, מתוך אתר נשמה ונשימה */
+const otSVG = (s, pad) => { const [x,y,w,h] = s[1]; return `<svg viewBox="${x-pad} ${y-pad} ${w+pad*2} ${h+pad*2}" fill="currentColor" aria-hidden="true"><path d="${s[2]}"/></svg>`; };
+function shemSVG(s){
+  const G = 240, NY = 1830, r = 55, T = 86, out = [], nk = s.nk; let x = 0;
+  const dot = (cx, y) => out.push(`<circle cx="${cx}" cy="${y}" r="${r}"/>`), bar = (cx, w) => out.push(`<rect x="${cx-w/2}" y="${NY}" width="${w}" height="${T}" rx="14"/>`), shva = cx => { dot(cx,NY+r); dot(cx,NY+r+190); }, segol = cx => { dot(cx-125,NY+r); dot(cx+125,NY+r); dot(cx,NY+r+190); };
+  const N = {patach:c => bar(c,470), kamatz:c => { bar(c,470); out.push(`<rect x="${c-T/2}" y="${NY+T-4}" width="${T}" height="150" rx="12"/>`); }, chirik:c => dot(c,NY+r), shva, segol, chatafPatach:c => { bar(c+150,380); shva(c-200); }, chatafSegol:c => { segol(c+160); shva(c-230); }};
+  [[4,3],[5,2],[4,1],[9,0]].forEach(([i,sl]) => { const b = K.stam[i][1], n = nk[sl]; out.push(`<path transform="translate(${x-b[0]},${i===9 ? -2630 : 0})" d="${K.stam[i][2]}"/>`); if(n==='shuruk') dot(x-170,1120); else if(n==='cholam') dot(x-60,330); else if(N[n]) N[n](x+b[2]/2); x += b[2]+G; });
+  const top = nk.includes('cholam') ? 180 : 300; return `<svg viewBox="-260 ${top} ${x-G+520} ${(nk.some(Boolean) ? 2350 : 1880)-top}" fill="currentColor" aria-hidden="true">${out.join('')}</svg>`;
+}
+function openShem(a){
+  closeChart(); const ot = /^ot\.(\d+)$/.exec(a||''), i = ot && +ot[1], n = K.stam.length, s = ot ? K.stam[i] : K.shem.find(x => x.k===a); if(!s) return false;
+  document.body.insertAdjacentHTML('beforeend', `<div id="kBox" class="k-dark" role="dialog" aria-label="${esc(ot ? s[0] : s.n)}"><header><h2>${ot ? s[0] : s.n}</h2><button type="button" class="k-back" data-back style="margin:0">${IC.x}<span>סגירה</span></button></header><div class="k-stage${ot ? ' ot' : ''}">${ot ? otSVG(s, 260) : shemSVG(s)}</div>${ot ? `<div class="k-step"><button type="button" class="k-chip" data-ot="${(i+n-1)%n}">הקודמת</button><button type="button" class="k-chip" data-ot="${(i+1)%n}">הבאה</button></div>` : `<p class="k-cap">${s.b}</p>`}</div>`);
+  document.body.style.overflow = 'hidden'; $('kBox').querySelector('button').focus({preventScroll:true}); return true;
+}
+const deepCard = d => linkCard(H('deep',d.id), d.n, d.d, null, d.s.length);
+function deepView(a){
+  const [id, at] = String(a).split(':'), d = K.deep.concat(K.learn).find(x => x.id===id); if(!d) return false;
+  if(at != null) d.s.forEach((x,i) => OPEN.delete('dp'+id+i));
+  const pg = Object.keys(IT).find(k => IT[k].f===d.p);
+  $('main').innerHTML = back() + `<h2 class="k-h">${esc(d.n)}</h2><p class="k-lead">${esc(d.d)}</p><p class="k-row">${favBtn(H('deep',id), d.n)}</p>` + folds(d.s.map((x,i) => fold(esc(x[0]), `<div class="k-body k-long">${x[1]}</div>`, {k:'dp'+id+i && at==null}))) + (pg ? sec('הדף למטופלים', grid([pageCard(pg)])) : '');
+  if(at != null){ const e = document.querySelector(`[data-k2="dp${id}${+at}"]`); if(e){ e.open = true; setTimeout(() => e.scrollIntoView({block:'start'}), 60); } } return true;
+}
+/* חיפוש בתוך אוסף התרגילים. נושא פגיעה עצמית מחזיר הודעה בלבד, כמו בשאר האתרים */
+let tq = '';
+function toolFind(){
+  const q = tq.trim(), r = $('kRes'), m = $('kCats'); if(!r) return; r.hidden = !q; m.hidden = !!q; if(!q){ r.innerHTML = ''; return; }
+  const tp = exTopic(q); if(tp && tp.safe){ r.innerHTML = `<div class="k-boxes one">${box(esc(tp.name), P(tp.text))}</div>`; return; }
+  const re = exSearchRe(q), hit = s => re.test(s), ids = exSearch(q).filter(i => !exArchived(i)).sort((a,b) => hit(EXR[b].title) - hit(EXR[a].title));
+  const dp = K.deep.concat(K.learn).filter(d => hit(d.n+' '+d.d) || d.s.some(s => hit(s[0]))), tl = Object.keys(WTOOLS).filter(k => hit(WTOOLS[k].name)), tpx = TOPX.filter(x => hit(x[1]));
+  const n = ids.length; r.innerHTML = (dp.length ? sec('תרגולים מלאים', grid(dp.map(deepCard))) : '') + (tl.length || tpx.length ? sec('כלים ונושאים', chips(tpx.map(x => chip(H('cat','top:'+x[0]), x[1])).concat(tl.map(k => chip(H('tool',k), WTOOLS[k].name))))) : '')
+    + (n ? sec(n===1 ? 'תרגיל אחד' : n + ' תרגילים', exList(ids.slice(0,40)) + (n>40 ? `<p class="k-lead">מוצגים 40 הראשונים. מילה נוספת תדייק את החיפוש.</p>` : '')) : '') || `<p class="k-lead">לא נמצא תרגיל למילים האלה. אפשר לנסות מילה אחרת, או את החיפוש בכל האתר.</p>`;
+}
+document.addEventListener('input', e => { if(e.target.id==='kQ'){ tq = e.target.value; toolFind(); } });
+function catDeep(a){
+  const [t,k] = a.split(':'), wk = t==='el' ? K.els[k].week : t==='sf' ? K.sefs.find(s => s.name===k).week : null; if(wk) return folds([fold('תרגול שבועי, יום אחר יום', weekHTML(wk), {n:'7 ימים'})]) + sec('','');
+  const l = t==='sit' ? K.deep.filter(d => d.by.includes(k)) : []; if(!l.length) return '';
+  return sec('תרגולים מלאים', grid(l.map(d => DEEP_AT[k] && DEEP_AT[k][0]===d.id ? linkCard(H('deep', d.id+':'+DEEP_AT[k][1]), d.s[DEEP_AT[k][1]][0]+', שלב אחר שלב', d.n) : linkCard(H('deep',d.id), d.n, d.d))));
+}
+function tools(t, a){
+  if(t==='ex'){ const e = EXR[a]; if(e){ const own = WTOOLS[e.src] ? ['tool', e.src] : ['cat', exArchived(a) ? 'arch' : e.src==='gen' ? 'gen:' : e.src]; tools(exArchived(a) ? 'cat' : own[0], exArchived(a) ? 'arch' : own[1]); const d = $('ex-'+a); if(d){ d.open = true; for(let q = d.parentElement; q; q = q.parentElement) if(q.tagName==='DETAILS') q.open = true; setTimeout(() => d.scrollIntoView({block:'start'}), 60); } return 'keep'; } }
+  if(t==='psuk' || t==='strong' || t==='shem' || t==='yoman') return learnView(t, a);
+  if(t==='deep' && deepView(a)) return a.includes(':') ? 'keep' : 'detail';
+  if(t==='topic'){ const x = EX_TOPICS[a]; if(x){ $('main').innerHTML = back() + `<h2 class="k-h">${esc(x.name)}</h2>` + (x.text ? `<div class="k-boxes one">${box('', P(x.text))}</div>` : '') + (x.safe ? '' : exList((x.ids||[]).filter(i => EXR[i]))); return 'detail'; } }
+  if(t==='cat' && a==='arch'){ $('main').innerHTML = back() + `<h2 class="k-h">ארכיון</h2><p class="k-lead">תרגילים שהוסתרו כי הם כפולים או חופפים לתרגיל אחר.</p>` + [...EX_ARCHIVE].map(i => exHTML(i, EX_ARCHIVE_WHY[i])).join(''); return 'detail'; }
+  if(t==='cat'){ const c = catOf(a); if(c){ const w = c.w; $('main').innerHTML = back() + `<h2 class="k-h">${esc(c.n)}</h2>` + (w ? `<div class="k-boxes">${box('', P(w.explain), 'w')}${box('סימנים', P(w.signs))}${box('שאלה', P(w.q))}</div>` : '') + catDeep(a) + (/^(el|sf|top):/.test(a) ? (c.ids.length ? sec('תרגילים', exList(c.ids)) : '') : byLens(c.ids)); return 'detail'; } }
+  if(t==='tool' && WTOOLS[a]){ const w = WTOOLS[a], L = a==='tool-dumiya' ? w.refs.map(r => ({label:r[0], ids:r[1]})) : exLayout(a), ids = toolIds(a), ok = l => l.filter(i => ids.includes(i)), seen = new Set((L||[]).flatMap(x => x.ids)), rest = ids.filter(i => !seen.has(i));
+    $('main').innerHTML = back() + `<h2 class="k-h">${esc(w.name)}</h2>` + (w.lead ? `<p class="k-lead">${esc(w.lead)}</p>` : '')
+      + acc('על הכלי', null, `<div class="k-body">${[['לעומק',w.deep],['מה זה מלמד באבחון',w.dx],['למי מתאים',w.fits],['למי פחות מתאים',w.not],['איך להציג למטופלים',w.present],['איפה',w.where],['באיזו קומה',w.layer]].filter(x => x[1]).map(x => `<h4>${x[0]}</h4>${P(x[1])}`).join('')}</div>`) + sec('','') + (SRC_DEEP[a] ? sec('תרגולים מלאים', grid(SRC_DEEP[a].map(i => deepCard(K.deep.find(d => d.id===i))))) : '')
+      + (L ? L.map(x => { const l = ok(x.ids); return l.length ? sec(esc(x.label), exList(l)) : ''; }).join('') + (rest.length ? sec('עוד', exList(rest)) : '') : sec('תרגילים', exList(ids))); return 'detail'; }
+  const v = t==='tools' ? a||'' : '', tc = id => linkCard(H('tool',id), WTOOLS[id].name, '', null, toolIds(id).length), cc = (k, n) => linkCard(H('cat',k), n, '', null, catOf(k).ids.length);
+  const h = v==='type' ? grid(EX_STYLES.map(s => cc('st:'+s[0], s[1])).concat(cc('gen:','תרגילים כלליים'))) : v==='src' ? grid(T_SRC.map(tc)) : v==='topic' ? grid(TOPX.map(x => cc('top:'+x[0], x[1])).concat(T_TOP.map(tc))) : v==='learn' ? grid(K.learn.map(deepCard)) + sec('','') + grid([linkCard('#psuk','פסוקים לשינון','ביטחון, אמונה, אהבה, שמחה','',K.verses.reduce((n,g) => n+g[1].length,0)), linkCard('#strong','משפטי חיזוק','משפט אחד ליום או לשבוע','',K.strong.g.reduce((n,g) => n+g[1].length,0)), linkCard('#shem','שמות ואותיות','שם הוי״ה בניקוד, והאלף בית האשורי',''), linkCard('#yoman','יומן התרגול','שאלות להתבוננות, לפי תאריך','')]) : v==='deep' ? `<p class="k-lead">הטקסט השלם של התרגולים, כמו בדפי הכלים. כל חלק נפתח בלחיצה.</p>` + grid([linkCard('#nsh','לנשום על מסך מלא','עיגול נשימה, עם זמנים שאפשר לכוון'), linkCard('#nsh:clock','שעון','להביט במחוג השניות ולהאט')]) + sec('','') + grid(K.deep.map(deepCard))
+    : v==='mid' ? sec('יסודות', grid(ELO.map(e => cc('el:'+e, ELN[e])))) + sec('ספירות', grid(SEFN.map(s => cc('sf:'+s, s)))) : grid(EX_SITS.map(s => cc('sit:'+s[0], s[1])));
+  $('main').innerHTML = `<label class="k-search k-q">${IC.search}<input id="kQ" type="search" autocomplete="off" placeholder="חיפוש תרגיל, כלי או נושא" aria-label="חיפוש בתרגילים"></label><div id="kRes" hidden></div><div id="kCats">` + sec('אוסף התרגילים', seg(TV, v ? '#tools:'+v : '#tools') + h, v==='deep' || v==='learn' ? '' : 'k-cats') + chips([chip(H('cat','arch'), 'ארכיון, ' + EX_ARCHIVE.size + ' תרגילים')]) + '</div>';
+  $('kQ').value = tq; toolFind();
+}
+/* תרגילים שקשורים לאיבר או למצב, מתוך המאגר המשותף */
+function fillEx(){ document.querySelectorAll('[data-ex]').forEach(d => needX().then(() => { const n = d.dataset.n; let ids = [];
+    try{ ids = d.dataset.ex==='organ' ? (typeof ORGAN_EX !== 'undefined' && ORGAN_EX[n]) || [] : pathExercises(n) || []; }catch(e){}
+    ids = ids.map(x => typeof x==='string' ? x : x && x.id).filter(i => i && EXR[i] && !exArchived(i)); if(!ids.length) return; d.hidden = false; d.classList.add('k-box'); d.innerHTML = '<h3>תרגילים לבית</h3>' + chips(ids.map(i => chip(H('ex',i), EXR[i].title))); }).catch(() => {})); }
+
+/* ===== למטופלים ===== */
+function patients(){ $('main').innerHTML = sec('שולח הכי הרבה', grid(MOST.map(pageCard))) + sec('שאלונים, אבחון וסיכום', grid(['iqHome','iqFull','avTpl','tgTpl'].map(pageCard))) + sec('תוכניות ויומנים', grid(['breath','nn10','yoman1','yoman2','arbaim','arbaim2'].map(pageCard))) + sec('עליי', grid(['card','site'].map(pageCard))) + sec('לי בלבד', grid(['klalei','shvil','neshama','icons'].map(pageCard))); }
+
+/* ===== ניווט: כל דבר באתר הוא כתובת, ולכן כפתור החזרה עובד ===== */
+const VIEW = {more, map:mapView, foot:footDx, elements, cond:conds, treat, tools, patients};
+const pos = {}, opn = {}; let prev = null, clicked = false, depth = 0, run = 0;
+history.scrollRestoration = 'manual';
+async function show(){
+  const raw = location.hash.slice(1), i = raw.indexOf(':'); let t = i<0 ? raw : raw.slice(0,i), a = i<0 ? null : raw.slice(i+1); try{ a = a && decodeURIComponent(a); }catch(e){}
+  if(t==='ask' || t==='item') return; const me = ++run, fwd = clicked; clicked = false; if(prev !== null){ pos[prev] = scrollY; opn[prev] = [...document.querySelectorAll('#main details')].map(d => d.open); }
+  if(t==='chart'){ try{ await needK(); if(me===run){ if(!$('main').firstChild) treat('treat'); openChart(a); } }catch(e){ fail(); } prev = prev || 'treat'; return; }
+  if(t==='nsh'){ if(prev===null || !$('main').firstChild){ $('main').innerHTML = homeHTML(); $('shell').classList.add('k-ishome'); $('shell').dataset.a = 'home'; prev = 'home'; homeFill(); } openNsh(a); return; }
+  if(t==='shem' && a){ try{ await needK(); if(me===run){ if(prev!=='shem'){ learnView('shem'); prev = prev || 'tools:learn'; } if(!openShem(a)) location.replace('#shem'); } }catch(e){ fail(); } return; }
+  const was = $('kBox'); closeChart(); if(was && prev===raw) return;
+  const k = MENU.some(m => m.k===t) ? t : PART[t] || 'home'; const from = prev; prev = raw;
+  document.querySelectorAll('#dsNav [data-k],#dsTabbar [data-k]').forEach(b => (b.dataset.k===k || (b.dataset.k==='more' && ['elements','cond','treat','patients'].includes(k))) ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+  const name = MENU.find(m => m.k===k).n; $('dsTitle').textContent = k==='home' ? '' : name; document.title = k==='home' ? 'כתר' : name + ' | כתר'; $('shell').classList.toggle('k-ishome', k==='home');
+  $('shell').dataset.a = t==='el' && ELN[a] ? a : t==='sef' ? 'elements' : k; let how = '';
+  if(k!=='home') br = null;
+  if(k==='home'){ hSel = null; $('main').innerHTML = homeHTML(); await homeFill(); if(me!==run) return; }
+  else { try{ if(k!=='patients' && k!=='more') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = VIEW[k](t, a) || ''; fillEx(); if(/^(organ|cond|sef|el|deep|tool|ex|bg|cat|topic)$/.test(t) && a){ const e = t==='ex' ? EXR[a] : t==='el' ? {title:'יסוד ה'+ELN[a]} : t==='sef' ? {title:'ספירת '+a} : null, hd = $('main').querySelector('.k-h'); const n = e ? e.title : hd && hd.textContent; if(n) seen('#'+raw, n); } }
+  if(k==='elements' && t!=='bg' && !(t==='sef' || a==='sef')) $('shell').dataset.a = lastEl; if(t==='sef' || a==='sef'){ const s = K.sefs.find(x => x.name===lastSef); $('shell').dataset.a = ELH[s.el] || 'elements'; }
+  $('kFloat').dataset.d = how==='detail' || how==='keep' ? 1 : ''; float();
+  if(!fwd && pos[raw] != null){ const d = document.querySelectorAll('#main details'), o = opn[raw]||[]; if(d.length===o.length) d.forEach((x,i) => { x.open = o[i]; }); scrollTo(0, pos[raw]); return; }
+  if(how==='keep') return;
+  if(how==='stay' && from != null) return;
+  if(how==='anchor' && from != null && /^(el|sef)/.test(from) ) { const e = $('kEl'); if(e && scrollY > e.offsetTop) scrollTo(0, e.offsetTop - 8); return; }
+  if(how==='anchor'){ const e = $('kEl'); scrollTo(0, e ? e.getBoundingClientRect().top + scrollY - 8 : 0); return; }
+  scrollTo(0,0);
+}
+const fail = () => { $('main').innerHTML = `<div class="k-boxes one">${box('', '<p>החומר לא נטען. כדאי לבדוק את החיבור לאינטרנט ולנסות שוב.</p><p><button type="button" class="k-chip" data-retry>לנסות שוב</button></p>')}</div>`; prev = null; };
+addEventListener('hashchange', () => { if(clicked) depth++; else depth = Math.max(0, depth-1); show(); });
+const goBack = () => { if(depth>0) history.back(); else { const t = location.hash.slice(1).split(':')[0]; location.hash = PART[t] || 'home'; } };
+function float(){ const f = $('kFloat'), d = !!f.dataset.d && scrollY>200, u = scrollY>500; f.hidden = !d && !u; f.children[0].hidden = !d; f.children[1].hidden = !u; }
+addEventListener('scroll', float, {passive:true});
+
+/* ===== לחיצות ===== */
+let tt; function toast(m){ const e = $('kToast'); e.innerHTML = `<i>${IC.check}</i><span>${esc(m)}</span>`; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2200); }
+document.addEventListener('click', async e => {
+  const l = e.target.closest('a[href^="#"]'); if(l){ if(l.getAttribute('href')!==location.hash) clicked = true; return; }
+  const z = e.target.closest('.kz'); if(z){ clicked = true; pickZ(z); if(location.hash===(z.dataset.o ? H('organ',z.dataset.o) : H('zone',z.dataset.z))) setTimeout(() => clicked = false, 50); return; }
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.k){ if((location.hash.slice(1)||'home')===b.dataset.k) scrollTo({top:0, behavior:'smooth'}); else { if(b.dataset.k==='tools') tq = ''; clicked = true; location.hash = b.dataset.k; } }
+  else if(b.dataset.ot != null){ const u = H('shem','ot.'+b.dataset.ot); history.replaceState(null, '', u); openShem('ot.'+b.dataset.ot); }
+  else if('back' in b.dataset) goBack();
+  else if(b.dataset.fav){ const h = b.dataset.fav, on = isFav(h); store('kt-fav', JSON.stringify(on ? favs().filter(x => x[0]!==h) : [[h, b.dataset.n]].concat(favs()))); const now = isFav(h); if(now===on){ toast('השמירה לא הצליחה'); return; } b.setAttribute('aria-pressed', now); b.querySelector('span').textContent = now ? 'בתרגול שלי' : 'לתרגול שלי'; toast(now ? 'נוסף לתרגול שלי' : 'הוסר מהתרגול שלי'); }
+  else if('up' in b.dataset) scrollTo({top:0, behavior:'smooth'});
+  else if('retry' in b.dataset) show();
+  else if(b.dataset.share){ const i = IT[b.dataset.share], url = new URL(i.f, location.href).href;
+    if(navigator.share && matchMedia('(pointer:coarse)').matches){ try{ await navigator.share({title:i.n, url}); }catch(err){} return; }
+    try{ await navigator.clipboard.writeText(url); toast('הקישור הועתק'); }catch(err){ prompt('להעתקת הקישור:', url); } }
+  else if('find' in b.dataset) find(b);
 });
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape' && $('kBox')) goBack();
+  const z = (e.key==='Enter' || e.key===' ') && e.target.closest && e.target.closest('.kz'); if(z){ e.preventDefault(); clicked = true; pickZ(z); }
+  if(e.key==='/' && !window.askOpen && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){ e.preventDefault(); find(); }
+});
+
+/* ===== חיפוש אחד בכל החומר (ask.js המשותף), נטען בלחיצה הראשונה ===== */
+const plain = h => String(h||'').replace(/<[^>]+>/g,' ').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+function docs(){
+  const L = [], add = (t, k, x, h) => L.push({t, k, x:[x].flat(3).filter(Boolean).join(' '), go(){ clicked = true; location.hash = h; }});
+  K.organs.forEach(o => add(o.n, 'איבר · ' + K.systems.find(s => s.id===o.sys).n, [o.func,o.mean,o.more,o.path,o.pl,o.extra,o.prac,o.refl,o.foot,o.qa,o.sides ? [o.sides.right,o.sides.left] : ''], H('organ',o.n)));
+  K.systems.forEach(s => add(s.n, 'מערכת', [s.d, s.foot.map(f => f.slice(1))], H('sys',s.id)));
+  K.conds.forEach(c => add(c.n, 'מצב · ' + c.g, [c.sym,c.phys,c.emo,c.foot.map(f => [f.n,f.t,f.s]),c.tools.map(x => x[1])], H('cond',c.n)));
+  ELO.forEach(e => { const x = K.els[e]; add('יסוד ה'+x.name, 'יסודות', [x.tagline,x.essence,x.more,x.balanced,x.positive,x.excess,x.deficiency,x.pathologies,x.defense,x.practice,x.foot.phys,x.foot.ex,x.foot.de], H('el',e)); x.inv.forEach(v => add(v.t, 'יסודות', [v.b,v.e,v.qa], H('el',e))); x.emo.forEach(m => add(m[0], 'רגש · יסוד ה'+x.name, m[1], H('el',e))); });
+  K.sefs.forEach(s => add(s.name, 'ספירה', [s.quality,s.inner,s.force,s.body,s.sec.concat(s.main,s.off).map(x => [x[0],plain(x[1])]),plain(s.bodyT),plain(s.work),s.ask,s.stress,s.tools], H('sef',s.name)));
+  K.bg.forEach((g,gi) => g[2].forEach((c,i) => add(c[0], 'רקע · '+g[0], [c[1],plain(c[2])], H('bg',gi+'.'+i))));
+  K.signs.forEach(c => c.it.forEach(i => add(i.title, 'סימן · '+c.n, [i.body,i.emo], H('sign',c.k))));
+  K.pain.how.concat(K.pain.org).forEach(x => add('מפת כאב: '+x[0], 'מפות כאב', plain(x[1]), '#foot:pain'));
+  K.ages.z.forEach(z => add(z.label.replace(' — ',', '), 'מעגלי זמנים', [z.growth,z.desc,z.echoes], '#foot:ages'));
+  K.hist.forEach(x => add(x[0], 'רקע · רפלקסולוגיה', plain(x[1]), '#foot:back'));
+  K.fert.forEach(x => add(x[0], 'פריון, הריון ולידה', plain(x[1]), '#treat:fert')); K.kids.forEach(x => add(x[0], 'רפלקסולוגיה לילדים', plain(x[1]), '#treat:kids'));
+  Object.entries(K.charts).forEach(([k,c]) => add(c.t, 'תרשים · '+c.g, plain(c.st), H('chart',k)));
+  Object.keys(WTOOLS).forEach(k => { const w = WTOOLS[k]; add(w.name, 'כלי', [w.lead,w.deep,w.dx,w.fits,w.not,w.present], H('tool',k)); });
+  K.deep.forEach(d => d.s.forEach((x,i) => add(x[0], 'תרגול מלא · '+d.n, plain(x[1]), H('deep',d.id+':'+i))));
+  K.learn.forEach(d => d.s.forEach((x,i) => add(x[0], 'לימוד · '+d.n, plain(x[1]), H('deep',d.id+':'+i))));
+  K.verses.forEach(g => g[1].forEach(v => add(v[1], 'פסוק · '+g[0], v[0]+' '+v[0].replace(/[\u0591-\u05c7]/g,''), '#psuk')));
+  K.strong.g.forEach(g => add(g[0], 'משפטי חיזוק', g[1], '#strong'));
+  K.shem.forEach(s => add('שם הוי״ה, '+s.n, 'שמות ואותיות', s.b, H('shem',s.k)));
+  add('לנשום על מסך מלא', 'נשימה', 'עיגול נשימה שאיפה נשיפה השהיה זמנים', '#nsh'); add('שעון', 'נשימה', 'מחוג השניות מחוגי שעון להאט', '#nsh:clock');
+  K.yoman.forEach(g => add(g[0], 'יומן התרגול', g[1], '#yoman'));
+  TOPX.forEach(x => add(x[1], 'נושא · תרגילים', '', H('cat','top:'+x[0])));
+  live().forEach(e => add(e.title, 'תרגיל · '+e.srcLabel, [e.text,e.why,e.fit], H('ex',e.id)));
+  EX_TOPICS.forEach((x,i) => add(x.name, 'נושא', x.text || '', H('topic',i)));
+  return L;
+}
+let asking = null;
+function find(from){
+  asking = asking || Promise.all([needK(), needX()]).then(() => { window.ASK = {name:'כתר', hints:['כבד','כאבי גב תחתון','חרדה','צבע אדום','נשימה'], items:docs}; return need('ask.js'); });
+  asking.then(() => askOpen(null, from)).catch(() => { asking = null; toast('החיפוש לא נטען, כדאי לנסות שוב'); });
+}
+function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback(() => needK().catch(() => {}), {timeout:3000}); else setTimeout(() => needK().catch(() => {}), 1200); }
+
+/* ===== הגדרות, משותפות עם מפת הגוף והרפלקסולוגיה ===== */
+(function(){
+  const mob = () => matchMedia('(max-width:760px)').matches, BG = {white:'white', beige:'cream', forest:'forest'}; let from = null;
+  const row = (l, s, o, c) => `<p class="ds-label">${l}</p><div class="ds-seg" role="group" aria-label="${l}">${o.map(([k,t]) => `<button type="button" data-s="${s}" data-v="${k}" aria-pressed="${k===c}">${t}</button>`).join('')}</div>`;
+  const paint = () => { $('dsPanel').innerHTML = '<p class="ds-sheet-title">הגדרות</p>'
+    + row('גודל כתב','font', mob() ? [['1','רגיל'],['2','גדול'],['3','גדול מאוד']] : [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font')||'1')
+    + (mob() ? '' : row('רוחב המסך','w',[['narrow','צר'],['wide','רחב']], de.getAttribute('data-ds-w')))
+    + row('רקע','bg',[['tint','לבן בצבע'],['white','לבן'],['beige','קרם'],['forest','כהה']], de.getAttribute('data-ds')==='white' && de.hasAttribute('data-tint') ? 'tint' : Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds'))); };
+  const tone = () => { document.querySelector('meta[name="theme-color"]').content = getComputedStyle(de).getPropertyValue('--ds-page').trim(); };
+  const close = () => { const w = $('dsPanelWrap'); if(!w) return; w.remove(); if(from){ from.setAttribute('aria-expanded','false'); from.focus({preventScroll:true}); } };
+  document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-set]');
+    if(o){ if($('dsPanelWrap')){ close(); return; } from = o; o.setAttribute('aria-expanded','true'); document.body.insertAdjacentHTML('beforeend','<div id="dsPanelWrap"><div class="ds-backdrop"></div><div id="dsPanel" role="dialog" aria-label="הגדרות"></div></div>'); paint(); return; }
+    if(!$('dsPanelWrap')) return; const b = e.target.closest('#dsPanel button[data-s]');
+    if(b){ const {s,v} = b.dataset; if(s==='font') ysFontSet(v); if(s==='w'){ store('ys-width',v); de.setAttribute('data-ds-w',v); } if(s==='bg'){ const w = v==='tint' ? 'white' : v; store('ys-bg-choice',w); if(w==='white'){ store('kt-white', v==='tint' ? 'tint' : 'plain'); de.toggleAttribute('data-tint', v==='tint'); } de.setAttribute('data-ds',BG[w]); tone(); } paint(); const n = $('dsPanel').querySelector(`[data-s="${s}"][data-v="${v}"]`); if(n) n.focus({preventScroll:true}); return; }
+    if(!e.target.closest('#dsPanel')) close(); });
+  tone();
+})();
+boot();
 </script>
 <script src="fontsize.js"></script>
-
-
-<script>
-(function(){
-  const btn = document.getElementById('kset'), pn = document.getElementById('kpanel'), de = document.documentElement;
-  const PALS = [['white','לבן'],['cream','קרם'],['sage','מרווה'],['petrol','כהה']];
-  const curPal = () => de.getAttribute('data-pal') || 'petrol';
-  const curFont = () => (window.ysFontGet ? ysFontGet() : '1');
-  const seg = (lbl, opts, cur, fn) => `<p>${lbl}</p><div class="seg" role="group" aria-label="${lbl}">${opts.map(([k,l])=>`<button type="button" aria-pressed="${k===cur}" data-f="${fn}" data-k="${k}">${l}</button>`).join('')}</div>`;
-  const paint = () => { pn.innerHTML = seg('גודל כתב', (window.YS_FONT_SIZES||[]).map(x=>[x[0],x[1]]), curFont(), 'font') + seg('עיצוב', PALS, PALS.some(x=>x[0]===curPal()) ? curPal() : 'petrol', 'pal'); };
-  btn.addEventListener('click', e => { e.stopPropagation(); paint(); const o = pn.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
-  pn.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('button[data-f]'); if(!b) return;
-    if(b.dataset.f==='font'){ if(window.ysFontSet) ysFontSet(b.dataset.k); }
-    else { de.setAttribute('data-pal', b.dataset.k); try{ localStorage.setItem('keter-pal', b.dataset.k); }catch(err){} }
-    paint(); });
-  document.addEventListener('click', () => { pn.classList.remove('open'); btn.setAttribute('aria-expanded', false); });
-  document.addEventListener('keydown', e => { if(e.key==='Escape'){ pn.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
-})();
-</script>
-
-
-<script>
-/* פס עליון בגלילה: מופיע כל עוד הכותרת מחוץ למסך, למטה ולמעלה */
-(function(){
-  const hero = document.querySelector('.hero'); if(!hero) return;
-  const gear = document.getElementById('kset');
-  const bar = document.createElement('div'); bar.className = 'kbar'; bar.setAttribute('aria-hidden','true');
-  bar.innerHTML = '<span class="t"></span><b>אתרי הקליניקה</b><button type="button" class="kg" aria-label="הגדרות" tabindex="-1">' + (gear ? gear.innerHTML : '') + '</button>';
-  document.body.appendChild(bar);
-  bar.querySelector('.kg').addEventListener('click', e => { e.stopPropagation(); scrollTo({top:0}); setTimeout(()=>gear && gear.click(), 60); });
-  let shown = null;
-  const upd = () => { const out = hero.getBoundingClientRect().bottom < 2; if(out === shown) return; shown = out; bar.classList.toggle('on', out); bar.setAttribute('aria-hidden', String(!out)); bar.querySelector('.kg').tabIndex = out ? 0 : -1; };
-  let q = 0; const on = () => { if(q) return; q = 1; requestAnimationFrame(()=>{ q = 0; upd(); }); };
-  addEventListener('scroll', on, {passive:true}); document.addEventListener('scroll', on, {passive:true, capture:true}); addEventListener('touchmove', on, {passive:true});
-  setInterval(upd, 500); upd();
-})();
-</script>
-<script src="ulfade.js?v=1"></script>
+<script src="navfold.js"></script>
 </body>
 </html>

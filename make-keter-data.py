@@ -1,4 +1,4 @@
-# בונה את keter-data.js, החומר המאוחד של האתר החדש (keter-new.html), מתוך body-map.html ו־reflexology.html,
+# בונה את keter-data.js, החומר המאוחד של האתר החדש (keter.html), מתוך body-map.html ו־reflexology.html,
 # ומוסיף את הספירות והשבועות המלאים מ־midot.html ו־yesodot.html, את התרגולים המלאים מאתרי הכלים, ואת keter-sefirot.json (תמצית הספירות, נערך ידנית).
 # מריצים אחרי שינוי בתוכן של אחד מהם:  python3 make-keter-data.py
 # התרגילים לא נכנסים לכאן: האתר טוען את exercises.js ישירות.
