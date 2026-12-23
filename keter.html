@@ -524,6 +524,13 @@ html body #dsFloat button{width:44px!important;height:44px!important}
 @media (max-width:760px){.ask-res h3,.ask-hist>h3{font-size:1.2rem!important}.ask-res .ask-row,.ask-hist .ask-row{padding-block:.85rem}.ask-row strong{font-size:1.1rem}.ask-row .ask-snip{font-size:1rem;line-height:1.6}.ask-res .ask-kind{font-size:.88rem}.ask-form{padding-top:.4rem;padding-bottom:1.4rem}}
 /* במחשב ההגדרות תמיד נראות בתחתית התפריט, גם כשהחלון נמוך */
 .ds-nav>button[data-set]{position:sticky;bottom:-1rem;z-index:1;flex:none;margin-bottom:-1rem;padding-bottom:1rem;min-height:3.6rem;border-radius:0;background:var(--ds-card);box-shadow:0 -10px 10px -4px var(--ds-card)}
+/* לשלוח למטופלים, ברשימה */
+.k-vw{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 1.2rem}.k-vw .ds-ic{width:18px;height:18px}
+.k-list{padding:.3rem 1.1rem .5rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card)}
+.k-list h2{margin:0;padding:.9rem 0 .15rem;color:var(--ds-muted);font:600 .86rem/1.4 var(--ds-sans)}.k-list ul{margin:0;padding:0;list-style:none}
+.k-list li{display:flex;align-items:center;gap:.4rem;border-bottom:1px solid var(--ds-border)}.k-list ul:last-child li:last-child{border:0}
+.k-list a{display:flex;flex:1;flex-wrap:wrap;align-items:baseline;gap:0 .5rem;min-width:0;padding:.55rem 0;color:var(--ds-ink);line-height:1.45;text-decoration:none}.k-list a b{font-weight:600}.k-list a span{color:var(--ds-muted);font-size:.92rem}
+.k-list a:hover b{text-decoration:underline;text-underline-offset:.25em}.k-ls{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--ds-link);cursor:pointer}.k-ls .ds-ic{width:20px;height:20px}
 /* המסך הריק: חיפושים אחרונים ומה שנפתח לאחרונה, בקטן */
 .ask-last{flex:0 0 100%;min-width:0;padding-bottom:1rem}.ask-last+.ask-last{padding-top:.95rem;background:var(--fade) top/100% 1px no-repeat}
 .ask-lh{display:flex;align-items:center;gap:.45rem;margin-bottom:.5rem;color:var(--ds-muted);font-size:.88rem}.ask-lh .ds-ic{width:16px;height:16px;flex:none}
@@ -1033,10 +1040,16 @@ const SRC = [['','הכול'],['1','עם מקורות'],['0','בלי מקורות
 let srcF = ''; try{ srcF = localStorage.getItem('kt-src') || ''; }catch(e){}
 const sendCard = x => { if(x.k) return pageCard(x.k); const vs = x.v.filter(v => !srcF || v[2]==null || String(v[2])===srcF); return `<div class="k-card k-vs" data-a="${x.a}"><div class="k-vh"><span class="k-av">${IC[x.i]}</span>${tx(x.n, x.d)}</div>${vs.map(v => `<div class="k-v"><a href="${esc(IT[v[0]].f+(v[3]||''))}" target="_blank" rel="noopener">${esc(v[1])}</a><button type="button" class="k-share" data-share="${v[0]}" data-q="${esc(v[3]||'')}" aria-label="שיתוף ${esc(x.n+', '+v[1])}">שיתוף</button></div>`).join('')}</div>`; };
 const hasSrc = (x, f) => x.v ? x.v.some(v => v[2]==null || String(v[2])===f) : x.src==null || String(x.src)===f;
+/* תצוגת רשימה: כל האתרים וכל הגרסאות בשורות קצרות, אחד אחרי השני */
+let asList = false; try{ asList = localStorage.getItem('kt-list')==='1'; }catch(e){}
+const VI = {l:'<path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/>', c:'<rect width="18" height="7" x="3" y="3" rx="2"/><rect width="18" height="7" x="3" y="14" rx="2"/>', s:'<path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>'};
+const vi = k => `<svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${VI[k]}</svg>`;
+const rowsOf = x => (x.k ? [[x.k, '', x.src, '']] : x.v).filter(v => !srcF || v[2]==null || String(v[2])===srcF).map(v => { const i = IT[v[0]], n = x.k ? i.n : x.n, sub = x.k ? '' : v[1]; return `<li><a href="${esc(i.f+(v[3]||''))}" target="_blank" rel="noopener"><b>${esc(n)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</a>${i.s ? `<button type="button" class="k-ls" data-share="${v[0]}" data-q="${esc(v[3]||'')}" aria-label="שיתוף ${esc(n+(sub ? ', '+sub : ''))}">${vi('s')}</button>` : ''}</li>`; }).join('');
 function patients(){
   const miss = srcF==='0' ? SEND.flatMap(g => g[2]).filter(x => !hasSrc(x,'0')).map(x => x.n || IT[x.k].n) : [];
   $('main').innerHTML = `<div class="ds-seg k-seg" role="group" aria-label="מקורות">${SRC.map(([k,n]) => `<button type="button" data-src="${k}" aria-pressed="${srcF===k}">${n}</button>`).join('')}</div>`
-    + SEND.map(([n,d,l]) => { const s = l.filter(x => !srcF || hasSrc(x, srcF)); return s.length ? sec(n, (d ? `<p class="k-lead">${d}</p>` : '') + grid(s.map(sendCard))) : ''; }).join('')
+    + `<button type="button" class="k-chip k-vw" data-view>${vi(asList ? 'c' : 'l')}<span>${asList ? 'להציג ככרטיסים' : 'להציג הכול ברשימה'}</span></button>`
+    + (asList ? `<div class="k-list">${SEND.map(([n,,l]) => { const r = l.filter(x => !srcF || hasSrc(x, srcF)).map(rowsOf).join(''); return r ? `<h2>${n}</h2><ul>${r}</ul>` : ''; }).join('')}</div>` : SEND.map(([n,d,l]) => { const s = l.filter(x => !srcF || hasSrc(x, srcF)); return s.length ? sec(n, (d ? `<p class="k-lead">${d}</p>` : '') + grid(s.map(sendCard))) : ''; }).join(''))
     + (miss.length ? sec('עוד אין גרסה בלי מקורות', `<p class="k-lead">${esc(miss.join(', '))}.</p>`) : '');
 }
 /* ===== שלי: מה שלא שולחים ===== */
@@ -1096,6 +1109,7 @@ document.addEventListener('click', async e => {
   else if('back' in b.dataset) goBack();
   else if(b.dataset.fav){ const h = b.dataset.fav, on = isFav(h); store('kt-fav', JSON.stringify(on ? favs().filter(x => x[0]!==h) : [[h, b.dataset.n]].concat(favs()))); const now = isFav(h); if(now===on){ toast('השמירה לא הצליחה'); return; } b.setAttribute('aria-pressed', now); b.querySelector('span').textContent = now ? 'בתרגול שלי' : 'לתרגול שלי'; toast(now ? 'נוסף לתרגול שלי' : 'הוסר מהתרגול שלי'); }
   else if('up' in b.dataset) scrollTo({top:0, behavior:'smooth'});
+  else if('view' in b.dataset){ asList = !asList; store('kt-list', asList ? '1' : ''); patients(); const n = document.querySelector('[data-view]'); if(n) n.focus({preventScroll:true}); }
   else if('src' in b.dataset){ srcF = b.dataset.src; store('kt-src', srcF); patients(); const n = document.querySelector(`[data-src="${srcF}"]`); if(n) n.focus({preventScroll:true}); }
   else if('retry' in b.dataset) show();
   else if(b.dataset.share){ const i = IT[b.dataset.share], url = new URL(i.f + (b.dataset.q || ''), location.href).href;
