@@ -487,7 +487,7 @@ html body .fab-back:not(#x){border-color:var(--pt-border)!important;color:var(--
   var de=document.documentElement;
   /* רקע הכותרת: שלוש אפשרויות, נשמר בנפרד */
   var K='tv-head', O=[['sand','חול'],['sage','מרווה'],['lilac','לילך']];
-  function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sand'; }
+  function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'lilac'; }
   function applyH(v){ if(v==='sand') de.removeAttribute('data-tvhead'); else de.setAttribute('data-tvhead', v); }
   applyH(getH());
   function seg(label, opts, cur, cls, on){ var w=document.createDocumentFragment(); var p=document.createElement('p'); p.textContent=label; p.className=cls+'-lbl';
