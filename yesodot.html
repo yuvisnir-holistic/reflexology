@@ -496,7 +496,7 @@ html body .tabnav button{flex:1 1 0;min-width:0;padding-inline:6px !important;fo
         <div class="bk-step"><i><svg viewBox="0 0 24 24"><path d="M12 22c5.5-4 8-8 8-12a8 8 0 1 0-16 0c0 4 2.5 8 8 12Z"/><circle cx="12" cy="10" r="3"/></svg></i><b>במהלך היום</b><span>לוקחים איתכם שאלה אחת</span></div>
         <div class="bk-step"><i><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></i><b>בערב</b><span>כותבים כמה מילים, כאן או במחברת</span></div>
       </div>
-      <button class="bk-more" data-go="about">לקרוא עוד על התהליך</button>
+      <div class="bk-mores"><button class="bk-more" data-go="about">לקרוא עוד על התהליך</button><button class="bk-more" data-go="yesodot">לקרוא על היסודות</button></div>
     </div>
     <div id="mineBox"></div>
   </section>
@@ -1921,6 +1921,20 @@ html[data-pt="night"] .pt-panel :is(.ys-head-lbl,.ys-head-seg){display:none!impo
   html body{padding-bottom:16px!important}
   html body footer.ys-sign{margin-bottom:0!important;padding-bottom:8px!important;padding-left:60px!important;padding-right:12px!important}
 }
+</style>
+
+<style id="ys-tabs-2312b">
+/* (23.12.2026 ה) לשוניות: קופסה גבוהה יותר, כתב ברור, והלשוניות קרובות יותר */
+html[data-pt] body .tabnav{padding:6px!important;width:auto!important;max-width:none!important;display:inline-flex!important;gap:2px!important}
+html body .tabbar{text-align:center}
+html[data-pt] body .tabnav button{flex:0 0 auto!important;min-width:0!important;padding:11px 20px!important;font-size:calc(17px * var(--pt-fs,1))!important;font-weight:600!important;color:var(--pt-ink)!important;-webkit-font-smoothing:antialiased}
+html[data-pt] body .tabnav button:is(.active,[aria-selected="true"]){color:var(--pt-primary-ink,#fff)!important;font-weight:700!important}
+@media (max-width:640px){
+  html[data-pt] body .tabnav{display:flex!important;width:100%!important;box-sizing:border-box}
+  html[data-pt] body .tabnav button{flex:1 1 auto!important;min-width:max-content!important;padding:11px 6px!important;font-size:min(calc(17.5px * var(--pt-fs,1)), 4.6vw)!important}
+}
+.bk-mores{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px}
+.bk-mores .bk-more{margin-top:0!important}
 </style>
 </body>
 </html>
