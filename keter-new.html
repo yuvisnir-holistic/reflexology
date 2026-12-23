@@ -244,7 +244,7 @@ html[data-ds=forest] .h-n .dot{stroke:color-mix(in oklab,var(--c) 60%,var(--ds-i
 .h-panel .tone{border-color:var(--c);background:color-mix(in oklab,var(--c) 14%,var(--ds-card))}
 .h-panel.br{display:grid;justify-items:center;align-content:center;gap:.25rem;text-align:center}
 .h-orb{position:relative;display:grid;place-items:center;width:9.5rem;height:9.5rem;margin-bottom:.5rem}.h-orb i{position:absolute;inset:0;border-radius:50%;background:color-mix(in oklab,#14939E 22%,transparent);transform:scale(var(--s));transition:transform var(--d) ease-in-out}.h-orb i+i{inset:16%;background:color-mix(in oklab,#14939E 30%,transparent)}.h-orb b{position:relative;font:500 3.2rem/1 var(--ds-serif)}
-.h-now{font:500 1.25rem/1.4 var(--ds-serif)}.h-soft{margin-bottom:.6rem;font-size:.95rem}
+.h-now{font:500 1.25rem/1.4 var(--ds-serif)}.h-panel.br .k-chips{justify-content:center;margin-top:.7rem}
 .h-mid .h-b{margin-top:1.3rem;padding-top:1.2rem;border-top:1px solid var(--ds-border)}.h-list .h-b+.h-b{margin-top:1.4rem;padding-top:1.3rem;border-top:1px solid var(--ds-border)}
 .h-v{display:block;color:var(--ds-ink);font:500 1.3rem/1.7 var(--ds-serif);text-decoration:none}
 .h-list h3,.h-ex summary span{font:500 1.25rem/1.4 var(--ds-serif)}.h-list p{line-height:1.6}
@@ -258,9 +258,19 @@ html[data-ds=forest] .h-n .dot{stroke:color-mix(in oklab,var(--c) 60%,var(--ds-i
 .h-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 1rem;align-items:start}.h-mid{display:contents}#hPanel{align-self:center;min-width:0}.h-list,.h-mid .h-b{grid-column:1/-1}.h-mid .h-b{margin-top:0}
 .h-n text{font-size:22px}.h-n.daat text{font-size:19px}.h-n .dot{r:36px}.h-n.daat .dot{r:27px}.h-n .hal{r:37px}.h-tree line{stroke-width:2}
 .h-alt,.h-more{min-height:44px;line-height:44px}.h-main{grid-template-columns:minmax(0,10.5rem) minmax(0,1fr)}.h-tw{overflow:hidden;padding:2px}html[data-ys-font="3"] .h-main{grid-template-columns:minmax(0,1fr)}html[data-ys-font="3"] .h-tw{width:13rem;max-width:100%;margin:0 auto}html[data-ys-font="3"] #hPanel{text-align:center}html[data-ys-font="3"] #hPanel :is(.h-lb,.k-chips){justify-content:center}
-.h-panel{min-height:0}.h-panel h2{font-size:2.4rem}.h-q{margin:.5rem 0 .8rem;font-size:1.2rem}.h-orb{width:7.5rem;height:7.5rem}.h-soft{display:none}.h-strip{margin-top:1.3rem}
+.h-panel{min-height:0}.h-panel h2{font-size:2.4rem}.h-q{margin:.5rem 0 .8rem;font-size:1.2rem}.h-panel .h-orb{width:7.5rem;height:7.5rem}.h-strip{margin-top:1.3rem}
 .h-panel .k-chips{gap:.4rem}.h-panel .k-chip{padding-inline:.8rem}
 }
+/* נשימה ושעון על מסך מלא */
+#kBox.k-nsh{grid-template-rows:auto minmax(0,1fr)}#kBox.k-nsh header{justify-content:space-between;border:0;background:none}.k-nsh .k-seg{margin:0}.k-nsh .k-back{margin:0}
+.n-in{display:flex;flex-direction:column;align-items:center;gap:1.1rem;overflow:auto;padding:.5rem 1rem calc(1.6rem + env(safe-area-inset-bottom,0px))}.n-in>:first-child{margin-top:auto}.n-in>:last-child{margin-bottom:auto}
+.n-br{display:grid;justify-items:center;gap:.2rem;text-align:center}.k-nsh .h-orb{width:min(78vw,46vh,30rem);height:min(78vw,46vh,30rem);margin-bottom:.9rem}.k-nsh .h-orb b{font-size:clamp(4rem,14vh,7.5rem)}.k-nsh .h-now{font-size:1.7rem}.k-nsh .h-cnt{font-size:1.25rem}
+.n-go{justify-content:center;min-width:9rem;min-height:3.1rem;background:var(--ds-active);font-size:1.1rem}
+.n-set{width:min(27rem,100%);margin-bottom:0}.n-steps{padding:.1rem 1.1rem 1.1rem}.n-pre{margin-bottom:.8rem}.n-pre [aria-pressed=true]{background:var(--ds-primary);border-color:var(--ds-primary);color:var(--ds-primary-ink)}
+.n-st{display:flex;align-items:center;gap:.7rem;padding:.35rem 0}.n-st span{flex:1}.n-st b{min-width:2.4rem;font-weight:600;text-align:center}.n-st button{width:2.75rem;height:2.75rem;border:1px solid var(--ds-line);border-radius:50%;background:var(--ds-card);color:var(--ds-ink);font-size:1.35rem;line-height:1;cursor:pointer}.n-st button:disabled{opacity:.35;cursor:default}.n-steps p{margin-top:.6rem;line-height:1.55}
+#kBox.k-dark.ck{background:#000;color:#fff}.n-ck{width:min(88vw,66vh,38rem);height:auto;color:#fff}.n-ck g{transform-box:view-box;transform-origin:150px 150px}.n-ck .hh,.n-ck .mm{fill:#fff}.n-ck .ss{stroke:#fff;stroke-width:2;stroke-linecap:round;transition:transform .22s cubic-bezier(.34,1.8,.64,1)}.n-ck .ss circle{fill:#000}.n-note{max-width:24rem;font-size:1.1rem;line-height:1.6;text-align:center}
+#kBox.ck .ds-seg{border-color:#444;background:#161616}#kBox.ck .ds-seg button{color:#ddd}#kBox.ck .ds-seg button[aria-pressed=true]{background:#3a3a3a;color:#fff}
+@media (orientation:landscape) and (max-height:500px){.n-in{gap:.6rem;padding-top:0}.n-br{grid-template-columns:auto minmax(0,15rem);column-gap:2rem;align-items:center}.k-nsh .h-orb{grid-row:1/3;width:52vh;height:52vh;margin:0}.k-nsh .h-now{align-self:end}.k-nsh .h-cnt{align-self:start}.n-ck{width:74vh}.n-note{display:none}}
 /* לימוד, פסוקים, שמות ויומן */
 .k-row{margin:-.5rem 0 1.1rem}
 .k-fav .ds-ic{width:1rem;height:1rem;margin-inline-end:.4rem}.k-fav[aria-pressed=true]{background:var(--ds-active)}.k-fav[aria-pressed=true] .ds-ic{fill:currentColor}
@@ -502,7 +512,7 @@ const IT = {
 };
 const MOST = ['yesodot','midot','tavnit'];
 /* איזה חלק בתפריט פעיל בכל כתובת */
-const PART = {organ:'map', sys:'map', zone:'map', el:'elements', sef:'elements', bg:'elements', cond:'cond', tool:'tools', ex:'tools', cat:'tools', topic:'tools', deep:'tools', learn:'tools', psuk:'tools', strong:'tools', shem:'tools', yoman:'tools', sign:'foot', chart:'treat'};
+const PART = {organ:'map', sys:'map', zone:'map', el:'elements', sef:'elements', bg:'elements', cond:'cond', tool:'tools', ex:'tools', cat:'tools', topic:'tools', deep:'tools', learn:'tools', psuk:'tools', strong:'tools', shem:'tools', yoman:'tools', nsh:'home', sign:'foot', chart:'treat'};
 const $ = id => document.getElementById(id), de = document.documentElement;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
@@ -566,8 +576,14 @@ const TREE = {'כתר':[150,40],'חכמה':[240,105],'בינה':[60,105],'דעת
 const TPATH = 'כתר-חכמה כתר-בינה כתר-תפארת חכמה-בינה חכמה-חסד חכמה-תפארת בינה-גבורה בינה-תפארת חסד-גבורה חסד-תפארת חסד-נצח גבורה-תפארת גבורה-הוד תפארת-נצח תפארת-הוד תפארת-יסוד נצח-הוד נצח-יסוד נצח-מלכות הוד-יסוד הוד-מלכות יסוד-מלכות'.split(' ').map(x => x.split('-'));
 const DAYSEF = ['חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'], DAYN = ['יום ראשון','יום שני','יום שלישי','יום רביעי','יום חמישי','יום שישי','שבת'];
 const dayNo = () => { const n = new Date(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())/864e5); };
-/* הנשימה לפי נשמה ונשימה: שואפים כמה שנוח, ורק כשהאוויר בפנים סופרים. ו׳ עוברת בשש הספירות, ספירה לכל שנייה */
-const BR = [{l:'י',t:'שואפים אל המוח',n:4,s:1,q:1},{l:'י',t:'משהים במוח',n:10,s:1,on:['חכמה']},{l:'ה',t:'נושפים החוצה, בהודיה',n:5,s:.72,on:['בינה']},{l:'ו',t:'שואפים אל הסרעפת',n:4,s:1,q:1},{l:'ו',t:'משהים בסרעפת',n:6,s:1,six:1},{l:'ה',t:'נושפים החוצה, בהודיה',n:5,s:.72,on:['מלכות']}];
+/* הנשימה לפי נשמה ונשימה: שואפים כמה שנוח, ורק כשהאוויר בפנים משהים. ו׳ עוברת בשש הספירות. הזמנים נשמרים במכשיר */
+const BDEF = {i:4, h1:10, h2:6, e:8, r:0}, BLIM = {i:[2,12], h1:[0,20], h2:[0,20], e:[3,24], r:[0,12]}, BNAME = {i:'שאיפה', h1:'השהיה באות י׳, במוח', h2:'השהיה באות ו׳, בסרעפת', e:'נשיפה', r:'מנוחה אחרי הנשיפה'};
+const BPRE = [['לפי השם', BDEF], ['קל, להתחלה', {i:3, h1:3, h2:3, e:6, r:0}], ['בלי השהיה', {i:4, h1:0, h2:0, e:7, r:0}]];
+/* הנשיפה תמיד ארוכה מהשאיפה, לפחות בשנייה */
+const bfix = c => { const o = {}; Object.keys(BDEF).forEach(k => { const v = Math.round(+c[k]); o[k] = Math.min(BLIM[k][1], Math.max(BLIM[k][0], Number.isFinite(v) ? v : BDEF[k])); }); o.e = Math.max(o.e, o.i+1); return o; };
+let BC; try{ BC = bfix(JSON.parse(localStorage.getItem('kt-breath')) || BDEF); }catch(e){ BC = bfix(BDEF); }
+const bseq = c => [{l:'י',t:'שואפים אל המוח',n:c.i,s:1},{l:'י',t:'משהים במוח',n:c.h1,s:1,on:['חכמה']},{l:'ה',t:'נושפים לאט, בהודיה',n:c.e,s:.62,on:['בינה']},{l:'ה',t:'נחים רגע',n:c.r,s:.62,on:['בינה']},{l:'ו',t:'שואפים אל הסרעפת',n:c.i,s:1,six:c.h2<1},{l:'ו',t:'משהים בסרעפת',n:c.h2,s:1,six:1},{l:'ה',t:'נושפים לאט, בהודיה',n:c.e,s:.62,on:['מלכות']},{l:'ה',t:'נחים רגע',n:c.r,s:.62,on:['מלכות']}].filter(x => x.n>0);
+let BR = bseq(BC);
 const SIX = ['חסד','גבורה','תפארת','נצח','הוד','יסוד'];
 let hSel = null, br = null, exOff = 0;
 const homeHTML = () => `<div class="h-head"><span class="k-tree" aria-hidden="true"></span><div><h1 class="k-verse">רוֹפֵא כָל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת</h1><p class="k-date">${dates()}</p></div><button type="button" class="k-search" data-find>${IC.search}<span>חיפוש איבר, תופעה, סימן או תרגיל</span></button></div><div id="kDay"></div>`;
@@ -577,9 +593,9 @@ function treeSVG(){
 }
 const today = () => DAYSEF[new Date().getDay()];
 function panelHTML(){
-  if(br){ const f = BR[br.p]; return `<div class="h-panel br" style="--s:${f.s};--d:${f.n}s"><div class="h-orb" aria-hidden="true"><i></i><i></i><b>${f.l}׳</b></div><p class="h-now" aria-live="polite">${f.t}</p><p class="h-cnt">${f.q ? '&nbsp;' : br.c+' מתוך '+f.n}</p><p class="h-soft">בנחת ובלי מאמץ. אפשר לקצר כל שלב.</p><button type="button" class="k-chip" data-breath>לסיים</button></div>`; }
+  if(br){ const f = BR[br.p]; return `<div class="h-panel br" style="--s:${f.s};--d:${f.n}s"><div class="h-orb" aria-hidden="true"><i></i><i></i><b>${f.l}׳</b></div><p class="h-now" aria-live="polite">${f.t}</p><p class="h-cnt">${br.c+' מתוך '+f.n}</p><div class="k-chips"><button type="button" class="k-chip" data-breath>לסיים</button><a class="k-chip" href="#nsh">מסך מלא וזמנים</a></div></div>`; }
   const n = hSel || today(), s = K.sefs.find(x => x.name===n), t = n===today(), d = DAYSEF.indexOf(n), q = s.ask[0].split('?')[0]+'?';
-  return `<div class="h-panel" style="--c:${sefC(s)}"><p class="h-lb"><i></i>${t ? 'ספירת '+DAYN[d] : d>=0 ? DAYN[d] : 'מהספירות העליונות'}</p><h2>${n}</h2><p>${esc(s.quality)}</p><p class="h-q">${esc(q)}</p><div class="k-chips"><a class="k-chip tone" href="${H('sef',n)}">לפתוח את הספירה</a>${t ? '<button type="button" class="k-chip" data-breath>לנשום רגע</button>' : '<button type="button" class="k-chip" data-today>חזרה להיום</button>'}</div></div>`;
+  return `<div class="h-panel" style="--c:${sefC(s)}"><p class="h-lb"><i></i>${t ? 'ספירת '+DAYN[d] : d>=0 ? DAYN[d] : 'מהספירות העליונות'}</p><h2>${n}</h2><p>${esc(s.quality)}</p><p class="h-q">${esc(q)}</p><div class="k-chips"><a class="k-chip tone" href="${H('sef',n)}">לפתוח את הספירה</a>${t ? '<button type="button" class="k-chip" data-breath>לנשום רגע</button><a class="k-chip" href="#nsh:clock">שעון</a>' : '<button type="button" class="k-chip" data-today>חזרה להיום</button>'}</div></div>`;
 }
 const lb = (c, n) => `<p class="h-lb" style="--c:${c}"><i></i>${n}</p>`;
 function dayBits(){
@@ -596,18 +612,43 @@ async function homeFill(){
   m.innerHTML = `<div class="h-main"><div class="h-tw">${treeSVG()}</div><div class="h-mid"><div id="hPanel"></div><div class="h-b">${b.verse}</div></div><div class="h-list"><div class="h-b" id="hEx">${b.ex}</div><div class="h-b">${b.sign}</div></div></div><div class="h-strip">${strip('#0B6FA8','להמשיך מאיפה שהפסקתי', rc)}${strip('#9A4FD0','התרגול שלי', fv, 'תרגיל שמסומן בכפתור "לתרגול שלי" יחכה כאן.')}</div>`;
   homePaint();
 }
+const SIXN = f => SIX.slice(0, Math.max(1, Math.ceil(br.c/f.n*6)));
+function orbPaint(el){ const f = br && BR[br.p]; if(!el) return; const s = f ? f.s : .62; el.style.setProperty('--s', s); el.style.setProperty('--d', (f ? f.n : 1)+'s'); el.querySelector('.h-orb b').textContent = f ? f.l+'׳' : ''; const w = el.querySelector('.h-now'), x = f ? f.t : 'מוכנים? לחיצה על התחלה'; if(w.textContent!==x) w.textContent = x; el.querySelector('.h-cnt').innerHTML = f ? br.c+' מתוך '+f.n : '&nbsp;'; }
 function homePaint(){
-  const p = $('hPanel'); if(!p) return; const f = br && BR[br.p], old = p.querySelector('.h-panel.br');
-  if(f && old){ old.style.setProperty('--s', f.s); old.style.setProperty('--d', f.n+'s'); old.querySelector('b').textContent = f.l+'׳'; const w = old.querySelector('.h-now'); if(w.textContent!==f.t) w.textContent = f.t; old.querySelector('.h-cnt').innerHTML = f.q ? '&nbsp;' : br.c+' מתוך '+f.n; }
-  else { p.innerHTML = panelHTML(); if(f){ const e = p.querySelector('.h-panel'); e.style.setProperty('--s', .72); e.offsetWidth; requestAnimationFrame(() => e.style.setProperty('--s', f.s)); } }
-  const on = f ? (f.six ? SIX.slice(0, br.c) : f.on || []) : [];
+  const f = br && BR[br.p]; const nb = document.querySelector('.k-nsh .n-br'); if(nb){ orbPaint(nb); const g = document.querySelector('.n-go'); if(g) g.textContent = br ? 'לעצור' : 'התחלה'; }
+  const p = $('hPanel'); if(!p) return; const old = p.querySelector('.h-panel.br');
+  if(f && old) orbPaint(old);
+  else { p.innerHTML = panelHTML(); if(f){ const e = p.querySelector('.h-panel'); e.style.setProperty('--s', .62); e.offsetWidth; requestAnimationFrame(() => orbPaint(e)); } }
+  const on = f ? (f.six ? SIXN(f) : f.on || []) : [];
   document.querySelectorAll('.h-n').forEach(g => { const n = g.dataset.sf; g.classList.toggle('lit', on.includes(n)); g.classList.toggle('today', !f && n===today()); g.classList.toggle('sel', !f && n===(hSel||today())); g.setAttribute('aria-pressed', !f && n===(hSel||today())); });
   const T = document.querySelector('.h-tree'); if(T) T.classList.toggle('br', !!f);
 }
-let brT; function breath(on){ clearInterval(brT); br = on ? {p:0, c:1} : null; hSel = null; homePaint(); if(on) brT = setInterval(() => { if(!$('hPanel')){ clearInterval(brT); br = null; return; } br.c < BR[br.p].n ? br.c++ : (br = {p:(br.p+1) % BR.length, c:1}); homePaint(); }, 1000); }
+/* מסך מלא: עיגול נשימה עם זמנים שאפשר לכוון, או שעון עם מחוג שניות */
+let wl = null, ckT = 0;
+const awake = async on => { try{ if(on && !wl && navigator.wakeLock) wl = await navigator.wakeLock.request('screen'); else if(!on && wl){ const w = wl; wl = null; await w.release(); } }catch(e){ wl = null; } };
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible' && document.querySelector('.k-nsh')){ wl = null; awake(true); } });
+const stepsHTML = () => `<div class="k-chips n-pre">${BPRE.map((x,i) => `<button type="button" class="k-chip" data-bp="${i}" aria-pressed="${JSON.stringify(bfix(x[1]))===JSON.stringify(BC)}">${x[0]}</button>`).join('')}</div>${Object.keys(BNAME).map(k => { const lo = k==='e' ? Math.max(BLIM.e[0], BC.i+1) : BLIM[k][0]; return `<div class="n-st"><span>${BNAME[k]}</span><button type="button" data-bs="${k}" data-v="-1" aria-label="פחות, ${BNAME[k]}"${BC[k]<=lo ? ' disabled' : ''}>−</button><b aria-live="polite">${BC[k] || 'בלי'}</b><button type="button" data-bs="${k}" data-v="1" aria-label="יותר, ${BNAME[k]}"${BC[k]>=BLIM[k][1] ? ' disabled' : ''}>+</button></div>`; }).join('')}<p>הזמנים בשניות. הנשיפה תמיד ארוכה מהשאיפה. אם משהו לא נוח, מקצרים.</p>`;
+const clockSVG = () => `<svg class="n-ck" viewBox="0 0 300 300" role="img" aria-label="שעון עם מחוג שניות"><g fill="currentColor">${[...Array(12)].map((x,h) => `<rect x="144" y="${h%3 ? 12 : 10}" width="12" height="${h%3 ? 24 : 30}" rx="1" transform="rotate(${h*30} 150 150)"/>`).join('')}</g><g class="hh"><rect x="144" y="78" width="12" height="80" rx="2"/></g><g class="mm"><rect x="145" y="34" width="10" height="124" rx="2"/></g><circle cx="150" cy="150" r="12" fill="currentColor"/><g class="ss"><line x1="150" y1="176" x2="150" y2="26"/><circle cx="150" cy="150" r="5"/></g></svg>`;
+function openNsh(a){
+  const ck = a==='clock', keep = br && !ck; const o = $('kBox'); if(o) o.remove(); clearInterval(ckT); if(!keep && br) breath(false);
+  document.body.insertAdjacentHTML('beforeend', `<div id="kBox" class="k-nsh${ck ? ' k-dark ck' : ''}" role="dialog" aria-label="${ck ? 'שעון' : 'נשימה'}"><header><div class="ds-seg k-seg" role="group" aria-label="תצוגה"><button type="button" data-nv="" aria-pressed="${!ck}">נשימה</button><button type="button" data-nv="clock" aria-pressed="${ck}">שעון</button></div><button type="button" class="k-back" data-back>${IC.x}<span>סגירה</span></button></header><div class="n-in">${ck ? `${clockSVG()}<p class="n-note">להביט במחוג השניות, שנייה ועוד שנייה. התנועה המדודה מאיטה את הקצב שבפנים.</p>` : `<div class="n-br"><div class="h-orb" aria-hidden="true"><i></i><i></i><b></b></div><p class="h-now" aria-live="polite"></p><p class="h-cnt"></p></div><button type="button" class="k-chip n-go"></button><details class="k-acc n-set"><summary><span>זמני הנשימה</span><i class="k-pl" aria-hidden="true"></i></summary><div class="n-steps">${stepsHTML()}</div></details>`}</div></div>`);
+  document.body.style.overflow = 'hidden'; awake(true); const el = $('kBox'); el.querySelector('[data-back]').focus({preventScroll:true});
+  if(matchMedia('(max-width:760px)').matches && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+  if(ck){ let b = null; const tick = () => { const s = $('kBox') && $('kBox').querySelector('.n-ck'); if(!s){ clearInterval(ckT); return; } const d = new Date(), n = Math.floor(d/1000); if(b===null) b = n-d.getSeconds(); const m = d.getMinutes()+d.getSeconds()/60; s.querySelector('.ss').style.transform = `rotate(${(n-b)*6}deg)`; s.querySelector('.mm').style.transform = `rotate(${m*6}deg)`; s.querySelector('.hh').style.transform = `rotate(${(d.getHours()%12)*30+m/2}deg)`; }; tick(); ckT = setInterval(tick, 200); }
+  else homePaint();
+}
+/* יציאה ממסך מלא בטלפון סוגרת גם את החלון */
+document.addEventListener('fullscreenchange', () => { const x = !document.fullscreenElement && document.querySelector('.k-nsh [data-back]'); if(x) x.click(); });
+function endNsh(){ clearInterval(ckT); awake(false); if(br) breath(false); if(document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+function setB(c){ BC = bfix(c); store('kt-breath', JSON.stringify(BC)); BR = bseq(BC); if(br) br = {p:0, c:1}; const s = document.querySelector('.n-steps'); if(s) s.innerHTML = stepsHTML(); homePaint(); }
+let brT; function breath(on){ clearInterval(brT); br = on ? {p:0, c:1} : null; hSel = null; homePaint(); if(on) brT = setInterval(() => { if(!$('hPanel') && !document.querySelector('.n-br')){ clearInterval(brT); br = null; return; } br.c < BR[br.p].n ? br.c++ : (br = {p:(br.p+1) % BR.length, c:1}); homePaint(); }, 1000); }
 document.addEventListener('click', e => { const q = s => e.target.closest && e.target.closest(s); let x;
   if(x = q('.h-n')){ if(br) breath(false); hSel = x.dataset.sf; homePaint(); }
-  else if(q('[data-breath]')) { breath(!br); const b = $('hPanel').querySelector('[data-breath]'); if(b) b.focus({preventScroll:true}); }
+  else if(q('[data-breath]')) { breath(!br); const b = $('hPanel') && $('hPanel').querySelector('[data-breath]'); if(b) b.focus({preventScroll:true}); }
+  else if(q('.n-go')) breath(!br);
+  else if(x = q('[data-nv]')){ history.replaceState(null, '', x.dataset.nv ? '#nsh:clock' : '#nsh'); openNsh(x.dataset.nv); }
+  else if(x = q('[data-bp]')) { setB(BPRE[x.dataset.bp][1]); const y = document.querySelector(`[data-bp="${x.dataset.bp}"]`); if(y) y.focus({preventScroll:true}); }
+  else if(x = q('[data-bs]')){ const k = x.dataset.bs, v = x.dataset.v; setB(Object.assign({}, BC, {[k]:BC[k]+ +v})); const y = document.querySelector(`[data-bs="${k}"][data-v="${v}"]`); if(y) y.focus({preventScroll:true}); }
   else if(q('[data-today]')){ hSel = null; homePaint(); }
   else if(q('[data-alt]')){ exOff++; $('hEx').innerHTML = dayBits().ex; }
   else if(x = q('[data-op]')) OPEN.add(x.dataset.op); });
@@ -749,7 +790,7 @@ function openChart(k){
   document.body.insertAdjacentHTML('beforeend', `<div id="kBox" role="dialog" aria-label="${esc(c.t)}"><header><h2>${esc(c.t)}</h2><button type="button" class="k-back" data-back style="margin:0">${IC.x}<span>סגירה</span></button></header><div class="in${c.st ? ' st' : ''}"><img src="${esc(c.src)}" alt="${esc(c.t)}">${c.st ? box('מהלך הטיפול', c.st) : ''}</div></div>`);
   $('kBox').querySelector('img').onclick = () => $('kBox').classList.toggle('z'); document.body.style.overflow = 'hidden'; $('kBox').querySelector('button').focus({preventScroll:true});
 }
-const closeChart = () => { const b = $('kBox'); if(b){ b.remove(); document.body.style.overflow = ''; } };
+const closeChart = () => { const b = $('kBox'); if(b){ const n = b.classList.contains('k-nsh'); b.remove(); document.body.style.overflow = ''; if(n) endNsh(); } };
 
 /* ===== כלים ותרגול ===== */
 const T_SRC = ['tool-hachnaa','tool-neshima','tool-hashkata','tool-pius','tool-pius-bore','tool-pius-atzmi','tool-marot','tool-gadlut','tool-hester','tool-tashlich','tool-hishtavut','tool-medame','tool-hatara','tool-avanim','tool-maslul'];
@@ -861,7 +902,7 @@ function tools(t, a){
       + acc('על הכלי', null, `<div class="k-body">${[['לעומק',w.deep],['מה זה מלמד באבחון',w.dx],['למי מתאים',w.fits],['למי פחות מתאים',w.not],['איך להציג למטופלים',w.present],['איפה',w.where],['באיזו קומה',w.layer]].filter(x => x[1]).map(x => `<h4>${x[0]}</h4>${P(x[1])}`).join('')}</div>`) + sec('','') + (SRC_DEEP[a] ? sec('תרגולים מלאים', grid(SRC_DEEP[a].map(i => deepCard(K.deep.find(d => d.id===i))))) : '')
       + (L ? L.map(x => { const l = ok(x.ids); return l.length ? sec(esc(x.label), exList(l)) : ''; }).join('') + (rest.length ? sec('עוד', exList(rest)) : '') : sec('תרגילים', exList(ids))); return 'detail'; }
   const v = t==='tools' ? a||'' : '', tc = id => linkCard(H('tool',id), WTOOLS[id].name, '', null, toolIds(id).length), cc = (k, n) => linkCard(H('cat',k), n, '', null, catOf(k).ids.length);
-  const h = v==='type' ? grid(EX_STYLES.map(s => cc('st:'+s[0], s[1])).concat(cc('gen:','תרגילים כלליים'))) : v==='src' ? grid(T_SRC.map(tc)) : v==='topic' ? grid(TOPX.map(x => cc('top:'+x[0], x[1])).concat(T_TOP.map(tc))) : v==='learn' ? grid(K.learn.map(deepCard)) + sec('','') + grid([linkCard('#psuk','פסוקים לשינון','ביטחון, אמונה, אהבה, שמחה','',K.verses.reduce((n,g) => n+g[1].length,0)), linkCard('#strong','משפטי חיזוק','משפט אחד ליום או לשבוע','',K.strong.g.reduce((n,g) => n+g[1].length,0)), linkCard('#shem','שמות ואותיות','שם הוי״ה בניקוד, והאלף בית האשורי',''), linkCard('#yoman','יומן התרגול','שאלות להתבוננות, לפי תאריך','')]) : v==='deep' ? `<p class="k-lead">הטקסט השלם של התרגולים, כמו בדפי הכלים. כל חלק נפתח בלחיצה.</p>` + grid(K.deep.map(deepCard))
+  const h = v==='type' ? grid(EX_STYLES.map(s => cc('st:'+s[0], s[1])).concat(cc('gen:','תרגילים כלליים'))) : v==='src' ? grid(T_SRC.map(tc)) : v==='topic' ? grid(TOPX.map(x => cc('top:'+x[0], x[1])).concat(T_TOP.map(tc))) : v==='learn' ? grid(K.learn.map(deepCard)) + sec('','') + grid([linkCard('#psuk','פסוקים לשינון','ביטחון, אמונה, אהבה, שמחה','',K.verses.reduce((n,g) => n+g[1].length,0)), linkCard('#strong','משפטי חיזוק','משפט אחד ליום או לשבוע','',K.strong.g.reduce((n,g) => n+g[1].length,0)), linkCard('#shem','שמות ואותיות','שם הוי״ה בניקוד, והאלף בית האשורי',''), linkCard('#yoman','יומן התרגול','שאלות להתבוננות, לפי תאריך','')]) : v==='deep' ? `<p class="k-lead">הטקסט השלם של התרגולים, כמו בדפי הכלים. כל חלק נפתח בלחיצה.</p>` + grid([linkCard('#nsh','לנשום על מסך מלא','עיגול נשימה, עם זמנים שאפשר לכוון'), linkCard('#nsh:clock','שעון','להביט במחוג השניות ולהאט')]) + sec('','') + grid(K.deep.map(deepCard))
     : v==='mid' ? sec('יסודות', grid(ELO.map(e => cc('el:'+e, ELN[e])))) + sec('ספירות', grid(SEFN.map(s => cc('sf:'+s, s)))) : grid(EX_SITS.map(s => cc('sit:'+s[0], s[1])));
   $('main').innerHTML = `<label class="k-search k-q">${IC.search}<input id="kQ" type="search" autocomplete="off" placeholder="חיפוש תרגיל, כלי או נושא" aria-label="חיפוש בתרגילים"></label><div id="kRes" hidden></div><div id="kCats">` + sec('אוסף התרגילים', seg(TV, v ? '#tools:'+v : '#tools') + h, v==='deep' || v==='learn' ? '' : 'k-cats') + chips([chip(H('cat','arch'), 'ארכיון, ' + EX_ARCHIVE.size + ' תרגילים')]) + '</div>';
   $('kQ').value = tq; toolFind();
@@ -882,6 +923,7 @@ async function show(){
   const raw = location.hash.slice(1), i = raw.indexOf(':'); let t = i<0 ? raw : raw.slice(0,i), a = i<0 ? null : raw.slice(i+1); try{ a = a && decodeURIComponent(a); }catch(e){}
   if(t==='ask' || t==='item') return; const me = ++run, fwd = clicked; clicked = false; if(prev !== null){ pos[prev] = scrollY; opn[prev] = [...document.querySelectorAll('#main details')].map(d => d.open); }
   if(t==='chart'){ try{ await needK(); if(me===run){ if(!$('main').firstChild) treat('treat'); openChart(a); } }catch(e){ fail(); } prev = prev || 'treat'; return; }
+  if(t==='nsh'){ if(prev===null || !$('main').firstChild){ $('main').innerHTML = homeHTML(); $('shell').classList.add('k-ishome'); $('shell').dataset.a = 'home'; prev = 'home'; homeFill(); } openNsh(a); return; }
   if(t==='shem' && a){ try{ await needK(); if(me===run){ if(prev!=='shem'){ learnView('shem'); prev = prev || 'tools:learn'; } if(!openShem(a)) location.replace('#shem'); } }catch(e){ fail(); } return; }
   const was = $('kBox'); closeChart(); if(was && prev===raw) return;
   const k = MENU.some(m => m.k===t) ? t : PART[t] || 'home'; const from = prev; prev = raw;
@@ -951,6 +993,7 @@ function docs(){
   K.verses.forEach(g => g[1].forEach(v => add(v[1], 'פסוק · '+g[0], v[0]+' '+v[0].replace(/[\u0591-\u05c7]/g,''), '#psuk')));
   K.strong.g.forEach(g => add(g[0], 'משפטי חיזוק', g[1], '#strong'));
   K.shem.forEach(s => add('שם הוי״ה, '+s.n, 'שמות ואותיות', s.b, H('shem',s.k)));
+  add('לנשום על מסך מלא', 'נשימה', 'עיגול נשימה שאיפה נשיפה השהיה זמנים', '#nsh'); add('שעון', 'נשימה', 'מחוג השניות מחוגי שעון להאט', '#nsh:clock');
   K.yoman.forEach(g => add(g[0], 'יומן התרגול', g[1], '#yoman'));
   TOPX.forEach(x => add(x[1], 'נושא · תרגילים', '', H('cat','top:'+x[0])));
   live().forEach(e => add(e.title, 'תרגיל · '+e.srcLabel, [e.text,e.why,e.fit], H('ex',e.id)));
