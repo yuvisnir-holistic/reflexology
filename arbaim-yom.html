@@ -677,6 +677,52 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-cd-u b{font-weight:400;font-size:2.2rem;line-height:1.1;color:var(--primary);font-variant-numeric:tabular-nums}
 .ay-cd-u i{font-style:normal;font-size:.8rem;color:var(--muted-foreground)}
 
+
+/* ===== עיצוב 2026: גוונים, ראש צבעוני, סצנת הצמח ===== */
+:root{--head:#E4ECE1;--ring-off:#DCE3DA}
+html[data-tone="sky"]{--background:#F6F8F9;--foreground:#15303F;--primary:#2F6690;--secondary:#DFE8ED;--secondary-foreground:#15303F;--muted:#EAF0F3;--muted-foreground:#4F6573;--border:#DCE5EA;--head:#DFE8ED;--ring-off:#D3DEE5;--deep:#15303F}
+html[data-tone="lilac"]{--background:#F8F6FA;--foreground:#2A2340;--primary:#5B4C82;--secondary:#E9E4F0;--secondary-foreground:#2A2340;--muted:#EFEBF3;--muted-foreground:#625A75;--border:#E4DEEB;--head:#E9E4F0;--ring-off:#DDD6E8;--deep:#2A2340}
+html[data-tone="sand"]{--primary:#6B5634;--secondary:#EFE8D9;--secondary-foreground:#3A2E1A;--head:#EFE8D9;--ring-off:#E4DBC7}
+html[data-theme="night"]{--head:#17302A;--ring-off:#2A463F}
+html[data-theme="night"][data-tone="sky"]{--background:#0F1C26;--foreground:#E6EDF2;--card:#162A37;--primary:#8DB8DA;--primary-foreground:#0F1C26;--secondary:#1F3A4C;--secondary-foreground:#E2ECF3;--muted:#172C3A;--muted-foreground:#A5B6C2;--border:#26404F;--head:#162A37;--ring-off:#26404F;--deep:#050D13}
+html[data-theme="night"][data-tone="lilac"]{--background:#1A1626;--foreground:#ECE7F4;--card:#241F33;--primary:#B4A6D8;--primary-foreground:#1A1626;--secondary:#312A47;--secondary-foreground:#ECE7F4;--muted:#221D30;--muted-foreground:#B2AAC4;--border:#352E4A;--head:#241F33;--ring-off:#352E4A;--deep:#0B0912}
+html[data-theme="night"][data-tone="sand"]{--background:#1E1912;--foreground:#F0E8D8;--card:#2A2318;--primary:#D7BF8F;--primary-foreground:#1E1912;--secondary:#3A3122;--secondary-foreground:#F0E8D8;--muted:#262016;--muted-foreground:#BDB09A;--border:#3D3324;--head:#2A2318;--ring-off:#3D3324;--deep:#0C0A06}
+.ay-top{background:var(--head);border-bottom:1px solid color-mix(in srgb,var(--primary) 14%,transparent);margin-bottom:10px}
+.ay-top-title{color:var(--primary)}
+.ay-top .ay-icon{color:var(--primary)}
+/* סצנה */
+.ay-scene{height:clamp(185px,30vh,215px);min-height:0;margin-top:6px;align-items:flex-end}
+.ay-scene .ay-plant{height:88%}
+.ay-set .ay-twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.ay-set input:not([type="checkbox"]){min-width:0;width:100%;box-sizing:border-box}
+.ay-scene .ay-plant{position:relative;z-index:2;animation:ay-rise .6s var(--ease-soft) both,sc-breeze 7s .6s ease-in-out infinite}
+.ay-scene.is-cheer .ay-plant{animation:ay-sway .9s var(--ease-spring)}
+.sc-arc{position:absolute;left:50%;bottom:0;width:min(360px,94%);transform:translateX(-50%);z-index:1;overflow:visible}
+.sc-glow{fill:var(--secondary);opacity:.75}
+.sc-dot{fill:var(--ring-off);transform-box:fill-box;transform-origin:center;animation:sc-pop .5s var(--ease-spring) both;animation-delay:calc(var(--k) * 22ms)}
+.sc-dot.on{fill:var(--primary)}
+.sc-dot.sh{fill:var(--gold-soft)}
+.sc-dot.now{fill:var(--gold);animation:sc-pop .5s var(--ease-spring) both,sc-pulse 2.6s 1.2s ease-in-out infinite;animation-delay:calc(var(--k) * 22ms),1.2s}
+.sc-grass path{fill:none;stroke:var(--primary);stroke-width:1.6;stroke-linecap:round;opacity:.45;transform-box:fill-box;transform-origin:50% 100%;animation:sc-grass 5s ease-in-out infinite}
+.sc-grass path:nth-child(2n){animation-duration:6.5s;animation-delay:-2s}
+.sc-grass path:nth-child(3n){animation-duration:4.2s;animation-delay:-1s}
+.sc-mote{fill:var(--gold);opacity:0;animation:sc-mote 9s linear infinite}
+@keyframes sc-breeze{0%,100%{transform:rotate(0)}30%{transform:rotate(1.6deg)}65%{transform:rotate(-1.2deg)}}
+@keyframes sc-grass{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes sc-pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes sc-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.55)}}
+@keyframes sc-mote{0%{opacity:0;transform:translate(0,0)}15%{opacity:.8}80%{opacity:.5}100%{opacity:0;transform:translate(var(--dx),-120px)}}
+/* כלים: קופסאות */
+.ay-ex{border:1px solid color-mix(in srgb,var(--primary) 22%,var(--border));border-bottom:1px solid color-mix(in srgb,var(--primary) 22%,var(--border));background:var(--card);border-radius:16px;padding:0 18px;margin-bottom:8px;box-shadow:0 6px 18px -14px rgba(0,0,0,.25)}
+.ay-ex-head{padding:18px 0}
+.ay-ex-plus{color:var(--primary)}
+/* הגדרות */
+.tones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tones button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);font-weight:700;font-size:.85rem;color:var(--muted-foreground)}
+.tones button i{width:30px;height:30px;border-radius:50%;display:block;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.tones button[aria-pressed="true"]{border-color:var(--primary);color:var(--primary)}
+.ay-set section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px}
+.ay-set section .ay-row{border:0;padding-block:4px}
+@media (prefers-reduced-motion:reduce){.ay-scene .ay-plant,.sc-grass path,.sc-mote,.sc-dot,.sc-dot.now{animation:none!important;opacity:1}.sc-mote{display:none}}
 </style>
 </head>
 <body class="ay">
@@ -684,7 +730,7 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
   <div class="ay-top-side"><button class="ay-icon" id="backBtn" aria-label="התוכנית וההגדרות"></button></div>
   <p class="ty-h2 ay-top-title" id="tTitle"></p>
   <div class="ay-top-side end">
-    <button class="ay-icon ay-size" id="fsBtn" aria-label="גודל הטקסט">א+<span class="ay-size-dots"><i></i><i></i><i></i><i></i></span></button>
+    <button class="ay-icon ay-size" id="fsBtn" aria-label="גודל הטקסט">א+<span class="ay-size-dots"><i></i><i></i><i></i></span></button>
     <button class="ay-icon" id="setBtn" aria-label="הגדרות"></button>
   </div>
 </header>
@@ -877,12 +923,14 @@ function isDone(n){ const r=(state.days||{})[n]; if(isShabbat(n)) return n<=dayI
 function grown(){ let c=0; const idx=Math.min(40,dayIndex()); for(let d=1;d<=idx;d++) if(isDone(d)) c++; return c; }
 
 /* ===== גופן וערב ===== */
-const FS=[1.08,1.18,1.3,1.44];
-function applyFs(){ const i=Math.min(3,Math.max(0,+pref("arbaim-yom-fs3",0)||0)); document.documentElement.style.setProperty("--fs",FS[i]); document.querySelectorAll("#fsBtn .ay-size-dots i").forEach((d,k)=>d.classList.toggle("on",k<=i)); }
-$("#fsBtn").onclick=()=>{ setPref("arbaim-yom-fs3",((+pref("arbaim-yom-fs3",0)||0)+1)%4); applyFs(); };
+const FS=[1.0,1.1,1.24];
+function fsIdx(){ let v=pref("arbaim-yom-fsz",null); if(v==null){ const o=pref("arbaim-yom-fs3",null); v=o==null?1:(+o>=2?2:1); } v=+v; return (v>=0&&v<=2)?v:1; }
+function applyFs(){ const i=fsIdx(); document.documentElement.style.setProperty("--fs",FS[i]); document.querySelectorAll("#fsBtn .ay-size-dots i").forEach((d,k)=>d.classList.toggle("on",k<=i)); }
+$("#fsBtn").onclick=()=>{ setPref("arbaim-yom-fsz",(fsIdx()+1)%3); applyFs(); };
 function themePref(){ return pref("arbaim-yom-theme","auto"); }
 function themeNow(){ const t=themePref(); if(t==="day"||t==="night") return t; const h=new Date().getHours(); return (h>=18||h<6)?"night":"day"; }
-function applyTheme(){ const t=themeNow(); document.documentElement.dataset.theme=t; $('meta[name="theme-color"]').setAttribute("content",t==="night"?"#0F221E":"#FBF8F1"); }
+function tonePref(){ const t=pref("arbaim-yom-tone","sage"); return ["sage","sky","lilac","sand"].includes(t)?t:"sage"; }
+function applyTheme(){ const t=themeNow(); document.documentElement.dataset.theme=t; document.documentElement.dataset.tone=tonePref(); const bg=getComputedStyle(document.documentElement).getPropertyValue("--head").trim(); $('meta[name="theme-color"]').setAttribute("content",bg||(t==="night"?"#0F221E":"#FBF8F1")); }
 $("#setBtn").innerHTML=ic("gear",21); $("#setBtn").onclick=()=>{ if(screen!=="settings") go("settings"); else if(NAV.length) goBack(); else tab("today"); };
 function setTheme(t){ setPref("arbaim-yom-theme",t); applyTheme(); render(true); }
 setInterval(()=>{ if(themePref()==="auto") applyTheme(); },60000);
@@ -1016,11 +1064,20 @@ const DAY_INFO={
  21:{btn:"לבחור פסוק", go:"verse"}
 };
 function verseChip(){ return (state.src!==false && VERSES.length && VERSES[0].t)?`<button type="button" class="ay-verse-chip" onclick="go('verseview')">${ic("book")}הפסוק שלי</button>`:""; }
+function sceneArc(){
+  const idx=dayIndex(), cx=180, cy=184, R=160; let dots="";
+  for(let d=1; d<=40; d++){ const a=(d-1)*(Math.PI/39), x=cx+R*Math.cos(a), y=cy-R*Math.sin(a)*.98;
+    const cls=d===idx?"now":(isShabbat(d)&&d<idx)?"sh":isDone(d)?"on":"";
+    dots+=`<circle class="sc-dot ${cls}" style="--k:${d}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${cls==="now"?5:3.6}"/>`; }
+  let grass=""; [[118,0],[132,1],[146,0],[214,1],[228,0],[242,1]].forEach(([x,f])=>{ grass+=`<path d="M${x} 184 q${f?3:-3} -9 ${f?1:-1} -${14+(x%3)*3}"/>`; });
+  let motes=""; [[100,170,"14px",0],[150,182,"-10px",2.5],[210,176,"8px",5],[262,168,"-16px",1.2],[180,188,"4px",6.8],[128,160,"12px",4]].forEach(([x,y,dx,dl])=>{ motes+=`<circle class="sc-mote" cx="${x}" cy="${y}" r="2.2" style="--dx:${dx};animation-delay:${dl}s"/>`; });
+  return `<svg class="sc-arc" viewBox="0 0 360 190" aria-hidden="true"><path class="sc-glow" d="M50 184 A130 128 0 0 1 310 184 Z"/>${dots}<g class="sc-grass">${grass}</g>${motes}</svg>`;
+}
 function todayHTML(){
   const idx=dayIndex();
   if(idx<1){
     const left=1-idx;
-    return `<div class="ay-home"><div class="ay-plant-wrap">${plantSVG(0,"זרע שמחכה ליום 1")}</div>
+    return `<div class="ay-home"><div class="ay-plant-wrap ay-scene">${sceneArc()}${plantSVG(0,"זרע שמחכה ליום 1")}</div>
       <div class="ay-day"><span class="ty-small is-muted">${SIM!==null?"עוד":"עד שמתחילים"}</span>${SIM!==null?`<span class="ay-num" id="dayNum" data-n="${left}"><span>${left}</span></span><span class="ty-small is-muted">${left===1?"יום להתחלה":"ימים להתחלה"}</span>`:countdownHTML()}</div>
       <p class="ty-h1 ay-task">זה הזמן להכנות. לכתוב למה אני עושה את זה, לקבוע מה עושים ברגע הדחף, ולספר לבית.</p>
       <button class="ay-btn" onclick="go('program')">מה עושים לפני יום 1</button>
@@ -1028,7 +1085,7 @@ function todayHTML(){
   }
   if(idx>40 && !viewDay){
     const done=[...Array(40)].filter((_,i)=>isDone(i+1)).length;
-    return `<div class="ay-home"><div class="ay-plant-wrap">${plantSVG(40,"הצמח פרח")}</div>
+    return `<div class="ay-home"><div class="ay-plant-wrap ay-scene">${sceneArc()}${plantSVG(40,"הצמח פרח")}</div>
       <div class="ay-day"><span class="ty-small is-muted">הושלם</span><span class="ay-num" id="dayNum" data-n="40"><span>40</span></span><span class="ty-small is-muted">ימים</span></div>
       <p class="ty-h1 ay-task">ארבעים סאה של מים במקווה, ארבעים יום של משה בהר. משהו חדש קיבל צורה.</p>
       <p class="ty-small is-muted">${done} ימים סומנו. העוגנים שבחרת ביום 39 כבר לא תוכנית, הם חלק מהיום.</p></div>`;
@@ -1038,7 +1095,7 @@ function todayHTML(){
   let h=`<div class="ay-home">`;
   if(viewDay && viewDay!==idx) h+=`<div class="ay-viewing"><span class="ty-small is-muted">${fmt(dateOf(n))}</span><button class="ay-link on" onclick="viewDay=null;render()">חזרה להיום</button></div>`;
   else h+=`<div class="ay-chiprow"><button type="button" class="ay-verse-chip ay-breath-chip" onclick="nav(()=>showSheet('breath'))">${ic("wind")}נשימה</button>${verseChip()}</div>`;
-  h+=`<div class="ay-plant-wrap" id="plantWrap">${plantSVG(steps,"הצמח אחרי "+steps+" ימים")}</div>
+  h+=`<div class="ay-plant-wrap ay-scene" id="plantWrap">${sceneArc()}${plantSVG(steps,"הצמח אחרי "+steps+" ימים")}</div>
     <div class="ay-day" id="dayBox" role="group" aria-label="יום ${n} מתוך 40"><span class="ty-small is-muted">יום</span><span class="ay-num" id="dayNum" data-n="${n}" aria-hidden="true"><span>${n}</span></span>
     <span class="ty-small is-muted">מתוך 40 · ${sh?"שבת":STAGES[stageOf(n)].name}</span></div>`;
   if(sh){
@@ -1068,7 +1125,7 @@ function pressDo(n){
   const r=rec(n); r.d=!r.d; save();
   const b=$("#doBtn"); b.setAttribute("aria-pressed",r.d); b.innerHTML=(r.d?ic("check"):"")+"עשיתי";
   $("#cheerText").innerHTML=r.d?"<span>יפה מאוד. עוד צעד בדרך.</span>":"";
-  const steps=grown(); $("#plantWrap").innerHTML=plantSVG(steps,"הצמח אחרי "+steps+" ימים");
+  const steps=grown(); $("#plantWrap").innerHTML=sceneArc()+plantSVG(steps,"הצמח אחרי "+steps+" ימים");
   const w=$("#plantWrap"), d=$("#dayBox"), dw=$("#doWrap");
   [w,d].forEach(e=>e.classList.remove("is-cheer")); dw.querySelectorAll(".ay-burst").forEach(x=>x.remove());
   if(r.d){ void w.offsetWidth; w.classList.add("is-cheer"); d.classList.add("is-cheer");
@@ -1246,13 +1303,19 @@ function programHTML(){
   </div>`;
 }
 function togglePrep(el,i){ state.prep=state.prep||{}; state.prep[i]=!state.prep[i]; save(); el.setAttribute("aria-pressed",state.prep[i]); }
-function settingsHTML(){
-  const t=themePref(), fi=Math.min(3,Math.max(0,+pref("arbaim-yom-fs3",0)||0));
-  return `<div class="ay-set">
-  <section><h3 class="ty-h2">תצוגה</h3>
+function displaySet(){
+  const t=themePref(), fi=fsIdx(), tn=tonePref();
+  const TONES=[["sage","מרווה","#3D5E4A"],["sky","תכלת","#2F6690"],["lilac","לילך","#5B4C82"],["sand","חול","#8A7046"]];
+  return `<section><h3 class="ty-h2">תצוגה</h3>
+    <div class="tones" role="group" aria-label="גוון">${TONES.map(([k,l,c])=>`<button type="button" aria-pressed="${tn===k}" onclick="setTone('${k}')"><i style="background:${c}"></i>${l}</button>`).join("")}</div>
     <div class="themes" style="margin:0">${[["auto","אוטומטי"],["day","יום"],["night","ערב"]].map(([k,l])=>`<button type="button" aria-pressed="${t===k}" onclick="setTheme('${k}')">${l}</button>`).join("")}</div>
     <p class="ty-tiny is-muted">במצב אוטומטי גרסת הערב נדלקת משש בערב עד שש בבוקר.</p>
-    <div class="themes" style="margin:0;grid-template-columns:repeat(4,1fr)">${["א","א+","א++","א+++"].map((l,k)=>`<button type="button" aria-pressed="${fi===k}" style="font-size:${[.9,1,1.1,1.2][k]}rem" onclick="setFs(${k})">${l}</button>`).join("")}</div></section>
+    <div class="themes" style="margin:0">${["קטן","רגיל","גדול"].map((l,k)=>`<button type="button" aria-pressed="${fi===k}" style="font-size:${[.85,.95,1.08][k]}rem" onclick="setFs(${k})">${l}</button>`).join("")}</div></section>`;
+}
+function settingsLite(){ return `<div class="ay-set">${displaySet()}<section><p class="ty-small is-muted">הפרטים של התוכנית נקבעים במסך ההתחלה, ואפשר לשנות אותם כאן אחרי שמתחילים.</p><button class="btn small primary" style="align-self:flex-start" onclick="if(NAV.length) goBack(); else { screen='setup'; render(); }">חזרה למסך ההתחלה</button></section></div>`; }
+function settingsHTML(){
+  return `<div class="ay-set">
+  ${displaySet()}
   <section><h3 class="ty-h2">הפרטים שלי</h3>
     <div class="field"><label for="habitInput">ממה אני משתחרר או משתחררת?</label><input type="text" id="habitInput" value="${esc(state.habit||"")}"></div>
     <div class="ay-twin"><div class="field"><label for="startInput">יום 1, תאריך</label><input type="date" id="startInput" value="${state.start}"></div><div class="field"><label for="startTimeInput">ושעה</label><input type="time" id="startTimeInput" value="${state.startTime||""}"></div></div><div class="field" style="margin-top:-6px"><span class="ty-tiny is-muted">שינוי התאריך מוחק את הסימונים שנעשו עד עכשיו.</span></div>
@@ -1271,7 +1334,8 @@ function settingsHTML(){
     <div id="resetBox"><button class="btn small line" style="color:var(--fire)" onclick="askReset()">איפוס התוכנית</button></div></section>
   </div>`;
 }
-function setFs(k){ setPref("arbaim-yom-fs3",k); applyFs(); render(true); }
+function setFs(k){ setPref("arbaim-yom-fsz",k); applyFs(); render(true); }
+function setTone(t){ setPref("arbaim-yom-tone",t); applyTheme(); render(true); }
 function saveDetails(btn){
   const v=$("#startInput").value; if(!v){ $("#startInput").focus(); return; }
   if(state.start!==v) state.days={};
@@ -1437,6 +1501,7 @@ function adminBar(){
 function wrap(html,calm,dx){ return `<div class="ay-screen${calm?" calm":""}" style="--dx:${dx||0}px">${html}</div>`; }
 function render(calm,fromTab){
   const nb=$("#bottom");
+  if(!state.start && screen==="settings"){ $("#tTitle").textContent="הגדרות"; nb.classList.add("hidden"); $("#main").innerHTML=wrap(settingsLite(),calm); return; }
   if(!state.start || screen==="setup"){
     $("#tTitle").textContent=state.start?"ההגדרות":""; nb.classList.add("hidden");
     $("#main").innerHTML=wrap((!state.start&&!state.onb)?onbHTML():setupHTML(),calm); bStart(); return;
