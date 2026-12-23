@@ -461,6 +461,7 @@ html:not([data-pt="night"]) body main table thead :is(th,td):not(#x){background:
 /* נושאים מקופלים: קופסאות */
 html body main details:not(#x){background:var(--pt-card)!important;border:1px solid var(--pt-border)!important;border-radius:18px!important;margin:0 0 10px!important;box-shadow:none!important}
 html body main details > summary:not(#x){padding:16px 20px!important;font-size:calc(17.5px * var(--pt-fs,1))!important;font-weight:600!important;color:var(--pt-ink)!important;border:0!important}
+@media (min-width:641px){ html body main details > summary:not(#x), html body main details > summary .t:not(#x){font-size:calc(16.5px * var(--pt-fs,1))!important;font-weight:500!important} html body main details > summary:not(#x){padding:13px 20px!important} }
 html body main details[open] > summary:not(#x){border-bottom:1px solid var(--pt-border)!important}
 html body main details > .inner:not(#x){padding:4px 20px 12px!important}
 html body main details .chev:not(#x){color:var(--ys-acc)!important;border-color:var(--pt-border)!important}
