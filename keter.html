@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="keter-icon-180.png?v=4">
 <link rel="icon" type="image/png" href="keter-icon-192.png?v=4">
 <title>כתר | יובל שניר</title>
-<script>(function(){var d=document.documentElement,b="beige",w="narrow";try{b=localStorage.getItem("ys-bg-choice")||b;w=localStorage.getItem("ys-width")||w}catch(e){}d.setAttribute("data-ds",b==="white"?"white":b==="forest"?"forest":"cream");d.setAttribute("data-ds-w",w);try{if(localStorage.getItem("kt-white")!=="plain")d.setAttribute("data-tint","1")}catch(e){d.setAttribute("data-tint","1")}})();</script>
+<script>(function(){var d=document.documentElement,b="beige",w="narrow";try{b=localStorage.getItem("ys-bg-choice")||b;w=localStorage.getItem("ys-width")||w}catch(e){}d.setAttribute("data-ds",b==="white"?"white":b==="forest"?"forest":"cream");d.setAttribute("data-ds-w",w);try{if(localStorage.getItem("kt-white")!=="plain")d.setAttribute("data-tint","1")}catch(e){d.setAttribute("data-tint","1")}try{if(localStorage.getItem("kt-head")==="lilac")d.setAttribute("data-kh","lilac")}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -270,7 +270,9 @@ html[data-ds=forest] .h-n .dot{stroke:color-mix(in oklab,var(--c) 60%,var(--ds-i
 .h-panel .k-chips{gap:.4rem}.h-panel .k-chip{padding-inline:.8rem}
 }
 /* קווים מפרידים בבית: זהב עדין שנעלם בקצוות. בטלפון ראש המסך בצבע, ולכן אין קו מתחת לתאריך */
-.k-ishome{--gl:#B08D4C;--fade:linear-gradient(90deg,transparent,color-mix(in oklab,var(--gl) 75%,transparent) 50%,transparent)}html[data-ds=forest] .k-ishome{--gl:#E3C88D}
+html{--kh:var(--ds-active)}html[data-kh=lilac]{--kh:#E9E4F0}html[data-kh=lilac][data-ds=forest]{--kh:#4A4466}
+@media (max-width:760px){html[data-kh=lilac]:not([data-ds=forest]) :is(.h-head .k-date,.k-clin){color:#5B4C82}html[data-kh=lilac]:not([data-ds=forest]) .k-ishome .k-clin{border-color:#B9AFD0}html[data-kh=lilac][data-ds=forest] .h-head .k-date{color:#E6DBF7}html[data-kh=lilac][data-ds=forest] .k-ishome .k-clin{background:#5A5379;border-color:#8E84B0}}
+.k-mini{display:none}.k-ishome{--gl:#B08D4C;--fade:linear-gradient(90deg,transparent,color-mix(in oklab,var(--gl) 75%,transparent) 50%,transparent)}html[data-ds=forest] .k-ishome{--gl:#E3C88D}
 .h-mid .h-b,.h-list .h-b+.h-b,.h-strip{border-top:0;background:var(--fade) top/100% 1px no-repeat}
 @media (min-width:761px) and (max-width:1180px){.h-list .h-b+.h-b{background:none}}
 @media (max-width:760px){
@@ -278,7 +280,11 @@ html[data-ds=forest] .h-n .dot{stroke:color-mix(in oklab,var(--c) 60%,var(--ds-i
 .k-ishome .ds-title{position:relative}.k-ishome .k-clin{position:absolute;top:0;left:50%;margin:0;transform:translateX(-50%)}
 .k-ishome .ds-title{z-index:1}
 .h-head{position:relative;isolation:isolate;margin-bottom:1.5rem;padding-bottom:1.15rem}.h-head .k-tree{margin-bottom:1.05rem}.h-head .k-date{margin-top:.25rem}
-.h-head::before{content:"";position:absolute;z-index:-1;inset:-8rem -.8rem 0;background:var(--ds-active)}
+.h-head::before{content:"";position:absolute;z-index:-1;inset:-8rem -.8rem 0;background:var(--kh)}
+.k-mini{position:fixed;inset:0 0 auto;z-index:58;display:flex;align-items:center;gap:2px;padding:calc(env(safe-area-inset-top,0px) + 6px) .8rem 6px;background:var(--kh);box-shadow:0 10px 18px -16px rgb(20 35 30/.45);transform:translateY(-105%);visibility:hidden;transition:transform .22s ease,visibility .22s}
+.k-mini.on{transform:none;visibility:visible}.k-mini .t{flex:1;min-width:0;min-height:44px;padding:0;border:0;background:none;color:var(--ds-ink);font:500 min(1.12rem,4.9vw)/1.3 var(--ds-serif);text-align:start;white-space:nowrap;overflow:hidden;cursor:pointer}
+.k-mini .ds-icon-btn{min-width:42px;min-height:44px}.k-mini .ds-ic{width:23px;height:23px}.k-mini .k-clin{display:grid;color:var(--ds-link)}
+@media (prefers-reduced-motion:reduce){.k-mini{transition:none}}
 }
 /* נשימה ושעון על מסך מלא */
 #kBox.k-nsh{grid-template-rows:auto minmax(0,1fr)}#kBox.k-nsh header{justify-content:space-between;border:0;background:none}.k-nsh .k-seg{margin:0}.k-nsh .k-back{margin:0}
@@ -500,6 +506,9 @@ html body #dsFloat button{width:44px!important;height:44px!important}
     <button type="button" class="ds-icon-btn" data-set aria-label="הגדרות" aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg></button></div></div>
   <main id="main"></main>
 </div>
+<div class="k-mini no-print" id="kMini"><button type="button" class="t" data-up aria-label="לראש הדף">רוֹפֵא כָל בָּשָׂר וּמַפְלִיא לַעֲשׂוֹת</button><a class="ds-icon-btn k-clin" href="https://claude.ai/artifact/T3wyisUhZnVbU5BxDnhjM1" target="_blank" rel="noopener" aria-label="הקליניקה"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg></a>
+    <button type="button" class="ds-icon-btn" data-find aria-label="חיפוש"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg></button>
+    <button type="button" class="ds-icon-btn" data-set aria-label="הגדרות" aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg></button></div>
 <div id="kFloat" class="no-print" hidden><button type="button" data-back aria-label="חזרה"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button><button type="button" data-up aria-label="לראש הדף"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg></button></div>
 <div id="kToast" role="status" aria-live="polite"></div>
 <script>
@@ -1020,6 +1029,9 @@ addEventListener('hashchange', () => { if(clicked) depth++; else depth = Math.ma
 const goBack = () => { if(depth>0) history.back(); else { const t = location.hash.slice(1).split(':')[0]; location.hash = PART[t] || 'home'; } };
 function float(){ const f = $('kFloat'), d = !!f.dataset.d && scrollY>200, u = scrollY>500; f.hidden = !d && !u; f.children[0].hidden = !d; f.children[1].hidden = !u; }
 addEventListener('scroll', float, {passive:true});
+/* הבית בטלפון: בגלילה נשאר האדר קטן עם הפסוק */
+const mini = () => { const h = document.querySelector('.h-head'); $('kMini').classList.toggle('on', innerWidth<=760 && $('shell').classList.contains('k-ishome') && !!h && h.getBoundingClientRect().bottom < 56); };
+addEventListener('scroll', mini, {passive:true}); addEventListener('resize', mini); new MutationObserver(mini).observe($('shell'), {attributes:true, attributeFilter:['class']});
 
 /* ===== לחיצות ===== */
 let tt; function toast(m){ const e = $('kToast'); e.innerHTML = `<i>${IC.check}</i><span>${esc(m)}</span>`; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2200); }
@@ -1090,8 +1102,9 @@ function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback
   const paint = () => { $('dsPanel').innerHTML = '<p class="ds-sheet-title">הגדרות</p>'
     + row('גודל כתב','font', mob() ? [['1','רגיל'],['2','גדול'],['3','גדול מאוד']] : [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font')||'1')
     + (mob() ? '' : row('רוחב המסך','w',[['narrow','צר'],['wide','רחב']], de.getAttribute('data-ds-w')))
-    + row('רקע','bg',[['tint','לבן בצבע'],['white','לבן'],['beige','קרם'],['forest','כהה']], de.getAttribute('data-ds')==='white' && de.hasAttribute('data-tint') ? 'tint' : Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds'))); };
-  const tone = () => { const v = getComputedStyle($('shell')).getPropertyValue(innerWidth<=760 && $('shell').classList.contains('k-ishome') ? '--ds-active' : '--ds-page').trim(), x = document.createElement('canvas').getContext('2d'); x.fillStyle = v; x.fillRect(0,0,1,1); document.querySelector('meta[name="theme-color"]').content = 'rgb(' + [...x.getImageData(0,0,1,1).data].slice(0,3).join(',') + ')'; };
+    + row('רקע','bg',[['tint','לבן בצבע'],['white','לבן'],['beige','קרם'],['forest','כהה']], de.getAttribute('data-ds')==='white' && de.hasAttribute('data-tint') ? 'tint' : Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds')))
+    + (mob() ? row('צבע ההאדר בבית','kh',[['','רגיל'],['lilac','לילך']], de.getAttribute('data-kh')||'') : ''); };
+  const tone = () => { const v = getComputedStyle($('shell')).getPropertyValue(innerWidth<=760 && $('shell').classList.contains('k-ishome') ? '--kh' : '--ds-page').trim(), x = document.createElement('canvas').getContext('2d'); x.fillStyle = v; x.fillRect(0,0,1,1); document.querySelector('meta[name="theme-color"]').content = 'rgb(' + [...x.getImageData(0,0,1,1).data].slice(0,3).join(',') + ')'; };
   new MutationObserver(tone).observe($('shell'), {attributes:true, attributeFilter:['class']});
   const close = () => { const w = $('dsPanelWrap'); if(!w) return; w.remove(); if(from){ from.setAttribute('aria-expanded','false'); from.focus({preventScroll:true}); } };
   document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
@@ -1099,7 +1112,7 @@ function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback
     const o = e.target.closest('[data-set]');
     if(o){ if($('dsPanelWrap')){ close(); return; } from = o; o.setAttribute('aria-expanded','true'); document.body.insertAdjacentHTML('beforeend','<div id="dsPanelWrap"><div class="ds-backdrop"></div><div id="dsPanel" role="dialog" aria-label="הגדרות"></div></div>'); paint(); return; }
     if(!$('dsPanelWrap')) return; const b = e.target.closest('#dsPanel button[data-s]');
-    if(b){ const {s,v} = b.dataset; if(s==='font') ysFontSet(v); if(s==='w'){ store('ys-width',v); de.setAttribute('data-ds-w',v); } if(s==='bg'){ const w = v==='tint' ? 'white' : v; store('ys-bg-choice',w); if(w==='white'){ store('kt-white', v==='tint' ? 'tint' : 'plain'); de.toggleAttribute('data-tint', v==='tint'); } de.setAttribute('data-ds',BG[w]); tone(); } paint(); const n = $('dsPanel').querySelector(`[data-s="${s}"][data-v="${v}"]`); if(n) n.focus({preventScroll:true}); return; }
+    if(b){ const {s,v} = b.dataset; if(s==='font') ysFontSet(v); if(s==='w'){ store('ys-width',v); de.setAttribute('data-ds-w',v); } if(s==='kh'){ store('kt-head',v); v ? de.setAttribute('data-kh',v) : de.removeAttribute('data-kh'); tone(); } if(s==='bg'){ const w = v==='tint' ? 'white' : v; store('ys-bg-choice',w); if(w==='white'){ store('kt-white', v==='tint' ? 'tint' : 'plain'); de.toggleAttribute('data-tint', v==='tint'); } de.setAttribute('data-ds',BG[w]); tone(); } paint(); const n = $('dsPanel').querySelector(`[data-s="${s}"][data-v="${v}"]`); if(n) n.focus({preventScroll:true}); return; }
     if(!e.target.closest('#dsPanel')) close(); });
   tone();
 })();
