@@ -141,6 +141,10 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 .k-card .n{flex:none;margin-inline-end:1.1rem;color:var(--ds-muted);font-size:.9rem}
 .k-share{flex:none;min-height:2.4rem;margin-inline-end:.9rem;padding:.2rem .9rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:none;color:var(--ds-link);font-size:.9rem;font-weight:600;cursor:pointer}
 .k-share:hover{background:var(--ds-active)}
+/* כרטיס עם כמה גרסאות */
+.k-vs{flex-direction:column;align-items:stretch;gap:0;padding-bottom:.4rem}.k-vh{display:flex;align-items:center;gap:.8rem;min-height:4.2rem;padding:.8rem 1rem .5rem}
+.k-v{display:flex;align-items:center;gap:.5rem;margin-inline:1rem;border-top:1px solid var(--ds-border)}.k-v a{display:flex;flex:1;align-items:center;min-width:0;min-height:3rem;color:var(--ds-ink);text-decoration:none}.k-v a:hover{color:var(--ds-link)}.k-v .k-share{margin:0}
+.k-grid:has(>.k-vs){align-items:start}
 @media (min-width:761px){
 .home .k-head,.k-ishome .ds-head{display:none}
 .k-tiles .k-card{flex-direction:column;align-items:stretch;gap:0;padding-bottom:0}
@@ -206,7 +210,7 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 .k-seg a[aria-current]{background:var(--ds-active);color:var(--ds-active-ink);font-weight:700}
 /* לבן בצבע: לכל אזור בתפריט גוון משלו, במסגרות, בכותרות ובקופסאות. רק באתר הזה, והלבן הנקי נשאר לבחירה */
 html[data-ds=white][data-tint] [data-a]{--ds-link:var(--ds-ink);--ds-ring:var(--a);--ds-primary:var(--a);--ds-active-ink:var(--ds-ink);--ds-active:color-mix(in oklab,var(--t,var(--a)) 16%,#fff);--ds-box:color-mix(in oklab,var(--t,var(--a)) 7%,#fff);--ds-border:color-mix(in oklab,var(--t,var(--a)) 46%,#fff);--ds-line:color-mix(in oklab,var(--t,var(--a)) 60%,#fff);--ds-soft:color-mix(in oklab,var(--t,var(--a)) 80%,#fff)}
-[data-a=more]{--a:#0F5A62;--t:#14939E}[data-a=home]{--a:#0F5A62;--t:#14939E}[data-a=map]{--a:#0F6B75;--t:#14939E}[data-a=foot]{--a:#B45F06;--t:#F28C1E}[data-a=elements]{--a:#4B4BB5;--t:#4B4BB5}[data-a=cond]{--a:#0B6FA8;--t:#0B6FA8}[data-a=treat]{--a:#7A3E9D;--t:#9A4FD0}[data-a=tools]{--a:#2B6B3C;--t:#2F9E55}[data-a=patients]{--a:#7A5600;--t:#D9A21B}[data-a=fire]{--a:#A8431C;--t:#A8431C}[data-a=water]{--a:#0A55A8;--t:#0A55A8}[data-a=air]{--a:#7A5600;--t:#7A5600}[data-a=earth]{--a:#1B6B45;--t:#1B6B45}
+[data-a=more]{--a:#0F5A62;--t:#14939E}[data-a=home]{--a:#0F5A62;--t:#14939E}[data-a=map]{--a:#0F6B75;--t:#14939E}[data-a=foot]{--a:#B45F06;--t:#F28C1E}[data-a=elements]{--a:#4B4BB5;--t:#4B4BB5}[data-a=cond]{--a:#0B6FA8;--t:#0B6FA8}[data-a=treat]{--a:#7A3E9D;--t:#9A4FD0}[data-a=tools]{--a:#2B6B3C;--t:#2F9E55}[data-a=patients]{--a:#7A5600;--t:#D9A21B}[data-a=mine]{--a:#0F5A62;--t:#14939E}[data-a=fire]{--a:#A8431C;--t:#A8431C}[data-a=water]{--a:#0A55A8;--t:#0A55A8}[data-a=air]{--a:#7A5600;--t:#7A5600}[data-a=earth]{--a:#1B6B45;--t:#1B6B45}
 html[data-ds=white][data-tint] [data-a] :is(.k-av,.k-foot-box>h3 .ds-ic,.k-fold.foot>summary span>.ds-ic),html[data-ds=white][data-tint] :is(.ds-nav,.ds-tabbar) [data-a][aria-current] .ds-ic{color:var(--a)}html[data-ds=white][data-tint] .shell :is(.k-pl::before,.k-pl::after){background:var(--a)}html[data-ds=white][data-tint] .shell :is(.k-seg a,.k-tx span){color:var(--ds-ink)}
 html[data-ds=white][data-tint] .ds-nav .ask-open{color:var(--ds-ink)!important}
 /* כותרות מתקפלות, עם פלוס שהופך לסגירה */
@@ -493,7 +497,8 @@ const MENU = [
   {k:'cond', n:'מצבים ותופעות'},
   {k:'treat', n:'טיפול והתמחויות'},
   {k:'tools', n:'כלים ותרגול', mob:'כלים'},
-  {k:'patients', n:'למטופלים'},
+  {k:'patients', n:'לשלוח למטופלים'},
+  {k:'mine', n:'שלי'},
   {k:'more', n:'עוד', mob:'עוד'}
 ];
 /* ===== כל הדפים =====  s: יש כפתור שיתוף */
@@ -503,7 +508,7 @@ const IT = {
   midot:{f:'midot.html', n:'עבודת המידות', d:'שבע הספירות', i:'scale', s:1},
   tavnit:{f:'tavnit-hitbonenut.html', n:'תבנית ההתבוננות', d:'גרסה לאתה ולאת', i:'eye', s:1},
   iqHome:{f:'intake.html?part=home', n:'שאלון היכרות', d:'החלקים למילוי בבית', i:'sheet', s:1},
-  iqFull:{f:'intake.html?part=full', n:'שאלון היכרות מלא', d:'כולל מה שממלאים במפגש', i:'sheet', s:1},
+  iqFull:{f:'intake.html?part=full', n:'שאלון היכרות מלא', d:'למילוי יחד במפגש', i:'sheet', s:1},
   avTpl:{f:'a.html#demo', n:'אבחון, תבנית', d:'איך האבחון נראה אצל המטופל', i:'book'},
   tgTpl:{f:'tirgul.html#demo', n:'סיכום מפגש ותרגול, תבנית', d:'מה שנשלח אחרי כל מפגש', i:'cal'},
   card:{f:'https://card.yuvalsnir.co.il', n:'כרטיס ביקור', d:'כל דרכי ההתקשרות', i:'card', s:1},
@@ -524,6 +529,7 @@ const IT = {
 const SITE = 'https://tools.yuvalsnir.co.il/', PRIV = !/^(127\.0\.0\.1|localhost|tools\.yuvalsnir\.co\.il)$/.test(location.hostname);
 Object.values(IT).forEach(i => { i.p = i.f; if(PRIV && !/^https?:/.test(i.f)) i.f = SITE + i.f; });
 const MOST = ['yesodot','midot','tavnit'];
+IC.mine = IC.mark;
 /* איזה חלק בתפריט פעיל בכל כתובת */
 const PART = {organ:'map', sys:'map', zone:'map', el:'elements', sef:'elements', bg:'elements', cond:'cond', tool:'tools', ex:'tools', cat:'tools', topic:'tools', deep:'tools', learn:'tools', psuk:'tools', strong:'tools', shem:'tools', yoman:'tools', nsh:'home', sign:'foot', chart:'treat'};
 const $ = id => document.getElementById(id), de = document.documentElement;
@@ -679,7 +685,7 @@ document.addEventListener('click', e => { const q = s => e.target.closest && e.t
   else if(x = q('[data-op]')) OPEN.add(x.dataset.op); });
 document.addEventListener('keydown', e => { const g = (e.key==='Enter' || e.key===' ') && e.target.closest && e.target.closest('.h-n'); if(g){ e.preventDefault(); if(br) breath(false); hSel = g.dataset.sf; homePaint(); } });
 /* טלפון: כל מה שלא נכנס לסרגל התחתון */
-function more(){ $('main').innerHTML = grid(['elements','cond','treat','patients'].map(k => viewCard(k))) + sec('','') + grid(['clinic','site','card'].map(pageCard)); }
+function more(){ $('main').innerHTML = grid(['elements','cond','treat','patients','mine'].map(k => viewCard(k))) + sec('','') + grid(['clinic','site','card'].map(pageCard)); }
 
 /* ===== מפה ואיברים ===== */
 const ELN = {fire:'אש', air:'אוויר', water:'מים', earth:'אדמה'}, ELO = ['fire','air','water','earth'];
@@ -896,7 +902,7 @@ function deepView(a){
   const [id, at] = String(a).split(':'), d = K.deep.concat(K.learn).find(x => x.id===id); if(!d) return false;
   if(at != null) d.s.forEach((x,i) => OPEN.delete('dp'+id+i));
   const pg = Object.keys(IT).find(k => IT[k].p===d.p);
-  $('main').innerHTML = back() + `<h2 class="k-h">${esc(d.n)}</h2><p class="k-lead">${esc(d.d)}</p><p class="k-row">${favBtn(H('deep',id), d.n)}</p>` + folds(d.s.map((x,i) => fold(esc(x[0]), `<div class="k-body k-long">${x[1]}</div>`, {k:'dp'+id+i && at==null}))) + (pg ? sec('הדף למטופלים', grid([pageCard(pg)])) : '');
+  $('main').innerHTML = back() + `<h2 class="k-h">${esc(d.n)}</h2><p class="k-lead">${esc(d.d)}</p><p class="k-row">${favBtn(H('deep',id), d.n)}</p>` + folds(d.s.map((x,i) => fold(esc(x[0]), `<div class="k-body k-long">${x[1]}</div>`, {k:'dp'+id+i && at==null}))) + (pg ? sec(IT[pg].s ? 'הדף למטופלים' : 'האתר המלא', grid([pageCard(pg)])) : '');
   if(at != null){ const e = document.querySelector(`[data-k2="dp${id}${+at}"]`); if(e){ e.open = true; setTimeout(() => e.scrollIntoView({block:'start'}), 60); } } return true;
 }
 /* חיפוש בתוך אוסף התרגילים. נושא פגיעה עצמית מחזיר הודעה בלבד, כמו בשאר האתרים */
@@ -938,10 +944,33 @@ function fillEx(){ document.querySelectorAll('[data-ex]').forEach(d => needX().t
     ids = ids.map(x => typeof x==='string' ? x : x && x.id).filter(i => i && EXR[i] && !exArchived(i)); if(!ids.length) return; d.hidden = false; d.classList.add('k-box'); d.innerHTML = '<h3>תרגילים לבית</h3>' + chips(ids.map(i => chip(H('ex',i), EXR[i].title))); }).catch(() => {})); }
 
 /* ===== למטופלים ===== */
-function patients(){ $('main').innerHTML = sec('שולח הכי הרבה', grid(MOST.map(pageCard))) + sec('שאלונים, אבחון וסיכום', grid(['iqHome','iqFull','avTpl','tgTpl'].map(pageCard))) + sec('תוכניות ויומנים', grid(['breath','nn10','nn7','yoman1','yoman2','arbaim','arbaim2'].map(pageCard))) + sec('עליי', grid(['card','site'].map(pageCard))) + sec('לי בלבד', grid(['klalei','shvil','neshama','icons'].map(pageCard))); }
+/* ===== לשלוח למטופלים =====  אתר חדש: מוסיפים אותו ב־IT, ואז כאן. src: 1 עם מקורות, 0 בלי, null לא רלוונטי.
+   כשיש כמה גרסאות: v = [[מפתח ב־IT, שם הגרסה, src, תוספת לכתובת]] */
+const SEND = [
+  ['לפני הטיפול', '', [{k:'iqHome'}, {k:'card'}, {k:'site'}]],
+  ['תוכניות', '', [
+    {n:'נשמה ונשימה', d:'תוכנית נשימה שבועית', i:'wind', a:'cond', v:[['nn10','10 שבועות, עם האותיות',1],['nn7','7 שבועות, עם כוונות',0]]},
+    {n:'יומן השקטה', d:'יומן, התבוננות וחיזוק', i:'book', a:'elements', v:[['yoman1','עם פסוקים',1],['yoman2','בלי פסוקים',0]]},
+    {n:'ארבעים יום', d:'תוכנית לשחרור מהרגל', i:'leaf', a:'tools', v:[['arbaim','עם פסוקים ואותיות',1],['arbaim2','בלי מקורות',0]]},
+    {k:'yesodot', src:1}, {k:'midot', src:1}]],
+  ['תרגול קצר', '', [{n:'תבנית ההתבוננות', d:'שישה שלבים', i:'eye', a:'water', v:[['tavnit','לשון זכר',1,'?g=m'],['tavnit','לשון נקבה',1,'?g=w']]}, {k:'breath', src:1}]],
+  ['אחרי מפגש', 'כך זה נראה אצל המטופל. השליחה עצמה נעשית מהקליניקה.', [{k:'avTpl'}, {k:'tgTpl'}]]
+];
+const SRC = [['','הכול'],['1','עם מקורות'],['0','בלי מקורות']];
+let srcF = ''; try{ srcF = localStorage.getItem('kt-src') || ''; }catch(e){}
+const sendCard = x => { if(x.k) return pageCard(x.k); const vs = x.v.filter(v => !srcF || String(v[2])===srcF); return `<div class="k-card k-vs" data-a="${x.a}"><div class="k-vh"><span class="k-av">${IC[x.i]}</span>${tx(x.n, x.d)}</div>${vs.map(v => `<div class="k-v"><a href="${esc(IT[v[0]].f+(v[3]||''))}" target="_blank" rel="noopener">${esc(v[1])}</a><button type="button" class="k-share" data-share="${v[0]}" data-q="${esc(v[3]||'')}" aria-label="שיתוף ${esc(x.n+', '+v[1])}">שיתוף</button></div>`).join('')}</div>`; };
+const hasSrc = (x, f) => x.v ? x.v.some(v => String(v[2])===f) : x.src==null || String(x.src)===f;
+function patients(){
+  const miss = srcF==='0' ? SEND.flatMap(g => g[2]).filter(x => !hasSrc(x,'0')).map(x => x.n || IT[x.k].n) : [];
+  $('main').innerHTML = `<div class="ds-seg k-seg" role="group" aria-label="מקורות">${SRC.map(([k,n]) => `<button type="button" data-src="${k}" aria-pressed="${srcF===k}">${n}</button>`).join('')}</div>`
+    + SEND.map(([n,d,l]) => { const s = l.filter(x => !srcF || hasSrc(x, srcF)); return s.length ? sec(n, (d ? `<p class="k-lead">${d}</p>` : '') + grid(s.map(sendCard))) : ''; }).join('')
+    + (miss.length ? sec('עוד אין גרסה בלי מקורות', `<p class="k-lead">${esc(miss.join(', '))}.</p>`) : '');
+}
+/* ===== שלי: מה שלא שולחים ===== */
+function mine(){ $('main').innerHTML = sec('לעבודה', grid(['clinic','iqFull'].map(pageCard))) + sec('האתרים המלאים', '<p class="k-lead">כל התוכן שלהם כבר נמצא בתוך כתר. כאן האתרים המקוריים.</p>' + grid(['neshama','klalei','shvil'].map(pageCard))) + sec('לבנייה', grid(['icons'].map(pageCard))); }
 
 /* ===== ניווט: כל דבר באתר הוא כתובת, ולכן כפתור החזרה עובד ===== */
-const VIEW = {more, map:mapView, foot:footDx, elements, cond:conds, treat, tools, patients};
+const VIEW = {more, mine, map:mapView, foot:footDx, elements, cond:conds, treat, tools, patients};
 const pos = {}, opn = {}; let prev = null, clicked = false, depth = 0, run = 0;
 history.scrollRestoration = 'manual';
 async function show(){
@@ -952,12 +981,12 @@ async function show(){
   if(t==='shem' && a){ try{ await needK(); if(me===run){ if(prev!=='shem'){ learnView('shem'); prev = prev || 'tools:learn'; } if(!openShem(a)) location.replace('#shem'); } }catch(e){ fail(); } return; }
   const was = $('kBox'); closeChart(); if(was && prev===raw) return;
   const k = MENU.some(m => m.k===t) ? t : PART[t] || 'home'; const from = prev; prev = raw;
-  document.querySelectorAll('#dsNav [data-k],#dsTabbar [data-k]').forEach(b => (b.dataset.k===k || (b.dataset.k==='more' && ['elements','cond','treat','patients'].includes(k))) ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
+  document.querySelectorAll('#dsNav [data-k],#dsTabbar [data-k]').forEach(b => (b.dataset.k===k || (b.dataset.k==='more' && ['elements','cond','treat','patients','mine'].includes(k))) ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
   const name = MENU.find(m => m.k===k).n; $('dsTitle').textContent = k==='home' ? '' : name; document.title = k==='home' ? 'כתר' : name + ' | כתר'; $('shell').classList.toggle('k-ishome', k==='home');
   $('shell').dataset.a = t==='el' && ELN[a] ? a : t==='sef' ? 'elements' : k; let how = '';
   if(k!=='home') br = null;
   if(k==='home'){ hSel = null; $('main').innerHTML = homeHTML(); await homeFill(); if(me!==run) return; }
-  else { try{ if(k!=='patients' && k!=='more') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = VIEW[k](t, a) || ''; fillEx(); if(/^(organ|cond|sef|el|deep|tool|ex|bg|cat|topic)$/.test(t) && a){ const e = t==='ex' ? EXR[a] : t==='el' ? {title:'יסוד ה'+ELN[a]} : t==='sef' ? {title:'ספירת '+a} : null, hd = $('main').querySelector('.k-h'); const n = e ? e.title : hd && hd.textContent; if(n) seen('#'+raw, n); } }
+  else { try{ if(k!=='patients' && k!=='more' && k!=='mine') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = VIEW[k](t, a) || ''; fillEx(); if(/^(organ|cond|sef|el|deep|tool|ex|bg|cat|topic)$/.test(t) && a){ const e = t==='ex' ? EXR[a] : t==='el' ? {title:'יסוד ה'+ELN[a]} : t==='sef' ? {title:'ספירת '+a} : null, hd = $('main').querySelector('.k-h'); const n = e ? e.title : hd && hd.textContent; if(n) seen('#'+raw, n); } }
   if(k==='elements' && t!=='bg' && !(t==='sef' || a==='sef')) $('shell').dataset.a = lastEl; if(t==='sef' || a==='sef'){ const s = K.sefs.find(x => x.name===lastSef); $('shell').dataset.a = ELH[s.el] || 'elements'; }
   $('kFloat').dataset.d = how==='detail' || how==='keep' ? 1 : ''; float();
   if(!fwd && pos[raw] != null){ const d = document.querySelectorAll('#main details'), o = opn[raw]||[]; if(d.length===o.length) d.forEach((x,i) => { x.open = o[i]; }); scrollTo(0, pos[raw]); return; }
@@ -984,8 +1013,9 @@ document.addEventListener('click', async e => {
   else if('back' in b.dataset) goBack();
   else if(b.dataset.fav){ const h = b.dataset.fav, on = isFav(h); store('kt-fav', JSON.stringify(on ? favs().filter(x => x[0]!==h) : [[h, b.dataset.n]].concat(favs()))); const now = isFav(h); if(now===on){ toast('השמירה לא הצליחה'); return; } b.setAttribute('aria-pressed', now); b.querySelector('span').textContent = now ? 'בתרגול שלי' : 'לתרגול שלי'; toast(now ? 'נוסף לתרגול שלי' : 'הוסר מהתרגול שלי'); }
   else if('up' in b.dataset) scrollTo({top:0, behavior:'smooth'});
+  else if('src' in b.dataset){ srcF = b.dataset.src; store('kt-src', srcF); patients(); const n = document.querySelector(`[data-src="${srcF}"]`); if(n) n.focus({preventScroll:true}); }
   else if('retry' in b.dataset) show();
-  else if(b.dataset.share){ const i = IT[b.dataset.share], url = new URL(i.f, location.href).href;
+  else if(b.dataset.share){ const i = IT[b.dataset.share], url = new URL(i.f + (b.dataset.q || ''), location.href).href;
     if(navigator.share && matchMedia('(pointer:coarse)').matches){ try{ await navigator.share({title:i.n, url}); }catch(err){} return; }
     try{ await navigator.clipboard.writeText(url); toast('הקישור הועתק'); }catch(err){ if(PRIV) toast('ההעתקה לא הצליחה'); else prompt('להעתקת הקישור:', url); } }
   else if('find' in b.dataset) find(b);
