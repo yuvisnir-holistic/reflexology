@@ -723,6 +723,19 @@ html[data-theme="night"][data-tone="sand"]{--background:#1E1912;--foreground:#F0
 .ay-set section{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px}
 .ay-set section .ay-row{border:0;padding-block:4px}
 @media (prefers-reduced-motion:reduce){.ay-scene .ay-plant,.sc-grass path,.sc-mote,.sc-dot,.sc-dot.now{animation:none!important;opacity:1}.sc-mote{display:none}}
+
+/* רקעים בהירים בכל הגוונים, כפתורים מעוגלים */
+:root,html[data-tone]{--card:#FFFFFF}
+:root{--background:#FFFFFF;--muted:#F4F6F3;--border:#E3E9E1}
+html[data-tone="sky"]{--background:#FFFFFF;--muted:#F1F5F8}
+html[data-tone="lilac"]{--background:#FFFFFF;--muted:#F4F1F7}
+html[data-tone="sand"]{--background:#FFFFFF;--muted:#F7F3EA;--border:#ECE4D3}
+.ay-main,.ay-bottom{background:#FFFFFF}
+.ay-ex,.ay-set section{border-radius:18px}
+.tones button{border-radius:18px}
+.themes,.themes button{border-radius:999px}
+.field input,.ay-set input:not([type="checkbox"]),textarea{border-radius:14px}
+.btn,.ay-btn,.ay-verse-chip,.ay-link,.ay-help{border-radius:999px}
 </style>
 </head>
 <body class="ay">
@@ -928,7 +941,7 @@ function fsIdx(){ let v=pref("arbaim-yom-fsz",null); if(v==null){ const o=pref("
 function applyFs(){ const i=fsIdx(); document.documentElement.style.setProperty("--fs",FS[i]); document.querySelectorAll("#fsBtn .ay-size-dots i").forEach((d,k)=>d.classList.toggle("on",k<=i)); }
 $("#fsBtn").onclick=()=>{ setPref("arbaim-yom-fsz",(fsIdx()+1)%3); applyFs(); };
 function themePref(){ return pref("arbaim-yom-theme","auto"); }
-function themeNow(){ const t=themePref(); if(t==="day"||t==="night") return t; const h=new Date().getHours(); return (h>=18||h<6)?"night":"day"; }
+function themeNow(){ return "day"; }
 function tonePref(){ const t=pref("arbaim-yom-tone","sage"); return ["sage","sky","lilac","sand"].includes(t)?t:"sage"; }
 function applyTheme(){ const t=themeNow(); document.documentElement.dataset.theme=t; document.documentElement.dataset.tone=tonePref(); const bg=getComputedStyle(document.documentElement).getPropertyValue("--head").trim(); $('meta[name="theme-color"]').setAttribute("content",bg||(t==="night"?"#0F221E":"#FBF8F1")); }
 $("#setBtn").innerHTML=ic("gear",21); $("#setBtn").onclick=()=>{ if(screen!=="settings") go("settings"); else if(NAV.length) goBack(); else tab("today"); };
@@ -1308,8 +1321,6 @@ function displaySet(){
   const TONES=[["sage","מרווה","#3D5E4A"],["sky","תכלת","#2F6690"],["lilac","לילך","#5B4C82"],["sand","חול","#8A7046"]];
   return `<section><h3 class="ty-h2">תצוגה</h3>
     <div class="tones" role="group" aria-label="גוון">${TONES.map(([k,l,c])=>`<button type="button" aria-pressed="${tn===k}" onclick="setTone('${k}')"><i style="background:${c}"></i>${l}</button>`).join("")}</div>
-    <div class="themes" style="margin:0">${[["auto","אוטומטי"],["day","יום"],["night","ערב"]].map(([k,l])=>`<button type="button" aria-pressed="${t===k}" onclick="setTheme('${k}')">${l}</button>`).join("")}</div>
-    <p class="ty-tiny is-muted">במצב אוטומטי גרסת הערב נדלקת משש בערב עד שש בבוקר.</p>
     <div class="themes" style="margin:0">${["קטן","רגיל","גדול"].map((l,k)=>`<button type="button" aria-pressed="${fi===k}" style="font-size:${[.85,.95,1.08][k]}rem" onclick="setFs(${k})">${l}</button>`).join("")}</div></section>`;
 }
 function settingsLite(){ return `<div class="ay-set">${displaySet()}<section><p class="ty-small is-muted">הפרטים של התוכנית נקבעים במסך ההתחלה, ואפשר לשנות אותם כאן אחרי שמתחילים.</p><button class="btn small primary" style="align-self:flex-start" onclick="if(NAV.length) goBack(); else { screen='setup'; render(); }">חזרה למסך ההתחלה</button></section></div>`; }
