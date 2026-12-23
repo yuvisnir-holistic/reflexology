@@ -672,6 +672,11 @@ body.ay{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .ay-ex-body p.ty-body{font-size:1.03rem}
 .ay-tools>h2.ty-h1{font-weight:600;font-size:1.3rem}
 
+.ay-cd{display:flex;gap:10px;justify-content:center;margin:6px 0 4px;direction:rtl}
+.ay-cd-u{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:10px 6px;border-radius:18px;background:var(--muted)}
+.ay-cd-u b{font-weight:400;font-size:2.2rem;line-height:1.1;color:var(--primary);font-variant-numeric:tabular-nums}
+.ay-cd-u i{font-style:normal;font-size:.8rem;color:var(--muted-foreground)}
+
 </style>
 </head>
 <body class="ay">
@@ -859,7 +864,8 @@ const $=s=>document.querySelector(s);
 function esc(t){ return String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function parseDate(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
 function today0(){ const t=new Date(); return new Date(t.getFullYear(),t.getMonth(),t.getDate()); }
-function dayIndex(){ if(SIM!==null) return SIM; return Math.round((today0()-parseDate(state.start))/86400000)+1; }
+function startMoment(){ const d=parseDate(state.start), [h,m]=(state.startTime||"00:00").split(":").map(Number); d.setHours(h||0,m||0,0,0); return d; }
+function dayIndex(){ if(SIM!==null) return SIM; const n=Math.round((today0()-parseDate(state.start))/86400000)+1; return (n===1&&new Date()<startMoment())?0:n; }
 function dateOf(n){ const d=parseDate(state.start); d.setDate(d.getDate()+n-1); return d; }
 function fmt(d){ return d.toLocaleDateString("he-IL",{weekday:"long",day:"numeric",month:"numeric"}); }
 function stageOf(n){ return n<=10?1:(n<=25?2:3); }
@@ -1015,7 +1021,7 @@ function todayHTML(){
   if(idx<1){
     const left=1-idx;
     return `<div class="ay-home"><div class="ay-plant-wrap">${plantSVG(0,"זרע שמחכה ליום 1")}</div>
-      <div class="ay-day"><span class="ty-small is-muted">עוד</span><span class="ay-num" id="dayNum" data-n="${left}"><span>${left}</span></span><span class="ty-small is-muted">${left===1?"יום להתחלה":"ימים להתחלה"}</span></div>
+      <div class="ay-day"><span class="ty-small is-muted">${SIM!==null?"עוד":"עד שמתחילים"}</span>${SIM!==null?`<span class="ay-num" id="dayNum" data-n="${left}"><span>${left}</span></span><span class="ty-small is-muted">${left===1?"יום להתחלה":"ימים להתחלה"}</span>`:countdownHTML()}</div>
       <p class="ty-h1 ay-task">זה הזמן להכנות. לכתוב למה אני עושה את זה, לקבוע מה עושים ברגע הדחף, ולספר לבית.</p>
       <button class="ay-btn" onclick="go('program')">מה עושים לפני יום 1</button>
       <div class="ay-mini"><button class="ay-link on" onclick="go('reasons')">${ic("heart")}הסיבות שלי</button></div></div>`;
@@ -1053,6 +1059,11 @@ function todayHTML(){
     ${!sh&&dx.length?`<button class="ay-link on" onclick="this.remove();document.getElementById('dayEx').hidden=false">התרגיל של היום ${ic("plus",16)}</button><div class="ay-dayex" id="dayEx" hidden>${exListHTML(dx,"day")}</div>`:""}</div>`;
   return h+`</div>`;
 }
+function cdParts(){ const ms=Math.max(0,startMoment()-new Date()), t=Math.floor(ms/1000); return {d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:t%60}; }
+function countdownHTML(){ const c=cdParts(), when=startMoment();
+  return `<div class="ay-cd" id="cd">${cdInner(c)}</div><span class="ty-small is-muted">${fmt(when)} בשעה ${state.startTime||"00:00"}</span>`; }
+function cdInner(c){ const u=(v,l)=>`<span class="ay-cd-u"><b>${String(v).padStart(2,"0")}</b><i>${l}</i></span>`; return (c.d?u(c.d,"ימים"):"")+u(c.h,"שעות")+u(c.m,"דקות")+u(c.s,"שניות"); }
+setInterval(()=>{ const el=$("#cd"); if(!el) return; if(new Date()>=startMoment()){ render(); return; } el.innerHTML=cdInner(cdParts()); },1000);
 function pressDo(n){
   const r=rec(n); r.d=!r.d; save();
   const b=$("#doBtn"); b.setAttribute("aria-pressed",r.d); b.innerHTML=(r.d?ic("check"):"")+"עשיתי";
@@ -1244,7 +1255,7 @@ function settingsHTML(){
     <div class="themes" style="margin:0;grid-template-columns:repeat(4,1fr)">${["א","א+","א++","א+++"].map((l,k)=>`<button type="button" aria-pressed="${fi===k}" style="font-size:${[.9,1,1.1,1.2][k]}rem" onclick="setFs(${k})">${l}</button>`).join("")}</div></section>
   <section><h3 class="ty-h2">הפרטים שלי</h3>
     <div class="field"><label for="habitInput">ממה אני משתחרר או משתחררת?</label><input type="text" id="habitInput" value="${esc(state.habit||"")}"></div>
-    <div class="field"><label for="startInput">יום 1</label><input type="date" id="startInput" value="${state.start}"><span class="ty-tiny is-muted">שינוי התאריך מוחק את הסימונים שנעשו עד עכשיו.</span></div>
+    <div class="ay-twin"><div class="field"><label for="startInput">יום 1, תאריך</label><input type="date" id="startInput" value="${state.start}"></div><div class="field"><label for="startTimeInput">ושעה</label><input type="time" id="startTimeInput" value="${state.startTime||""}"></div></div><div class="field" style="margin-top:-6px"><span class="ty-tiny is-muted">שינוי התאריך מוחק את הסימונים שנעשו עד עכשיו.</span></div>
     <label class="toggle" style="margin-top:0"><input type="checkbox" id="shabbatInput" ${state.shabbat!==false?"checked":""}> שבת היא יום מנוחה, בלי משימות</label>
     <label class="toggle" style="margin-top:0"><input type="checkbox" id="srcInput" ${state.src!==false?"checked":""}> פסוקים ואותיות מהמקורות</label>
     <button class="btn small primary" style="align-self:flex-start" onclick="saveDetails(this)">שמירה</button></section>
@@ -1254,7 +1265,8 @@ function settingsHTML(){
     <div class="field"><label for="icsTime">המשימה של כל יום, בשעה</label><div class="row"><input type="time" id="icsTime" value="${state.icsTime||"06:00"}"><button class="btn small primary" onclick="downloadICS()">הורדה ליומן</button></div></div>
     <div class="ay-twin"><div class="field"><label for="amTime">תזכורת לעוגן הבוקר</label><input type="time" id="amTime" value="${state.amTime||"06:00"}"></div>
       <div class="field"><label for="pmTime">תזכורת לעוגן הערב</label><input type="time" id="pmTime" value="${state.pmTime||"22:00"}"></div></div>
-    <button class="btn small line" style="align-self:flex-start" onclick="downloadAnchors()">הורדת תזכורות בוקר וערב</button></section>
+    <button class="btn small line" style="align-self:flex-start" onclick="downloadAnchors()">הורדת תזכורות בוקר וערב</button>
+    ${new Date()<startMoment()?`<button class="btn small line" style="align-self:flex-start" onclick="downloadMoment()">להוסיף ליומן את רגע ההתחלה</button>`:""}</section>
   <section><h3 class="ty-h2">איפוס</h3><p class="ty-small is-muted">מוחק את כל הסימונים, הגלים, הסיבות וההגדרות במכשיר הזה, ומתחיל מחדש.</p>
     <div id="resetBox"><button class="btn small line" style="color:var(--fire)" onclick="askReset()">איפוס התוכנית</button></div></section>
   </div>`;
@@ -1263,7 +1275,7 @@ function setFs(k){ setPref("arbaim-yom-fs3",k); applyFs(); render(true); }
 function saveDetails(btn){
   const v=$("#startInput").value; if(!v){ $("#startInput").focus(); return; }
   if(state.start!==v) state.days={};
-  state.start=v; state.habit=$("#habitInput").value.trim(); state.shabbat=$("#shabbatInput").checked; state.src=$("#srcInput").checked; save();
+  state.start=v; state.startTime=$("#startTimeInput").value||""; state.habit=$("#habitInput").value.trim(); state.shabbat=$("#shabbatInput").checked; state.src=$("#srcInput").checked; save();
   btn.textContent="נשמר"; setTimeout(()=>{ if(btn.isConnected) btn.textContent="שמירה"; },1400);
 }
 function askReset(){ $("#resetBox").innerHTML=`<p class="ty-small" style="margin-bottom:8px">בטוח? כל מה שסומן יימחק ואי אפשר להחזיר אותו.</p><div class="row"><button class="btn small primary" style="--tone:var(--fire)" onclick="doReset()">כן, לאפס</button><button class="btn small line" onclick="render(true)">ביטול</button></div>`; }
@@ -1284,6 +1296,7 @@ function downloadICS(){
   for(let n=Math.max(1,dayIndex());n<=40;n++){ if(isShabbat(n)) continue; ev.push({uid:"arbaim-yom-"+state.start+"-"+n,s:at(n,tm),min:20,t:"ארבעים יום · יום "+n,d:DAYS[n]}); }
   icsFile("arbaim-yom.ics",ev);
 }
+function downloadMoment(){ const s0=startMoment(); icsFile("arbaim-yom-start.ics",[{uid:"arbaim-yom-start-"+state.start,s:s0,min:30,t:"ארבעים יום · מתחילים",d:"מהרגע הזה מתחיל יום 1."+((state.reasons||[]).length?"\n\nלמה אני עושה את זה:\n"+state.reasons.join("\n"):"")}]); }
 function downloadAnchors(){
   const am=$("#amTime").value||"06:00", pm=$("#pmTime").value||"22:00"; state.amTime=am; state.pmTime=pm; save(); const ev=[];
   for(let n=Math.max(1,dayIndex());n<=40;n++){ if(isShabbat(n)) continue;
@@ -1321,7 +1334,9 @@ function setupHTML(){
   <section class="card">
     <div class="field"><label for="habitInput">ממה אני משתחרר או משתחררת?</label><input type="text" id="habitInput" value="${esc(state.habit||"")}" placeholder="למשל: עישון, הגלילה בטלפון בלילה"></div>
     <div class="field"><label>למה אני עושה את זה?</label><span class="ty-tiny is-muted">כמה סיבות קצרות, במילים שלי. הן יחכו לי ברגעים הקשים.</span><div id="reasonsBox">${reasonsList(true)}</div>${reasonsAdd()}</div>
-    <div class="field"><label for="startInput">מתי מתחיל יום 1?</label><input type="date" id="startInput" value="${def}"><span class="ty-tiny is-muted">אפשר לבחור תאריך עתידי. עד אז יופיעו ההכנות.</span></div>
+    <div class="field"><label>מתי אני מפסיק או מפסיקה?</label>
+      <div class="ay-twin"><input type="date" id="startInput" value="${def}" aria-label="תאריך"><input type="time" id="startTimeInput" value="${state.startTime||"06:00"}" aria-label="שעה"></div>
+      <span class="ty-tiny is-muted">אפשר לבחור תאריך ושעה עתידיים. עד הרגע הזה האפליקציה סופרת לאחור ומציגה את ההכנות, ומהרגע הזה מתחיל יום 1. מומלץ לבחור בוקר, עם הקימה.</span></div>
     <label class="toggle"><input type="checkbox" id="shabbatInput" ${state.shabbat!==false?"checked":""}> שבת היא יום מנוחה, בלי משימות</label>
     <label class="toggle"><input type="checkbox" id="srcInput" ${state.src!==false?"checked":""}> אני מתחבר או מתחברת לשפת המקורות, לפסוקים ולאותיות</label>
     <div style="display:flex;justify-content:center;margin-top:20px"><button class="ay-btn" style="min-width:220px" onclick="startProgram()">מתחילים</button></div></section>
@@ -1331,7 +1346,7 @@ function startProgram(){
   const v=$("#startInput").value; if(!v){ $("#startInput").focus(); return; }
   const ri=$("#reasonIn"); if(ri&&ri.value.trim()){ state.reasons=state.reasons||[]; state.reasons.push(ri.value.trim()); }
   if(state.start && state.start!==v) state.days={};
-  state.start=v; state.habit=$("#habitInput").value.trim(); state.shabbat=$("#shabbatInput").checked; state.src=$("#srcInput").checked; state.onb=1; save();
+  state.start=v; state.startTime=$("#startTimeInput").value||""; state.habit=$("#habitInput").value.trim(); state.shabbat=$("#shabbatInput").checked; state.src=$("#srcInput").checked; state.onb=1; save();
   NAV.length=0; updBack(); screen="today"; viewDay=null; render(); toTop();
 }
 
