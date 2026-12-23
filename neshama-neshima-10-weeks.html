@@ -967,7 +967,7 @@ html body .pt-bar{display:none!important}
 @media (min-width:980px){ .tv-tbt{position:absolute;left:calc(50% + var(--tv-tnw,440px)/2 + 28px);top:50%;transform:translateY(-50%)} }
 @media (max-width:979px){ .tv-tbt{justify-content:center;margin:0 auto 6px;min-height:40px;font-size:1.05rem} .tv-tbt i{width:22px;height:22px} html.pt-bar-on body .pt-fab{top:calc(3px + env(safe-area-inset-top,0px))!important;width:42px!important;height:42px!important} }
 /* כפתורים בגוון הכהה של רקע הכותרת */
-html:not([data-pt="night"]) body :is(.node.mine,.node.open,.mine-btn.is-mine,.link-btn,.save-btn,.cta):not(#x):not(#y){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important;font-weight:700!important}
+html:not([data-pt="night"]) body :is(.node.mine,.node.open,.mine-btn,.link-btn,.save-btn,.cta):not(#x):not(#y){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important;font-weight:700!important}
 html body .next button:not(#x){border-radius:999px!important}
 /* טבלאות */
 html:not([data-pt="night"]) body main table thead :is(th,td):not(#x){background:var(--ys-acc)!important;color:#fff!important}
@@ -1067,6 +1067,28 @@ html body details.tool:not([open]) > summary .wk:not(#x){flex:1 0 calc(100% - 44
       if(n.nodeType===1 && n.tagName==='HR'){ return; }
       if(box) box.appendChild(n); }); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',split); else split();
+})();
+</script>
+
+<style id="nn-stam">
+/* אותיות השם בכתב סת״ם (מהאתר המאוחד), במקום הגופן הרגיל */
+.nn-st{display:inline-block;width:1em;height:1em;vertical-align:middle}
+.nn-st svg{width:100%;height:100%;display:block}
+.lt .nn-st{width:1.25em;height:1.25em}
+.letter-card .big .nn-st{width:1.15em;height:1.15em}
+.orb .orb-letter .nn-st{width:1.1em;height:1.1em}
+</style>
+<script id="nn-stam-js">
+(function(){
+  var NN_STAM={"י": [[8565, 3153, 390, 804], "M8766 3957Q8776 3931 8793.5 3892Q8811 3853 8820 3830Q8829 3807 8837 3770.5Q8845 3734 8845 3694Q8845 3677 8834 3663.5Q8823 3650 8807 3650H8685Q8676 3650 8666.5 3656.5Q8657 3663 8647.5 3676Q8638 3689 8630.5 3700.5Q8623 3712 8612.5 3730Q8602 3748 8597 3755L8619 3650Q8632 3582 8632 3511Q8632 3406 8606 3300L8565 3153L8592 3157Q8618 3265 8660 3300H8856Q8887 3305 8907.5 3323Q8928 3341 8938 3371Q8948 3401 8951.5 3432Q8955 3463 8955 3506Q8955 3666 8896.5 3788Q8838 3910 8766 3957Z"], "ה": [[3711, 531, 1100, 1143], "M3871.5 601V600H3750.5V565.4Q3732.6 551.1 3717.5 531Q3729.5 611 3729.5 706Q3729.5 802 3710.5 950H4501.5L4600.5 1674Q4687.5 1618 4749 1542.5Q4810.5 1467 4810.5 1402Q4810.5 1320 4781.5 1246.5Q4752.5 1173 4702 1088Q4651.5 1003 4630.5 950H4759.5V601ZM3821.5 1120Q3792.5 1154 3782.5 1167Q3772.5 1180 3754 1211Q3735.5 1242 3729 1269Q3722.5 1296 3716.5 1341Q3710.5 1386 3710.5 1444Q3710.5 1487 3714 1518Q3717.5 1549 3727.5 1579Q3737.5 1609 3758 1627Q3778.5 1645 3809.5 1650H4031.5Q4005.5 1543 4005.5 1439Q4005.5 1374 4018.5 1298H3821.5Z"], "ו": [[2945, 499, 354, 1151], "M2947.5 499Q2991.5 570 3039.5 600H3227.5Q3294.5 600 3294.5 698Q3294.5 778 3296.5 897.5Q3298.5 1017 3298.5 1093Q3298.5 1222 3290 1306.5Q3281.5 1391 3255.5 1503Q3243.5 1552 3219 1592Q3194.5 1632 3165.5 1650V951H2944.5Q2961.5 852 2961.5 730Q2961.5 623 2947.5 499Z"]};
+  var CHS=['י','ה','ו'];
+  function svg(l){ var g=NN_STAM[l]; if(!g) return null; var b=g[0], x=b[0],y=b[1],w=b[2],h=b[3], m=Math.max(w,h)*1.12;
+    return '<span class="nn-st" aria-hidden="true"><svg viewBox="'+(x+w/2-m/2)+' '+(y+h/2-m/2)+' '+m+' '+m+'" fill="currentColor"><path d="'+g[1]+'"/></svg></span>'; }
+  function fix(root){ (root||document).querySelectorAll('.lt, .letter-card .big, #orbLetter').forEach(function(e){
+      var t=(e.textContent||'').trim(); if(e.querySelector('.nn-st')){ if(e.dataset.st===t||!t) return; }
+      if(CHS.indexOf(t)<0) return; var h=svg(t); if(!h) return; e.dataset.st=t; e.setAttribute('aria-label',t); e.innerHTML=h; }); }
+  function go(){ fix(); new MutationObserver(function(){ fix(); }).observe(document.querySelector('main')||document.body,{childList:true,subtree:true,characterData:true}); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
 </script>
 </body>
