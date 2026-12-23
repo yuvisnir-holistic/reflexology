@@ -496,7 +496,7 @@ html body .tabnav button{flex:1 1 0;min-width:0;padding-inline:6px !important;fo
         <div class="bk-step"><i><svg viewBox="0 0 24 24"><path d="M12 22c5.5-4 8-8 8-12a8 8 0 1 0-16 0c0 4 2.5 8 8 12Z"/><circle cx="12" cy="10" r="3"/></svg></i><b>במהלך היום</b><span>לוקחים איתכם שאלה אחת</span></div>
         <div class="bk-step"><i><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></i><b>בערב</b><span>כותבים כמה מילים, כאן או במחברת</span></div>
       </div>
-      <div class="bk-mores"><button class="bk-more" data-go="about">לקרוא על התהליך</button><button class="bk-more" data-go="yesodot">לקרוא על היסודות</button></div>
+      <div class="bk-mores"><button class="bk-more" data-go="yesodot">לקרוא על היסודות</button></div>
     </div>
     <div id="mineBox"></div>
     <div class="ys-about" id="homeAbout"><h3 class="ys-about-h">על התהליך</h3>
@@ -1265,7 +1265,7 @@ function go(route, push=true, restore=null){
   let view;
   if(v==='week' && WEEKS[arg]){ renderWeek(arg); view=$('#v-week'); }
   else if(v==='journal'||v==='path'){ renderHome(); renderJournal(); view=$('#v-journal'); }
-  else if(v==='about'){ renderHome(); view=$('#v-home'); setTimeout(()=>{ const f=document.querySelector('#homeAbout details'); if(f) f.open=true; const h=document.getElementById('homeAbout'); if(h && window.ysGoTo) ysGoTo(h,true); else if(h) h.scrollIntoView({behavior:'smooth'}); }, 360); }
+  else if(v==='about'){ renderHome(); view=$('#v-home'); setTimeout(()=>{ const h=document.getElementById('homeAbout'); if(h && window.ysGoTo) ysGoTo(h,true); else if(h) h.scrollIntoView({behavior:'smooth'}); }, 360); }
   else if((v==='yesodot'||v==='middot') && $('#v-'+v)){ renderLists(); view=$('#v-'+v); }
   else { renderHome(); view=$('#v-home'); }
   view.classList.add('active');
@@ -1859,7 +1859,7 @@ html.pt-bar-on .ys-tbt{display:flex}
 /* האנימציה יורדת עד הקו התחתון של ההאדר, מתחת לשורת הלשוניות */
 html body header#hdr{padding-bottom:calc(30px + var(--ys-tbh,70px))!important;margin-bottom:calc(-1 * var(--ys-tbh,70px))!important;overflow:hidden}
 @media (max-width:640px){ html body header#hdr{padding-bottom:calc(22px + var(--ys-tbh,62px))!important} }
-html:not(.ys-scrolled) body #tabbar.tabbar,html[data-yshead]:not(.ys-scrolled):not([data-pt="night"]) body #tabbar.tabbar{background:transparent!important;background-color:transparent!important;box-shadow:none!important}
+html:not(.ys-stuck) body #tabbar.tabbar,html[data-yshead]:not(.ys-stuck):not([data-pt="night"]) body #tabbar.tabbar{background:transparent!important;background-color:transparent!important;box-shadow:none!important}
 html body .bk-scene svg{bottom:-2px!important}
 /* פחות רווח בסוף הדף */
 html body main{min-height:0!important;padding-bottom:20px!important}
@@ -1884,6 +1884,7 @@ html body{padding-bottom:18px!important}
       t.insertBefore(a,t.firstChild); }
     setH(); addEventListener('resize',setH); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(setH); setTimeout(setH,600);
     window.ysOff=function(absY){ return (window.__ysTbStuck||t.offsetHeight)+12; };
+    var st=function(){ de.classList.toggle('ys-stuck', t.getBoundingClientRect().top<=0.5 && scrollY>10); }; addEventListener('scroll',st,{passive:true}); addEventListener('resize',st); st();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
@@ -1967,6 +1968,30 @@ html body details.ab-fold > summary span{flex:1}
 details.ab-fold[open] .ab-pm::after{transform:translate(-50%,-50%) rotate(0)}
 html body details.ab-fold > .prose{padding:0 20px 8px}
 html body details.ab-fold[open] > summary{border-bottom:1px solid var(--pt-border);margin-bottom:12px}
+</style>
+
+<style id="ys-2312i">
+/* (23.12.2026 ט) */
+@media (max-width:640px){
+  html.pt-bar-on body .pt-fab{width:42px!important;height:42px!important;top:calc(3px + env(safe-area-inset-top,0px))!important}
+  html.pt-bar-on body .pt-fab svg{width:21px!important;height:21px!important}
+  html.pt-bar-on .ys-tbt{min-height:46px}
+  html body .pt-gear{width:46px!important;height:46px!important}
+  html body .pt-gear svg{width:24px!important;height:24px!important}
+}
+/* השבועות: כתב גדול יותר וקופסה גבוהה יותר */
+html body .weeks .week{min-height:92px!important;padding:20px 20px!important}
+html body .weeks .week h4{font-size:calc(19.5px * var(--pt-fs,1))!important}
+html body .weeks .week .what{font-size:calc(16.5px * var(--pt-fs,1))!important}
+@media (max-width:640px){
+  html body .weeks .week h4{font-size:calc(20.5px * var(--pt-fs,1))!important}
+  html body .weeks .week .what{font-size:calc(17px * var(--pt-fs,1))!important}
+  /* עמוד השבוע: הטקסט קצת גדול יותר בטלפון */
+  html body #v-week :is(.ex,.q,.look,.eve,.plain,.t,label.check,b,p){font-size:calc(18.5px * var(--pt-fs,1))!important}
+  html body #v-week :is(.dlens,.src,.muted){font-size:calc(16px * var(--pt-fs,1))!important}
+  html body #v-week h4{font-size:calc(20px * var(--pt-fs,1))!important}
+  html body #v-week h5.dpart{font-size:calc(18px * var(--pt-fs,1))!important}
+}
 </style>
 </body>
 </html>
