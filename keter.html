@@ -506,7 +506,7 @@ html body #dsFloat button{width:44px!important;height:44px!important}
 .ask-top{gap:.55rem!important;padding:calc(env(safe-area-inset-top,0px) + .9rem) 1.1rem .7rem!important;background:var(--kh)!important}
 .ask-top h2{font-size:min(1.5rem,6.3vw)!important}
 .ask-top .ask-x{flex:none;width:42px;height:42px;border:1px solid var(--ds-line);background:var(--ds-card);color:var(--ds-link)}.ask-top .ask-x .ds-ic{width:20px;height:20px}
-.ask-top .ask-close{order:-1}.ask-top .ask-close .ds-ic{display:none}.ask-top .ask-close::before{content:"";width:9px;height:9px;margin-inline-start:-4px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.ask-top .ask-close{order:-1}.ask-top .ask-close .ds-ic{display:none}.ask-top .ask-close::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-3.3px) rotate(45deg)}
 .ask-form{gap:.7rem;padding:.2rem 1.1rem 1.2rem;border:0;background:var(--kh)}
 .ask-q{padding:.72rem 3rem .72rem 1.1rem;border-radius:1.6rem}.ask-field .ds-ic{right:1.1rem}
 .ask-go{min-height:46px;font-size:1rem}html[data-kh=lilac]:not([data-ds=forest]) .ask-go{background:#5B4C82}
@@ -520,7 +520,8 @@ html body #dsFloat button{width:44px!important;height:44px!important}
 .ask-row[data-g="תרגיל"],.ask-row[data-g="נושא"],.ask-row[data-g="כלי"]{--kd:#2F9E55}.ask-row[data-g="איבר"],.ask-row[data-g="מערכת"]{--kd:#0B6FA8}.ask-row[data-g="מצב"]{--kd:#F28C1E}.ask-row[data-g="ספירה"],.ask-row[data-g="יסודות"],.ask-row[data-g="רגש"]{--kd:#9A4FD0}.ask-row[data-g="תרשים"],.ask-row[data-g="סימן"],.ask-row[data-g="מפות כאב"]{--kd:#D9A21B}.ask-row[data-g="אתר"]{--kd:#14939E}
 .ask-ans .ask-row:not(.ask-mini){margin:0 0 .6rem;padding:.8rem 1rem;border-radius:1.1rem;background:var(--kh);text-decoration:none}
 .ask-me{padding:.6rem 1.1rem;border-radius:1.4rem;background:var(--kh);color:var(--ds-ink)}.ask-ans{padding:1.1rem 1.15rem;border-radius:1.4rem}.ask-ans .ask-h:not(:first-child){margin-top:1.1rem!important;padding-top:1rem;background:var(--fade) top/100% 1px no-repeat}
-@media (max-width:760px){.ask-res h3,.ask-hist>h3{font-size:1.12rem!important}.ask-res .ask-row,.ask-hist .ask-row{padding-block:.8rem}.ask-row strong{font-size:1.02rem;line-height:1.35}.ask-row .ask-snip{font-size:.86rem;line-height:1.55}.ask-res .ask-kind{font-size:.8rem}.ask-res .ask-kind::before{width:.5rem;height:.5rem}.ask-form{padding-top:.4rem;padding-bottom:1.4rem}}
+/* הכתב בתוצאות: כמו הטקסט בשאר כתר, לפי הגודל שנבחר בהגדרות */
+@media (max-width:760px){.ask-res h3,.ask-hist>h3{font-size:1.2rem!important}.ask-res .ask-row,.ask-hist .ask-row{padding-block:.85rem}.ask-row strong{font-size:1.1rem}.ask-row .ask-snip{font-size:1rem;line-height:1.6}.ask-res .ask-kind{font-size:.88rem}.ask-form{padding-top:.4rem;padding-bottom:1.4rem}}
 @media (hover:none){.ask-row:hover,.ask-hint:hover{background:none}.ask-res .ask-row+.ask-row:hover{background:var(--fade) top/100% 1px no-repeat}.ask-hint:hover{background:var(--ds-card)}.ask-row:active{opacity:.6}}
 @media (max-width:760px){.ask{padding-top:0!important}}
 @media (max-width:760px){.ask-wrap.has-talk .ask-top h2{font-size:min(1.15rem,5vw)!important;white-space:nowrap}.ask-new{padding-inline:.75rem}}
@@ -1033,9 +1034,15 @@ function mine(){ $('main').innerHTML = sec('לעבודה', grid(['clinic'].map(p
 const VIEW = {more, mine, map:mapView, foot:footDx, elements, cond:conds, treat, tools, patients};
 const pos = {}, opn = {}; let prev = null, clicked = false, depth = 0, run = 0;
 history.scrollRestoration = 'manual';
+/* השאלה עוברת לעותק שבתוך Claude יחד עם ההגדרות (גודל כתב, רקע, צבע ההאדר), כי לכל עותק יש זיכרון משלו */
+const LOOK = {w:'white', c:'cream', f:'forest'}, DE = document.documentElement;
+const look = () => 'k' + (DE.getAttribute('data-ys-font')||'1') + (DE.getAttribute('data-ds')==='white' ? (DE.hasAttribute('data-tint') ? 't' : 'w') : DE.getAttribute('data-ds')==='forest' ? 'f' : 'c') + (DE.getAttribute('data-kh')==='lilac' ? 'l' : 'n');
+function setLook(c){ const s = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} }, w = c[1]==='t' ? 'white' : LOOK[c[1]];
+  if(/[0-3]/.test(c[0])){ s('ys-font',c[0]); if(window.ysFontSet) ysFontSet(c[0]); } if(w){ s('ys-bg-choice', w==='cream' ? 'beige' : w); DE.setAttribute('data-ds',w); if(w==='white'){ s('kt-white', c[1]==='t' ? 'tint' : 'plain'); DE.toggleAttribute('data-tint', c[1]==='t'); } }
+  s('kt-head', c[2]==='l' ? 'lilac' : ''); if(c[2]==='l') DE.setAttribute('data-kh','lilac'); else DE.removeAttribute('data-kh'); }
 async function show(){
   const raw = location.hash.slice(1), i = raw.indexOf(':'); let t = i<0 ? raw : raw.slice(0,i), a = i<0 ? null : raw.slice(i+1); try{ a = a && decodeURIComponent(a); }catch(e){}
-  if(t==='ask' || t==='item' || /^q-[a-z0-9-]+$/.test(raw)){ if(!$('main').firstChild){ $('main').innerHTML = homeHTML(); $('shell').classList.add('k-ishome'); $('shell').dataset.a = 'home'; prev = 'home'; homeFill(); } if(!window.askOpen) loadAsk().catch(() => {}); return; } const me = ++run, fwd = clicked; clicked = false; if(prev !== null){ pos[prev] = scrollY; opn[prev] = [...document.querySelectorAll('#main details')].map(d => d.open); }
+  if(t==='ask' || t==='item' || /^(q|k\d[a-z]{2})-[a-z0-9-]*$/.test(raw)){ if(raw[0]==='k') setLook(raw.slice(1,4)); if(!$('main').firstChild){ $('main').innerHTML = homeHTML(); $('shell').classList.add('k-ishome'); $('shell').dataset.a = 'home'; prev = 'home'; homeFill(); } if(!window.askOpen) loadAsk().catch(() => {}); return; } const me = ++run, fwd = clicked; clicked = false; if(prev !== null){ pos[prev] = scrollY; opn[prev] = [...document.querySelectorAll('#main details')].map(d => d.open); }
   if(t==='chart'){ try{ await needK(); if(me===run){ if(!$('main').firstChild) treat('treat'); openChart(a); } }catch(e){ fail(); } prev = prev || 'treat'; return; }
   if(t==='nsh'){ if(prev===null || !$('main').firstChild){ $('main').innerHTML = homeHTML(); $('shell').classList.add('k-ishome'); $('shell').dataset.a = 'home'; prev = 'home'; homeFill(); } openNsh(a); return; }
   if(t==='shem' && a){ try{ await needK(); if(me===run){ if(prev!=='shem'){ learnView('shem'); prev = prev || 'tools:learn'; } if(!openShem(a)) location.replace('#shem'); } }catch(e){ fail(); } return; }
@@ -1116,12 +1123,13 @@ function docs(){
   TOPX.forEach(x => add(x[1], 'נושא · תרגילים', '', H('cat','top:'+x[0])));
   live().filter(e => !/^tool-maslul/.test(e.id)).forEach(e => add(e.title, 'תרגיל · '+e.srcLabel, [e.text,e.why,e.fit], H('ex',e.id)));
   EX_TOPICS.forEach((x,i) => add(x.name, 'נושא', x.text || '', H('topic',i)));
-  Object.entries(IT).forEach(([k,x]) => { if(k==='icons') return; add(x.n, x.s ? 'אתר · למטופלים' : 'אתר · שלי', [x.d, 'אתר אתרים קישור דף תוכנית'], ''); const l = L[L.length-1]; l.url = x.f; l.x = 'אתר: ' + x.d; });
+  const own = {kt:{f:SITE+'keter.html', n:'כתר', d:'האתר הרגיל'}, ktc:{f:'https://claude.ai/artifact/XG81WispeEVDpjKQn3Nt8j', n:'כתר בתוך Claude', d:'כאן שואלים את קלוד'}, bm:{f:SITE+'body-map.html', n:'מפת הגוף', d:'האתר המקורי'}, rf:{f:SITE+'reflexology.html', n:'רפלקסולוגיה', d:'האתר המקורי'}};
+  Object.entries({...IT, ...own}).forEach(([k,x]) => { if(k==='icons') return; add(x.n, x.s ? 'אתר · למטופלים' : 'אתר · שלי', [x.d, 'אתר אתרים קישור דף תוכנית'], ''); const l = L[L.length-1]; l.url = x.f; l.x = 'אתר: ' + x.d; });
   return L;
 }
 let asking = null;
 const loadAsk = () => {
-  asking = asking || Promise.all([needK(), needX()]).then(() => { window.ASK = {name:'כתר', q:1, syn:[['40','ארבעים']], items:docs, hints:PRIV ? ['מה מהלך הטיפול בכאבי גב תחתון?','מה אומר צבע אדום באזור הכריות?','מה הקשר בין כבד וכעס?','איזה תרגיל מתאים לחרדה בלילה?'] : ['כבד','כאבי גב תחתון','חרדה','צבע אדום','נשימה'],
+  asking = asking || Promise.all([needK(), needX()]).then(() => { window.ASK = {name:'כתר', q:1, look, syn:[['40','ארבעים']], items:docs, hints:PRIV ? ['מה מהלך הטיפול בכאבי גב תחתון?','מה אומר צבע אדום באזור הכריות?','מה הקשר בין כבד וכעס?','איזה תרגיל מתאים לחרדה בלילה?'] : ['כבד','כאבי גב תחתון','חרדה','צבע אדום','נשימה'],
     img:k => K.charts[k] && K.charts[k].src, url:PRIV ? '' : 'https://claude.ai/artifact/XG81WispeEVDpjKQn3Nt8j',
     docs:PRIV ? [['מבשרי אחזה','kb/mevasrei.txt'],['קורס האבחון','kb/course.txt'],['המשמעות של איברי הגוף','kb/organs.txt'],['הסימבוליקה של מערכות הגוף','kb/symbolism.txt']] : null}; return need('ask.js'); }); return asking; };
 function find(from){
