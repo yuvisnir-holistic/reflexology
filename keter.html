@@ -194,7 +194,7 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 .k-acc{margin-bottom:.6rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card)}
 .k-acc>summary{display:flex;align-items:center;gap:.6rem;min-height:3.2rem;padding:.6rem 1.1rem;border-radius:var(--ds-r);font-weight:600;list-style:none;cursor:pointer}
 .k-acc>summary::-webkit-details-marker{display:none}
-.k-acc>summary .n{margin-inline-start:auto;color:var(--ds-muted);font-size:.9rem;font-weight:400}
+.k-acc>summary .n{margin-inline-start:auto;flex:none;white-space:nowrap;color:var(--ds-muted);font-size:.9rem;font-weight:400}
 .k-acc>summary .ds-ic{flex:none;color:var(--ds-muted);transition:transform .2s}
 .k-acc>summary>.ds-ic:last-child{margin-inline-start:auto}
 .k-acc>summary .n+.ds-ic:last-child{margin-inline-start:0}
@@ -351,6 +351,10 @@ html[data-ds=forest] .h-n .dot{stroke:color-mix(in oklab,var(--c) 60%,var(--ds-i
 .k-side .k-grid,.k-duo .k-grid,.only-mob .k-grid{--c:2!important}
 section.only-mob{display:block}
 .k-ishome .ds-head{margin-bottom:-3.1rem}
+/* הקליניקה בטלפון: בראש כל מסך, ובמסך הבית עם המילה */
+.ds-title{gap:4px}.ds-title h1{font-size:min(1.7rem,6.7vw)}.ds-title .ds-icon-btn{min-width:44px;min-height:44px}.ds-title .ds-icon-btn .ds-ic{width:24px;height:24px}
+.k-clin{text-decoration:none;color:var(--ds-link)}.k-clin span{display:none}
+.k-ishome .k-clin{display:inline-flex;align-items:center;gap:.45rem;margin-inline-end:.3rem;padding:0 15px;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);font-weight:600;font-size:min(.98rem,17.5px)}.k-ishome .k-clin span{display:inline}.k-ishome .k-clin .ds-ic{width:20px;height:20px}
 .k-hero .k-tree{width:3.6rem;height:3.6rem}
 :is(.only-mob,.k-duo,.k-side) .k-main{min-height:4rem;padding:.6rem .7rem;gap:.55rem}
 :is(.only-mob,.k-duo,.k-side) .k-av{width:2.2rem;height:2.2rem}
@@ -480,6 +484,7 @@ html body #dsFloat button{width:44px!important;height:44px!important}
 <nav class="ds-tabbar" id="dsTabbar" aria-label="ניווט ראשי"></nav>
 <div class="shell" id="shell">
   <div class="ds-head"><div class="ds-title"><h1 id="dsTitle"></h1>
+    <a class="ds-icon-btn k-clin" href="https://claude.ai/artifact/T3wyisUhZnVbU5BxDnhjM1" target="_blank" rel="noopener" aria-label="הקליניקה"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg><span>הקליניקה</span></a>
     <button type="button" class="ds-icon-btn" data-find aria-label="חיפוש"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg></button>
     <button type="button" class="ds-icon-btn" data-set aria-label="הגדרות" aria-haspopup="dialog"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg></button></div></div>
   <main id="main"></main>
