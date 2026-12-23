@@ -32,6 +32,8 @@
     b.onclick = function(){ off = !off; try{ localStorage.setItem(KEY, off ? '1' : '0'); }catch(e){} apply(); };
     document.body.appendChild(b); apply();
   }
+  /* קו תחתון מעוצב לקישורים (ulfade.js), כלל לכל האתרים */
+  (function(){ if(window.__ulf || document.getElementById('ulfJs')) return; var s = document.createElement('script'); s.id = 'ulfJs'; s.src = 'ulfade.js?t=' + Math.floor(Date.now()/600000); (document.head || document.documentElement).appendChild(s); })();
   apply();
   /* בלי הבזק של המסך הישן: הדף מוצג רק אחרי שהעיצוב החדש מוכן (ysPre בראש הדף) */
   function ready(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){ document.documentElement.classList.add('ys-ready'); }, 40); }); }); }

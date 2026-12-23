@@ -83,6 +83,8 @@ html:not(.pt-ready) body{visibility:hidden}
 html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text-underline-offset:.22em!important;text-decoration-color:var(--pt-border)!important}
 @supports (color: color-mix(in oklab, red 50%, blue)){html body *:not(#a):not(#b):not(#c){text-decoration-color:color-mix(in oklab,currentColor 40%,transparent)!important}}
 `;
+  /* קו תחתון מעוצב לקישורים (ulfade.js), כלל לכל האתרים */
+  (function(){ if(window.__ulf || document.getElementById('ulfJs')) return; var s = document.createElement('script'); s.id = 'ulfJs'; s.src = 'ulfade.js?t=' + Math.floor(Date.now()/600000); (document.head || document.documentElement).appendChild(s); })();
   var st = document.createElement('style'); st.id = 'pt-css'; st.textContent = css;
   (document.head || de).appendChild(st);
 
