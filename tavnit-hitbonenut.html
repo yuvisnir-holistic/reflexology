@@ -296,9 +296,9 @@ html body nav.tabs .row button{border-radius:6px!important}
     var prevs=[].slice.call(sp.querySelectorAll('.back')), nexts=[].slice.call(sp.querySelectorAll('.fwd')), count=sp.querySelector('.count'), i=0;
     function go(n,focus){i=Math.max(0,Math.min(steps.length-1,n));
       steps.forEach(function(s,k){s.hidden=k!==i;}); dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});
-      count.textContent='שלב '+(i+1)+' מתוך '+steps.length; prevs.forEach(function(b){b.disabled=i===0;}); nexts.forEach(function(b){b.disabled=i===steps.length-1;});
+      count.textContent='שלב '+(i+1)+' מתוך '+steps.length; prevs.forEach(function(b){b.disabled=i===0;}); nexts.forEach(function(b){var last=i===steps.length-1; b.disabled=false; b.textContent=last?'לשלב הראשון':'הבא'; b.classList.toggle('to-first',last);});
       if(focus){var nav=document.querySelector('nav.tabs'),off=(nav?nav.offsetHeight:0)+10,top=sp.getBoundingClientRect().top; if(top<off) window.scrollBy(0,top-off);}}
-    prevs.forEach(function(b){b.addEventListener('click',function(){go(i-1,true);});}); nexts.forEach(function(b){b.addEventListener('click',function(){go(i+1,true);});});
+    prevs.forEach(function(b){b.addEventListener('click',function(){go(i-1,true);});}); nexts.forEach(function(b){b.addEventListener('click',function(){go(i===steps.length-1?0:i+1,true);});});
     dots.forEach(function(d,k){d.addEventListener('click',function(){go(k,true);});}); go(0,false);
   });
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=380;
@@ -433,6 +433,7 @@ html[data-pt] body > header#hdr{background:var(--pt-head)!important;background-i
 @media (max-width:640px){ html[data-pt] body > header#hdr{padding-top:26px!important;padding-bottom:calc(10px + var(--tv-tbh,62px))!important} }
 header#hdr .g-toggle{display:none!important}
 header#hdr .tv-kick{font-size:.9rem!important;opacity:.85}
+html[data-pt] body > header#hdr .sub:not(.tv-kick){font-size:1.22rem!important;color:var(--pt-ink)!important;opacity:.85}
 html[data-pt] body > header#hdr > *:not(.bk-scene){position:relative;z-index:1}
 /* שורת הלשוניות */
 html body nav.tabs#tabbar{position:sticky!important;top:0!important;z-index:50!important;background:var(--pt-head)!important;border-bottom:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:10px 12px 14px!important;box-shadow:0 10px 18px -16px rgba(20,35,30,.35)!important;text-align:center}
@@ -467,7 +468,7 @@ html body main details .chev:not(#x){color:var(--ys-acc)!important;border-color:
 html body main .about:not(#x){background:var(--pt-head)!important;border:0!important;border-radius:20px!important;box-shadow:none!important}
 /* אנימציה עדינה: נשימה */
 .bk-scene.tv{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.6;overflow:hidden}
-.bk-scene.tv svg{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:min(100%,780px);height:100%}
+.bk-scene.tv svg{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:min(100%,780px);height:100%;overflow:visible}
 .tv circle.rg{fill:none;stroke:var(--ys-acc);stroke-width:1.2;transform-box:fill-box;transform-origin:center;opacity:0;animation:tv-breathe 8s ease-in-out infinite;animation-delay:var(--d)}
 .tv circle.dt{fill:var(--ys-acc);opacity:0;animation:tv-rise 9s linear infinite;animation-delay:var(--d)}
 @keyframes tv-breathe{0%{transform:scale(.35);opacity:0}30%{opacity:.55}100%{transform:scale(1.25);opacity:0}}
@@ -503,9 +504,9 @@ html body .fab-back:not(#x){border-color:var(--pt-border)!important;color:var(--
   /* אנימציה עדינה בהאדר */
   function scene(){ var h=document.getElementById('hdr'); if(!h || h.querySelector('.bk-scene.tv')) return;
     var s=document.createElement('div'); s.className='bk-scene tv'; s.setAttribute('aria-hidden','true');
-    var g=function(cx){ var o=''; for(var i=0;i<3;i++) o+='<circle class="rg" style="--d:'+(i*2.6+(cx>200?1.3:0))+'s" cx="'+cx+'" cy="100" r="34"/>';
-      for(var j=0;j<4;j++) o+='<circle class="dt" style="--d:'+(j*2.2+(cx>200?1:0))+'s" cx="'+(cx-22+j*15)+'" cy="132" r="1.8"/>'; return o; };
-    s.innerHTML='<svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice">'+g(48)+g(352)+'</svg>'; h.insertBefore(s,h.firstChild); }
+    var g=function(cx){ var o=''; for(var i=0;i<3;i++) o+='<circle class="rg" style="--d:'+(i*2.6+(cx>200?1.3:0))+'s" cx="'+cx+'" cy="92" r="30"/>';
+      for(var j=0;j<4;j++) o+='<circle class="dt" style="--d:'+(j*2.2+(cx>200?1:0))+'s" cx="'+(cx-22+j*15)+'" cy="130" r="1.8"/>'; return o; };
+    s.innerHTML='<svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice">'+g(78)+g(322)+'</svg>'; h.insertBefore(s,h.firstChild); }
   /* בגלילה: השם בשורת הלשוניות, והשורה שקופה עד שהיא נצמדת */
   function bar(){ var t=document.getElementById('tabbar'); if(!t) return;
     if(!t.querySelector('.tv-tbt')){ var a=document.createElement('button'); a.type='button'; a.className='tv-tbt'; a.setAttribute('aria-label','תבנית ההתבוננות, לראש הדף'); a.innerHTML='<i aria-hidden="true"></i><span>תבנית ההתבוננות</span>'; a.onclick=function(){ scrollTo({top:0,behavior:'smooth'}); }; t.insertBefore(a,t.firstChild); }
