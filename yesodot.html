@@ -2045,5 +2045,20 @@ html body .ysj-cnt{margin-inline-start:6px;font-size:calc(14.5px * var(--pt-fs,1
 }
 html[data-pt="night"] body .ysj-dot:not(.done){background:rgba(255,255,255,.08)!important;color:var(--pt-ink)!important}
 </style>
+
+<style id="ys-today-2312">
+/* (23.12.2026 יב) קופסת היום בדף הבית: כתב גדול וברור יותר, בלי זהב */
+html body .ysj-today .ysj-lens:not(#x){font-size:calc(17.5px * var(--pt-fs,1))!important;color:var(--pt-ink)!important;opacity:.85;line-height:1.6}
+html body .ysj-today .ysj-do:not(#x){font-size:calc(18px * var(--pt-fs,1))!important;line-height:1.7!important;color:var(--pt-ink)!important}
+html body .ysj-today .ysj-do b:not(#x){font-size:calc(15.5px * var(--pt-fs,1))!important;color:var(--ys-acc,var(--pt-primary))!important;font-weight:700!important;margin-bottom:4px}
+html body .ysj-today .ysj-eyebrow:not(#x){font-size:calc(15px * var(--pt-fs,1))!important}
+@media (max-width:640px){
+  html body .ysj-today .ysj-lens:not(#x){font-size:calc(18.5px * var(--pt-fs,1))!important}
+  html body .ysj-today .ysj-do:not(#x){font-size:calc(19px * var(--pt-fs,1))!important}
+  html body .ysj-today .ysj-do b:not(#x){font-size:calc(16.5px * var(--pt-fs,1))!important}
+  html body .ysj-today .ysj-eyebrow:not(#x){font-size:calc(16px * var(--pt-fs,1))!important}
+}
+html[data-pt="night"] body .ysj-today .ysj-do b:not(#x){color:var(--pt-primary)!important}
+</style>
 </body>
 </html>
