@@ -1812,17 +1812,30 @@ html body .ab-box{background:var(--pt-card);border:1px solid var(--pt-border);bo
 html body .ab-box > .pgroup{margin:0 0 10px!important;font-size:calc(19px * var(--pt-fs,1))!important;font-weight:700!important;color:var(--pt-primary)!important}
 html body .ab-box .prose p:last-child{margin-bottom:12px}
 @media (max-width:640px){ html body .ab-box{padding:16px 16px 4px} html body .bk-step{padding:14px 6px!important} }
+
+/* (23.12.2026 ב) כפתורים: כתב לבן מודגש וברור, כמו בלשונית הפעילה */
+html body :is(.btn,button.btn,a.btn,.ysj-cal button.on,.ysj-chip.on,.dchip.sel .c){font-weight:700!important;-webkit-font-smoothing:antialiased;letter-spacing:.1px}
+html body :is(.btn,button.btn,a.btn):not(.ghost){font-size:calc(16px * var(--pt-fs,1))!important}
+/* לשוניות קריאות יותר */
+html body .tabnav button{font-size:calc(17px * var(--pt-fs,1))!important;font-weight:600!important;color:var(--pt-ink)!important}
+html body .tabnav button:is(.active,[aria-current],[aria-selected="true"]){font-weight:700!important;color:var(--pt-primary-ink,#fff)!important}
+@media (max-width:420px){ html body .tabnav button{font-size:calc(15px * var(--pt-fs,1))!important;padding-inline:8px!important} }
+/* ההאדר גבוה יותר, והלשוניות על אותו רקע, בלי קו ביניהם */
+html body header#hdr,html body header.pt-head{padding-top:34px!important;padding-bottom:30px!important;border-bottom:0!important;box-shadow:none!important}
+@media (max-width:640px){ html body header#hdr,html body header.pt-head{padding-top:26px!important;padding-bottom:22px!important} }
+html[data-pt] body .tabbar{background:var(--pt-head)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:0!important;box-shadow:0 10px 18px -16px rgba(20,35,30,.35)!important}
+/* האנימציה בהאדר: במחשב רחב היא נשארת סביב הכותרת ולא ענקית */
+html body .bk-scene svg{left:50%!important;width:min(100%,780px)!important;transform:translateX(-50%)}
 </style>
 <style id="ys-head-try">
 /* לבדיקה (23.12.2026): רקע הכותרת. רק בתצוגת יום */
-html[data-yshead="cream"]:not([data-pt="night"]){--pt-head:#FBF8F1}
 html[data-yshead="sage"]:not([data-pt="night"]){--pt-head:#E4ECE1}
 html[data-yshead="lilac"]:not([data-pt="night"]){--pt-head:#E9E4F0}
-html[data-yshead]:not([data-pt="night"]) body :is(header,#hdr,.pt-bar){background-color:var(--pt-head)!important}
+html[data-yshead]:not([data-pt="night"]) body :is(header,#hdr,.pt-bar,.tabbar){background-color:var(--pt-head)!important}
 </style>
 <script id="ys-head-js">
 (function(){
-  var K='ys-head', O=[['sand','חול'],['cream','קרם'],['sage','מרווה'],['lilac','לילך']];
+  var K='ys-head', O=[['sand','חול'],['sage','מרווה'],['lilac','לילך']];
   function get(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sand'; }
   function apply(v){ if(v==='sand') document.documentElement.removeAttribute('data-yshead'); else document.documentElement.setAttribute('data-yshead', v); }
   apply(get());
