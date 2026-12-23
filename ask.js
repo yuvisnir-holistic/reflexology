@@ -147,6 +147,10 @@
     $('.ask-close',W).onclick = close; $('.ask-old',W).onclick = histOn; $('.ask-old',W).hidden = !chats; $('.ask-back',W).onclick = close;
     $('.ask-new',W).onclick = () => { if(ctl) ctl.abort(); talk = []; chatId = ''; histOff(); order.length = 0; W.classList.remove('has-talk'); $('.ask-talk',W).textContent = ''; $('.ask-new',W).hidden = true; q.value = ''; grow(); results(); q.focus(); };
     W.addEventListener('keydown', e => { if(e.key==='Escape' && !document.querySelector('#lightbox.open')){ e.stopPropagation(); close(); } });
+    /* בכתר השדה נגלל עם התוכן, ולמעלה נשאר רק "שאלה וחיפוש". לחיצה עליו מחזירה לשדה */
+    if(A.q){ const B = $('.ask-body',W), F = $('.ask-form',W), H = $('.ask-top h2',W); B.prepend(F); const up = () => { B.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
+      const min = () => { const on = B.scrollTop > F.offsetHeight-24; if(W.classList.contains('min')===on) return; W.classList.toggle('min', on); if(on){ H.tabIndex = 0; H.setAttribute('role','button'); } else { H.removeAttribute('tabindex'); H.removeAttribute('role'); } };
+      B.addEventListener('scroll', min, {passive:true}); H.addEventListener('click', up); H.addEventListener('keydown', e => { if(W.classList.contains('min') && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); up(); q.focus({preventScroll:true}); } }); }
     paintMode(); results();
   }
   const grow = () => { const q = $('.ask-q',W); q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight+2, 160)+'px'; };
