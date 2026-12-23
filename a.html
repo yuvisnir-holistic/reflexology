@@ -103,6 +103,14 @@
     });
     flush(); return out;
   }
+  /* מ־23.12.2026 הסיכום והתרגול הם דף אחד (tirgul.html). לינק חדש לסיכום עובר לשם, עם אותו תוכן.
+     בלי לינק, הדף הזה עדיין מציג סיכומים ישנים שנשמרו בטלפון */
+  if((function(){ var A = location.hash.match(/[#&]a=([^&]+)/);
+    if(/^#demo\b/.test(location.hash)){ location.replace('tirgul.html#demo'); return true; }
+    if(A && window.TG_LINK){ var d0 = TG_LINK.decA(A[1]); if(d0 && d0.t){
+      var m = String(d0.d||'').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/), td = new Date();
+      var iso = m ? m[3] + '-' + ('0'+m[2]).slice(-2) + '-' + ('0'+m[1]).slice(-2) : td.getFullYear() + '-' + ('0'+(td.getMonth()+1)).slice(-2) + '-' + ('0'+td.getDate()).slice(-2);
+      location.replace('tirgul.html#t=' + TG_LINK.enc({n:d0.n, s:iso, k:1, i:d0.i, m:d0.t})); return true; } } })()) return;
   var list = load(STORE, []), cur = null, h = location.hash.match(/[#&]a=([^&]+)/);
   /* תבנית לצפייה: a.html#demo מציג סיכום לדוגמה, בלי לשמור כלום בטלפון */
   var DEMO = /^#demo\b/.test(location.hash);

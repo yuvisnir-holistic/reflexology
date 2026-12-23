@@ -42,6 +42,17 @@
   main{max-width:720px;margin:0 auto;padding:20px 16px 110px}
   .grid{display:block}
   .card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);border:1px solid var(--line);padding:20px;margin:0 0 14px}
+  .note summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .note summary::-webkit-details-marker{display:none}
+  .note summary h3{margin:0}
+  .note[open] summary{margin-bottom:6px}
+  .note[open] summary .chev{transform:rotate(180deg)}
+  .note .rd p{margin:0 0 10px;white-space:pre-line;line-height:1.8}
+  .note .rd h4{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.12rem;margin:14px 0 4px;color:var(--forest)}
+  .note .rd h4:first-child{margin-top:4px}
+  .sec-h{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.25rem;margin:22px 4px 10px;color:var(--forest)}
+  @media (min-width:900px){ .grid .exs .sec-h{margin-top:0} }
+  @media print{ .note .rd{display:block!important} .note summary .chev{display:none} }
   .note{background:var(--sage);box-shadow:none;padding:20px}
   .note h3{font-family:'Frank Ruhl Libre',serif;font-weight:500;font-size:1.3rem;margin:0 0 6px}
   .note p{margin:0;white-space:pre-line;line-height:1.8}
@@ -150,12 +161,12 @@
   if(/^#demo\b/.test(location.hash)){
     var exIds = (typeof EXR !== 'undefined') ? Object.keys(EXR).filter(function(k){ return EXR[k] && EXR[k].title && EXR[k].text; }).slice(0, 3) : [];
     var td = new Date(), iso = td.getFullYear() + '-' + String(td.getMonth()+1).padStart(2,'0') + '-' + String(td.getDate()).padStart(2,'0');
-    cur = {v:2, n:'פלונית אלמונית', s:iso, k:1, i:exIds, key:'demo', m:'כמה מילים לדוגמה, במקום ההודעה האישית שלך למטופל. לורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית. לאט ובנחת.'};
+    cur = {v:2, n:'פלונית אלמונית', s:iso, k:1, i:exIds, key:'demo', m:'שלום, זה טקסט לדוגמה שמראה איך נראה סיכום המפגש.\n\n## מה ראיתי במפגש\nלורם איפסום דולור סיט אמט, קונסקטורר אדיפיסינג אלית. סת אלמנקום ניסי נון ניבאה, דס איאקוליס וולופטה דיאם.\n\n## מה עושים עכשיו\nקולהרק לורם איפסום, מוסן מנת. התרגילים שלמטה נבחרו לפי מה שעלה היום. לאט ובנחת.'};
     h = null;
   } else if(h){
     var data = h[1]==='t' ? (window.TG_LINK ? TG_LINK.dec(h[2]) : null) : decode(h[2]);
     h = [h[0], h[2]];
-    if(data && data.i && data.i.length){
+    if(data && ((data.i && data.i.length) || String(data.m||'').trim())){
       data.key = h[1].slice(0, 80);
       progs = progs.filter(function(x){ return x.key !== data.key; });
       progs.unshift(data); progs = progs.slice(0, 12); save(STORE, progs);
@@ -178,10 +189,11 @@
   var note = String(cur.m || ''), myQs = null;
   if(note.indexOf('\u001E') >= 0){ var sp = note.split('\u001E'); note = sp[0]; myQs = sp.slice(1).join('').split('\u001F').filter(function(q){ return q.trim(); }); }
   var name = cur.n || '';
-  document.getElementById('ttl').textContent = name ? 'התרגול של ' + name : 'התרגול שלי';
+  var hasSum = !!note.trim(), base = hasSum ? 'הסיכום והתרגול' : 'התרגול';
+  document.getElementById('ttl').textContent = name ? base + ' של ' + name : (hasSum ? 'הסיכום והתרגול שלי' : 'התרגול שלי');
   document.getElementById('barT').textContent = document.getElementById('ttl').textContent;
   document.getElementById('when').textContent = cur.s ? 'לשבוע שמתחיל ב־' + heDate(cur.s) : '';
-  document.title = (name ? 'התרגול של ' + name : 'התרגול שלי') + ' · יובל שניר';
+  document.title = document.getElementById('ttl').textContent + ' · יובל שניר';
 
   var ex = (cur.i || []).map(function(id){ return (typeof EXR !== 'undefined' && EXR[id]) ? EXR[id] : null; }).filter(Boolean);
   var done = load(DONE, {}); var dk = cur.key;
@@ -189,8 +201,21 @@
 
   var html = '<div class="grid">';
   function linkify(t){ return esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,!?:;)\]'"])/g, function(u){ return '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + '</a>'; }); }
-  if(note.trim()) html += '<div class="card note"><h3>כמה מילים ממני</h3><p>' + linkify(note.trim()) + '</p><p class="sig">יובל</p></div>';
-  html += '<div class="exs">';
+  /* סיכום המפגש: פתוח בפעם הראשונה שהדף נפתח, ואחר כך מקופל, כדי שהתרגול יהיה קרוב */
+  function inl(t){ return linkify(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
+  function rich(t){ var out = '', buf = [];
+    function flush(){ if(buf.length){ out += '<p>' + buf.map(inl).join('\n') + '</p>'; buf = []; } }
+    String(t||'').split('\n').forEach(function(line){
+      var hh = line.match(/^\s*#+\s*(.+)$/) || line.match(/^\s*\*\*([^*]+)\*\*\s*:?\s*$/);
+      if(hh){ flush(); out += '<h4>' + inl(hh[1].replace(/\*\*/g,'')) + '</h4>'; } else if(!line.trim()) flush(); else buf.push(line); });
+    flush(); return out; }
+  if(note.trim()){
+    var seen = load('ys-tirgul-seen', {}), firstView = !seen[dk] || dk === 'demo';
+    if(!seen[dk] && dk !== 'demo'){ seen[dk] = 1; save('ys-tirgul-seen', seen); }
+    var wide = window.matchMedia && matchMedia('(min-width:900px)').matches;
+    html += '<details class="card note"' + (firstView || wide ? ' open' : '') + '><summary><h3>סיכום המפגש</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="rd">' + rich(note.trim()) + '</div><p class="sig">יובל</p></details>';
+  }
+  html += '<div class="exs">' + (hasSum && ex.length ? '<h2 class="sec-h">התרגול עד המפגש הבא</h2>' : '');
   ex.forEach(function(e, i){
     var marks = done[dk][e.id] || [];
     var dayBtns = '';
@@ -205,7 +230,7 @@
       '<div class="dl"><span>הימים שתרגלתי</span><span class="cnt" data-ex="' + esc(e.id) + '">' + marks.length + ' מתוך 7</span></div><div class="days">' + dayBtns + '</div>' +
       '</details>';
   });
-  if(!ex.length) html += '<div class="card empty"><p>התרגילים לא נמצאו. כדאי לבקש מיובל לינק חדש.</p></div>';
+  if(!ex.length && (cur.i||[]).length) html += '<div class="card empty"><p>התרגילים לא נמצאו. כדאי לבקש מיובל לינק חדש.</p></div>';
   html += '</div></div>';
   var qs = myQs;
   if(!qs){ qs = [];
@@ -242,7 +267,7 @@
   addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
   var ah = document.getElementById('addHome');
   if(ah) ah.onclick = function(){ if(deferred){ deferred.prompt(); deferred = null; return; } document.getElementById('howto').classList.toggle('show'); };
-  document.getElementById('pdf').onclick = function(){ document.querySelectorAll('details.ex').forEach(function(d){ d.open = true; }); setTimeout(function(){ window.print(); }, 50); };
+  document.getElementById('pdf').onclick = function(){ document.querySelectorAll('details').forEach(function(d){ d.open = true; }); setTimeout(function(){ window.print(); }, 50); };
   addEventListener('hashchange', function(){ location.reload(); });
   var hdr = document.getElementById('hdr'), bar = document.getElementById('bar');
   function onScroll(){ var on = hdr.getBoundingClientRect().bottom < 10; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); }
