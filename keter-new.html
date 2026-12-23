@@ -204,10 +204,10 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 .k-seg a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--ds-tap);padding:.2rem 1rem;border-radius:var(--ds-r);color:var(--ds-muted);font-size:.95rem;font-weight:600;text-decoration:none}
 .k-seg a[aria-current]{background:var(--ds-active);color:var(--ds-active-ink);font-weight:700}
 /* לבן בצבע: לכל אזור בתפריט גוון משלו, במסגרות, בכותרות ובקופסאות. רק באתר הזה, והלבן הנקי נשאר לבחירה */
-html[data-ds=white][data-tint] [data-a]{--ds-link:var(--a);--ds-ring:var(--a);--ds-primary:var(--a);--ds-active-ink:var(--a);--ds-active:color-mix(in oklab,var(--a) 11%,#fff);--ds-box:color-mix(in oklab,var(--a) 5%,#fff);--ds-border:color-mix(in oklab,var(--a) 32%,#fff);--ds-line:color-mix(in oklab,var(--a) 45%,#fff);--ds-soft:color-mix(in oklab,var(--a) 60%,#fff)}
-[data-a=home]{--a:#0F5A62}[data-a=map]{--a:#0F6B75}[data-a=foot]{--a:#A8431C}[data-a=elements]{--a:#5A2A9C}[data-a=cond]{--a:#1B55A8}[data-a=treat]{--a:#A62A5E}[data-a=tools]{--a:#2B6B3C}[data-a=patients]{--a:#7A5600}[data-a=fire]{--a:#A8431C}[data-a=water]{--a:#0A55A8}[data-a=air]{--a:#7A5600}[data-a=earth]{--a:#1B6B45}
-html[data-ds=white][data-tint] .shell :is(.k-sec>h2,.k-h,.k-box>h3,.k-fold>summary,.ds-title h1){color:var(--ds-link)}
-html[data-ds=white][data-tint] .shell .k-foot-box>h3{color:var(--ds-active-ink)}html[data-ds=white][data-tint] .shell :is(.k-foot-box,.k-fold.foot){color:var(--ds-ink)}
+html[data-ds=white][data-tint] [data-a]{--ds-link:var(--ds-ink);--ds-ring:var(--a);--ds-primary:var(--a);--ds-active-ink:var(--ds-ink);--ds-active:color-mix(in oklab,var(--t,var(--a)) 16%,#fff);--ds-box:color-mix(in oklab,var(--t,var(--a)) 7%,#fff);--ds-border:color-mix(in oklab,var(--t,var(--a)) 46%,#fff);--ds-line:color-mix(in oklab,var(--t,var(--a)) 60%,#fff);--ds-soft:color-mix(in oklab,var(--t,var(--a)) 80%,#fff)}
+[data-a=home]{--a:#0F5A62;--t:#14939E}[data-a=map]{--a:#0F6B75;--t:#14939E}[data-a=foot]{--a:#B45F06;--t:#F28C1E}[data-a=elements]{--a:#4B4BB5;--t:#4B4BB5}[data-a=cond]{--a:#0B6FA8;--t:#0B6FA8}[data-a=treat]{--a:#7A3E9D;--t:#9A4FD0}[data-a=tools]{--a:#2B6B3C;--t:#2F9E55}[data-a=patients]{--a:#7A5600;--t:#D9A21B}[data-a=fire]{--a:#A8431C;--t:#A8431C}[data-a=water]{--a:#0A55A8;--t:#0A55A8}[data-a=air]{--a:#7A5600;--t:#7A5600}[data-a=earth]{--a:#1B6B45;--t:#1B6B45}
+html[data-ds=white][data-tint] [data-a] :is(.k-av,.k-foot-box>h3 .ds-ic,.k-fold.foot>summary span>.ds-ic),html[data-ds=white][data-tint] :is(.ds-nav,.ds-tabbar) [data-a][aria-current] .ds-ic{color:var(--a)}html[data-ds=white][data-tint] .shell :is(.k-pl::before,.k-pl::after){background:var(--a)}html[data-ds=white][data-tint] .shell :is(.k-seg a,.k-tx span){color:var(--ds-ink)}
+html[data-ds=white][data-tint] .ds-nav .ask-open{color:var(--ds-ink)!important}
 /* כותרות מתקפלות, עם פלוס שהופך לסגירה */
 .k-pl{position:relative;flex:none;width:1.5rem;height:1.5rem;margin-inline-start:auto;border:1px solid var(--ds-line);border-radius:50%;transition:transform .2s}
 .k-pl::before,.k-pl::after{content:"";position:absolute;top:50%;left:50%;width:.6rem;height:1.5px;background:var(--ds-link);transform:translate(-50%,-50%)}
@@ -472,7 +472,7 @@ const cols = n => n%3===0 ? 3 : n>4 && n%4===0 ? 4 : n%2===0 ? 2 : 3;
 const grid = a => `<div class="k-grid" style="--c:${cols(a.length)}">${a.join('')}</div>`;
 const sec = (t, inner, cls) => `<section class="k-sec${cls ? ' '+cls : ''}">${t ? `<h2>${t}</h2>` : ''}${inner}</section>`;
 const tx = (n, d) => `<span class="k-tx"><b>${esc(n)}</b>${d ? `<span>${esc(d)}</span>` : ''}</span>`;
-const AREA = {yesodot:'fire', midot:'elements', tavnit:'water', clinic:'home', card:'patients', site:'map', shvil:'treat', klalei:'tools', neshama:'cond', breath:'cond', nn10:'cond', yoman1:'elements', yoman2:'elements', arbaim:'tools', arbaim2:'tools', iqHome:'map', iqFull:'map', avTpl:'patients', tgTpl:'patients', icons:'map'};
+const AREA = {yesodot:'foot', midot:'elements', tavnit:'water', clinic:'home', card:'patients', site:'map', shvil:'treat', klalei:'tools', neshama:'cond', breath:'cond', nn10:'cond', yoman1:'elements', yoman2:'elements', arbaim:'tools', arbaim2:'tools', iqHome:'map', iqFull:'map', avTpl:'patients', tgTpl:'patients', icons:'map'};
 const pageCard = k => { const i = IT[k]; return `<div class="k-card" data-a="${AREA[k] || i.i}"><a class="k-main" href="${esc(i.f)}" target="_blank" rel="noopener"><span class="k-av">${IC[i.i]}</span>${tx(i.n, i.d)}</a>${i.s ? `<button type="button" class="k-share" data-share="${k}" aria-label="שיתוף ${esc(i.n)}">שיתוף</button>` : ''}</div>`; };
 const linkCard = (h, n, d, ic, cnt) => `<div class="k-card"${ic ? ` data-a="${ic}"` : ''}><a class="k-main" href="${esc(h)}">${ic ? `<span class="k-av">${IC[ic]}</span>` : ''}${tx(n, d)}</a>${cnt != null ? `<span class="n">${cnt}</span>` : ''}</div>`;
 const viewCard = (k, d) => linkCard('#'+k, MENU.find(m => m.k===k).n, d, k);
@@ -599,7 +599,7 @@ function sefHTML(n){
       fold('באיזון, עודף וחוסר', bxs(hb(s.main[0][0], s.main[0][1], 'w'), hb(s.main[1][0], s.main[1][1]), hb(s.main[2][0], s.main[2][1]))),
       fold('להעמיק בספירה', bxs(off.map((x,i) => hb(x[0], x[1], off.length%2 && i===off.length-1 ? 'w' : ''))), {n:off.length}),
       fold('בגוף ובאבחון', bxs(hb('בגוף', s.bodyT + (s.body && !strip(s.bodyT).includes(s.body) ? P(s.body) : '')), box('מה לשאול', P(s.ask)), box('איך זה נראה במצוקה', P(s.stress.replace('בזמן מצוקה: ',''))), box('איך מאזנים', opp))),
-      fold('הפנימיות, הכוח והצבע', bxs(box('הפנימיות', P(s.inner)), box('הכוח', P(s.force)), box('הצבע', s.colorName ? `<p><i class="sw" style="background:${esc(s.color)}"></i>${esc(s.colorName)}</p>` : ''))),
+      fold('הפנימיות, הכוח והצבע', bxs(box('הפנימיות', P(s.inner)), box('הכוח', P(s.force)), box('הצבע', s.colorName ? `<p><i class="sw" style="background:${esc(s.color)}"></i>${esc(s.colorName)}</p>${s.ln==='קו ימין' ? '<p>כל צד ימין, ציר החסד, שייך ללבן.</p>' : s.ln==='קו שמאל' ? '<p>כל צד שמאל, ציר הדין, שייך לאדום.</p>' : ''}` : ''))),
       fold('עבודה פנימית', bxs(hb('', (s.work||'') + `<p>${chip(H('cat','sf:'+n), 'כל התרגילים לספירת '+n)}</p>`, 'w'), s.tools.map((x,i) => box(esc(x[0]), P(x[1]), s.tools.length%2 && i===s.tools.length-1 ? 'w' : '')))),
       fold('תרגול שבועי, יום אחר יום', weekHTML(s.week), {n:'7 ימים'})]);
 }
