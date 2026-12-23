@@ -512,6 +512,7 @@ const IT = {
   neshama:{f:'neshama-neshima.html', n:'נשמה ונשימה', d:'לימוד ותרגול', i:'wind'},
   breath:{f:'gradual-breathing-exercise.html', n:'תרגיל נשימה הדרגתי', d:'נשימה צעד אחר צעד', i:'wind', s:1},
   nn10:{f:'neshama-neshima-10-weeks.html', n:'נשמה ונשימה, עשרה שבועות', d:'תוכנית שבועית', i:'cal', s:1},
+  nn7:{f:'neshama-neshima-7-weeks.html', n:'נשמה ונשימה, שבעה שבועות', d:'בלי אותיות, עם כוונות', i:'cal', s:1},
   yoman1:{f:'yoman-hashkata-original.html', n:'יומן השקטה, גרסה רגילה', d:'יומן, התבוננות ופסוקים', i:'book', s:1},
   yoman2:{f:'yoman-hashkata.html', n:'יומן השקטה, גרסה מתקדמת', d:'יומן, התבוננות וחוזק', i:'book', s:1},
   arbaim:{f:'arbaim-yom.html', n:'ארבעים יום', d:'תוכנית לשחרור מהרגל', i:'leaf', s:1},
@@ -543,7 +544,7 @@ const cols = n => n%3===0 ? 3 : n>4 && n%4===0 ? 4 : n%2===0 ? 2 : 3;
 const grid = a => `<div class="k-grid" style="--c:${cols(a.length)}">${a.join('')}</div>`;
 const sec = (t, inner, cls) => `<section class="k-sec${cls ? ' '+cls : ''}">${t ? `<h2>${t}</h2>` : ''}${inner}</section>`;
 const tx = (n, d) => `<span class="k-tx"><b>${esc(n)}</b>${d ? `<span>${esc(d)}</span>` : ''}</span>`;
-const AREA = {yesodot:'foot', midot:'elements', tavnit:'water', clinic:'home', card:'patients', site:'map', shvil:'treat', klalei:'tools', neshama:'cond', breath:'cond', nn10:'cond', yoman1:'elements', yoman2:'elements', arbaim:'tools', arbaim2:'tools', iqHome:'map', iqFull:'map', avTpl:'patients', tgTpl:'patients', icons:'map'};
+const AREA = {yesodot:'foot', midot:'elements', tavnit:'water', clinic:'home', card:'patients', site:'map', shvil:'treat', klalei:'tools', neshama:'cond', breath:'cond', nn10:'cond', nn7:'cond', yoman1:'elements', yoman2:'elements', arbaim:'tools', arbaim2:'tools', iqHome:'map', iqFull:'map', avTpl:'patients', tgTpl:'patients', icons:'map'};
 const pageCard = k => { const i = IT[k]; return `<div class="k-card" data-a="${AREA[k] || i.i}"><a class="k-main" href="${esc(i.f)}" target="_blank" rel="noopener"><span class="k-av">${IC[i.i]}</span>${tx(i.n, i.d)}</a>${i.s ? `<button type="button" class="k-share" data-share="${k}" aria-label="שיתוף ${esc(i.n)}">שיתוף</button>` : ''}</div>`; };
 const linkCard = (h, n, d, ic, cnt) => `<div class="k-card"${ic ? ` data-a="${ic}"` : ''}><a class="k-main" href="${esc(h)}">${ic ? `<span class="k-av">${IC[ic]}</span>` : ''}${tx(n, d)}</a>${cnt != null ? `<span class="n">${cnt}</span>` : ''}</div>`;
 const viewCard = (k, d) => linkCard('#'+k, MENU.find(m => m.k===k).n, d, k);
@@ -933,7 +934,7 @@ function fillEx(){ document.querySelectorAll('[data-ex]').forEach(d => needX().t
     ids = ids.map(x => typeof x==='string' ? x : x && x.id).filter(i => i && EXR[i] && !exArchived(i)); if(!ids.length) return; d.hidden = false; d.classList.add('k-box'); d.innerHTML = '<h3>תרגילים לבית</h3>' + chips(ids.map(i => chip(H('ex',i), EXR[i].title))); }).catch(() => {})); }
 
 /* ===== למטופלים ===== */
-function patients(){ $('main').innerHTML = sec('שולח הכי הרבה', grid(MOST.map(pageCard))) + sec('שאלונים, אבחון וסיכום', grid(['iqHome','iqFull','avTpl','tgTpl'].map(pageCard))) + sec('תוכניות ויומנים', grid(['breath','nn10','yoman1','yoman2','arbaim','arbaim2'].map(pageCard))) + sec('עליי', grid(['card','site'].map(pageCard))) + sec('לי בלבד', grid(['klalei','shvil','neshama','icons'].map(pageCard))); }
+function patients(){ $('main').innerHTML = sec('שולח הכי הרבה', grid(MOST.map(pageCard))) + sec('שאלונים, אבחון וסיכום', grid(['iqHome','iqFull','avTpl','tgTpl'].map(pageCard))) + sec('תוכניות ויומנים', grid(['breath','nn10','nn7','yoman1','yoman2','arbaim','arbaim2'].map(pageCard))) + sec('עליי', grid(['card','site'].map(pageCard))) + sec('לי בלבד', grid(['klalei','shvil','neshama','icons'].map(pageCard))); }
 
 /* ===== ניווט: כל דבר באתר הוא כתובת, ולכן כפתור החזרה עובד ===== */
 const VIEW = {more, map:mapView, foot:footDx, elements, cond:conds, treat, tools, patients};
