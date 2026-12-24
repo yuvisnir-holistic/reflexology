@@ -231,7 +231,10 @@ html[data-ds=white][data-tint] .ds-nav .ask-open{color:var(--ds-ink)!important}
 .k-boxes.in{gap:.6rem;margin:0;padding:.1rem .9rem .95rem}
 .k-boxes.in .k-box{border:0;background:var(--ds-box)}
 .k-fold.foot .k-box{background:var(--ds-card);color:var(--ds-ink)}
-.k-in{padding:.1rem .9rem .95rem;line-height:1.7}.k-in>p{margin:0 .3rem .8rem}.k-in>h4{margin:1rem .3rem .2rem;font-weight:600;font-size:1rem}.k-in .k-acc{background:var(--ds-page)}.k-in>.k-charts{margin-top:0}
+.k-in{padding:.1rem .9rem .95rem;line-height:1.7}.k-in>p{margin:0 .3rem .8rem}.k-in>h4{margin:1rem .3rem .2rem;font-weight:600;font-size:1rem}.k-in .k-acc{background:var(--ds-page)}
+/* תרגילים בתוך קבוצה: שורות דקות במקום קופסה לכל תרגיל */
+.k-rows .k-acc{margin:0;border:0;border-top:1px solid var(--ds-border);border-radius:0;background:none!important}.k-rows>.k-acc:first-child{border-top:0}.k-rows .k-acc>summary{padding-inline:.3rem;border-radius:var(--ds-r);font:500 1rem/1.5 var(--ds-sans)}.k-rows .k-acc>summary>.k-pl{border-color:transparent}.k-rows .k-body{padding-inline:.3rem}.k-in.k-rows{padding-bottom:.4rem}
+.k-card1{padding:.2rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card)}.k-in>.k-charts{margin-top:0}
 .k-box a.k-tag{color:inherit;text-decoration:none}.k-box a.k-tag.fire{color:var(--fire)}.k-box a.k-tag.water{color:var(--water)}.k-box a.k-tag.air{color:var(--air)}.k-box a.k-tag.earth{color:var(--earth)}
 .k-tags.in{margin:0 0 .7rem}
 .k-long{max-width:44rem}.k-long:has(>.k-in){max-width:none;padding:0}
@@ -951,7 +954,20 @@ function catOf(a){
   if(t==='top'){ const x = TOPX.find(x => x[0]===k); return x && {n:x[1], ids:topIds(x)}; }
   if(t==='gen') return {n:'תרגילים כלליים', ids:live().filter(e => e.src==='gen').map(e => e.id)};
 }
-function byLens(ids){ return EX_LENS.map(([k,n]) => { const l = ids.filter(i => exTags(i).len===k); return l.length ? fold(n, `<div class="k-in">${exList(l)}</div>`, {n:l.length, k:'len'+k}) : ''; }).join(''); }
+/* רשימה ארוכה של תרגילים מתחלקת לקבוצות מקופלות, וכל תרגיל מופיע פעם אחת. מחלקים לפי סוג התרגיל, ובעמוד של סוג אחד לפי מצב. תרגיל ששייך לכמה קבוצות הולך לקטנה מביניהן */
+const EXMAX = 8, exRows = l => `<div class="k-in k-rows">${exList(l)}</div>`;
+function split(ids, by, key){
+  if(ids.every(i => EXR[i].title.includes(': '))){ const m = new Map(); ids.forEach(i => { const n = EXR[i].title.split(': ')[0]; m.set(n, (m.get(n)||[]).concat(i)); }); return [...m].map(([n,l]) => [n,l]); }
+  const G = by==='sit' ? EX_SITS : EX_STYLES, all = live(), cnt = Object.fromEntries(G.map(g => [g[0], all.filter(e => exTags(e.id)[by].includes(g[0])).length])), m = {}, more = [];
+  ids.forEach(i => { const g = exTags(i)[by].filter(x => x in cnt).sort((a,b) => ((m[a]||[]).length-(m[b]||[]).length) || cnt[a]-cnt[b])[0]; g ? (m[g] = m[g]||[]).push(i) : more.push(i); });
+  const o = []; G.forEach(g => { const l = m[g[0]]||[]; if(l.length>1) o.push([g[1], l]); else more.push(...l); }); 
+  if(more.length>EXMAX){ const s = new Map(), one = []; more.forEach(i => { const n = /^tool-/.test(EXR[i].src) && WTOOLS[EXR[i].src] ? WTOOLS[EXR[i].src].name : /^(el|sf):/.test(EXR[i].src) ? 'יסודות וספירות' : ''; s.set(n, (s.get(n)||[]).concat(i)); });
+    s.forEach((l,n) => n && l.length>2 ? o.push([n, l]) : one.push(...l)); if(one.length) o.push(['עוד', one]); }
+  else if(more.length) o.push(['עוד', more]); return o;
+}
+const exGroups = (ids, by, key) => ids.length<=EXMAX ? `<div class="k-rows k-card1">${exList(ids)}</div>` : folds(split(ids, by).map(([n,l]) => fold(esc(n), exRows(l), {n:l.length, k:'g'+key+n})));
+const exInner = (ids, by, key) => { const s = ids.length>EXMAX+4 ? split(ids, by) : []; return s.length>1 ? `<div class="k-in">${folds(s.map(([n,l]) => fold(esc(n), exRows(l), {n:l.length, k:'g'+key+n})))}</div>` : exRows(ids); };
+function byLens(ids, by, key){ return EX_LENS.map(([k,n]) => { const l = ids.filter(i => exTags(i).len===k); return l.length ? fold(n, exInner(l, by, key+k), {n:l.length, k:'len'+key+k}) : ''; }).join(''); }
 /* התרגולים המלאים: הטקסט השלם מאתרי הכלים */
 const DEEP_AT = {anger:['mood',0], worry:['mood',1], sad:['mood',2], scatter:['mood',3], craving:['mood',4]};
 /* פסוקים לשינון, משפטי חיזוק, שמות ואותיות, יומן */
@@ -992,12 +1008,25 @@ window.KM = () => typeof K==='undefined' ? [] : K.more;
 const ageHTML = v => { const n = parseFloat(v); if(!(n>=0 && n<=120)) return ''; const m = n%25, e = m<3 ? 'אדמה' : m<12.5 ? 'מים' : m<19.5 ? 'אש' : 'אוויר', h = [n-50,n-25,n+25].filter(x => x>=0 && x<=100); return `גיל ${n}: יסוד ה${e}, ${n<25 ? 'תקופת הגדילה' : 'מחזור המודעות'}. ${h.length>1 ? 'הדים בגילאים' : 'הד בגיל'} ${h.join(', ').replace(/, (\d+)$/,' ו־$1')}, בערך.`; };
 document.addEventListener('input', e => { if(e.target.id==='kAge') $('kAgeR').textContent = ageHTML(e.target.value); });
 const deepCard = d => linkCard(H('deep',d.id), d.n, d.d, null, d.s.length);
+/* פרקים בקבוצות, במקומות שיש בהם הרבה. מספר בודד נשאר פתוח ברשימה */
+const seq = (a,b) => Array.from({length:b-a+1}, (_,i) => a+i);
+const DEEP_G = {
+  neshima:[['להתחיל',seq(0,3)],['עם שם הוי״ה',[4,5,16,17,19]],['מוח, סרעפת ואיברים',seq(6,9)],['כוחות הנפש',[10,11,14]],['ניקוד, תגים ואותיות סופיות',[12,13,15]],['לאורך היום',[18,20]]],
+  'pius-karov':[['הכנה',seq(0,5)],['העמידה',seq(6,11)],['הפיוס',seq(12,16)]], 'pius-hashem':[['הכנה',seq(0,3)],['העמידה',seq(4,7)],['הפיוס',seq(8,11)]], 'pius-atzmi':[['הכנה',seq(0,3)],['העמידה',seq(4,7)],['הפיוס',seq(8,11)]],
+  tavnit:[['השלבים, אחד אחרי השני',seq(0,7)],['אל החיים עצמם',seq(8,14)]], yomyom:[['להתחיל',[0,1]],['הצעדים',seq(2,7)],['ביום יום',seq(8,10)]],
+  limud:[['מאיפה באה הנשימה',seq(0,3)],['הנפש והכוונה',seq(4,6)],['שם הוי״ה והעבודה',seq(7,10)]], 'tavnit-reka':[['פתיחה ורקע',seq(0,4)],['השלבים והדפוסים',seq(5,8)],['סיכום',[9,10]]],
+  kristalim:[0,['אדמה',[1,2,3,7,12,17,19]],['אש',[4,5,6,8]],['מים',[9,10,11,14]],['אוויר',[13,15,16,18]],20]
+};
+function deepFolds(d){
+  const one = i => fold(esc(d.s[i][0]), `<div class="k-body k-long">${d.s[i][1]}</div>`, {k:'dp'+d.id+i}), G = DEEP_G[d.id]; if(!G || G.flatMap(g => g[1]||[g]).length!==d.s.length) return folds(d.s.map((x,i) => one(i)));
+  return folds(G.map(g => Array.isArray(g) ? fold(esc(g[0]), `<div class="k-in k-rows">${g[1].map(one).join('')}</div>`, {n:g[1].length, k:'dg'+d.id+g[0]}) : one(g)));
+}
 function deepView(a){
   const [id, at] = String(a).split(':'), d = K.deep.concat(K.learn, K.more).find(x => x.id===id); if(!d) return false;
   if(at != null) d.s.forEach((x,i) => OPEN.delete('dp'+id+i));
   const pg = Object.keys(IT).find(k => IT[k].p===d.p);
-  $('main').innerHTML = back() + `<h2 class="k-h">${esc(d.n)}</h2><p class="k-lead">${esc(d.d)}</p><p class="k-row">${favBtn(H('deep',id), d.n)}</p>` + folds(d.s.map((x,i) => fold(esc(x[0]), `<div class="k-body k-long">${x[1]}</div>`, {k:'dp'+id+i}))) + (pg && d.p ? sec(IT[pg].s ? 'הדף למטופלים' : 'האתר המלא', grid([pageCard(pg)])) : '');
-  if(at != null){ const e = document.querySelector(`[data-k2="dp${id}${+at}"]`); if(e){ e.open = true; setTimeout(() => e.scrollIntoView({block:'start'}), 60); } } return true;
+  $('main').innerHTML = back() + `<h2 class="k-h">${esc(d.n)}</h2><p class="k-lead">${esc(d.d)}</p><p class="k-row">${favBtn(H('deep',id), d.n)}</p>` + deepFolds(d) + (pg && d.p ? sec(IT[pg].s ? 'הדף למטופלים' : 'האתר המלא', grid([pageCard(pg)])) : '');
+  if(at != null){ const e = document.querySelector(`[data-k2="dp${id}${+at}"]`); if(e){ for(let q = e; q; q = q.parentElement) if(q.tagName==='DETAILS') q.open = true; setTimeout(() => e.scrollIntoView({block:'start'}), 60); } } return true;
 }
 /* חיפוש בתוך אוסף התרגילים. נושא פגיעה עצמית מחזיר הודעה בלבד, כמו בשאר האתרים */
 let tq = '';
@@ -1007,7 +1036,7 @@ function toolFind(){
   const re = exSearchRe(q), hit = s => re.test(s), ids = exSearch(q).filter(i => !exArchived(i)).sort((a,b) => hit(EXR[b].title) - hit(EXR[a].title));
   const dp = K.deep.concat(K.learn, moreOf('tools')).filter(d => hit(d.n+' '+d.d) || d.s.some(s => hit(s[0]))), tl = Object.keys(WTOOLS).filter(k => hit(WTOOLS[k].name)), tpx = TOPX.filter(x => hit(x[1]));
   const n = ids.length; r.innerHTML = (dp.length ? sec('תרגולים מלאים', grid(dp.map(deepCard))) : '') + (tl.length || tpx.length ? sec('כלים ונושאים', chips(tpx.map(x => chip(H('cat','top:'+x[0]), x[1])).concat(tl.map(k => chip(H('tool',k), WTOOLS[k].name))))) : '')
-    + (n ? sec(n===1 ? 'תרגיל אחד' : n + ' תרגילים', exList(ids.slice(0,40)) + (n>40 ? `<p class="k-lead">מוצגים 40 הראשונים. מילה נוספת תדייק את החיפוש.</p>` : '')) : '') || `<p class="k-lead">לא נמצא תרגיל למילים האלה. אפשר לנסות מילה אחרת, או את החיפוש בכל האתר.</p>`;
+    + (n ? sec(n===1 ? 'תרגיל אחד' : n + ' תרגילים', `<div class="k-rows k-card1">${exList(ids.slice(0,40))}</div>` + (n>40 ? `<p class="k-lead">מוצגים 40 הראשונים. מילה נוספת תדייק את החיפוש.</p>` : '')) : '') || `<p class="k-lead">לא נמצא תרגיל למילים האלה. אפשר לנסות מילה אחרת, או את החיפוש בכל האתר.</p>`;
 }
 document.addEventListener('input', e => { if(e.target.id==='kQ'){ tq = e.target.value; toolFind(); } });
 function catDeep(a){
@@ -1015,20 +1044,23 @@ function catDeep(a){
   const l = t==='sit' ? K.deep.filter(d => d.by.includes(k)) : []; if(!l.length) return '';
   return sec('תרגולים מלאים', grid(l.map(d => DEEP_AT[k] && DEEP_AT[k][0]===d.id ? linkCard(H('deep', d.id+':'+DEEP_AT[k][1]), d.s[DEEP_AT[k][1]][0]+', שלב אחר שלב', d.n) : linkCard(H('deep',d.id), d.n, d.d))));
 }
+const DEEP_T = [['נשימה',['neshima','gradual']],['השקטה',['mood','kelim','hit','guide','yoman']],['התבוננות',['tavnit','yomyom']],['פיוס',['pius-karov','pius-hashem','pius-atzmi']]];
+const LEARN_T = [['על הנשימה',['limud','sheelot','neshima-mech']],['התבוננות ופיוס',['tavnit-reka','pius-reka','yoman-reka']],['עבודה עצמית',['regesh','yeud','shem-pasuk']]];
+const cardFolds = (T, all) => { const s = new Set(T.flatMap(x => x[1])), rest = all.filter(d => !s.has(d.id)); return folds(T.concat(rest.length ? [['עוד', rest.map(d => d.id)]] : []).map(([n,l]) => { const c = l.map(i => all.find(d => d.id===i)).filter(Boolean); return fold(n, `<div class="k-in">${grid(c.map(deepCard))}</div>`, {n:c.length, k:'ct'+n}); })); };
 function tools(t, a){
   if(t==='ex'){ const e = EXR[a]; if(e){ const own = WTOOLS[e.src] ? ['tool', e.src] : ['cat', exArchived(a) ? 'arch' : e.src==='gen' ? 'gen:' : e.src]; tools(exArchived(a) ? 'cat' : own[0], exArchived(a) ? 'arch' : own[1]); const d = $('ex-'+a); if(d){ d.open = true; for(let q = d.parentElement; q; q = q.parentElement) if(q.tagName==='DETAILS') q.open = true; setTimeout(() => d.scrollIntoView({block:'start'}), 60); } return 'keep'; } }
   if(t==='psuk' || t==='strong' || t==='shem' || t==='yoman') return learnView(t, a);
   if(t==='deep' && deepView(a)) return a.includes(':') ? 'keep' : 'detail';
-  if(t==='topic'){ const x = EX_TOPICS[a]; if(x){ $('main').innerHTML = back() + `<h2 class="k-h">${esc(x.name)}</h2>` + (x.text ? `<div class="k-boxes one">${box('', P(x.text))}</div>` : '') + (x.safe ? '' : exList((x.ids||[]).filter(i => EXR[i]))); return 'detail'; } }
-  if(t==='cat' && a==='arch'){ $('main').innerHTML = back() + `<h2 class="k-h">ארכיון</h2><p class="k-lead">תרגילים שהוסתרו כי הם כפולים או חופפים לתרגיל אחר.</p>` + [...EX_ARCHIVE].map(i => exHTML(i, EX_ARCHIVE_WHY[i])).join(''); return 'detail'; }
-  if(t==='cat'){ const c = catOf(a); if(c){ const w = c.w; $('main').innerHTML = back() + `<h2 class="k-h">${esc(c.n)}</h2>` + (w ? `<div class="k-boxes">${box('', P(w.explain), 'w')}${box('סימנים', P(w.signs))}${box('שאלה', P(w.q))}</div>` : '') + catDeep(a) + (/^(el|sf|top):/.test(a) ? (c.ids.length ? sec('תרגילים', exList(c.ids)) : '') : byLens(c.ids)); return 'detail'; } }
+  if(t==='topic'){ const x = EX_TOPICS[a]; if(x){ $('main').innerHTML = back() + `<h2 class="k-h">${esc(x.name)}</h2>` + (x.text ? `<div class="k-boxes one">${box('', P(x.text))}</div>` : '') + (x.safe ? '' : exGroups((x.ids||[]).filter(i => EXR[i]), 'st', 'tp'+a)); return 'detail'; } }
+  if(t==='cat' && a==='arch'){ $('main').innerHTML = back() + `<h2 class="k-h">ארכיון</h2><p class="k-lead">תרגילים שהוסתרו כי הם כפולים או חופפים לתרגיל אחר.</p>` + folds([['tool-neshima','נשמה ונשימה'],['tool-hashkata','כללי ההשקטה'],['','עוד']].map(([s,n],j,A) => { const l = [...EX_ARCHIVE].filter(i => s ? EXR[i].src===s : !A.some(x => x[0] && x[0]===EXR[i].src)); return l.length ? fold(n, `<div class="k-in k-rows">${l.map(i => exHTML(i, EX_ARCHIVE_WHY[i])).join('')}</div>`, {n:l.length, k:'arch'+s}) : ''; })); return 'detail'; }
+  if(t==='cat'){ const c = catOf(a); if(c){ const w = c.w; $('main').innerHTML = back() + `<h2 class="k-h">${esc(c.n)}</h2>` + (w ? `<div class="k-boxes">${box('', P(w.explain), 'w')}${box('סימנים', P(w.signs))}${box('שאלה', P(w.q))}</div>` : '') + catDeep(a) + (/^(el|sf|top):/.test(a) ? (c.ids.length ? sec('תרגילים', exGroups(c.ids, 'st', a)) : '') : folds([byLens(c.ids, a.startsWith('st:') ? 'sit' : 'st', a)])); return 'detail'; } }
   if(a==='tool-maslul' && t==='tool'){ $('main').innerHTML = `<h2 class="k-h">מסלולים לבית</h2><p class="k-lead">תוכניות של כמה שבועות למטופל, כל אחת באתר משלה. לחיצה פותחת את האתר, ו"שיתוף" שולח את הקישור.</p>` + grid(SEND[1][2].map(x => { const o = srcF; srcF = ''; const h = sendCard(x); srcF = o; return h; })); return 'detail'; }
   if(t==='tool' && WTOOLS[a]){ const w = WTOOLS[a], L = a==='tool-dumiya' ? w.refs.map(r => ({label:r[0], ids:r[1]})) : exLayout(a), ids = toolIds(a), ok = l => l.filter(i => ids.includes(i)), seen = new Set((L||[]).flatMap(x => x.ids)), rest = ids.filter(i => !seen.has(i));
     $('main').innerHTML = back() + `<h2 class="k-h">${esc(w.name)}</h2>` + (w.lead ? `<p class="k-lead">${esc(w.lead)}</p>` : '')
-      + acc('על הכלי', null, `<div class="k-body">${[['לעומק',w.deep],['מה זה מלמד באבחון',w.dx],['למי מתאים',w.fits],['למי פחות מתאים',w.not],['איך להציג למטופלים',w.present],['איפה',w.where],['באיזו קומה',w.layer]].filter(x => x[1]).map(x => `<h4>${x[0]}</h4>${P(x[1])}`).join('')}</div>`) + sec('','') + (SRC_DEEP[a] ? sec('תרגולים מלאים', grid(SRC_DEEP[a].map(i => deepCard(K.deep.find(d => d.id===i))))) : '')
-      + (L ? L.map(x => { const l = ok(x.ids); return l.length ? sec(esc(x.label), exList(l)) : ''; }).join('') + (rest.length ? sec('עוד', exList(rest)) : '') : sec('תרגילים', exList(ids))); return 'detail'; }
+      + acc('על הכלי', null, `<div class="k-body">${[['לעומק',w.deep],['מה זה מלמד באבחון',w.dx],['למי מתאים',w.fits],['למי פחות מתאים',w.not],['איך להציג למטופלים',w.present],['איפה',w.where],['באיזו קומה',w.layer]].filter(x => x[1]).map(x => `<h4>${x[0]}</h4>${P(x[1])}`).join('')}</div>`) + sec('','') + (SRC_DEEP[a] ? SRC_DEEP[a].length>2 ? folds([fold('תרגולים מלאים', `<div class="k-in">${grid(SRC_DEEP[a].map(i => deepCard(K.deep.find(d => d.id===i))))}</div>`, {n:SRC_DEEP[a].length, k:'td'+a})]) : sec('תרגולים מלאים', grid(SRC_DEEP[a].map(i => deepCard(K.deep.find(d => d.id===i))))) : '')
+      + sec('תרגילים', L ? folds(L.map(x => { const l = ok(x.ids); return l.length ? fold(esc(x.label), exInner(l, 'sit', a+x.label), {n:l.length, k:'g'+a+x.label}) : ''; }).concat(rest.length ? fold('עוד', exRows(rest), {n:rest.length, k:'g'+a+'more'}) : '')) : exGroups(ids, 'st', a)); return 'detail'; }
   const v = t==='tools' ? a||'' : '', tc = id => linkCard(H('tool',id), WTOOLS[id].name, '', null, toolIds(id).length), cc = (k, n) => linkCard(H('cat',k), n, '', null, catOf(k).ids.length);
-  const h = v==='type' ? grid(EX_STYLES.map(s => cc('st:'+s[0], s[1])).concat(cc('gen:','תרגילים כלליים'))) : v==='src' ? grid(T_SRC.map(tc)) : v==='topic' ? grid(TOPX.map(x => cc('top:'+x[0], x[1])).concat(T_TOP.map(tc))) : v==='learn' ? grid(K.learn.concat(moreOf('tools')).map(deepCard)) + sec('','') + grid([linkCard('#psuk','פסוקים לשינון','ביטחון, אמונה, אהבה, שמחה','',K.verses.reduce((n,g) => n+g[1].length,0)), linkCard('#strong','משפטי חיזוק','משפט אחד ליום או לשבוע','',K.strong.g.reduce((n,g) => n+g[1].length,0)), linkCard('#shem','שמות ואותיות','שם הוי״ה בניקוד, והאלף בית האשורי',''), linkCard('#yoman','יומן התרגול','שאלות להתבוננות, לפי תאריך','')]) : v==='deep' ? `<p class="k-lead">הטקסט השלם של התרגולים, כמו בדפי הכלים. כל חלק נפתח בלחיצה.</p>` + grid([linkCard('#nsh','לנשום על מסך מלא','עיגול נשימה, עם זמנים שאפשר לכוון'), linkCard('#nsh:clock','שעון','להביט במחוג השניות ולהאט')]) + sec('','') + grid(K.deep.map(deepCard))
+  const h = v==='type' ? grid(EX_STYLES.map(s => cc('st:'+s[0], s[1])).concat(cc('gen:','תרגילים כלליים'))) : v==='src' ? grid(T_SRC.map(tc)) : v==='topic' ? grid(TOPX.map(x => cc('top:'+x[0], x[1])).concat(T_TOP.map(tc))) : v==='learn' ? cardFolds(LEARN_T, K.learn.concat(moreOf('tools'))) + folds([fold('פסוקים, שמות ויומן', `<div class="k-in">${grid([linkCard('#psuk','פסוקים לשינון','ביטחון, אמונה, אהבה, שמחה','',K.verses.reduce((n,g) => n+g[1].length,0)), linkCard('#strong','משפטי חיזוק','משפט אחד ליום או לשבוע','',K.strong.g.reduce((n,g) => n+g[1].length,0)), linkCard('#shem','שמות ואותיות','שם הוי״ה בניקוד, והאלף בית האשורי',''), linkCard('#yoman','יומן התרגול','שאלות להתבוננות, לפי תאריך','')])}</div>`, {n:4, k:'lt4'})]) : v==='deep' ? `<p class="k-lead">הטקסט השלם של התרגולים, כמו בדפי הכלים. כל חלק נפתח בלחיצה.</p>` + grid([linkCard('#nsh','לנשום על מסך מלא','עיגול נשימה, עם זמנים שאפשר לכוון'), linkCard('#nsh:clock','שעון','להביט במחוג השניות ולהאט')]) + sec('','') + cardFolds(DEEP_T, K.deep)
     : v==='mid' ? sec('יסודות', grid(ELO.map(e => cc('el:'+e, ELN[e])))) + sec('ספירות', grid(SEFN.map(s => cc('sf:'+s, s)))) : grid(EX_SITS.map(s => cc('sit:'+s[0], s[1])));
   $('main').innerHTML = `<label class="k-search k-q">${IC.search}<input id="kQ" type="search" autocomplete="off" placeholder="חיפוש תרגיל, כלי או נושא" aria-label="חיפוש בתרגילים"></label><div id="kRes" hidden></div><div id="kCats">` + sec('אוסף התרגילים', seg(TV, v ? '#tools:'+v : '#tools') + h, v==='deep' || v==='learn' ? '' : 'k-cats') + chips([chip(H('cat','arch'), 'ארכיון, ' + EX_ARCHIVE.size + ' תרגילים')]) + '</div>';
   $('kQ').value = tq; toolFind();
