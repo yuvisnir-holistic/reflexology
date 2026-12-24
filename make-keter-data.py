@@ -314,7 +314,54 @@ def zo(q):
     return al[q['name']]
 ZONES = [[q['mapLabel'], zo(q), re.sub(r'(\d+\.\d)\d*', r'\1', q['shape'])] for q in Z if q['name'] in al]
 sv = bd.select_one('.bm-figure svg'); [x.extract() for x in sv.select('.bm-zone,defs,.bm-aura,.bm-chakra,.bm-glow')]
-data = dict(systems=SYS, organs=list(ORG.values()), conds=COND, condAlias=ALIAS, els=EL, sefs=SEFS, deep=DEEP, learn=LEARN, verses=VERSES, strong=STRONG, stam=STAM, shem=SHEM, shemB=SHEMB, yoman=YOMAN, bg=BG, hist=sect('view-ch1'), signs=[dict(k=c['key'], n=c['label'], it=c['items']) for c in R['SIGN_CATEGORIES']], toes=R['TOES'], pain=PAIN, ages=AGES, maps=MAPS, fert=FERT, kids=KIDS, charts=CHARTS, foot=ZONES, body=''.join(str(x) for x in sv.children))
+# ---------- חומר משלים, נערך ידנית ב־keter-more.txt ----------
+MORE, XS = [], {}
+def mline(x): return re.sub(r'\[\[(#[^|\]]+)\|([^\]]+)\]\]', r'<a href="\1">\2</a>', esc(x))
+def mclose():
+    if not MB: return
+    k, r = MB[0], MB[1:]; h = ''
+    if k == '+': h = '<dl class="k-dl">' + ''.join(f'<div><dt>{mline(a)}</dt><dd>{mline(b)}</dd></div>' for a, b in r) + '</dl>'
+    if k == '|': h = '<table class="k-tb"><thead><tr>' + ''.join(f'<th scope="col">{mline(c)}</th>' for c in r[0]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td data-h="{esc(r[0][i])}">{mline(c)}</td>' for i, c in enumerate(q)) + '</tr>' for q in r[1:]) + '</tbody></table>'
+    MORE[-1]['s'][-1][1] += h; MB.clear()
+MB, cat = [], None
+for l in open(os.path.join(here, 'keter-more.txt'), encoding='utf-8'):
+    l = l.strip()
+    if l.startswith('//'): continue
+    if l.startswith('+ '):
+        a, b = l[2:].split(': ', 1)
+        if MB and MB[0] != '+': mclose()
+        if not MB: MB.append('+')
+        MB.append((a, b)); continue
+    if l.startswith('| '):
+        c = [x.strip() for x in l.strip('|').split('|')]
+        if MB and MB[0] != '|': mclose()
+        if not MB: MB.append('|')
+        assert len(MB) == 1 or len(MB[1]) == len(c), l
+        MB.append(c); continue
+    mclose()
+    if not l: continue
+    if l.startswith('@@ '): i, a, n, d = [x.strip() for x in l[3:].split('|')]; MORE.append(dict(id=i, a=a, n=n, d=d, by=[], p='', s=[]))
+    elif l.startswith('%% '): cat = l[3:]; XS[cat] = []
+    elif l.startswith('> '): n, b, *e = [x.strip() for x in l[2:].split('|')]; XS[cat].append(dict(title=n, body=b, emo=(e or [''])[0]))
+    elif l.startswith('## '): MORE[-1]['s'].append([l[3:], ''])
+    elif l.startswith('### '): MORE[-1]['s'][-1][1] += f'<h4>{mline(l[4:])}</h4>'
+    elif l == '@name': MORE[-1]['s'][-1][1] += '<div data-names></div>'
+    else: MORE[-1]['s'][-1][1] += f'<p>{mline(l)}</p>'
+mclose()
+SIGNS = [dict(k=c['key'], n=c['label'], it=c['items'] + XS.pop(c['key'], [])) for c in R['SIGN_CATEGORIES']]; assert not XS, XS.keys()
+# ההסבר לכל שורה בטבלת חמש הדרגות
+inf = json.loads(re.search(r'INFO = (\{"?.*?\});', open(os.path.join(here, 'body-map.html'), encoding='utf-8').read())[1])
+for g in BG:
+    for c in g[2]:
+        if c[0] == 'חמש הדרגות': c[2] += '<h4>מה אומרת כל שורה</h4><dl class="k-dl">' + ''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in inf.items()) + '</dl>'
+# הפניות ללשוניות של האתרים המקוריים, שאין להן משמעות כאן
+for d in LEARN + DEEP:
+    for x in d['s']: x[1] = x[1].replace('בלשונית תרגול, בקופסת כלים ליום יום', 'בתרגול המלא').replace('בלשונית <strong>תרגול</strong>', 'בתרגול המלא').replace('בלשונית <b>תרגול</b>', 'בתרגול המלא').replace('בלשונית תרגול', 'בתרגול המלא').replace('בלשונית הלימוד, תחת ״שאלות ותשובות״', 'ב<a href="#deep:sheelot">שאלות ותשובות</a>').replace('בראש לשונית התרגול', 'ב<a href="#shem">שמות ואותיות</a>').replace('בלשונית משפטי החיזוק', 'ב<a href="#strong">משפטי החיזוק</a>').replace('בלשונית ההתבוננות', 'בתרגול ההתבוננות').replace('(ראו האלף בית האשורי בראש לשונית התרגול)', '(ראו <a href="#shem">שמות ואותיות</a>)')
+for d in LEARN:
+    for x in d['s']: x[1] = x[1].replace('כהה, כמו .', 'כהה, כמו ב<a href="#shem:plain">תמונת השם</a>.')
+for m in MAPS: m[1] = m[1].replace(' לחצו על אזור למעבר לפרק המתאים.', '')
+
+data = dict(more=MORE, systems=SYS, organs=list(ORG.values()), conds=COND, condAlias=ALIAS, els=EL, sefs=SEFS, deep=DEEP, learn=LEARN, verses=VERSES, strong=STRONG, stam=STAM, shem=SHEM, shemB=SHEMB, yoman=YOMAN, bg=BG, hist=sect('view-ch1'), signs=SIGNS, toes=R['TOES'], pain=PAIN, ages=AGES, maps=MAPS, fert=FERT, kids=KIDS, charts=CHARTS, foot=ZONES, body=''.join(str(x) for x in sv.children))
 js = '/* נוצר אוטומטית על ידי make-keter-data.py. לא עורכים ידנית. */\nconst K = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
 open(os.path.join(here, 'keter-data.js'), 'w', encoding='utf-8').write(js)
 print(len(js.encode())//1024, 'KB', '| organs', len(ORG), '| with foot', sum(bool(o['foot']) for o in ORG.values()), '| conds', len(COND), '| with both', sum(bool(c['foot'] and c['phys']) for c in COND), '| charts', len(CHARTS), '| signs', sum(len(c['it']) for c in data['signs']), '| foot zones', len(ZONES), 'of', len(Z), '| dropped', len(DROP))

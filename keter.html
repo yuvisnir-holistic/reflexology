@@ -176,6 +176,12 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 .boxes .box{padding:.8rem 1rem;border-radius:var(--ds-r);background:var(--ds-box)}
 .boxes .box h4{margin:0 0 .2rem;font:600 1rem/1.4 var(--ds-sans)}
 .sw{display:inline-block;width:.85rem;height:.85rem;margin-inline-end:.45rem;border:1px solid var(--ds-border);border-radius:50%;vertical-align:-.08em}
+/* טבלאות ומונחים בחומר המשלים. בטלפון כל שורה היא כרטיס */
+.k-tb{width:100%;margin:.5rem 0 1rem;border-collapse:collapse;font-size:.98rem}.k-tb :is(th,td){padding:.55rem .7rem;border-bottom:1px solid var(--ds-border);text-align:start;vertical-align:top;line-height:1.55}.k-tb th{color:var(--ds-muted);font-weight:600;font-size:.9rem}.k-tb td:first-child{font-weight:600}.k-tb tr:last-child td{border-bottom:0}
+.k-dl{margin:.4rem 0 .8rem}.k-dl>div{padding:.5rem 0;border-bottom:1px solid var(--ds-border)}.k-dl>div:last-child{border:0}.k-dl dt{font-weight:600}.k-dl dd{margin:0}
+.k-age{margin:1rem 0}.k-grid+.k-charts{margin-top:1.2rem}.k-age label,.k-nm{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.k-age input,.k-nm input{min-height:44px;padding:.3rem .9rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-ink);font:inherit}.k-age input{width:6rem}.k-nm input{width:11rem}.k-age p{margin-top:.6rem}
+.k-nmr{margin:.6rem 0 1rem}.k-nmr>div{display:grid;grid-template-columns:2.4rem 5rem 1fr;gap:.5rem;align-items:baseline;padding:.4rem 0;border-bottom:1px solid var(--ds-border)}.k-nmr b{font:500 1.5rem/1.2 var(--ds-serif)}.k-nmr span:nth-child(2){color:var(--ds-muted)}
+.k-chart,.k-body a.k-chart{text-decoration:none!important}
 .dg{overflow-x:auto;margin:.8rem 0}
 .dg table{border-collapse:collapse;min-width:40rem;font-size:.95rem}
 .dg :is(td,th){padding:.5rem .7rem;border:1px solid var(--ds-border);font-weight:400;text-align:start;vertical-align:top}
@@ -396,6 +402,8 @@ section.only-mob{display:block}
 .k-map.det .k-fig{display:none}
 .k-charts,.k-box .k-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .k-seg a{flex:1 1 auto;padding-inline:.6rem;text-align:center}
+.k-seg:has(a:nth-child(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.k-seg:has(a:nth-child(4)) a:last-child:nth-child(odd){grid-column:1/-1}
+.k-tb thead{display:none}.k-tb tr{display:block;padding:.6rem 0;border-bottom:1px solid var(--ds-border)}.k-tb tr:last-child{border:0}.k-tb td{display:block;padding:.05rem 0;border:0}.k-tb td+td::before{content:attr(data-h) ": ";color:var(--ds-muted)}.k-tb td:empty{display:none}
 #kFloat{left:.7rem;bottom:calc(4.9rem + env(safe-area-inset-bottom,0px))}#kFloat button{width:44px;height:44px}
 #kToast{bottom:calc(5.6rem + env(safe-area-inset-bottom,0px));width:max-content}
 }
@@ -825,7 +833,7 @@ function elements(t, a){
   if(t==='bg'){ const [g,i] = String(a).split('.'), c = K.bg[g] && K.bg[g][2][i]; if(c){ $('main').innerHTML = back() + `<h2 class="k-h">${esc(c[0])}</h2><p class="k-lead">${esc(c[1])}</p><div class="k-boxes one">${box('', rich(c[2]))}</div>`; return 'detail'; } }
   const sf = t==='sef' || a==='sef'; if(t==='el' && K.els[a]) lastEl = a; if(t==='sef' && SEFN.includes(a)) lastSef = a;
   $('main').innerHTML = bgHTML() + `<div id="kEl"></div>` + seg([[H('el',lastEl),'ארבעת היסודות'],[H('sef',lastSef),'הספירות']], sf ? H('sef',lastSef) : H('el',lastEl)) + (sf ? sefHTML(lastSef) : elHTML(lastEl))
-    + sec('לעבודה עם מטופלים', grid(MOST.map(pageCard)));
+    + sec('להעמיק', moreGrid(moreOf('elements'))) + sec('לעבודה עם מטופלים', grid(MOST.map(pageCard)));
   return t==='elements' ? '' : 'anchor';
 }
 const ELH = {'אש':'fire','רוח':'air','מים':'water','עפר':'earth'};
@@ -834,8 +842,9 @@ const weekHTML = w => w ? `<div class="k-in">${P(w.d)}${w.days.map((d,i) => acc(
 function elHTML(k){
   const e = K.els[k], q = P;
   return `<div class="k-tabs">${ELO.map(x => `<a href="${H('el',x)}" style="background:var(--${x}-bg);color:var(--${x})"${x===k ? ' aria-current="true"' : ''}>${IC[x]}${ELN[x]}</a>`).join('')}</div>`
-    + `<div class="k-boxes one">${box(`יסוד ה${esc(e.name)}: ${esc(e.tagline)}`, P(e.essence, e.more.join(' ')))}</div>`
+    + `<div class="k-boxes one">${box(`יסוד ה${esc(e.name)}: ${esc(e.tagline)}`, P(e.essence))}</div>`
     + folds([
+      fold('עוד על היסוד', bxs(box('', P(e.more.join(' ')), 'w')), {k:'elmore'}),
       fold('באיזון, עודף וחוסר', bxs(box('באיזון', P(e.balanced, e.positive), 'w'), box('עודף', P(e.excess)), box('חוסר', P(e.deficiency)))),
       fold('ביטוי בגוף ומנגנון ההגנה', bxs(box('ביטוי בגוף', P(e.pathologies)), box('מנגנון ההגנה', P(e.defense)))),
       fold('בכף הרגל', bxs(box(esc(e.foot.loc), P(e.foot.phys), 'w'), box('עודף בכף הרגל', P(e.foot.ex)), box('חוסר בכף הרגל', P(e.foot.de))), {foot:1}),
@@ -870,14 +879,17 @@ function conds(t, a){
 }
 
 /* ===== אבחון בכף הרגל ===== */
-const FT = [['#foot','סימנים'],['#foot:pain','מפות כאב'],['#foot:ages','מעגלי זמנים'],['#foot:back','רקע ומפות']];
+const FT = [['#foot','סימנים'],['#foot:more','איך מאבחנים'],['#foot:pain','מפות כאב'],['#foot:ages','מעגלי זמנים'],['#foot:back','רקע ומפות']];
+/* החומר המשלים (keter-more.txt): כל דף שייך לאחד האזורים בתפריט */
+const moreOf = a => K.more.filter(d => d.a===a), moreGrid = l => grid(l.map(d => linkCard(H('deep',d.id), d.n, d.d)));
 const CSW = {'לבן':'#F7F4EE','אדום':'#C0503C','כחול':'#4C78A8','סגול':'#7A5C9E','ירוק':'#6E8F5E','צהוב וכתום':'#D9A03A','חום':'#7B5A3C','אפור':'#9A9A96','שחור':'#2A2A2A'};
 let lastSign = '';
 function footDx(t, a){
   const v = t==='sign' || !a ? '' : a; let h = '';
   const rb = (x, o) => fold(esc(x[0]), `<div class="k-body">${rich(x[1])}</div>`, o);
-  if(v==='pain') h = `<p class="k-lead">${esc(K.pain.lead)}</p>` + sec('איך קוראים את המפה', folds(K.pain.how.map((x,i) => rb(x)))) + sec('קריאה לפי איברים', folds(K.pain.org.map(x => rb(x))));
-  else if(v==='ages') h = `<p class="k-lead">${esc(K.ages.lead)}</p>` + folds(K.ages.z.map((z,i) => fold(esc(z.label.replace(' — ',', ')), `<div class="k-body">${P(z.growth, z.desc)}<h4>חוזר בגילאים</h4>${P(z.echoes)}</div>`))) + chartsRow(K.ages.ch);
+  if(v==='more') h = moreGrid(moreOf('foot'));
+  else if(v==='pain') h = `<p class="k-lead">${esc(K.pain.lead)}</p>` + sec('איך קוראים את המפה', folds(K.pain.how.map((x,i) => rb(x)))) + sec('קריאה לפי איברים', folds(K.pain.org.map(x => rb(x))));
+  else if(v==='ages') h = `<p class="k-lead">${esc(K.ages.lead)}</p>` + folds(K.ages.z.map((z,i) => fold(esc(z.label.replace(' — ',', ')), `<div class="k-body">${P(z.growth, z.desc)}<h4>חוזר בגילאים</h4>${P(z.echoes)}</div>`))) + `<div class="k-box k-age"><h3>לפי גיל</h3><label><span>הגיל של המטופל</span><input id="kAge" type="number" inputmode="numeric" min="0" max="120"></label><p id="kAgeR" aria-live="polite"></p></div>` + moreGrid(moreOf('foot').filter(d => d.id==='zmanim')) + chartsRow(K.ages.ch);
   else if(v==='back') h = folds(K.maps.map((m,i) => fold(esc(m[0]), `<div class="k-body">${P(m[1])}${chartsRow(m[3])}</div>`)).concat(K.hist.map(x => rb(x))));
   else { const c = K.signs.find(x => x.k===(t==='sign' ? a : lastSign)) || K.signs[0]; lastSign = c.k;
     h = `<div class="k-pills">${K.signs.map(x => chip(H('sign',x.k), x.n, x===c)).join('')}</div>` + folds(c.it.map((i,n) => fold((c.k==='colors' && CSW[i.title] ? `<i class="sw" style="background:${CSW[i.title]}"></i>` : '') + esc(i.title.replace(' — ',', ')), `<div class="k-body">${P(i.body)}${i.emo ? `<h4>ברגש</h4>${P(i.emo)}` : ''}</div>`, {k:c.k+n}))); }
@@ -886,10 +898,11 @@ function footDx(t, a){
 }
 
 /* ===== טיפול והתמחויות ===== */
-const TT = [['#treat','תרשימי טיפול'],['#treat:fert','פריון, הריון ולידה'],['#treat:kids','ילדים']];
+const TT = [['#treat','תרשימי טיפול'],['#treat:more','במפגש'],['#treat:fert','פריון, הריון ולידה'],['#treat:kids','ילדים']];
 function treat(t, a){
   const list = a==='fert' ? K.fert : a==='kids' ? K.kids : null; let h;
-  if(list) h = list.map(x => acc(esc(x[0]), null, `<div class="k-body">${rich(x[1])}</div>`)).join('') + sec('', '') + sec('מצבים ותופעות קשורים', chips(K.conds.filter(c => c.sys===a).map(c => chip(H('cond',c.n), c.n))));
+  if(a==='more') h = moreGrid(moreOf('treat'));
+  else if(list) h = list.map(x => acc(esc(x[0]), null, `<div class="k-body">${rich(x[1])}</div>`)).join('') + sec('', '') + sec('מצבים ותופעות קשורים', chips(K.conds.filter(c => c.sys===a).map(c => chip(H('cond',c.n), c.n))));
   else { const all = Object.entries(K.charts), gen = ['מפת האיברים המלאה','מעגלי זמנים'], put = (n, f, o) => { const l = all.filter(([k,c]) => f(c.g)); return fold(esc(n), `<div class="k-in"><div class="k-charts">${l.map(([k]) => chart(k)).join('')}</div></div>`, Object.assign({n:l.length, k:'ch'+n}, o)); };
     h = folds([put('מפות כלליות', g => gen.includes(g))].concat([...new Set(all.map(x => x[1].g))].filter(g => !gen.includes(g)).map(g => put(g.replace(/ \(.*/,''), x => x===g)))); }
   $('main').innerHTML = seg(TT, a ? '#treat:'+a : '#treat') + h;
@@ -975,12 +988,21 @@ function openShem(a){
   document.body.insertAdjacentHTML('beforeend', `<div id="kBox" class="k-dark" role="dialog" aria-label="${esc(ot ? s[0] : s.n)}"><header><h2>${ot ? s[0] : s.n}</h2><button type="button" class="k-back" data-back style="margin:0">${IC.x}<span>סגירה</span></button></header><div class="k-stage${ot ? ' ot' : ''}">${ot ? otSVG(s, 260) : shemSVG(s)}</div>${ot ? `<div class="k-step"><button type="button" class="k-chip" data-ot="${(i+n-1)%n}">הקודמת</button><button type="button" class="k-chip" data-ot="${(i+1)%n}">הבאה</button></div>` : `<p class="k-cap">${s.b}</p>`}</div>`);
   document.body.style.overflow = 'hidden'; $('kBox').querySelector('button').focus({preventScroll:true}); return true;
 }
+window.KM = () => typeof K==='undefined' ? [] : K.more;
+/* שם: אות ראשונה, אותיות אמצעיות ואחרונה, לפי טבלת האותיות והספירות. השם לא נשמר */
+const LT = 'אבגדהוזחטי,יכלמנסעפצק,קרשתךםןףץץ'.split(','), LW = ['בריאה','יצירה','עשייה'], LS = ['כתר','חכמה','בינה','חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'];
+const letAt = c => LT.flatMap((s,w) => [...s].map((x,i) => x===c ? [LS[i], LW[w]] : null).filter(Boolean));
+const nameHTML = v => { const n = v.replace(/[^א-ת]/g,''); return n ? [...n].map((c,i) => `<div><b>${c}</b><span>${i===0 ? 'המוצא' : i===n.length-1 ? 'התכלית' : 'הכלים'}</span><span>${letAt(c).map(x => x[0]+', '+x[1]).join(' או ')}</span></div>`).join('') : ''; };
+/* גיל: היסוד של התקופה, וההדים שלה */
+const ageHTML = v => { const n = parseFloat(v); if(!(n>=0 && n<=120)) return ''; const m = n%25, e = m<3 ? 'אדמה' : m<12.5 ? 'מים' : m<19.5 ? 'אש' : 'אוויר', h = [n-50,n-25,n+25].filter(x => x>=0 && x<=100); return `גיל ${n}: יסוד ה${e}, ${n<25 ? 'תקופת הגדילה' : 'מחזור המודעות'}. ${h.length>1 ? 'הדים בגילאים' : 'הד בגיל'} ${h.join(', ').replace(/, (\d+)$/,' ו־$1')}, בערך.`; };
+document.addEventListener('input', e => { if(e.target.id==='kAge') $('kAgeR').textContent = ageHTML(e.target.value); if(e.target.id==='kNm') $('kNmR').innerHTML = nameHTML(e.target.value); });
 const deepCard = d => linkCard(H('deep',d.id), d.n, d.d, null, d.s.length);
 function deepView(a){
-  const [id, at] = String(a).split(':'), d = K.deep.concat(K.learn).find(x => x.id===id); if(!d) return false;
+  const [id, at] = String(a).split(':'), d = K.deep.concat(K.learn, K.more).find(x => x.id===id); if(!d) return false;
   if(at != null) d.s.forEach((x,i) => OPEN.delete('dp'+id+i));
   const pg = Object.keys(IT).find(k => IT[k].p===d.p);
-  $('main').innerHTML = back() + `<h2 class="k-h">${esc(d.n)}</h2><p class="k-lead">${esc(d.d)}</p><p class="k-row">${favBtn(H('deep',id), d.n)}</p>` + folds(d.s.map((x,i) => fold(esc(x[0]), `<div class="k-body k-long">${x[1]}</div>`, {k:'dp'+id+i && at==null}))) + (pg ? sec(IT[pg].s ? 'הדף למטופלים' : 'האתר המלא', grid([pageCard(pg)])) : '');
+  $('main').innerHTML = back() + `<h2 class="k-h">${esc(d.n)}</h2><p class="k-lead">${esc(d.d)}</p><p class="k-row">${favBtn(H('deep',id), d.n)}</p>` + folds(d.s.map((x,i) => fold(esc(x[0]), `<div class="k-body k-long">${x[1]}</div>`, {k:'dp'+id+i}))) + (pg && d.p ? sec(IT[pg].s ? 'הדף למטופלים' : 'האתר המלא', grid([pageCard(pg)])) : '');
+  const nm = $('main').querySelector('[data-names]'); if(nm) nm.innerHTML = '<label class="k-nm"><span>שם פרטי</span><input id="kNm" type="text" autocomplete="off"></label><div id="kNmR" class="k-nmr" aria-live="polite"></div>';
   if(at != null){ const e = document.querySelector(`[data-k2="dp${id}${+at}"]`); if(e){ e.open = true; setTimeout(() => e.scrollIntoView({block:'start'}), 60); } } return true;
 }
 /* חיפוש בתוך אוסף התרגילים. נושא פגיעה עצמית מחזיר הודעה בלבד, כמו בשאר האתרים */
@@ -989,7 +1011,7 @@ function toolFind(){
   const q = tq.trim(), r = $('kRes'), m = $('kCats'); if(!r) return; r.hidden = !q; m.hidden = !!q; if(!q){ r.innerHTML = ''; return; }
   const tp = exTopic(q); if(tp && tp.safe){ r.innerHTML = `<div class="k-boxes one">${box(esc(tp.name), P(tp.text))}</div>`; return; }
   const re = exSearchRe(q), hit = s => re.test(s), ids = exSearch(q).filter(i => !exArchived(i)).sort((a,b) => hit(EXR[b].title) - hit(EXR[a].title));
-  const dp = K.deep.concat(K.learn).filter(d => hit(d.n+' '+d.d) || d.s.some(s => hit(s[0]))), tl = Object.keys(WTOOLS).filter(k => hit(WTOOLS[k].name)), tpx = TOPX.filter(x => hit(x[1]));
+  const dp = K.deep.concat(K.learn, moreOf('tools')).filter(d => hit(d.n+' '+d.d) || d.s.some(s => hit(s[0]))), tl = Object.keys(WTOOLS).filter(k => hit(WTOOLS[k].name)), tpx = TOPX.filter(x => hit(x[1]));
   const n = ids.length; r.innerHTML = (dp.length ? sec('תרגולים מלאים', grid(dp.map(deepCard))) : '') + (tl.length || tpx.length ? sec('כלים ונושאים', chips(tpx.map(x => chip(H('cat','top:'+x[0]), x[1])).concat(tl.map(k => chip(H('tool',k), WTOOLS[k].name))))) : '')
     + (n ? sec(n===1 ? 'תרגיל אחד' : n + ' תרגילים', exList(ids.slice(0,40)) + (n>40 ? `<p class="k-lead">מוצגים 40 הראשונים. מילה נוספת תדייק את החיפוש.</p>` : '')) : '') || `<p class="k-lead">לא נמצא תרגיל למילים האלה. אפשר לנסות מילה אחרת, או את החיפוש בכל האתר.</p>`;
 }
@@ -1012,7 +1034,7 @@ function tools(t, a){
       + acc('על הכלי', null, `<div class="k-body">${[['לעומק',w.deep],['מה זה מלמד באבחון',w.dx],['למי מתאים',w.fits],['למי פחות מתאים',w.not],['איך להציג למטופלים',w.present],['איפה',w.where],['באיזו קומה',w.layer]].filter(x => x[1]).map(x => `<h4>${x[0]}</h4>${P(x[1])}`).join('')}</div>`) + sec('','') + (SRC_DEEP[a] ? sec('תרגולים מלאים', grid(SRC_DEEP[a].map(i => deepCard(K.deep.find(d => d.id===i))))) : '')
       + (L ? L.map(x => { const l = ok(x.ids); return l.length ? sec(esc(x.label), exList(l)) : ''; }).join('') + (rest.length ? sec('עוד', exList(rest)) : '') : sec('תרגילים', exList(ids))); return 'detail'; }
   const v = t==='tools' ? a||'' : '', tc = id => linkCard(H('tool',id), WTOOLS[id].name, '', null, toolIds(id).length), cc = (k, n) => linkCard(H('cat',k), n, '', null, catOf(k).ids.length);
-  const h = v==='type' ? grid(EX_STYLES.map(s => cc('st:'+s[0], s[1])).concat(cc('gen:','תרגילים כלליים'))) : v==='src' ? grid(T_SRC.map(tc)) : v==='topic' ? grid(TOPX.map(x => cc('top:'+x[0], x[1])).concat(T_TOP.map(tc))) : v==='learn' ? grid(K.learn.map(deepCard)) + sec('','') + grid([linkCard('#psuk','פסוקים לשינון','ביטחון, אמונה, אהבה, שמחה','',K.verses.reduce((n,g) => n+g[1].length,0)), linkCard('#strong','משפטי חיזוק','משפט אחד ליום או לשבוע','',K.strong.g.reduce((n,g) => n+g[1].length,0)), linkCard('#shem','שמות ואותיות','שם הוי״ה בניקוד, והאלף בית האשורי',''), linkCard('#yoman','יומן התרגול','שאלות להתבוננות, לפי תאריך','')]) : v==='deep' ? `<p class="k-lead">הטקסט השלם של התרגולים, כמו בדפי הכלים. כל חלק נפתח בלחיצה.</p>` + grid([linkCard('#nsh','לנשום על מסך מלא','עיגול נשימה, עם זמנים שאפשר לכוון'), linkCard('#nsh:clock','שעון','להביט במחוג השניות ולהאט')]) + sec('','') + grid(K.deep.map(deepCard))
+  const h = v==='type' ? grid(EX_STYLES.map(s => cc('st:'+s[0], s[1])).concat(cc('gen:','תרגילים כלליים'))) : v==='src' ? grid(T_SRC.map(tc)) : v==='topic' ? grid(TOPX.map(x => cc('top:'+x[0], x[1])).concat(T_TOP.map(tc))) : v==='learn' ? grid(K.learn.concat(moreOf('tools')).map(deepCard)) + sec('','') + grid([linkCard('#psuk','פסוקים לשינון','ביטחון, אמונה, אהבה, שמחה','',K.verses.reduce((n,g) => n+g[1].length,0)), linkCard('#strong','משפטי חיזוק','משפט אחד ליום או לשבוע','',K.strong.g.reduce((n,g) => n+g[1].length,0)), linkCard('#shem','שמות ואותיות','שם הוי״ה בניקוד, והאלף בית האשורי',''), linkCard('#yoman','יומן התרגול','שאלות להתבוננות, לפי תאריך','')]) : v==='deep' ? `<p class="k-lead">הטקסט השלם של התרגולים, כמו בדפי הכלים. כל חלק נפתח בלחיצה.</p>` + grid([linkCard('#nsh','לנשום על מסך מלא','עיגול נשימה, עם זמנים שאפשר לכוון'), linkCard('#nsh:clock','שעון','להביט במחוג השניות ולהאט')]) + sec('','') + grid(K.deep.map(deepCard))
     : v==='mid' ? sec('יסודות', grid(ELO.map(e => cc('el:'+e, ELN[e])))) + sec('ספירות', grid(SEFN.map(s => cc('sf:'+s, s)))) : grid(EX_SITS.map(s => cc('sit:'+s[0], s[1])));
   $('main').innerHTML = `<label class="k-search k-q">${IC.search}<input id="kQ" type="search" autocomplete="off" placeholder="חיפוש תרגיל, כלי או נושא" aria-label="חיפוש בתרגילים"></label><div id="kRes" hidden></div><div id="kCats">` + sec('אוסף התרגילים', seg(TV, v ? '#tools:'+v : '#tools') + h, v==='deep' || v==='learn' ? '' : 'k-cats') + chips([chip(H('cat','arch'), 'ארכיון, ' + EX_ARCHIVE.size + ' תרגילים')]) + '</div>';
   $('kQ').value = tq; toolFind();
@@ -1072,13 +1094,15 @@ async function show(){
   if(t==='nsh'){ if(prev===null || !$('main').firstChild){ $('main').innerHTML = homeHTML(); $('shell').classList.add('k-ishome'); $('shell').dataset.a = 'home'; prev = 'home'; homeFill(); } openNsh(a); return; }
   if(t==='shem' && a){ try{ await needK(); if(me===run){ if(prev!=='shem'){ learnView('shem'); prev = prev || 'tools:learn'; } if(!openShem(a)) location.replace('#shem'); } }catch(e){ fail(); } return; }
   const was = $('kBox'); closeChart(); if(was && prev===raw) return;
-  const k = MENU.some(m => m.k===t) ? t : PART[t] || 'home'; const from = prev; prev = raw;
+  let k = MENU.some(m => m.k===t) ? t : PART[t] || 'home';
+  if(t==='deep'){ try{ await needK(); }catch(e){} if(me!==run) return; const d = window.KM && KM().find(x => x.id===String(a).split(':')[0]); if(d) k = d.a; }
+  const from = prev; prev = raw;
   document.querySelectorAll('#dsNav [data-k],#dsTabbar [data-k]').forEach(b => (b.dataset.k===k || (b.dataset.k==='more' && ['elements','cond','treat','patients','mine'].includes(k))) ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'));
   const name = MENU.find(m => m.k===k).n; $('dsTitle').textContent = k==='home' ? '' : name; document.title = k==='home' ? 'כתר' : name + ' | כתר'; $('shell').classList.toggle('k-ishome', k==='home');
   $('shell').dataset.a = t==='el' && ELN[a] ? a : t==='sef' ? 'elements' : k; let how = '';
   if(k!=='home') br = null;
   if(k==='home'){ hSel = null; $('main').innerHTML = homeHTML(); await homeFill(); if(me!==run) return; }
-  else { try{ if(k!=='patients' && k!=='more' && k!=='mine') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = VIEW[k](t, a) || ''; fillEx(); if(/^(organ|cond|sef|el|deep|tool|ex|bg|cat|topic)$/.test(t) && a){ const e = t==='ex' ? EXR[a] : t==='el' ? {title:'יסוד ה'+ELN[a]} : t==='sef' ? {title:'ספירת '+a} : null, hd = $('main').querySelector('.k-h'); const n = e ? e.title : hd && hd.textContent; if(n) seen('#'+raw, n); } }
+  else { try{ if(k!=='patients' && k!=='more' && k!=='mine') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = (t==='deep' ? VIEW.tools : VIEW[k])(t, a) || ''; fillEx(); if(/^(organ|cond|sef|el|deep|tool|ex|bg|cat|topic)$/.test(t) && a){ const e = t==='ex' ? EXR[a] : t==='el' ? {title:'יסוד ה'+ELN[a]} : t==='sef' ? {title:'ספירת '+a} : null, hd = $('main').querySelector('.k-h'); const n = e ? e.title : hd && hd.textContent; if(n) seen('#'+raw, n); } }
   if(k==='elements' && t!=='bg' && !(t==='sef' || a==='sef')) $('shell').dataset.a = lastEl; if(t==='sef' || a==='sef'){ const s = K.sefs.find(x => x.name===lastSef); $('shell').dataset.a = ELH[s.el] || 'elements'; }
   $('kFloat').dataset.d = k==='home' ? '' : 1; float();
   if(!fwd && pos[raw] != null){ const d = document.querySelectorAll('#main details'), o = opn[raw]||[]; if(d.length===o.length) d.forEach((x,i) => { x.open = o[i]; }); scrollTo(0, pos[raw]); return; }
@@ -1141,7 +1165,7 @@ function docs(){
   Object.entries(K.charts).forEach(([k,c]) => { add(c.t, 'תרשים · '+c.g, plain(c.st), H('chart',k)); L[L.length-1].key = k; });
   Object.keys(WTOOLS).forEach(k => { if(k==='tool-maslul') return; const w = WTOOLS[k]; add(w.name, 'כלי', [w.lead,w.deep,w.dx,w.fits,w.not,w.present], H('tool',k)); });
   K.deep.forEach(d => d.s.forEach((x,i) => add(x[0], 'תרגול מלא · '+d.n, plain(x[1]), H('deep',d.id+':'+i))));
-  K.learn.forEach(d => d.s.forEach((x,i) => add(x[0], 'לימוד · '+d.n, plain(x[1]), H('deep',d.id+':'+i))));
+  K.learn.concat(K.more).forEach(d => d.s.forEach((x,i) => add(x[0], (d.a ? '' : 'לימוד · ')+d.n, plain(x[1]), H('deep',d.id+':'+i))));
   K.verses.forEach(g => g[1].forEach(v => add(v[1], 'פסוק · '+g[0], v[0]+' '+v[0].replace(/[\u0591-\u05c7]/g,''), '#psuk')));
   K.strong.g.forEach(g => add(g[0], 'משפטי חיזוק', g[1], '#strong'));
   K.shem.forEach(s => add('שם הוי״ה, '+s.n, 'שמות ואותיות', s.b, H('shem',s.k)));

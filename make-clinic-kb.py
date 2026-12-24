@@ -67,6 +67,7 @@ walk('מיפוי כאב', 'בכף הרגל', '', list(K['pain'].values())); walk
 walk('טיפול', 'פריון, הריון ולידה', '', K['fert']); walk('טיפול', 'ילדים', '', K['kids']); walk('רקע', 'רפלקסולוגיה', '', K['hist'])
 for b in K['bg']: walk('רקע', b[0], '', b[1:])
 for d in K['deep'] + K['learn']: walk('תרגול מלא' if d in K['deep'] else 'לימוד', d['n'], '', d['s'])
+for d in K['more']: walk({'foot':'אבחון','treat':'במפגש','elements':'יסודות וספירות','tools':'לימוד'}[d['a']], d['n'], '', d['s'])
 for g in K['verses']: add('פסוקים', plain(g[0])[0], '', [f'{v[0]} ({v[1]})' for v in g[1]])
 for g in K['strong']['g']: add('משפטי חיזוק', g[0], '', g[1])
 for g in K['yoman']: add('יומן התרגול', g[0], '', g[1])
