@@ -131,7 +131,7 @@
   html += (window.ptSave ? ptSave.html({title:'לשמור את האבחון', text:'האבחון שמור בטלפון הזה, ואפשר לחזור אליו דרך אותו לינק.', pdf:true, pdfFirst:true}) : '');
   if(list.length > 1) html += '<div class="card prev"><h3 style="font-family:\'Frank Ruhl Libre\',serif;font-weight:500;font-size:1.15rem;margin:0 0 4px;color:var(--forest)">אבחונים קודמים</h3><div class="list">' +
     list.map(function(x){ return '<a href="#p=' + encodeURIComponent(x.key) + '"><span>' + esc(x.d || 'אבחון') + (x.key === cur.key ? ' · פתוח עכשיו' : '') + '</span><small>›</small></a>'; }).join('') + '</div></div>';
-  html += '<footer>יובל שניר · רפלקסולוג ומטפל הוליסטי · <a href="https://yuvalsnir.co.il/" target="_blank" rel="noopener">yuvalsnir.co.il</a></footer>';
+  html += '<footer class="pt-foot1">יובל שניר · רפלקסולוג ומטפל הוליסטי · <a href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" dir="ltr">yuvalsnir.co.il</a></footer>';
   main.innerHTML = html;
   addEventListener('hashchange', function(){ location.reload(); });
 })();

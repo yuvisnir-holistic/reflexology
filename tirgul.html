@@ -197,7 +197,12 @@
     main.innerHTML = '<div class="card empty"><p>עוד לא נשמר כאן תרגול.<br>פותחים את הלינק שקיבלת בוואטסאפ, והתרגול יישמר בטלפון.</p></div>';
     return;
   }
-  var note = String(cur.m || ''), myQs = null;
+  var note = String(cur.m || ''), myQs = null, linkProgs = [], linkHist = [];
+  /* תוספת מהקליניקה (24.12.2026): התוכניות לבית שנשלחו, והתרגילים מהשבועות הקודמים */
+  if(note.indexOf('\u001D') >= 0){ var tl = note.split('\u001D'); note = tl[0];
+    linkProgs = String(tl[1]||'').split(',').filter(function(x){ return /^[a-z0-9-]+\.html$/.test(x); });
+    linkHist = String(tl[2]||'').split(';').map(function(r){ var q = r.split('~'); if(q.length < 3) return null; var ds = q[1] || '';
+      return {k:+q[0]||0, s: ds.length===6 ? '20'+ds.slice(0,2)+'-'+ds.slice(2,4)+'-'+ds.slice(4,6) : '', i: q[2].split(',').filter(Boolean), key:'h'+q[0]}; }).filter(Boolean); }
   if(note.indexOf('\u001E') >= 0){ var sp = note.split('\u001E'); note = sp[0]; myQs = sp.slice(1).join('').split('\u001F').filter(function(q){ return q.trim(); }); }
   var name = cur.n || '';
   var hasSum = !!note.trim(), base = hasSum ? 'הסיכום והתרגול' : 'התרגול';
@@ -210,7 +215,24 @@
   var done = load(DONE, {}); var dk = cur.key;
   done[dk] = done[dk] || {};
 
-  var html = '<div class="grid">';
+  /* התוכניות שלי: מה שנשלח עם הלינק, ומה שכבר נפתח בטלפון הזה */
+  var PG = {'yesodot.html':['הכרת היסודות','leaf'],'midot.html':['עבודת המידות','tree'],'tavnit-hitbonenut.html':['תבנית ההתבוננות','eye'],
+    'neshama-neshima-10-weeks.html':['נשמה ונשימה','wind'],'neshama-neshima-7-weeks.html':['נשמה ונשימה','wind'],'shvil-hapiyus-8-weeks.html':['שביל הפיוס','path'],'shvil-hapiyus-8-weeks-plain.html':['שביל הפיוס','path'],
+    'yoman-hashkata-original.html':['יומן השקטה','pen'],'yoman-hashkata.html':['יומן השקטה','pen'],'gradual-breathing-exercise.html':['תרגיל נשימה הדרגתי','wind'],'arbaim-yom.html':['ארבעים יום','sprout'],'arbaim-yom-chiloni.html':['ארבעים יום','sprout']};
+  var myP = linkProgs.slice();
+  try{ var has = function(k){ var v = localStorage.getItem(k); return v && v !== '{}' && v !== '[]' && v !== 'null'; }, pre = function(p){ for(var n = 0; n < localStorage.length; n++){ if((localStorage.key(n)||'').indexOf(p) === 0) return true; } return false; };
+    if(has('yesodot-journey-v1')) myP.push('yesodot.html'); if(has('midot-journey-v1')) myP.push('midot.html');
+    if(pre('nn10:')) myP.push('neshama-neshima-10-weeks.html'); if(pre('nn7:')) myP.push('neshama-neshima-7-weeks.html');
+    if(pre('sp8:')) myP.push('shvil-hapiyus-8-weeks.html'); if(pre('sp8n:')) myP.push('shvil-hapiyus-8-weeks-plain.html');
+    var ay = JSON.parse(localStorage.getItem('arbaim-yom-v1')||'null'); if(ay && ay.start) myP.push('arbaim-yom.html'); }catch(e){}
+  var seenP = {}; myP = myP.filter(function(f){ if(!PG[f]) return false; var nm = PG[f][0]; if(seenP[nm]) return false; seenP[nm] = 1; return true; });
+  var ICN = {leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+    tree:'<path d="M12 22v-7"/><path d="M9 9a3 3 0 1 1 6 0 3 3 0 1 1 1 5.8H8A3 3 0 1 1 9 9Z"/>', eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    wind:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>', path:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+    pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>', sprout:'<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>'};
+  var html = myP.length ? '<nav class="tg-progs" aria-label="התוכניות שלי"><span class="tg-progs-h">התוכניות שלי</span><div class="tg-progs-l">' + myP.map(function(f){ var g = PG[f];
+      return '<a href="' + f + '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICN[g[1]] + '</svg>' + esc(g[0]) + '</a>'; }).join('') + '</div></nav>' : '';
+  html += '<div class="grid">';
   function linkify(t){ return esc(t).replace(/(https?:\/\/[^\s<]+[^\s<.,!?:;)\]'"])/g, function(u){ return '<a href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') + '</a>'; }); }
   /* סיכום המפגש: פתוח בפעם הראשונה שהדף נפתח, ואחר כך מקופל, כדי שהתרגול יהיה קרוב */
   function inl(t){ return linkify(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'); }
@@ -253,11 +275,12 @@
   if(qs.length) html += '<div class="card qs"><span class="eye">רגע של התבוננות</span><h3>לרישום, ולהביא למפגש הבא</h3><p class="intro">אפשר לכתוב לעצמכם במחברת או בטלפון, ולהביא את הדברים למפגש הבא.</p>' + qs.map(function(q){ return '<p class="q">' + esc(q) + '</p>'; }).join('') + '</div>';
 
   /* תרגילים ממפגשים קודמים: מקופל, החדש למעלה, בלי המפגש הפתוח עכשיו (24.12.2026) */
-  var prev = progs.filter(function(x){ return x.key !== cur.key && (x.i || []).length; })
+  var seenK = {}; progs.forEach(function(x){ if(x.k) seenK[x.k] = 1; });
+  var prev = progs.concat(linkHist.filter(function(x){ return !seenK[x.k]; })).filter(function(x){ return x.key !== cur.key && x.k !== cur.k && (x.i || []).length; })
     .sort(function(a, b){ return ((+b.k||0) - (+a.k||0)) || String(b.s||'').localeCompare(String(a.s||'')); });
   if(prev.length){
     html += '<section class="tg-prev" aria-labelledby="tgPrevH"><h2 class="sec-h" id="tgPrevH">תרגילים ממפגשים קודמים</h2>' +
-      '<p class="tg-prev-sub">אפשר לחזור לתרגילים קודמים, בקצב שמתאים לכם. כאן מופיעים המפגשים שנשמרו בטלפון הזה.</p>' +
+      '<p class="tg-prev-sub">אפשר לחזור לתרגילים קודמים, בקצב שמתאים לכם.</p>' +
       prev.map(function(x){
         var xs = (x.i || []).map(function(id){ return (typeof EXR !== 'undefined' && EXR[id]) ? EXR[id] : null; }).filter(Boolean);
         var lbl = (x.k ? 'מפגש ' + x.k : 'תרגול') + (x.s ? ' · ' + heDate(x.s) : '');
@@ -265,12 +288,12 @@
           '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="tg-ps-b">' +
           xs.map(function(e){ return '<details class="tg-pe"><summary><span>' + esc(e.title) + '</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>' +
             (e.why ? '<p class="why">' + esc(e.why) + '</p>' : '') + '<p class="txt">' + esc(e.text) + '</p></details>'; }).join('') +
-          '<a class="tg-ps-open" href="#p=' + encodeURIComponent(x.key) + '">לפתוח את כל הדף של המפגש הזה</a></div></details>';
+          (x.key.charAt(0) === 'h' && !progs.some(function(y){ return y.key === x.key; }) ? '' : '<a class="tg-ps-open" href="#p=' + encodeURIComponent(x.key) + '">לפתוח את כל הדף של המפגש הזה</a>') + '</div></details>';
       }).join('') + '</section>';
   }
   html += (window.ptSave ? ptSave.html({title:'שיהיה קרוב אליכם', text:'התרגול כבר שמור בטלפון הזה. אפשר להוסיף אותו למסך הבית, כמו אפליקציה.', pdf:true}) : '');
 
-  html += '<footer><p class="nm">יובל שניר</p><span>רפלקסולוג ומטפל הוליסטי</span><br><a href="https://yuvalsnir.co.il/" target="_blank" rel="noopener">yuvalsnir.co.il</a></footer>';
+  html += '<footer class="pt-foot1">יובל שניר · רפלקסולוג ומטפל הוליסטי · <a href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" dir="ltr">yuvalsnir.co.il</a></footer>';
   main.innerHTML = html;
 
   main.addEventListener('click', function(ev){
@@ -339,6 +362,13 @@ html:not([data-pt="night"]) body button.btn.ghost:not(#x):not(#y){color:var(--ys
 
 /* בלי רווח ריק מתחת לפוטר (24.12.2026) */
 html[data-pt] body main#main:not(#x){padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
+
+/* התוכניות שלי */
+.tg-progs{background:var(--pt-card,#fff);border:1px solid var(--pt-border,#E6E1D5);border-radius:16px;padding:12px 14px;margin:0 0 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tg-progs-h{font-size:.92rem;color:var(--pt-muted,#5A6762);font-weight:600}
+.tg-progs-l{display:flex;flex-wrap:wrap;gap:8px}
+.tg-progs a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ys-acc,#1E4744) 35%,var(--pt-border,#E6E1D5));color:var(--ys-acc,var(--pt-primary,#1E4744));text-decoration:none!important;font-weight:600;font-size:.95rem;background:color-mix(in srgb,var(--ys-acc,#1E4744) 6%,#fff)}
+@media print{.tg-progs{display:none!important}}
 </style>
 <script id="pq-pt-js">
 (function(){
