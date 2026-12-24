@@ -114,6 +114,8 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 /* האתר המאוחד */
 :root{--nav-w:13.4rem}
 .shell{max-width:63rem}
+/* "רחב" בהגדרות: בדיוק באמצע בין הצר לבין כל רוחב המסך */
+@media (min-width:761px){html[data-ds-w="wide"] .shell{max-width:calc((63rem + 100vw - var(--nav-w))/2)}}
 .ds-nav{padding:1rem .95rem}
 .ds-nav :is(button,a):focus-visible{outline-offset:-2px}
 @media screen and (min-width:761px){html:not(.nf-off) body .nf-tgl{right:calc(var(--nav-w) - 50px)!important}}
