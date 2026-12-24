@@ -128,12 +128,11 @@
         '<div class="body">' + (e.why ? '<p class="why"><b>למה: </b>' + esc(e.why) + '</p>' : '') + '<p class="txt">' + esc(e.text) + '</p></div></details>';
     });
   }
-  html += '<div class="card save"><h3>לשמור את האבחון</h3><p>האבחון נשמר בדפדפן של הטלפון הזה, ואפשר לחזור אליו דרך אותו לינק. אפשר גם לשמור אותו כקובץ.</p><div class="btns"><button type="button" class="btn ghost" id="pdf">שמירה כ־PDF</button></div></div>';
+  html += (window.ptSave ? ptSave.html({title:'לשמור את האבחון', text:'האבחון שמור בטלפון הזה, ואפשר לחזור אליו דרך אותו לינק.', pdf:true, pdfFirst:true}) : '');
   if(list.length > 1) html += '<div class="card prev"><h3 style="font-family:\'Frank Ruhl Libre\',serif;font-weight:500;font-size:1.15rem;margin:0 0 4px;color:var(--forest)">אבחונים קודמים</h3><div class="list">' +
     list.map(function(x){ return '<a href="#p=' + encodeURIComponent(x.key) + '"><span>' + esc(x.d || 'אבחון') + (x.key === cur.key ? ' · פתוח עכשיו' : '') + '</span><small>›</small></a>'; }).join('') + '</div></div>';
   html += '<footer>יובל שניר · רפלקסולוג ומטפל הוליסטי · <a href="https://yuvalsnir.co.il/" target="_blank" rel="noopener">yuvalsnir.co.il</a></footer>';
   main.innerHTML = html;
-  document.getElementById('pdf').onclick = function(){ document.querySelectorAll('details.ex').forEach(function(d){ d.open = true; }); setTimeout(function(){ window.print(); }, 50); };
   addEventListener('hashchange', function(){ location.reload(); });
 })();
 </script>
@@ -163,6 +162,9 @@ html:not([data-pt="night"]) body .bm-btn.ghost:not(#x):not(#y){color:var(--ys-ac
 html:not([data-pt="night"]) body button.btn:not(.ghost):not(#x):not(#y){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important}
 html:not([data-pt="night"]) body button.btn.ghost:not(#x):not(#y){color:var(--ys-acc)!important;border-color:color-mix(in srgb, var(--ys-acc) 45%, #fff)!important}
 
+
+/* בלי רווח ריק מתחת לפוטר (24.12.2026) */
+html[data-pt] body main#main:not(#x){padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))!important}
 </style>
 <script id="pq-pt-js">
 (function(){

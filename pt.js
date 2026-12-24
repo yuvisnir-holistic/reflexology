@@ -134,6 +134,83 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
     var nav = document.getElementById('ysNav'); if(nav){ var fit = function(){ de.style.setProperty('--pt-navh', nav.offsetHeight + 'px'); }; fit(); if(window.ResizeObserver) new ResizeObserver(fit).observe(nav); }
   }
   function ready(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){ de.classList.add('pt-ready'); }, 40); }); }); }
-  setTimeout(function(){ de.classList.add('pt-ready'); }, 1500);
+  /* רשת איטית: הדף נחשף רק אחרי שהמעטפת נבנתה (קובץ התרגילים הגדול יכול לעכב את הטעינה), עם רשת ביטחון של 8 שניות */
+  setTimeout(function(){ de.classList.add('pt-ready'); }, 8000);
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ try{ mount(); }finally{ ready(); } }); else { try{ mount(); }finally{ ready(); } }
+})();
+
+/* ===== שמירה למסך הבית ושמירה כ־PDF (24.12.2026) =====
+   כרטיס שקט לפני הפוטר. בתוכניות (דפים עם footer.ys-sign) נוסף לבד, עם "לא עכשיו" שנזכר בטלפון,
+   ונשאר זמין בגלגל ההגדרות. באבחון ובתרגול הדף קורא ל־ptSave.html({pdf:true,...}) בעצמו. במצב אפליקציה (מסך הבית) אין הצעה להוספה. */
+(function(){
+  if (window.ptSave) return;
+  var de = document.documentElement;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inApp = /FBAN|FBAV|Instagram|WhatsApp|Line\//i.test(navigator.userAgent);
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var deferred = null;
+  addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
+  var HIDE = 'pt-home-hide:' + location.pathname.replace(/.*\//,'');
+  function hidden(){ try{ return localStorage.getItem(HIDE) === '1'; }catch(e){ return false; } }
+  var css = document.createElement('style'); css.id = 'pt-save-css';
+  css.textContent = `
+.pt-save{background:var(--pt-card,#fff);border:1px solid var(--pt-border,#E6E1D5);border-radius:18px;padding:18px 20px;margin:18px 0 10px;text-align:right;font-family:'Assistant',system-ui,sans-serif;color:var(--pt-ink,#1F2E29)}
+.pt-save h3{margin:0 0 4px;font:600 1.12rem 'Assistant',system-ui,sans-serif;color:var(--pt-ink,#1F2E29)}
+.pt-save p{margin:0 0 12px;font-size:.98rem;line-height:1.55;color:var(--pt-muted,#5A6762)}
+.pt-save .pt-sv-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pt-save{--sv:var(--ys-acc,var(--pt-primary,#1E4744))}
+.pt-save button{font:600 .98rem 'Assistant',system-ui,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;cursor:pointer;border:1.5px solid var(--sv);background:var(--sv);color:#fff}
+.pt-save button.gh{background:transparent;color:var(--sv)}
+.pt-save button.tx{border:0;background:none;color:var(--pt-muted,#5A6762);padding:0 10px;font-weight:500}
+.pt-save .pt-sv-how{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--pt-box,#F4F1EA);font-size:.95rem;line-height:1.6}
+.pt-save .pt-sv-how.show{display:block}
+.pt-save .pt-sv-how ol{margin:6px 0 0;padding-inline-start:20px}
+.pt-save .pt-sv-note{margin:10px 0 0;font-size:.88rem}
+.pt-home-link{display:block;width:100%;margin-top:10px;min-height:42px;border-radius:999px;border:1.5px solid var(--pt-border,#E6E1D5);background:transparent;color:var(--pt-ink,#1F2E29);font:600 15px 'Assistant',system-ui,sans-serif;cursor:pointer}
+.pt-save.pt-save-auto{box-sizing:border-box;width:calc(100% - 32px);max-width:820px;margin:22px auto 12px}
+@media print{.pt-save,.pt-home-link{display:none!important}}
+`;
+  (document.head || de).appendChild(css);
+  function howHTML(){
+    return '<div class="pt-sv-how" role="region" aria-label="איך מוסיפים למסך הבית">' + (ios
+      ? 'באייפון, בספארי:<ol><li>לוחצים על כפתור השיתוף, הריבוע עם החץ למעלה.</li><li>בוחרים "הוספה למסך הבית".</li><li>לוחצים "הוספה". האייקון יופיע במסך הבית.</li></ol>'
+      : 'באנדרואיד, בכרום:<ol><li>לוחצים על שלוש הנקודות למעלה.</li><li>בוחרים "הוספה למסך הבית" או "התקנת אפליקציה".</li><li>מאשרים. האייקון יופיע במסך הבית.</li></ol>')
+      + (inApp || ios ? '<p class="pt-sv-note">אם הדף נפתח בתוך וואטסאפ, קודם פותחים אותו ב' + (ios ? 'ספארי' : 'כרום') + ' (בתפריט של וואטסאפ).</p>' : '') + '</div>';
+  }
+  /* o: {title, text, pdf, pdfFirst, dismiss} */
+  function html(o){ o = o || {};
+    var home = !standalone, pdf = !!o.pdf;
+    if(!home && !pdf) return '';
+    var hb = home ? '<button type="button" class="' + (o.pdfFirst ? 'gh' : '') + '" data-pt-home>הוספה למסך הבית</button>' : '';
+    var pb = pdf ? '<button type="button" class="' + (o.pdfFirst || !home ? '' : 'gh') + '" data-pt-pdf>הדפסה או שמירה כ־PDF</button>' : '';
+    var title = o.title || 'שיהיה קרוב אליכם';
+    var text = o.text || (home ? 'כדי לחזור לכאן בקלות, אפשר להוסיף את העמוד למסך הבית.' : '');
+    if(pdf) text += (text ? ' ' : '') + 'בשמירה כ־PDF ייפתח חלון הדפסה, ושם אפשר לבחור לשמור כקובץ.';
+    return '<section class="pt-save" aria-label="' + title + '"><h3>' + title + '</h3><p>' + text + '</p><div class="pt-sv-btns">' + (o.pdfFirst ? pb + hb : hb + pb)
+      + (o.dismiss && home ? '<button type="button" class="tx" data-pt-dismiss>לא עכשיו</button>' : '') + '</div>' + (home ? howHTML() : '') + '</section>';
+  }
+  function openHow(card){ if(deferred){ var d = deferred; deferred = null; d.prompt(); return; } var h = card && card.querySelector('.pt-sv-how'); if(h){ h.classList.toggle('show'); if(h.classList.contains('show')) h.scrollIntoView({behavior:'smooth', block:'nearest'}); } }
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest && ev.target.closest('[data-pt-home],[data-pt-pdf],[data-pt-dismiss],.pt-home-link'); if(!b) return;
+    var card = b.closest('.pt-save');
+    if(b.hasAttribute('data-pt-pdf')){ document.querySelectorAll('details').forEach(function(d){ if(!d.closest('.tg-prev')) d.open = true; }); setTimeout(function(){ window.print(); }, 60); return; }
+    if(b.hasAttribute('data-pt-dismiss')){ try{ localStorage.setItem(HIDE, '1'); }catch(e){} if(card) card.remove(); return; }
+    if(b.classList.contains('pt-home-link')){ var p = b.closest('.pt-panel'); if(p) p.classList.remove('open');
+      card = document.querySelector('.pt-save'); if(!card){ card = insertAuto(true); } if(card){ card.scrollIntoView({behavior:'smooth', block:'center'}); var hw = card.querySelector('.pt-sv-how'); if(deferred) openHow(card); else if(hw) hw.classList.add('show'); } return; }
+    openHow(card);
+  }, true);
+  function insertAuto(force){
+    if(standalone || document.querySelector('.pt-save')) return document.querySelector('.pt-save');
+    if(!force && (window.PT_SAVE_AUTO === false || hidden())) return null;
+    var f = document.querySelector('footer.ys-sign'); if(!f) return null;
+    f.insertAdjacentHTML('beforebegin', html({dismiss: !force}).replace('class="pt-save"', 'class="pt-save pt-save-auto"'));
+    return document.querySelector('.pt-save');
+  }
+  window.ptSave = { html: html, insert: insertAuto, standalone: standalone };
+  /* קישור קבוע בגלגל ההגדרות */
+  if(!standalone){ var mo = new MutationObserver(function(){ document.querySelectorAll('.pt-panel').forEach(function(p){ if(!p.classList.contains('open')) return; var l = p.querySelector('.pt-home-link'); if(l && l === p.lastElementChild) return; if(l) p.appendChild(l); else p.insertAdjacentHTML('beforeend', '<button type="button" class="pt-home-link">הוספה למסך הבית</button>'); }); });
+    function watch(){ mo.observe(document.body, {subtree:true, attributes:true, attributeFilter:['class'], childList:true}); }
+    if(document.body) watch(); else document.addEventListener('DOMContentLoaded', watch); }
+  function auto(){ if(window.PT_SAVE_AUTO === false) return; var n = 0; (function t(){ if(insertAuto() || ++n > 12) return; setTimeout(t, 250); })(); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
 })();
