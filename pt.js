@@ -8,7 +8,7 @@
   window.YS_FONT_SIZES = [['1','רגיל',1]];
   /* גודל הטקסט כמו בקליניקה, ונשמר בנפרד (pt-font), כדי שבחירה כאן לא תשנה את הגודל באתרים האחרים */
   var mobQ = window.matchMedia ? matchMedia('(max-width:760px)') : {matches:false};
-  var FS = function(){ return (mobQ.matches && window.PT_FS_SAME===false) ? [['1','רגיל'],['2','גדול'],['3','גדול מאוד']] : [['0','קטן'],['1','רגיל'],['2','גדול']]; };
+  var FS = function(){ return [['0','קטן'],['1','רגיל'],['2','גדול']]; };
   function getF(){ var v; try{ v = localStorage.getItem('pt-font'); }catch(e){} v = /^[0-3]$/.test(v||'') ? v : '1'; if(mobQ.matches && window.PT_FS_SAME===false && v==='0') v = '1'; if((!mobQ.matches || window.PT_FS_SAME!==false) && v==='3') v = '2'; return v; }
   function setF(v){ try{ localStorage.setItem('pt-font', v); }catch(e){} de.setAttribute('data-pt-fs', v); }
   de.setAttribute('data-pt-fs', getF());

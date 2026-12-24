@@ -5302,7 +5302,7 @@ document.getElementById('tabnav').addEventListener('click', e=>{ if(e.target.clo
   function paint(){
     const bg = Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds')) || 'beige';
     $('dsPanel').innerHTML = '<p class="ds-sheet-title">הגדרות</p>'
-      + seg('גודל כתב','font', mob() ? [['1','רגיל'],['2','גדול'],['3','גדול מאוד']] : [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font') || '1')
+      + seg('גודל כתב','font', [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font') || '1')
       + (mob() ? '' : seg('רוחב המסך','w',[['narrow','צר'],['wide','רחב']], de.getAttribute('data-ds-w') || 'narrow'))
       + seg('רקע','bg',[['white','לבן'],['beige','קרם'],['forest','כהה']], bg)
       + (mob() ? '<p class="ds-label">אתרים</p><div class="ds-row"><a class="ds-btn ds-outline" href="clinic.html" target="_top">הקליניקה</a><a class="ds-btn ds-outline" href="reflexology.html">רפלקסולוגיה</a></div>' : '');

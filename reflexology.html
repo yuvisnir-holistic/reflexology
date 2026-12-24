@@ -2449,7 +2449,7 @@ document.addEventListener('click', e => {
   const BG = {beige:'cream', white:'white', forest:'forest'}; let from = null;
   const row = (lbl, s, opts, cur) => '<p class="ds-label">'+lbl+'</p><div class="ds-seg" role="group" aria-label="'+lbl+'">'+opts.map(([k,l]) => '<button type="button" data-s="'+s+'" data-v="'+k+'" aria-pressed="'+(k===cur)+'">'+l+'</button>').join('')+'</div>';
   function paint(){ $('dsPanel').innerHTML = '<p class="ds-sheet-title">הגדרות</p>'
-      + row('גודל כתב','font', mob() ? [['1','רגיל'],['2','גדול'],['3','גדול מאוד']] : [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font')||'1')
+      + row('גודל כתב','font', [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font')||'1')
       + (mob() ? '' : row('רוחב המסך','w',[['narrow','צר'],['wide','רחב']], de.getAttribute('data-ds-w')||'narrow'))
       + row('רקע','bg',[['white','לבן'],['beige','קרם'],['forest','כהה']], Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds'))||'beige')
       + (mob() ? '<p class="ds-label">אתרים</p><div class="ds-row"><a class="ds-btn" href="clinic.html">הקליניקה</a><a class="ds-btn" href="body-map.html">מפת הגוף</a></div>' : ''); }
