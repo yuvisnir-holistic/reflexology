@@ -162,6 +162,7 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
 .pt-save .pt-sv-in{padding-top:8px}
 .pt-save .pt-sv-b{margin:10px 0 2px!important;font-weight:600;color:var(--pt-ink,#1F2E29)!important}
 .pt-save .pt-sv-n{margin:0 0 4px!important;font-size:.92rem}
+.pt-save ol + .pt-sv-n{margin-top:10px!important}
 .pt-save h3{margin:0;font:600 1.12rem 'Assistant',system-ui,sans-serif;color:var(--pt-ink,#1F2E29)}
 .pt-save p{margin:0 0 12px;font-size:.98rem;line-height:1.55;color:var(--pt-muted,#5A6762)}
 .pt-save .pt-sv-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -178,19 +179,31 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
 .pt-save .pt-sv-os ol{margin:4px 0 0;padding-inline-start:20px}
 .pt-save .pt-sv-os li{margin:0 0 4px}
 /* פוטר קטן בשורה אחת בכל הדפים למטופלים (24.12.2026) */
-html[data-pt] footer.ys-sign:not(#x):not(#y),html[data-pt] footer.pt-foot1:not(#x):not(#y){display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))!important;margin:8px 0 0!important;font:400 .8rem/1.4 'Assistant',system-ui,sans-serif!important;color:var(--pt-muted,#5A6762)!important;text-align:center;background:transparent!important;border-top:1px solid var(--pt-border,#E6E1D5)!important}
+html[data-pt] footer.ys-sign:not(#x):not(#y),html[data-pt] footer.pt-foot1:not(#x):not(#y){display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))!important;margin:8px auto 0!important;max-width:852px!important;box-sizing:border-box;font:400 .8rem/1.4 'Assistant',system-ui,sans-serif!important;color:var(--pt-muted,#5A6762)!important;text-align:center;background:transparent!important;border-top:1px solid var(--pt-border,#E6E1D5)!important}
 html[data-pt] footer.ys-sign:not(#x) .ys-sign-name{font:600 .8rem 'Assistant',system-ui,sans-serif!important;color:var(--pt-ink,#1F2E29)!important}
 html[data-pt] footer.pt-foot1:not(#x) .ys-sign-social,html[data-pt] footer.ys-sign:not(#x) .ys-sign-social{display:inline-flex!important;gap:4px;margin:0 0 0 0!important;margin-inline-start:6px!important}
 html[data-pt] footer.pt-foot1:not(#x) .ys-sign-ic,html[data-pt] footer.ys-sign:not(#x) .ys-sign-ic{width:28px!important;height:28px!important;min-height:0!important}
 html[data-pt] footer.pt-foot1:not(#x) .ys-sign-ic svg,html[data-pt] footer.ys-sign:not(#x) .ys-sign-ic svg{width:15px;height:15px}
 @media (max-width:520px){html[data-pt] footer.pt-foot1:not(#x):not(#y):not(#z),html[data-pt] footer.ys-sign:not(#x):not(#y):not(#z){flex-wrap:nowrap!important;font-size:.72rem!important;gap:0 4px;padding-inline:10px!important;white-space:nowrap}html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-name{font-size:.72rem!important}html[data-pt] footer.pt-foot1:not(#x):not(#y) .ys-sign-ic,html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-ic{width:24px!important;height:24px!important}html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-ic svg{width:13px;height:13px}html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-social{margin-inline-start:2px!important;gap:2px}}
 html[data-pt] footer.ys-sign:not(#x) a,html[data-pt] footer.pt-foot1:not(#x) a{color:inherit!important}
+html[data-pt] footer.pt-foot1:not(#x) .ys-sign-name{font-weight:600;color:var(--pt-ink,#1F2E29)}
+html[data-pt] footer.pt-foot1:not(#x) .ys-sign-ic{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--pt-border,#E6E1D5);text-decoration:none!important}
+html[data-pt] footer.pt-foot1:not(#x) .ys-sign-site{text-decoration:none!important;border-bottom:1px dotted currentColor}
 .pt-home-link{display:block;width:100%;margin-top:10px;min-height:42px;border-radius:999px;border:1.5px solid var(--pt-border,#E6E1D5);background:transparent;color:var(--pt-ink,#1F2E29);font:600 15px 'Assistant',system-ui,sans-serif;cursor:pointer}
-.pt-save.pt-save-auto{box-sizing:border-box;width:calc(100% - 32px);max-width:820px;margin:22px auto 12px}
+.pt-save.pt-save-auto{box-sizing:border-box;width:calc(100% - 32px);max-width:820px;margin:18px auto 12px}
+main:has(+ .pt-save-auto),main:has(+ script + .pt-save-auto){padding-bottom:0!important}
+html body details.pt-save:not(#x):not(#y){border:1px solid var(--pt-border,#E6E1D5)!important;border-radius:18px!important;background:var(--pt-card,#fff)!important;padding:18px 20px!important;box-shadow:none!important;animation:none!important}
+html body details.pt-save:not(#x):not(#y)>summary{padding:0!important;border:0!important;margin:0!important;background:none!important;gap:10px}
+html body details.pt-save:not(#x):not(#y)>summary h3{margin:0!important;font-family:'Assistant',system-ui,sans-serif!important;font-weight:700!important}
+html[data-pt] body header .sub:not(#x){font-family:'Assistant',system-ui,sans-serif!important}
 @media print{.pt-save,.pt-home-link{display:none!important}}
 `;
   (document.head || de).appendChild(css);
   var IOS_HOW = '<ol><li>פותחים את הדף בספארי. אם הוא נפתח בתוך וואטסאפ, לוחצים על החץ או על "פתיחה בספארי".</li><li>לוחצים על כפתור השיתוף, הריבוע עם החץ למעלה (בתחתית המסך או ליד שורת הכתובת).</li><li>גוללים ובוחרים "הוספה למסך הבית".</li><li>לוחצים "הוספה". האייקון יופיע במסך הבית.</li></ol>';
+  var isTg = /(^|\/)(tirgul|t)\.html$/.test(location.pathname);
+  IOS_HOW += isTg
+    ? '<p class="pt-sv-n">חשוב לדעת באייפון: האייקון שומר את התרגול של השבוע שבו הוספתם אותו. כשמגיע לינק חדש בוואטסאפ, הוא נפתח בספארי ולא באייקון. לכן כל שבוע פותחים את הלינק החדש מהוואטסאפ. אם נוח לכם, אפשר להוסיף אותו שוב למסך הבית ולמחוק את האייקון הקודם.</p>'
+    : '<p class="pt-sv-n">חשוב לדעת באייפון: האייקון והספארי שומרים כל אחד בנפרד את מה שכתבתם וסימנתם. לכן כדאי להוסיף למסך הבית כבר בהתחלה, ומאז לפתוח תמיד מהאייקון.</p>';
   var samsung = /SamsungBrowser/i.test(navigator.userAgent);
   var AND_SAM = '<p class="pt-sv-b">בדפדפן של סמסונג (סמסונג אינטרנט)</p><ol><li>לוחצים על שלושת הקווים בפינה למטה.</li><li>בוחרים "הוסף דף אל" (או "הוספת דף ל").</li><li>בוחרים "מסך הבית" ומאשרים.</li></ol>';
   var AND_CHR = '<p class="pt-sv-b">בכרום</p><ol><li>לוחצים על שלוש הנקודות למעלה.</li><li>בוחרים "הוספה למסך הבית" או "התקנת אפליקציה".</li><li>מאשרים. האייקון יופיע במסך הבית.</li></ol>';
