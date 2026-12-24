@@ -194,6 +194,9 @@ html[data-pt] footer.pt-foot1:not(#x):not(#y) .ys-sign-site,html[data-pt] footer
 main:has(+ .pt-save-auto),main:has(+ script + .pt-save-auto){padding-bottom:0!important}
 html body details.pt-save:not(#x):not(#y){border:1px solid var(--pt-border,#E6E1D5)!important;border-radius:18px!important;background:var(--pt-card,#fff)!important;padding:18px 20px!important;box-shadow:none!important;animation:none!important}
 html body details.pt-save:not(#x):not(#y)>summary{padding:0!important;border:0!important;margin:0!important;background:none!important;gap:10px}
+html:not([data-pt="night"]) body details.pt-save:not(#x):not(#y):not(#z){background:var(--pt-head,#E4ECE1)!important;border-color:color-mix(in srgb,var(--ys-acc,#3D5E4A) 20%,transparent)!important}
+html:not([data-pt="night"]) body details.pt-save:not(#x):not(#y):not(#z)>summary h3{color:var(--ys-acc,#3D5E4A)!important}
+html:not([data-pt="night"]) body details.pt-save:not(#x):not(#y):not(#z) .pt-sv-how{background:rgba(255,255,255,.65)!important}
 html body details.pt-save:not(#x):not(#y)>summary h3{margin:0!important;font-family:'Assistant',system-ui,sans-serif!important;font-weight:700!important}
 html[data-pt] body header .sub:not(#x){font-family:'Assistant',system-ui,sans-serif!important}
 @media print{.pt-save,.pt-home-link{display:none!important}}
