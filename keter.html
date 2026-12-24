@@ -179,8 +179,7 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 /* טבלאות ומונחים בחומר המשלים. בטלפון כל שורה היא כרטיס */
 .k-tb{width:100%;margin:.5rem 0 1rem;border-collapse:collapse;font-size:.98rem}.k-tb :is(th,td){padding:.55rem .7rem;border-bottom:1px solid var(--ds-border);text-align:start;vertical-align:top;line-height:1.55}.k-tb th{color:var(--ds-muted);font-weight:600;font-size:.9rem}.k-tb td:first-child{font-weight:600}.k-tb tr:last-child td{border-bottom:0}
 .k-dl{margin:.4rem 0 .8rem}.k-dl>div{padding:.5rem 0;border-bottom:1px solid var(--ds-border)}.k-dl>div:last-child{border:0}.k-dl dt{font-weight:600}.k-dl dd{margin:0}
-.k-age{margin:1rem 0}.k-grid+.k-charts{margin-top:1.2rem}.k-age label,.k-nm{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.k-age input,.k-nm input{min-height:44px;padding:.3rem .9rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-ink);font:inherit}.k-age input{width:6rem}.k-nm input{width:11rem}.k-age p{margin-top:.6rem}
-.k-nmr{margin:.6rem 0 1rem}.k-nmr>div{display:grid;grid-template-columns:2.4rem 5rem 1fr;gap:.5rem;align-items:baseline;padding:.4rem 0;border-bottom:1px solid var(--ds-border)}.k-nmr b{font:500 1.5rem/1.2 var(--ds-serif)}.k-nmr span:nth-child(2){color:var(--ds-muted)}
+.k-age{margin:1rem 0}.k-grid+.k-charts{margin-top:1.2rem}.k-age label{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.k-age input{min-height:44px;padding:.3rem .9rem;border:1px solid var(--ds-line);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-ink);font:inherit}.k-age input{width:6rem}.k-age p{margin-top:.6rem}
 .k-chart,.k-body a.k-chart{text-decoration:none!important}
 .dg{overflow-x:auto;margin:.8rem 0}
 .dg table{border-collapse:collapse;min-width:40rem;font-size:.95rem}
@@ -989,20 +988,15 @@ function openShem(a){
   document.body.style.overflow = 'hidden'; $('kBox').querySelector('button').focus({preventScroll:true}); return true;
 }
 window.KM = () => typeof K==='undefined' ? [] : K.more;
-/* שם: אות ראשונה, אותיות אמצעיות ואחרונה, לפי טבלת האותיות והספירות. השם לא נשמר */
-const LT = 'אבגדהוזחטי,יכלמנסעפצק,קרשתך ןףץם'.split(','), LW = ['בריאה','יצירה','עשייה'], LS = ['כתר','חכמה','בינה','חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'];
-const letAt = c => LT.flatMap((s,w) => [...s].map((x,i) => x===c ? [LS[i], LW[w]] : null).filter(Boolean));
-const nameHTML = v => { const n = v.replace(/[^א-ת]/g,''); return n ? [...n].map((c,i) => `<div><b>${c}</b><span>${i===0 ? 'המוצא' : i===n.length-1 ? 'התכלית' : 'הכלים'}</span><span>${letAt(c).map(x => x[0]+', '+x[1]).join(' או ')}</span></div>`).join('') : ''; };
 /* גיל: היסוד של התקופה, וההדים שלה */
 const ageHTML = v => { const n = parseFloat(v); if(!(n>=0 && n<=120)) return ''; const m = n%25, e = m<3 ? 'אדמה' : m<12.5 ? 'מים' : m<19.5 ? 'אש' : 'אוויר', h = [n-50,n-25,n+25].filter(x => x>=0 && x<=100); return `גיל ${n}: יסוד ה${e}, ${n<25 ? 'תקופת הגדילה' : 'מחזור המודעות'}. ${h.length>1 ? 'הדים בגילאים' : 'הד בגיל'} ${h.join(', ').replace(/, (\d+)$/,' ו־$1')}, בערך.`; };
-document.addEventListener('input', e => { if(e.target.id==='kAge') $('kAgeR').textContent = ageHTML(e.target.value); if(e.target.id==='kNm') $('kNmR').innerHTML = nameHTML(e.target.value); });
+document.addEventListener('input', e => { if(e.target.id==='kAge') $('kAgeR').textContent = ageHTML(e.target.value); });
 const deepCard = d => linkCard(H('deep',d.id), d.n, d.d, null, d.s.length);
 function deepView(a){
   const [id, at] = String(a).split(':'), d = K.deep.concat(K.learn, K.more).find(x => x.id===id); if(!d) return false;
   if(at != null) d.s.forEach((x,i) => OPEN.delete('dp'+id+i));
   const pg = Object.keys(IT).find(k => IT[k].p===d.p);
   $('main').innerHTML = back() + `<h2 class="k-h">${esc(d.n)}</h2><p class="k-lead">${esc(d.d)}</p><p class="k-row">${favBtn(H('deep',id), d.n)}</p>` + folds(d.s.map((x,i) => fold(esc(x[0]), `<div class="k-body k-long">${x[1]}</div>`, {k:'dp'+id+i}))) + (pg && d.p ? sec(IT[pg].s ? 'הדף למטופלים' : 'האתר המלא', grid([pageCard(pg)])) : '');
-  const nm = $('main').querySelector('[data-names]'); if(nm) nm.innerHTML = '<label class="k-nm"><span>שם פרטי</span><input id="kNm" type="text" autocomplete="off"></label><div id="kNmR" class="k-nmr" aria-live="polite"></div>';
   if(at != null){ const e = document.querySelector(`[data-k2="dp${id}${+at}"]`); if(e){ e.open = true; setTimeout(() => e.scrollIntoView({block:'start'}), 60); } } return true;
 }
 /* חיפוש בתוך אוסף התרגילים. נושא פגיעה עצמית מחזיר הודעה בלבד, כמו בשאר האתרים */

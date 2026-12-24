@@ -345,7 +345,6 @@ for l in open(os.path.join(here, 'keter-more.txt'), encoding='utf-8'):
     elif l.startswith('> '): n, b, *e = [x.strip() for x in l[2:].split('|')]; XS[cat].append(dict(title=n, body=b, emo=(e or [''])[0]))
     elif l.startswith('## '): MORE[-1]['s'].append([l[3:], ''])
     elif l.startswith('### '): MORE[-1]['s'][-1][1] += f'<h4>{mline(l[4:])}</h4>'
-    elif l == '@name': MORE[-1]['s'][-1][1] += '<div data-names></div>'
     else: MORE[-1]['s'][-1][1] += f'<p>{mline(l)}</p>'
 mclose()
 SIGNS = [dict(k=c['key'], n=c['label'], it=c['items'] + XS.pop(c['key'], [])) for c in R['SIGN_CATEGORIES']]; assert not XS, XS.keys()
