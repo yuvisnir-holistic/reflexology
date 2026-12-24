@@ -325,8 +325,9 @@
       var later = allS.some(function(y){ return y.s > x.s && y.s <= st; }); if(!later && PG[f]) names.push(PG[f][0]); });
     return names.length ? 'התחלנו כאן: ' + names.join(', ') : ''; }
   if(prev.length){
-    html += '<section class="tg-prev" aria-labelledby="tgPrevH"><h2 class="sec-h" id="tgPrevH">תרגילים ממפגשים קודמים</h2>' +
-      '<p class="tg-prev-sub">אפשר לחזור לתרגילים קודמים, בקצב שמתאים לכם.</p>' +
+    /* כל המפגשים הקודמים בכרטיס אחד מקופל, ובתוכו כל מפגש מקופל, ובתוכו כל תרגיל מקופל (24.12.2026) */
+    html += '<details class="tg-prev tg-prev-all"><summary><span class="tg-pa-t"><span class="tg-pa-h">תרגילים ממפגשים קודמים</span><span class="tg-pa-s">' + prev.length + (prev.length === 1 ? ' מפגש' : ' מפגשים') + '</span></span>' +
+      '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="tg-pa-b">' +
       prev.map(function(x){
         var xs = (x.i || []).map(function(id){ return (typeof EXR !== 'undefined' && EXR[id]) ? EXR[id] : null; }).filter(Boolean);
         var lbl = (x.k ? 'מפגש ' + x.k : 'תרגול') + (x.s ? ' · ' + heDate(x.s) : '');
@@ -336,7 +337,7 @@
           xs.map(function(e){ return '<details class="tg-pe"><summary><span>' + esc(e.title) + '</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>' +
             (e.why ? '<p class="why">' + esc(e.why) + '</p>' : '') + '<p class="txt">' + esc(e.text) + '</p></details>'; }).join('') +
           (x.key.charAt(0) === 'h' && !progs.some(function(y){ return y.key === x.key; }) ? '' : '<a class="tg-ps-open" href="#p=' + encodeURIComponent(x.key) + '">לפתוח את כל הדף של המפגש הזה</a>') + '</div></details>';
-      }).join('') + '</section>';
+      }).join('') + '</div></details>';
   }
   html += (window.ptSave ? ptSave.html({title:'שיהיה קרוב אליכם', text:'התרגול כבר שמור בטלפון הזה. אפשר להוסיף אותו למסך הבית, כמו אפליקציה.', pdf:true}) : '');
 
@@ -426,6 +427,16 @@ html[data-pt] body main#main:not(#x){padding-bottom:calc(18px + env(safe-area-in
 .card.ex .ex-wk span{color:var(--pt-muted,#5A6762);font-size:.95rem}
 .card.ex .src.ex-wk-s{background:var(--pt-head,#E4ECE1);color:var(--ys-acc,var(--pt-primary,#1E4744));font-weight:600;margin-inline-start:6px}
 .card.ex .ex-mark{margin:6px 0 0;color:var(--pt-muted,#5A6762);font-size:.9rem}
+.tg-prev-all{background:var(--pt-card,#fff);border:1px solid var(--pt-border,#E6E1D5);border-radius:20px;margin:22px 0 6px;overflow:hidden}
+.tg-prev-all>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:18px 20px;min-height:64px}
+.tg-prev-all>summary::-webkit-details-marker{display:none}
+.tg-pa-t{flex:1;display:flex;flex-direction:column;gap:2px}
+.tg-pa-h{font:500 1.2rem 'Frank Ruhl Libre',serif;color:var(--forest,var(--pt-primary,#1E4744))}
+.tg-pa-s{font-size:.92rem;color:var(--pt-muted,#5A6762)}
+.tg-prev-all>summary .chev{transition:transform .2s;color:var(--pt-muted,#5A6762)}
+.tg-prev-all[open]>summary .chev{transform:rotate(180deg)}
+.tg-pa-b{padding:0 14px 14px}
+.tg-pa-b .tg-ps{background:var(--pt-page,#FAF8F3)}
 .tg-progs-t{display:flex;flex-direction:column;gap:1px;margin-inline-end:6px}
 .tg-progs-h{font-size:1.15rem;color:var(--pt-ink,#1F2E29);font-weight:700}
 .tg-progs-s{font-size:1rem;color:var(--pt-muted,#5A6762)}
