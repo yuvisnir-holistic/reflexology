@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="keter-icon-180.png?v=4">
 <link rel="icon" type="image/png" href="keter-icon-192.png?v=4">
 <title>כתר | יובל שניר</title>
-<script>(function(){var d=document.documentElement,b="beige",w="narrow";try{b=localStorage.getItem("ys-bg-choice")||b;w=localStorage.getItem("ys-width")||w}catch(e){}d.setAttribute("data-ds",b==="white"?"white":b==="forest"?"forest":"cream");d.setAttribute("data-ds-w",w);try{if(localStorage.getItem("kt-white")!=="plain")d.setAttribute("data-tint","1")}catch(e){d.setAttribute("data-tint","1")}try{if(localStorage.getItem("kt-head")==="lilac")d.setAttribute("data-kh","lilac")}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement,b="beige",w="narrow";try{b=localStorage.getItem("ys-bg-choice")||b;w=localStorage.getItem("ys-width")||w}catch(e){}d.setAttribute("data-ds",b==="white"?"white":b==="forest"?"forest":"cream");d.setAttribute("data-ds-w",w);try{if(localStorage.getItem("kt-white")!=="plain")d.setAttribute("data-tint","1")}catch(e){d.setAttribute("data-tint","1")}try{var h=localStorage.getItem("kt-head");if(h==="lilac"||h==="sky")d.setAttribute("data-kh",h)}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -287,8 +287,9 @@ html[data-ds=forest] .h-n .dot{stroke:color-mix(in oklab,var(--c) 60%,var(--ds-i
 .h-head .k-search.priv{display:flex}
 @media (max-width:760px){.h-head .k-search.priv{width:100%;max-width:none;min-height:46px;margin:1rem 0 0}}
 /* קווים מפרידים בבית: זהב עדין שנעלם בקצוות. בטלפון ראש המסך בצבע, ולכן אין קו מתחת לתאריך */
-html{--kh:var(--ds-active)}html[data-kh=lilac]{--kh:#E9E4F0}html[data-kh=lilac][data-ds=forest]{--kh:#4A4466}
+html{--kh:var(--ds-active)}html[data-kh=lilac]{--kh:#E9E4F0}html[data-kh=lilac][data-ds=forest]{--kh:#4A4466}html[data-kh=sky]{--kh:#DFE8ED}html[data-kh=sky][data-ds=forest]{--kh:#35505F}
 @media (max-width:760px){html[data-kh=lilac]:not([data-ds=forest]) :is(.h-head .k-date,.k-clin){color:#5B4C82}html[data-kh=lilac]:not([data-ds=forest]) .k-ishome .k-clin{border-color:#B9AFD0}html[data-kh=lilac][data-ds=forest] .h-head .k-date{color:#E6DBF7}html[data-kh=lilac][data-ds=forest] .k-ishome .k-clin{background:#5A5379;border-color:#8E84B0}}
+@media (max-width:760px){html[data-kh=sky]:not([data-ds=forest]) :is(.h-head .k-date,.k-clin){color:#285B7F}html[data-kh=sky]:not([data-ds=forest]) .k-ishome .k-clin{border-color:#A3BBC9}html[data-kh=sky][data-ds=forest] .h-head .k-date{color:#D8E8F2}html[data-kh=sky][data-ds=forest] .k-ishome .k-clin{background:#44616F;border-color:#7F9FB0}}
 .k-mini{display:none}.k-ishome{--gl:#B08D4C;--fade:linear-gradient(90deg,transparent,color-mix(in oklab,var(--gl) 75%,transparent) 50%,transparent)}html[data-ds=forest] .k-ishome{--gl:#E3C88D}
 .h-mid .h-b,.h-list .h-b+.h-b,.h-strip{border-top:0;background:var(--fade) top/100% 1px no-repeat}
 @media (min-width:761px) and (max-width:1180px){.h-list .h-b+.h-b{background:none}}
@@ -521,7 +522,7 @@ html body #dsFloat button{width:44px!important;height:44px!important}
 .ask-top .ask-close{order:-1}.ask-top .ask-close .ds-ic{display:none}.ask-top .ask-close::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateX(-3.3px) rotate(45deg)}
 .ask-form{gap:.7rem;padding:.2rem 1.1rem 1.2rem;border:0;background:var(--kh)}
 .ask-q{padding:.72rem 3rem .72rem 1.1rem;border-radius:1.6rem}.ask-field .ds-ic{right:1.1rem}
-.ask-go{min-height:46px;font-size:1rem}html[data-kh=lilac]:not([data-ds=forest]) .ask-go{background:#5B4C82}
+.ask-go{min-height:46px;font-size:1rem}html[data-kh=lilac]:not([data-ds=forest]) .ask-go{background:#5B4C82}html[data-kh=sky]:not([data-ds=forest]) .ask-go{background:#285B7F}
 .ask-note{color:var(--ds-ink);opacity:.8}
 .ask-body{padding:1.25rem 1.1rem 1.6rem}
 .ask-res h3,.ask-hist>h3{margin:0 0 .2rem!important;font:500 1.3rem/1.35 var(--ds-serif)!important}.ask-res .ask-row~h3{margin-top:1.4rem!important}
@@ -1111,10 +1112,10 @@ const pos = {}, opn = {}; let prev = null, clicked = false, depth = 0, run = 0;
 history.scrollRestoration = 'manual';
 /* השאלה עוברת לעותק שבתוך Claude יחד עם ההגדרות (גודל כתב, רקע, צבע ההאדר), כי לכל עותק יש זיכרון משלו */
 const LOOK = {w:'white', c:'cream', f:'forest'}, DE = document.documentElement;
-const look = () => 'k' + (DE.getAttribute('data-ys-font')||'1') + (DE.getAttribute('data-ds')==='white' ? (DE.hasAttribute('data-tint') ? 't' : 'w') : DE.getAttribute('data-ds')==='forest' ? 'f' : 'c') + (DE.getAttribute('data-kh')==='lilac' ? 'l' : 'n');
+const look = () => 'k' + (DE.getAttribute('data-ys-font')||'1') + (DE.getAttribute('data-ds')==='white' ? (DE.hasAttribute('data-tint') ? 't' : 'w') : DE.getAttribute('data-ds')==='forest' ? 'f' : 'c') + ({lilac:'l', sky:'s'}[DE.getAttribute('data-kh')] || 'n');
 function setLook(c){ const s = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} }, w = c[1]==='t' ? 'white' : LOOK[c[1]];
   if(/[0-3]/.test(c[0])){ s(window.YS_FONT_KEY||'ys-font',c[0]); if(window.ysFontSet) ysFontSet(c[0]); } if(w){ s('ys-bg-choice', w==='cream' ? 'beige' : w); DE.setAttribute('data-ds',w); if(w==='white'){ s('kt-white', c[1]==='t' ? 'tint' : 'plain'); DE.toggleAttribute('data-tint', c[1]==='t'); } }
-  s('kt-head', c[2]==='l' ? 'lilac' : ''); if(c[2]==='l') DE.setAttribute('data-kh','lilac'); else DE.removeAttribute('data-kh'); }
+  const kh = {l:'lilac', s:'sky'}[c[2]] || ''; s('kt-head', kh); if(kh) DE.setAttribute('data-kh',kh); else DE.removeAttribute('data-kh'); }
 async function show(){
   const raw = location.hash.slice(1), i = raw.indexOf(':'); let t = i<0 ? raw : raw.slice(0,i), a = i<0 ? null : raw.slice(i+1); try{ a = a && decodeURIComponent(a); }catch(e){}
   if(t==='ask' || t==='item' || /^(q|k\d[a-z]{2})-[a-z0-9-]*$/.test(raw)){ if(raw[0]==='k') setLook(raw.slice(1,4)); if(!$('main').firstChild){ $('main').innerHTML = homeHTML(); $('shell').classList.add('k-ishome'); $('shell').dataset.a = 'home'; prev = 'home'; homeFill(); } if(!window.askOpen) loadAsk().catch(() => {}); return; } const me = ++run, fwd = clicked; clicked = false; if(prev !== null){ pos[prev] = scrollY; opn[prev] = [...document.querySelectorAll('#main details')].map(d => d.open); }
@@ -1225,7 +1226,7 @@ function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback
     + row('גודל כתב','font', mob() ? [['1','קטן'],['2','רגיל'],['3','גדול']] : [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font')||'1')
     + (mob() ? '' : row('רוחב המסך','w',[['narrow','צר'],['wide','רחב']], de.getAttribute('data-ds-w')))
     + row('רקע','bg',[['tint','לבן בצבע'],['white','לבן'],['beige','קרם'],['forest','כהה']], de.getAttribute('data-ds')==='white' && de.hasAttribute('data-tint') ? 'tint' : Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds')))
-    + (mob() ? row('צבע ההאדר','kh',[['','רגיל'],['lilac','לילך']], de.getAttribute('data-kh')||'') : ''); };
+    + (mob() ? row('צבע ההאדר','kh',[['','רגיל'],['sky','תכלת'],['lilac','לילך']], de.getAttribute('data-kh')||'') : ''); };
   const tone = () => { const m = innerWidth<=760, head = m && ($('kMini').classList.contains('on') || document.body.classList.contains('ask-on') || $('shell').classList.contains('k-ishome')), v = getComputedStyle($('shell')).getPropertyValue(head ? '--kh' : '--ds-page').trim(), x = document.createElement('canvas').getContext('2d'); x.fillStyle = v; x.fillRect(0,0,1,1); const c = 'rgb(' + [...x.getImageData(0,0,1,1).data].slice(0,3).join(',') + ')'; document.querySelector('meta[name="theme-color"]').content = c;
     /* באייפון הפס של השעון לוקח את הצבע מהרקע של הדף עצמו */
     de.style.backgroundColor = head ? c : ''; };
