@@ -197,8 +197,46 @@ html body details.pt-save:not(#x):not(#y)>summary{padding:0!important;border:0!i
 html body details.pt-save:not(#x):not(#y)>summary h3{margin:0!important;font-family:'Assistant',system-ui,sans-serif!important;font-weight:700!important}
 html[data-pt] body header .sub:not(#x){font-family:'Assistant',system-ui,sans-serif!important}
 @media print{.pt-save,.pt-home-link{display:none!important}}
+/* הדפסה ושמירה כ־PDF באבחון ובתרגול (24.12.2026): בלי קופסאות, טקסט גדול וקריא, רק הכותרת עם שם המטופל */
+@media print{
+  @page{size:A4;margin:16mm 16mm 18mm}
+  html.pt-doc,html.pt-doc body{background:#fff!important}
+  html.pt-doc body:not(#a):not(#b):not(#c){font-size:13.5pt!important;line-height:1.75!important;color:#141414!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) header{background:none!important;border:0!important;padding:0 0 6pt!important;margin:0 0 14pt!important;text-align:right!important;box-shadow:none!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) header::before,html.pt-doc body:not(#a):not(#b):not(#c) header::after,html.pt-doc body:not(#a):not(#b):not(#c) header canvas,html.pt-doc body:not(#a):not(#b):not(#c) header svg:not(.keep){display:none!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) header .ys-logo,html.pt-doc body:not(#a):not(#b):not(#c) header .ys-tree,html.pt-doc body:not(#a):not(#b):not(#c) header .pt-tree,html.pt-doc body:not(#a):not(#b):not(#c) header .kick,html.pt-doc body:not(#a):not(#b):not(#c) header img{display:none!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) header h1{font:600 23pt/1.25 'Frank Ruhl Libre',serif!important;color:#1E3B35!important;margin:0 0 3pt!important;text-align:right!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) header .when,html.pt-doc body:not(#a):not(#b):not(#c) header #when{font-size:11pt!important;color:#555!important;text-align:right!important;margin:0!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) header{border-bottom:1.2pt solid #1E3B35!important;padding-bottom:10pt!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) main{padding:0!important;max-width:none!important;margin:0!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) .grid{display:block!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) .grid>*{position:static!important;top:auto!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) .card,html.pt-doc body:not(#a):not(#b):not(#c) details.card{border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important;padding:0!important;margin:0 0 14pt!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) .card.note{border-inline-start:2.5pt solid #9DB5A3!important;padding:2pt 12pt 2pt 0!important;margin-bottom:18pt!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) details.card.ex{border-top:.6pt solid #CFCFCF!important;padding-top:11pt!important;break-inside:avoid}
+  html.pt-doc body:not(#a):not(#b):not(#c) details.card.ex summary{display:flex!important;align-items:baseline!important;gap:8pt!important;padding:0!important;margin:0 0 4pt!important;background:none!important;border:0!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) details.card.ex .num{background:none!important;border:0!important;width:auto!important;height:auto!important;min-width:0!important;color:#1E3B35!important;font:600 14pt 'Assistant',sans-serif!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) details.card.ex h2{font:600 15pt/1.35 'Assistant',sans-serif!important;color:#141414!important;margin:0!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) .grid h2:not(.x),html.pt-doc body:not(#a):not(#b):not(#c) main>h2,html.pt-doc body:not(#a):not(#b):not(#c) .sec-h,html.pt-doc body:not(#a):not(#b):not(#c) h2.sec-h{font:600 15pt 'Frank Ruhl Libre',serif!important;color:#1E3B35!important;margin:4pt 0 10pt!important;border:0!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) .card h3,html.pt-doc body:not(#a):not(#b):not(#c) .card h4{font-size:14pt!important;color:#1E3B35!important;margin:10pt 0 3pt!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) .card p{font-size:13.5pt!important;color:#141414!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) .why{color:#444!important;font-size:12.5pt!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) .why{background:none!important;border:0!important;padding:0!important;margin:0 0 6pt!important;border-radius:0!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) .card.qs .q{padding:0!important;border:0!important;background:none!important;margin:0 0 4pt!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) .src,html.pt-doc body:not(#a):not(#b):not(#c) .chev,html.pt-doc body:not(#a):not(#b):not(#c) .days,html.pt-doc body:not(#a):not(#b):not(#c) .dl,html.pt-doc body:not(#a):not(#b):not(#c) .eye,html.pt-doc body:not(#a):not(#b):not(#c) .tg-progs,html.pt-doc body:not(#a):not(#b):not(#c) .tg-prev,html.pt-doc body:not(#a):not(#b):not(#c) .ex-site,html.pt-doc body:not(#a):not(#b):not(#c) .prev,html.pt-doc body:not(#a):not(#b):not(#c) footer,html.pt-doc body:not(#a):not(#b):not(#c) .pt-foot1,html.pt-doc body:not(#a):not(#b):not(#c) .pt-save,html.pt-doc body:not(#a):not(#b):not(#c) .pt-bar,html.pt-doc body:not(#a):not(#b):not(#c) .pt-fab,html.pt-doc body:not(#a):not(#b):not(#c) .save{display:none!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) details>*{display:block}
+  html.pt-doc body:not(#a):not(#b):not(#c) details .body,html.pt-doc body:not(#a):not(#b):not(#c) details .rd{display:block!important}
+  html.pt-doc body:not(#a):not(#b):not(#c) a{color:inherit!important;text-decoration:none!important;background:none!important}
+}
 `;
   (document.head || de).appendChild(css);
+  /* לפני הדפסה: פותחים את כל הקופסאות המקופלות, והשם של הקובץ הוא רק הכותרת עם שם המטופל */
+  if(/(^|\/)(tirgul|t|a)\.html$/.test(location.pathname)){ de.classList.add('pt-doc');
+    var prOpen = [], prTitle = null;
+    addEventListener('beforeprint', function(){ prOpen = [].filter.call(document.querySelectorAll('details'), function(d){ return !d.open; }); prOpen.forEach(function(d){ d.open = true; });
+      var h = document.getElementById('ttl'); prTitle = document.title; if(h && h.textContent.trim()) document.title = h.textContent.trim(); });
+    addEventListener('afterprint', function(){ prOpen.forEach(function(d){ d.open = false; }); prOpen = []; if(prTitle != null){ document.title = prTitle; prTitle = null; } });
+  }
   var IOS_HOW = '<ol><li>פותחים את הדף בספארי. אם הוא נפתח בתוך וואטסאפ, לוחצים על החץ או על "פתיחה בספארי".</li><li>לוחצים על כפתור השיתוף, הריבוע עם החץ למעלה (בתחתית המסך או ליד שורת הכתובת).</li><li>גוללים ובוחרים "הוספה למסך הבית".</li><li>לוחצים "הוספה". האייקון יופיע במסך הבית.</li></ol>';
   var isTg = /(^|\/)(tirgul|t)\.html$/.test(location.pathname);
   IOS_HOW += isTg
