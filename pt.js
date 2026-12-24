@@ -179,7 +179,7 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
 .pt-save .pt-sv-os ol{margin:4px 0 0;padding-inline-start:20px}
 .pt-save .pt-sv-os li{margin:0 0 4px}
 /* פוטר קטן בשורה אחת בכל הדפים למטופלים (24.12.2026) */
-html[data-pt] footer.ys-sign:not(#x):not(#y),html[data-pt] footer.pt-foot1:not(#x):not(#y){display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))!important;margin:8px auto 0!important;max-width:852px!important;box-sizing:border-box;font:400 .8rem/1.4 'Assistant',system-ui,sans-serif!important;color:var(--pt-muted,#5A6762)!important;text-align:center;background:transparent!important;border-top:1px solid var(--pt-border,#E6E1D5)!important}
+html[data-pt] footer.ys-sign:not(#x):not(#y),html[data-pt] footer.pt-foot1:not(#x):not(#y){display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))!important;margin:8px auto 0!important;max-width:852px!important;box-sizing:border-box;font:400 .8rem/1.4 'Assistant',system-ui,sans-serif!important;color:var(--pt-muted,#5A6762)!important;text-align:center;background:linear-gradient(to left,transparent,var(--pt-line,#D9D2C3) 22%,var(--pt-line,#D9D2C3) 78%,transparent) top center/100% 1px no-repeat!important;border-top:0!important}
 html[data-pt] footer.ys-sign:not(#x) .ys-sign-name{font:600 .8rem 'Assistant',system-ui,sans-serif!important;color:var(--pt-ink,#1F2E29)!important}
 html[data-pt] footer.pt-foot1:not(#x) .ys-sign-social,html[data-pt] footer.ys-sign:not(#x) .ys-sign-social{display:inline-flex!important;gap:4px;margin:0 0 0 0!important;margin-inline-start:6px!important}
 html[data-pt] footer.pt-foot1:not(#x) .ys-sign-ic,html[data-pt] footer.ys-sign:not(#x) .ys-sign-ic{width:28px!important;height:28px!important;min-height:0!important}
@@ -188,7 +188,7 @@ html[data-pt] footer.pt-foot1:not(#x) .ys-sign-ic svg,html[data-pt] footer.ys-si
 html[data-pt] footer.ys-sign:not(#x) a,html[data-pt] footer.pt-foot1:not(#x) a{color:inherit!important}
 html[data-pt] footer.pt-foot1:not(#x) .ys-sign-name{font-weight:600;color:var(--pt-ink,#1F2E29)}
 html[data-pt] footer.pt-foot1:not(#x) .ys-sign-ic{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--pt-border,#E6E1D5);text-decoration:none!important}
-html[data-pt] footer.pt-foot1:not(#x) .ys-sign-site{text-decoration:none!important;border-bottom:1px dotted currentColor}
+html[data-pt] footer.pt-foot1:not(#x):not(#y) .ys-sign-site,html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-site{text-decoration:none!important;border-bottom:0!important;padding-bottom:2px!important;background:linear-gradient(to left,transparent,color-mix(in srgb,currentColor 55%,transparent) 25%,color-mix(in srgb,currentColor 55%,transparent) 75%,transparent) bottom center/100% 1px no-repeat!important}
 .pt-home-link{display:block;width:100%;margin-top:10px;min-height:42px;border-radius:999px;border:1.5px solid var(--pt-border,#E6E1D5);background:transparent;color:var(--pt-ink,#1F2E29);font:600 15px 'Assistant',system-ui,sans-serif;cursor:pointer}
 .pt-save.pt-save-auto{box-sizing:border-box;width:calc(100% - 32px);max-width:820px;margin:18px auto 12px}
 main:has(+ .pt-save-auto),main:has(+ script + .pt-save-auto){padding-bottom:0!important}
