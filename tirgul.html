@@ -220,11 +220,7 @@
     'neshama-neshima-10-weeks.html':['נשמה ונשימה','wind'],'neshama-neshima-7-weeks.html':['נשמה ונשימה','wind'],'shvil-hapiyus-8-weeks.html':['שביל הפיוס','path'],'shvil-hapiyus-8-weeks-plain.html':['שביל הפיוס','path'],
     'yoman-hashkata-original.html':['יומן השקטה','pen'],'yoman-hashkata.html':['יומן השקטה','pen'],'gradual-breathing-exercise.html':['תרגיל נשימה הדרגתי','wind'],'arbaim-yom.html':['ארבעים יום','sprout'],'arbaim-yom-chiloni.html':['ארבעים יום','sprout']};
   var myP = linkProgs.slice();
-  try{ var has = function(k){ var v = localStorage.getItem(k); return v && v !== '{}' && v !== '[]' && v !== 'null'; }, pre = function(p){ for(var n = 0; n < localStorage.length; n++){ if((localStorage.key(n)||'').indexOf(p) === 0) return true; } return false; };
-    if(has('yesodot-journey-v1')) myP.push('yesodot.html'); if(has('midot-journey-v1')) myP.push('midot.html');
-    if(pre('nn10:')) myP.push('neshama-neshima-10-weeks.html'); if(pre('nn7:')) myP.push('neshama-neshima-7-weeks.html');
-    if(pre('sp8:')) myP.push('shvil-hapiyus-8-weeks.html'); if(pre('sp8n:')) myP.push('shvil-hapiyus-8-weeks-plain.html');
-    var ay = JSON.parse(localStorage.getItem('arbaim-yom-v1')||'null'); if(ay && ay.start) myP.push('arbaim-yom.html'); }catch(e){}
+  /* רק מה שנשלח עם הלינק מהקליניקה: בטלפון של מישהו אחר (למשל של יובל) יש תוכניות אחרות */
   var seenP = {}; myP = myP.filter(function(f){ if(!PG[f]) return false; var nm = PG[f][0]; if(seenP[nm]) return false; seenP[nm] = 1; return true; });
   var ICN = {leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
     tree:'<path d="M12 22v-7"/><path d="M9 9a3 3 0 1 1 6 0 3 3 0 1 1 1 5.8H8A3 3 0 1 1 9 9Z"/>', eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
@@ -246,7 +242,7 @@
     var seen = load('ys-tirgul-seen', {}), firstView = !seen[dk] || dk === 'demo';
     if(!seen[dk] && dk !== 'demo'){ seen[dk] = 1; save('ys-tirgul-seen', seen); }
     var wide = window.matchMedia && matchMedia('(min-width:900px)').matches;
-    html += '<div class="note-col"><h2 class="sec-h note-h">סיכום המפגש</h2><details class="card note"' + (firstView || wide ? ' open' : '') + '><summary><h3>סיכום המפגש</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="rd">' + rich(note.trim()) + '</div><p class="sig">יובל</p></details></div>';
+    html += '<div class="note-col"><h2 class="sec-h note-h">סיכום המפגש</h2><details class="card note"' + ' open' + '><summary><h3>סיכום המפגש</h3><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="rd">' + rich(note.trim()) + '</div><p class="sig">יובל</p></details></div>';
   }
   html += '<div class="exs">' + (hasSum && ex.length ? '<h2 class="sec-h">התרגול עד המפגש הבא</h2>' : '');
   ex.forEach(function(e, i){
@@ -256,7 +252,7 @@
       var lbl = cur.s ? DAYS[addDays(cur.s, d).getDay()] : String(d + 1);
       dayBtns += '<button type="button" class="day' + (marks.indexOf(d) >= 0 ? ' on' : '') + '" data-ex="' + esc(e.id) + '" data-d="' + d + '" aria-pressed="' + (marks.indexOf(d) >= 0) + '" aria-label="' + esc(e.title) + ', תרגלתי ביום ' + lbl + '">' + lbl + '</button>';
     }
-    html += '<details class="card ex" open><summary><span class="num">' + (i + 1) + '</span><span class="t"><h2>' + esc(e.title) + '</h2>' + (e.srcLabel ? '<span class="src">' + esc(e.srcLabel) + '</span>' : '') + '</span>' +
+    html += '<details class="card ex"><summary><span class="num">' + (i + 1) + '</span><span class="t"><h2>' + esc(e.title) + '</h2>' + (e.srcLabel ? '<span class="src">' + esc(e.srcLabel) + '</span>' : '') + '</span>' +
       '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>' +
       (e.why ? '<p class="why">' + esc(e.why) + '</p>' : '') +
       '<p class="txt">' + esc(e.text) + '</p>' +
@@ -293,7 +289,7 @@
   }
   html += (window.ptSave ? ptSave.html({title:'שיהיה קרוב אליכם', text:'התרגול כבר שמור בטלפון הזה. אפשר להוסיף אותו למסך הבית, כמו אפליקציה.', pdf:true}) : '');
 
-  html += '<footer class="pt-foot1">יובל שניר · רפלקסולוג ומטפל הוליסטי · <a href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" dir="ltr">yuvalsnir.co.il</a></footer>';
+  html += '<footer class="pt-foot1">יובל שניר · רפלקסולוג ומטפל הוליסטי · <a href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" dir="ltr">yuvalsnir.co.il</a><span class="ys-sign-social"><a class="ys-sign-ic" href="https://www.instagram.com/yuvalsnir.holistic" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a class="ys-sign-ic" href="https://www.facebook.com/yuvalsnir.holistic" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></span></footer>';
   main.innerHTML = html;
 
   main.addEventListener('click', function(ev){
@@ -369,6 +365,10 @@ html[data-pt] body main#main:not(#x){padding-bottom:calc(18px + env(safe-area-in
 .tg-progs-l{display:flex;flex-wrap:wrap;gap:8px}
 .tg-progs a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ys-acc,#1E4744) 35%,var(--pt-border,#E6E1D5));color:var(--ys-acc,var(--pt-primary,#1E4744));text-decoration:none!important;font-weight:600;font-size:.95rem;background:color-mix(in srgb,var(--ys-acc,#1E4744) 6%,#fff)}
 @media print{.tg-progs{display:none!important}}
+
+/* הקופסה של יובל בצבע של רקע הכותרת (24.12.2026) */
+html:not([data-pt="night"]) .card.note:not(#x){background:var(--pt-head,#E4ECE1)!important;border-color:color-mix(in srgb,var(--ys-acc,#3D5E4A) 20%,transparent)!important}
+html:not([data-pt="night"]) .card.note:not(#x) summary h3,html:not([data-pt="night"]) .card.note:not(#x) .rd h4{color:var(--ys-acc,#3D5E4A)!important}
 </style>
 <script id="pq-pt-js">
 (function(){

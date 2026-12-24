@@ -155,7 +155,14 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
   var css = document.createElement('style'); css.id = 'pt-save-css';
   css.textContent = `
 .pt-save{background:var(--pt-card,#fff);border:1px solid var(--pt-border,#E6E1D5);border-radius:18px;padding:18px 20px;margin:18px 0 10px;text-align:right;font-family:'Assistant',system-ui,sans-serif;color:var(--pt-ink,#1F2E29)}
-.pt-save h3{margin:0 0 4px;font:600 1.12rem 'Assistant',system-ui,sans-serif;color:var(--pt-ink,#1F2E29)}
+.pt-save>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+.pt-save>summary::-webkit-details-marker{display:none}
+.pt-save .pt-sv-chev{flex:0 0 auto;color:var(--pt-muted,#5A6762);transition:transform .2s}
+.pt-save[open] .pt-sv-chev{transform:rotate(180deg)}
+.pt-save .pt-sv-in{padding-top:8px}
+.pt-save .pt-sv-b{margin:10px 0 2px!important;font-weight:600;color:var(--pt-ink,#1F2E29)!important}
+.pt-save .pt-sv-n{margin:0 0 4px!important;font-size:.92rem}
+.pt-save h3{margin:0;font:600 1.12rem 'Assistant',system-ui,sans-serif;color:var(--pt-ink,#1F2E29)}
 .pt-save p{margin:0 0 12px;font-size:.98rem;line-height:1.55;color:var(--pt-muted,#5A6762)}
 .pt-save .pt-sv-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pt-save{--sv:var(--ys-acc,var(--pt-primary,#1E4744))}
@@ -173,10 +180,10 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
 /* פוטר קטן בשורה אחת בכל הדפים למטופלים (24.12.2026) */
 html[data-pt] footer.ys-sign:not(#x):not(#y),html[data-pt] footer.pt-foot1:not(#x):not(#y){display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))!important;margin:8px 0 0!important;font:400 .8rem/1.4 'Assistant',system-ui,sans-serif!important;color:var(--pt-muted,#5A6762)!important;text-align:center;background:transparent!important;border-top:1px solid var(--pt-border,#E6E1D5)!important}
 html[data-pt] footer.ys-sign:not(#x) .ys-sign-name{font:600 .8rem 'Assistant',system-ui,sans-serif!important;color:var(--pt-ink,#1F2E29)!important}
-html[data-pt] footer.ys-sign:not(#x) .ys-sign-social{display:inline-flex!important;gap:4px;margin:0 0 0 0!important;margin-inline-start:6px!important}
-html[data-pt] footer.ys-sign:not(#x) .ys-sign-ic{width:28px!important;height:28px!important;min-height:0!important}
-html[data-pt] footer.ys-sign:not(#x) .ys-sign-ic svg{width:15px;height:15px}
-@media (max-width:520px){html[data-pt] footer.ys-sign:not(#x):not(#y):not(#z){flex-wrap:nowrap!important;font-size:.72rem!important;gap:0 4px;padding-inline:10px!important;white-space:nowrap}html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-name{font-size:.72rem!important}html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-ic{width:24px!important;height:24px!important}html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-ic svg{width:13px;height:13px}html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-social{margin-inline-start:2px!important;gap:2px}}
+html[data-pt] footer.pt-foot1:not(#x) .ys-sign-social,html[data-pt] footer.ys-sign:not(#x) .ys-sign-social{display:inline-flex!important;gap:4px;margin:0 0 0 0!important;margin-inline-start:6px!important}
+html[data-pt] footer.pt-foot1:not(#x) .ys-sign-ic,html[data-pt] footer.ys-sign:not(#x) .ys-sign-ic{width:28px!important;height:28px!important;min-height:0!important}
+html[data-pt] footer.pt-foot1:not(#x) .ys-sign-ic svg,html[data-pt] footer.ys-sign:not(#x) .ys-sign-ic svg{width:15px;height:15px}
+@media (max-width:520px){html[data-pt] footer.pt-foot1:not(#x):not(#y):not(#z),html[data-pt] footer.ys-sign:not(#x):not(#y):not(#z){flex-wrap:nowrap!important;font-size:.72rem!important;gap:0 4px;padding-inline:10px!important;white-space:nowrap}html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-name{font-size:.72rem!important}html[data-pt] footer.pt-foot1:not(#x):not(#y) .ys-sign-ic,html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-ic{width:24px!important;height:24px!important}html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-ic svg{width:13px;height:13px}html[data-pt] footer.ys-sign:not(#x):not(#y) .ys-sign-social{margin-inline-start:2px!important;gap:2px}}
 html[data-pt] footer.ys-sign:not(#x) a,html[data-pt] footer.pt-foot1:not(#x) a{color:inherit!important}
 .pt-home-link{display:block;width:100%;margin-top:10px;min-height:42px;border-radius:999px;border:1.5px solid var(--pt-border,#E6E1D5);background:transparent;color:var(--pt-ink,#1F2E29);font:600 15px 'Assistant',system-ui,sans-serif;cursor:pointer}
 .pt-save.pt-save-auto{box-sizing:border-box;width:calc(100% - 32px);max-width:820px;margin:22px auto 12px}
@@ -184,7 +191,10 @@ html[data-pt] footer.ys-sign:not(#x) a,html[data-pt] footer.pt-foot1:not(#x) a{c
 `;
   (document.head || de).appendChild(css);
   var IOS_HOW = '<ol><li>פותחים את הדף בספארי. אם הוא נפתח בתוך וואטסאפ, לוחצים על החץ או על "פתיחה בספארי".</li><li>לוחצים על כפתור השיתוף, הריבוע עם החץ למעלה (בתחתית המסך או ליד שורת הכתובת).</li><li>גוללים ובוחרים "הוספה למסך הבית".</li><li>לוחצים "הוספה". האייקון יופיע במסך הבית.</li></ol>';
-  var AND_HOW = '<ol><li>פותחים את הדף בכרום. אם הוא נפתח בתוך וואטסאפ, לוחצים על שלוש הנקודות ובוחרים "פתיחה בכרום".</li><li>לוחצים על שלוש הנקודות למעלה.</li><li>בוחרים "הוספה למסך הבית" או "התקנת אפליקציה".</li><li>מאשרים. האייקון יופיע במסך הבית.</li></ol>';
+  var samsung = /SamsungBrowser/i.test(navigator.userAgent);
+  var AND_SAM = '<p class="pt-sv-b">בדפדפן של סמסונג (סמסונג אינטרנט)</p><ol><li>לוחצים על שלושת הקווים בפינה למטה.</li><li>בוחרים "הוסף דף אל" (או "הוספת דף ל").</li><li>בוחרים "מסך הבית" ומאשרים.</li></ol>';
+  var AND_CHR = '<p class="pt-sv-b">בכרום</p><ol><li>לוחצים על שלוש הנקודות למעלה.</li><li>בוחרים "הוספה למסך הבית" או "התקנת אפליקציה".</li><li>מאשרים. האייקון יופיע במסך הבית.</li></ol>';
+  var AND_HOW = '<p class="pt-sv-n">אם הדף נפתח בתוך וואטסאפ, קודם פותחים אותו בדפדפן: שלוש הנקודות למעלה, ואז "פתיחה בדפדפן".</p>' + (samsung ? AND_SAM + AND_CHR : AND_CHR + AND_SAM);
   function howHTML(){
     return '<div class="pt-sv-how" role="region" aria-label="איך מוסיפים למסך הבית"><div class="pt-sv-tabs" role="tablist">'
       + '<button type="button" role="tab" data-pt-os="ios" aria-selected="' + ios + '">אייפון</button><button type="button" role="tab" data-pt-os="and" aria-selected="' + (!ios) + '">אנדרואיד</button></div>'
@@ -199,8 +209,8 @@ html[data-pt] footer.ys-sign:not(#x) a,html[data-pt] footer.pt-foot1:not(#x) a{c
     var title = o.title || 'שיהיה קרוב אליכם';
     var text = o.text || (home ? 'כדי לחזור לכאן בקלות, אפשר להוסיף את העמוד למסך הבית.' : '');
     if(pdf) text += (text ? ' ' : '') + 'בשמירה כ־PDF ייפתח חלון הדפסה, ושם אפשר לבחור לשמור כקובץ.';
-    return '<section class="pt-save" aria-label="' + title + '"><h3>' + title + '</h3><p>' + text + '</p><div class="pt-sv-btns">' + (o.pdfFirst ? pb + hb : hb + pb)
-      + (o.dismiss && home ? '<button type="button" class="tx" data-pt-dismiss>לא עכשיו</button>' : '') + '</div>' + (home ? howHTML() : '') + '</section>';
+    return '<details class="pt-save"><summary><h3>' + title + '</h3><svg class="pt-sv-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pt-sv-in"><p>' + text + '</p><div class="pt-sv-btns">' + (o.pdfFirst ? pb + hb : hb + pb)
+      + (o.dismiss && home ? '<button type="button" class="tx" data-pt-dismiss>לא עכשיו</button>' : '') + '</div>' + (home ? howHTML() : '') + '</div></details>';
   }
   function openHow(card){ if(deferred){ var d = deferred; deferred = null; d.prompt(); return; } var h = card && card.querySelector('.pt-sv-how'); if(h){ h.classList.toggle('show'); if(h.classList.contains('show')) h.scrollIntoView({behavior:'smooth', block:'nearest'}); } }
   document.addEventListener('click', function(ev){
@@ -211,7 +221,7 @@ html[data-pt] footer.ys-sign:not(#x) a,html[data-pt] footer.pt-foot1:not(#x) a{c
     if(b.hasAttribute('data-pt-pdf')){ document.querySelectorAll('details').forEach(function(d){ if(!d.closest('.tg-prev')) d.open = true; }); setTimeout(function(){ window.print(); }, 60); return; }
     if(b.hasAttribute('data-pt-dismiss')){ try{ localStorage.setItem(HIDE, '1'); }catch(e){} if(card) card.remove(); return; }
     if(b.classList.contains('pt-home-link')){ var p = b.closest('.pt-panel'); if(p) p.classList.remove('open');
-      card = document.querySelector('.pt-save'); if(!card){ card = insertAuto(true); } if(card){ card.scrollIntoView({behavior:'smooth', block:'center'}); var hw = card.querySelector('.pt-sv-how'); if(deferred) openHow(card); else if(hw) hw.classList.add('show'); } return; }
+      card = document.querySelector('.pt-save'); if(!card){ card = insertAuto(true); } if(card){ card.open = true; card.scrollIntoView({behavior:'smooth', block:'center'}); var hw = card.querySelector('.pt-sv-how'); if(deferred) openHow(card); else if(hw) hw.classList.add('show'); } return; }
     openHow(card);
   }, true);
   function insertAuto(force){
