@@ -200,6 +200,7 @@ html:not([data-pt="night"]) body details.pt-save:not(#x):not(#y):not(#z) .pt-sv-
 html body details.pt-save:not(#x):not(#y)>summary h3{margin:0!important;font-family:'Assistant',system-ui,sans-serif!important;font-weight:700!important}
 html[data-pt] body header .sub:not(#x){font-family:'Assistant',system-ui,sans-serif!important}
 @media print{.pt-save,.pt-home-link{display:none!important}}
+.pt-save.pt-save-auto[hidden]{display:none!important}
 /* הדפסה ושמירה כ־PDF באבחון ובתרגול (24.12.2026): בלי קופסאות, טקסט גדול וקריא, רק הכותרת עם שם המטופל */
 @media print{
   @page{size:A4;margin:16mm 16mm 18mm}
@@ -280,7 +281,7 @@ html[data-pt] body header .sub:not(#x){font-family:'Assistant',system-ui,sans-se
     if(b.hasAttribute('data-pt-pdf')){ document.querySelectorAll('details').forEach(function(d){ if(!d.closest('.tg-prev')) d.open = true; }); setTimeout(function(){ window.print(); }, 60); return; }
     if(b.hasAttribute('data-pt-dismiss')){ try{ localStorage.setItem(HIDE, '1'); }catch(e){} if(card) card.remove(); return; }
     if(b.classList.contains('pt-home-link')){ var p = b.closest('.pt-panel'); if(p) p.classList.remove('open');
-      card = document.querySelector('.pt-save'); if(!card){ card = insertAuto(true); } if(card){ card.open = true; card.scrollIntoView({behavior:'smooth', block:'center'}); var hw = card.querySelector('.pt-sv-how'); if(deferred) openHow(card); else if(hw) hw.classList.add('show'); } return; }
+      card = document.querySelector('.pt-save'); if(!card){ card = insertAuto(true); } if(card){ card.setAttribute('data-force', '1'); card.hidden = false; card.open = true; card.scrollIntoView({behavior:'smooth', block:'center'}); var hw = card.querySelector('.pt-sv-how'); if(deferred) openHow(card); else if(hw) hw.classList.add('show'); } return; }
     openHow(card);
   }, true);
   function insertAuto(force){
@@ -297,4 +298,15 @@ html[data-pt] body header .sub:not(#x){font-family:'Assistant',system-ui,sans-se
     if(document.body) watch(); else document.addEventListener('DOMContentLoaded', watch); }
   function auto(){ if(window.PT_SAVE_AUTO === false) return; var n = 0; (function t(){ if(insertAuto() || ++n > 12) return; setTimeout(t, 250); })(); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', auto); else auto();
+  /* באתרים עם לשוניות: הכרטיס מופיע רק בלשונית הראשונה (בית), לא ביומן ובשאר הלשוניות (24.12.2026) */
+  function onHome(){ var tl = [].filter.call(document.querySelectorAll('[role="tablist"]'), function(x){ return !x.closest('.pt-save,.pt-panel'); })[0]; if(!tl) return true;
+    var tabs = [].slice.call(tl.querySelectorAll('[role="tab"]')); if(!tabs.length) tabs = [].slice.call(tl.querySelectorAll('button,a'));
+    if(!tabs.length) return true;
+    var act = tabs.filter(function(t){ return t.getAttribute('aria-selected') === 'true' || t.classList.contains('on') || t.classList.contains('active'); })[0];
+    return !act || act === tabs[0]; }
+  function syncTab(){ var c = document.querySelector('.pt-save-auto'); if(!c || c.getAttribute('data-force')) return; var h = !onHome(); if(c.hidden !== h) c.hidden = h; }
+  var tmo = new MutationObserver(syncTab);
+  function watchTabs(){ tmo.observe(document.body, {subtree:true, attributes:true, attributeFilter:['aria-selected'], childList:true}); syncTab(); }
+  if(document.body) watchTabs(); else document.addEventListener('DOMContentLoaded', watchTabs);
+  addEventListener('hashchange', function(){ setTimeout(syncTab, 30); });
 })();
