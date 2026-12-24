@@ -1085,7 +1085,7 @@ history.scrollRestoration = 'manual';
 const LOOK = {w:'white', c:'cream', f:'forest'}, DE = document.documentElement;
 const look = () => 'k' + (DE.getAttribute('data-ys-font')||'1') + (DE.getAttribute('data-ds')==='white' ? (DE.hasAttribute('data-tint') ? 't' : 'w') : DE.getAttribute('data-ds')==='forest' ? 'f' : 'c') + (DE.getAttribute('data-kh')==='lilac' ? 'l' : 'n');
 function setLook(c){ const s = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} }, w = c[1]==='t' ? 'white' : LOOK[c[1]];
-  if(/[0-3]/.test(c[0])){ s('ys-font',c[0]); if(window.ysFontSet) ysFontSet(c[0]); } if(w){ s('ys-bg-choice', w==='cream' ? 'beige' : w); DE.setAttribute('data-ds',w); if(w==='white'){ s('kt-white', c[1]==='t' ? 'tint' : 'plain'); DE.toggleAttribute('data-tint', c[1]==='t'); } }
+  if(/[0-3]/.test(c[0])){ s(window.YS_FONT_KEY||'ys-font',c[0]); if(window.ysFontSet) ysFontSet(c[0]); } if(w){ s('ys-bg-choice', w==='cream' ? 'beige' : w); DE.setAttribute('data-ds',w); if(w==='white'){ s('kt-white', c[1]==='t' ? 'tint' : 'plain'); DE.toggleAttribute('data-tint', c[1]==='t'); } }
   s('kt-head', c[2]==='l' ? 'lilac' : ''); if(c[2]==='l') DE.setAttribute('data-kh','lilac'); else DE.removeAttribute('data-kh'); }
 async function show(){
   const raw = location.hash.slice(1), i = raw.indexOf(':'); let t = i<0 ? raw : raw.slice(0,i), a = i<0 ? null : raw.slice(i+1); try{ a = a && decodeURIComponent(a); }catch(e){}
@@ -1216,7 +1216,7 @@ function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback
 })();
 boot();
 </script>
-<script>window.YS_FONT_DEFAULT = matchMedia('(max-width:760px)').matches ? '2' : '1';</script>
+<script>window.YS_FONT_KEY = 'keter-font'; (function(){ var m = matchMedia('(max-width:760px)').matches; window.YS_FONT_DEFAULT = m ? '2' : '1'; if(m) window.YS_FONT_SIZES = [['1','קטן',1],['2','רגיל',1],['3','גדול',1]]; })();</script>
 <script src="fontsize.js"></script>
 <script src="navfold.js"></script>
 <script>
