@@ -667,7 +667,7 @@ Object.values(IT).forEach(i => { i.p = i.f; if(PRIV && !/^https?:/.test(i.f)) i.
 const MOST = ['yesodot','midot','tavnit'];
 IC.mine = IC.mark;
 /* איזה חלק בתפריט פעיל בכל כתובת */
-const PART = {chak:'elements', organ:'map', sys:'map', zone:'map', el:'elements', sef:'elements', bg:'elements', cond:'cond', tool:'tools', ex:'tools', cat:'tools', topic:'tools', deep:'tools', learn:'tools', psuk:'tools', strong:'tools', shem:'tools', yoman:'tools', nsh:'home', sign:'foot', chart:'treat'};
+const PART = {system:'map', chak:'elements', organ:'map', sys:'map', zone:'map', el:'elements', sef:'elements', bg:'elements', cond:'cond', tool:'tools', ex:'tools', cat:'tools', topic:'tools', deep:'tools', learn:'tools', psuk:'tools', strong:'tools', shem:'tools', yoman:'tools', nsh:'home', sign:'foot', chart:'treat'};
 const $ = id => document.getElementById(id), de = document.documentElement;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
@@ -953,9 +953,9 @@ function sefFoot(W, X){ const at = (n, L) => { const f = FS[n]; return [L ? W-X-
 function fSel(){ const ps = (l, f) => `<div class="k-pills">${l.map(([k,n]) => chip(H('map', mv+'-'+k), n, String(k)===ms)).join('')}</div>`, h = hd, one = x => `<div class="k-boxes one">${x}</div>`, orgs = l => box('איברים', chips([...new Set(l)].map(oChip)));
   if(mv==='fspi') return spSel('fspi');
   if(mv==='fsef'){ const s = K.sefs.find(x => x.name===ms), l = FS[ms] ? FSO[ms] : []; return ps(SEFN.map(x => [x,x])) + h('ספירת ' + ms, H('sef',ms)) + one(box('איפה בכף הרגל', P(FST[ms])) + box('', P(s.quality + '.', 'הפנימיות: ' + s.inner + '. הכוח בנפש: ' + s.force + '.')) + box('בגוף', P(s.body + '.')) + (l.length ? orgs(fReg(sex).filter(r => l.includes(r.l)).map(r => r.o)) : '')) + chips([chip(H('map','sef-'+ms), 'על הגוף')]); }
-  if(mv==='fsys'){ const s = K.systems.find(x => x.id===ms); return ps(fSys().map(x => [x.id, x.n.replace(/^ה?מערכת /,'').replace(/ \(.*/,'')])) + h(s.n, H('sys',ms), 'למערכת בגוף') + one(orgs(fReg(sex).filter(r => organ(r.o).sys===ms).map(r => r.o)) + s.foot.map(f => box(esc(f[0]), P(f[1], f[2]))).join('') + box('', P(s.d))); }
+  if(mv==='fsys'){ const s = K.systems.find(x => x.id===ms); return ps(fSys().map(x => [x.id, x.n.replace(/^ה?מערכת /,'').replace(/ \(.*/,'')])) + h(s.n, H('system',ms)) + one(orgs(fReg(sex).filter(r => organ(r.o).sys===ms).map(r => r.o)) + s.foot.map(f => box(esc(f[0]), P(f[1], f[2]))).join('') + box('', P(s.d))) + chips([chip(H('sys',ms), 'על הגוף')]); }
   if(mv==='fel'){ const f = K.els[ms].foot; return ps(ELO.map(e => [e,ELN[e]])) + h('יסוד ה' + ELN[ms], H('el',ms)) + one(box(esc(f.loc), P(f.phys)) + box('עודף', P(f.ex)) + box('חוסר', P(f.de))) + chips([chip('#map:el-'+ms, 'על הגוף')]); }
-  if(mv==='ftoe'){ const x = K.toes[ms-1]; return ps(K.toes.map((y,i) => [i+1, 'בוהן '+(i+1)])) + h(x.name, EN[x.elem] ? H('el',EN[x.elem]) : '', 'לעמוד היסוד') + one(box('', `<dl class="k-dl">${[['היסוד',x.elem],['בגוף',x.body],['המערכת',x.system],['איברים',x.organs],['החוש',x.sense],['הגיל',x.age],['הצ׳אקרה',x.chakra]].map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`)); }
+  if(mv==='ftoe'){ const x = K.toes[ms-1]; return ps(K.toes.map((y,i) => [i+1, 'בוהן '+(i+1)])) + h(x.name, EN[x.elem] ? H('el',EN[x.elem]) : '#foot:back', EN[x.elem] ? 'לעמוד היסוד' : 'לעמוד המפות') + one(box('', `<dl class="k-dl">${[['היסוד',x.elem],['בגוף',x.body],['המערכת',x.system],['איברים',x.organs],['החוש',x.sense],['הגיל',x.age],['הצ׳אקרה',x.chakra]].map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`)); }
   if(mv==='fzon'){ const x = K.toes[ms-1]; return ps(K.toes.map((y,i) => [i+1, 'קו '+(i+1)])) + h('קו אורך ' + ms, '#foot:back', 'לעמוד קווי האורך') + one(box('', P('יוצא מה' + x.name.replace('בוהן ','בוהן ה').replace(/ \(.*/,'') + ' ונמתח עד העקב, ובגוף לכל אורכו.')) + box('איברים שהקו עובר בהם בציור', chips([...new Set(fReg(sex).filter(r => r.z.includes(+ms)).map(r => r.o))].map(oChip)))); }
   if(mv==='fage'){ const z = K.ages.z.find(x => x.elem===ms); return ps(ELO.slice().reverse().map(e => [e,ELN[e]])) + h(z.label.replace(' — ',', '), '#foot:ages') + one(box('הגיל', P(z.growth)) + box('חוזר בגילאים', P(z.echoes)) + box('', P(z.desc))); }
   if(mv==='fchk'){ const c = CHK.find(x => x.k===ms); return ps(CHK.map(x => [x.k,x.n])) + h('צ׳אקרת ' + CHN(c), H('chak',ms)) + one(box('איפה בכף הרגל', P(FCT[ms])) + box('מה עובדים בה', P(c.w)) + box('איברים באזור', chips(c.o.map(oChip)))) + chips([chip('#map:chk-'+ms, 'על הגוף'), chip('#deep:chakrot','צ׳אקרות, שכבות וצבעים')]); }
@@ -1007,7 +1007,7 @@ function selHTML(){
 function sideHTML(t, a){
   if(t==='organ' && organ(a)) return back() + organHTML(organ(a));
   if(t==='zone' && BZ[a]) return `<h2 class="k-h">${BZ[a].n}</h2>` + chips(BZ[a].o.map(oChip));
-  if(t==='sys'){ const s = K.systems.find(x => x.id===a); if(s) return back() + `<h2 class="k-h">${esc(s.n)}</h2><div class="k-boxes">${box('', P(s.d))}${box('איברים', chips(K.organs.filter(o => o.sys===a).map(o => oChip(o.n))))}${s.foot.map(f => box(IC.foot + 'בכף הרגל: ' + esc(f[0]), P(f[1], f[2]), 'k-foot-box')).join('')}</div>`; }
+  if(t==='sys'){ const s = K.systems.find(x => x.id===a); if(s) return back() + hd(s.n, H('system',s.id)) + `<div class="k-boxes">${box('', P(s.d))}${box('איברים', chips(K.organs.filter(o => o.sys===a).map(o => oChip(o.n))))}${s.foot.map(f => box(IC.foot + 'בכף הרגל: ' + esc(f[0]), P(f[1], f[2]), 'k-foot-box')).join('')}</div>${fSys().some(x => x.id===a) ? chips([chip('#map:fsys-'+a, 'בכף הרגל')]) : ''}`; }
   if(t==='map' && mv==='spi') return ms ? spSel('spi') : spTable('spi');
   if(mode==='foot') return fSide();
   if(t==='map' && mv==='org') return folds(BZ.map(z => fold(z.n, bxs(chips(z.o.map(oChip))), {n:z.o.length, k:'mo'+z.n})).concat(fold('כל הגוף', bxs(chips(K.organs.filter(o => !BZ.some(z => z.o.includes(o.n))).map(o => oChip(o.n)))), {k:'moall'})));
@@ -1031,7 +1031,21 @@ function organHTML(o){
 const SEFN = ['כתר','חכמה','בינה','דעת','חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'];
 const sefTags = t => [...new Set((t||'').split(/[,\s()]+/).filter(w => SEFN.includes(w)))].map(w => `<a class="k-tag" href="${H('sef',w)}">${w}</a>`).join('');
 const fOk = (v, s) => v==='fsys' ? fSys().some(x => x.id===s) : v==='fel' || v==='fage' ? ELO.includes(s) : v==='ftoe' || v==='fzon' ? /^[1-5]$/.test(s) : v==='fchk' ? !!FC[s] : v==='fsef' ? SEFN.includes(s) : v==='fspi' || v==='spi' ? !!spn(s) : v==='fpain' ? !!K.pain.org[s] : v==='flr' ? s==='r' || s==='l' : false;
+/* העמוד המלא של מערכת, נבנה מהאיברים, המצבים והתרשימים שלה */
+function sysPage(s){ const O = K.organs.filter(o => o.sys===s.id), nm = o => o.n.replace(/ \(.*\)$/,''), un = f => [...new Set(O.flatMap(f))], cd = K.conds.filter(c => c.g===s.n).map(c => c.n), all = [...new Set(cd.concat(un(o => o.cond || [])))], sf = SEFN.filter(n => O.some(o => inSef(o,n))), vs = K.spn.filter(v => v[3].some(n => O.some(o => o.n===n))), rf = O.filter(o => o.refl), ch = un(o => o.ch || []);
+  const org = o => acc(esc(nm(o)) + `<small>${esc(s1(o.func, 90))}</small>`, null, `<div class="k-body"><h4>תפקיד בגוף</h4>${P(o.func)}<h4>המשמעות</h4>${P(o.mean)}${o.path ? `<h4>כשיש חוסר איזון</h4>${P(o.path)}` : ''}${chips([chip(H('organ',o.n), 'לכרטיס המלא')])}</div>`);
+  return `<div class="k-pills">${K.systems.map(x => chip(H('system',x.id), x.n.replace(/^ה?מערכת /,'').replace(/ \(.*/,''), x===s)).join('')}</div>`
+    + `<div class="k-boxes one"><div class="k-box k-ck" style="--c:${SYC[s.id]}"><h3 class="k-h">${esc(s.n)}</h3>${P(s.d)}${chips([chip(H('sys',s.id), 'על הגוף')].concat(fSys().includes(s) ? [chip('#map:fsys-'+s.id, 'בכף הרגל')] : []))}</div></div>`
+    + folds([
+      fold('האיברים', `<div class="k-in k-rows">${O.map(org).join('')}</div>`, {n:O.length, k:'syo'}),
+      s.foot.length ? fold('בכף הרגל', bxs(s.foot.map(f => box(esc(f[0]), P(f[1], f[2]), s.foot.length===1 ? 'w' : ''))), {foot:1, k:'syf'}) : '',
+      fold('היסודות והספירות', bxs(ELO.filter(e => O.some(o => o.el.includes(e))).map(e => box('יסוד ה' + ELN[e], chips(O.filter(o => o.el.includes(e)).map(o => oChip(o.n))) )), box('הספירות', chips(sf.map(n => chip(H('sef',n), n))), 'w')), {k:'sye'}),
+      all.length ? fold('מצבים ותופעות', bxs(box('', chips(all.map(c => chip(H('cond',c), c))))), {n:all.length, k:'syc'}) : '',
+      vs.length ? fold('בעמוד השדרה', bxs(box('', chips(vs.map(v => chip('#map:spi-'+v[0], v[0]==='C1' ? 'C1' : v[1]))))), {k:'syv'}) : '',
+      rf.length ? fold('שאלות להתבוננות', `<div class="k-in k-rows">${rf.map(o => acc(esc(nm(o)), null, `<div class="k-body"><p class="k-ask">${esc(o.refl)}</p></div>`)).join('')}</div>`, {n:rf.length, k:'syq'}) : '',
+      ch.length ? fold('תרשימי טיפול', `<div class="k-in">${chartsRow(ch)}</div>`, {n:ch.length, k:'syt'}) : '']); }
 function mapView(t, a){
+  if(t==='system'){ const s = sysN(a) || K.systems[0]; $('main').innerHTML = back() + sysPage(s); return 'detail'; }
   const PV = mode+mv; if(t==='map'){ const [v,s] = String(a||'body').split('-'); mode = FV.some(x => x[0]===v) ? 'foot' : 'body'; mv = mode==='foot' || MV.some(x => x[0]===v) ? v : 'body'; ms = s && (fOk(v,s) || (mv==='el' && ELO.includes(s)) || (mv==='chk' && CHK.some(c => c.k===s)) || (mv==='sef' && SEFN.includes(s)) || (mv==='spi' && spn(s))) ? s : ''; }
   if(t==='zone' || t==='sys'){ mode = 'body'; if(t==='sys') mv = 'body'; ms = ''; }
   if(t==='organ'){ if(mode==='foot' && !fOrg(a)) mode = 'body'; mv = mode==='foot' ? 'foot' : 'org'; ms = ''; }
@@ -1377,7 +1391,7 @@ async function show(){
   $('shell').dataset.a = t==='el' && ELN[a] ? a : t==='sef' ? 'elements' : k; let how = '';
   if(k!=='home') br = null;
   if(k==='home'){ hSel = null; $('main').innerHTML = homeHTML(); await homeFill(); if(me!==run) return; }
-  else { try{ if(k!=='patients' && k!=='more' && k!=='mine') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = (t==='deep' ? VIEW.tools : VIEW[k])(t, a) || ''; fillEx(); if(/^(organ|cond|sef|chak|el|deep|tool|ex|bg|cat|topic)$/.test(t) && a){ const e = t==='ex' ? EXR[a] : t==='el' ? {title:'יסוד ה'+ELN[a]} : t==='sef' ? {title:'ספירת '+a} : t==='chak' && FC[a] ? {title:'צ׳אקרת '+CHN({k:a})} : null, hd = $('main').querySelector('.k-h'); const n = e ? e.title : hd && hd.textContent; if(n) seen('#'+raw, n); } }
+  else { try{ if(k!=='patients' && k!=='more' && k!=='mine') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = (t==='deep' ? VIEW.tools : VIEW[k])(t, a) || ''; fillEx(); if(/^(organ|system|cond|sef|chak|el|deep|tool|ex|bg|cat|topic)$/.test(t) && a){ const e = t==='ex' ? EXR[a] : t==='el' ? {title:'יסוד ה'+ELN[a]} : t==='sef' ? {title:'ספירת '+a} : t==='chak' && FC[a] ? {title:'צ׳אקרת '+CHN({k:a})} : null, hd = $('main').querySelector('.k-h'); const n = e ? e.title : hd && hd.textContent; if(n) seen('#'+raw, n); } }
   if(k==='elements' && t!=='bg' && t!=='chak' && !(t==='sef' || a==='sef')) $('shell').dataset.a = lastEl; if(t==='sef' || (k==='elements' && a==='sef')){ const s = K.sefs.find(x => x.name===lastSef); $('shell').dataset.a = ELH[s.el] || 'elements'; }
   $('kFloat').dataset.d = k==='home' ? '' : 1; float();
   if(!fwd && pos[raw] != null){ const d = document.querySelectorAll('#main details'), o = opn[raw]||[]; if(d.length===o.length) d.forEach((x,i) => { x.open = o[i]; }); scrollTo(0, pos[raw]); return; }
@@ -1427,7 +1441,7 @@ const plain = h => String(h||'').replace(/<[^>]+>/g,' ').replace(/&quot;/g,'"').
 function docs(){
   const L = [], add = (t, k, x, h) => L.push({t, k, x:[x].flat(3).filter(Boolean).join(' '), go(){ clicked = true; location.hash = h; }});
   K.organs.forEach(o => add(o.n, 'איבר · ' + K.systems.find(s => s.id===o.sys).n, [o.func,o.mean,o.more,o.path,o.pl,o.extra,o.prac,o.refl,o.foot,o.qa,o.sides ? [o.sides.right,o.sides.left] : ''], H('organ',o.n)));
-  K.systems.forEach(s => add(s.n, 'מערכת', [s.d, s.foot.map(f => f.slice(1))], H('sys',s.id)));
+  K.systems.forEach(s => add(s.n, 'מערכת', [s.d, s.foot.map(f => f.slice(1))], H('system',s.id)));
   K.conds.forEach(c => add(c.n, 'מצב · ' + c.g, [c.sym,c.phys,c.emo,c.foot.map(f => [f.n,f.t,f.s]),c.tools.map(x => x[1])], H('cond',c.n)));
   ELO.forEach(e => { const x = K.els[e]; add('יסוד ה'+x.name, 'יסודות', [x.tagline,x.essence,x.more,x.balanced,x.positive,x.excess,x.deficiency,x.pathologies,x.defense,x.practice,x.foot.phys,x.foot.ex,x.foot.de], H('el',e)); x.inv.forEach(v => add(v.t, 'יסודות', [v.b,v.e,v.qa], H('el',e))); x.emo.forEach(m => add(m[0], 'רגש · יסוד ה'+x.name, m[1], H('el',e))); });
   K.sefs.forEach(s => add(s.name, 'ספירה', [s.quality,s.inner,s.force,s.body,s.sec.concat(s.main,s.off).map(x => [x[0],plain(x[1])]),plain(s.bodyT),plain(s.work),s.ask,s.stress,s.tools], H('sef',s.name)));
