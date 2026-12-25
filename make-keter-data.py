@@ -390,6 +390,10 @@ data = dict(fsd=json.load(open(os.path.join(here, 'keter-foot-sides.json'), enco
 js = '/* נוצר אוטומטית על ידי make-keter-data.py. לא עורכים ידנית. */\nconst K = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
 js = js.replace(' (5 עד 10 אחוזים מהנשים)', '').replace('ומופיעה אצל 5 עד 10 אחוזים מהנשים', 'והיא שכיחה מאוד').replace('קשורים הוליסטית ל', 'קשורים ל')
 open(os.path.join(here, 'keter-data.js'), 'w', encoding='utf-8').write(js)
+# גרסת החומר נכתבת בתוך keter.html, כדי שהטלפון לא יחזיק חומר ישן עם עמוד חדש
+import hashlib
+kh = os.path.join(here, 'keter.html'); ht = open(kh, encoding='utf-8').read(); h2, dn = re.subn(r"const DV = '\w*'", f"const DV = '{hashlib.md5(js.encode()).hexdigest()[:8]}'", ht); assert dn == 1
+if h2 != ht: open(kh, 'w', encoding='utf-8').write(h2)
 print(len(js.encode())//1024, 'KB', '| organs', len(ORG), '| with foot', sum(bool(o['foot']) for o in ORG.values()), '| conds', len(COND), '| with both', sum(bool(c['foot'] and c['phys']) for c in COND), '| charts', len(CHARTS), '| signs', sum(len(c['it']) for c in data['signs']), '| foot zones', len(ZONES), 'of', len(Z), '| dropped', len(DROP))
 print('learn', [(d['id'], len(d['s']), sum(len(flat(h)) for _, h in d['s'])) for d in LEARN], 'verses', sum(len(v[1]) for v in VERSES), 'strong', sum(len(v[1]) for v in STRONG['g']), 'stam', len(STAM), [s['k'] for s in SHEM], len(SHEMB), sum(len(g[1]) for g in YOMAN))
 print('deep', [(d['id'], len(d['s']), sum(len(flat(h)) for _, h in d['s'])) for d in DEEP]); print('sefs', [(s['name'], sum(len(flat(h)) for _, h in s['sec'] + s['main'] + s['off'])) for s in SEFS])

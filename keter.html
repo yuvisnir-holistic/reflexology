@@ -455,6 +455,7 @@ html[data-ds=forest]{--b-lung:#5F8793;--b-dia:#5E6A58;--b-spl:#7F6D94;--b-pan:#9
 #kFloat [data-back] .ds-ic{transform:scaleX(-1)}
 .only-mob{display:none}
 #kToast{position:fixed;bottom:1.6rem;left:50%;z-index:1900;display:flex;align-items:center;gap:.6rem;max-width:calc(100vw - 2rem);padding:.6rem 1.1rem .6rem 1.3rem;border:1px solid var(--ds-border);border-radius:1.2rem;background:var(--ds-card);color:var(--ds-ink);box-shadow:0 .5rem 1.6rem rgb(0 0 0/.12);opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .2s,transform .2s,visibility .2s}
+#kUpd{position:fixed;top:calc(.7rem + env(safe-area-inset-top,0px));left:50%;z-index:2100;min-height:44px;padding:.3rem 1.2rem;border:0;border-radius:var(--ds-pill);background:#24352F;color:#fff;font:600 .95rem var(--ds-sans);white-space:nowrap;box-shadow:0 .5rem 1.6rem rgb(0 0 0/.22);transform:translateX(-50%);cursor:pointer}
 #kToast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 #kToast i{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ds-active);color:var(--ds-active-ink)}
 @media (max-width:1180px){.k-map{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k-map.foot{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.k-map.foot .k-fig>svg{min-height:0}.k-charts{grid-template-columns:repeat(3,minmax(0,1fr))}.k-grid{--c:2!important}.k-tiles .k-grid{--c:3!important}}
@@ -713,8 +714,9 @@ const store = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
 const H = (t, a) => '#' + t + (a == null ? '' : ':' + encodeURIComponent(a));
 
 /* ===== טעינת החומר: keter-data.js (מפת הגוף והרפלקסולוגיה יחד) ו־exercises.js המשותף ===== */
+const DV = '0fa3eb4c';
 const JS = {};
-const need = f => JS[f] || (JS[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = PRIV ? f : f + '?t=' + Math.floor(Date.now()/600000); s.onload = ok; s.onerror = () => { delete JS[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
+const need = f => JS[f] || (JS[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = PRIV ? f : f + (f==='keter-data.js' ? '?v=' + DV : '?t=' + Math.floor(Date.now()/600000)); s.onload = ok; s.onerror = () => { delete JS[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
 const needK = () => need('keter-data.js'), needX = () => need('exercises.js');
 
 /* ===== תפריטים ===== */
@@ -1710,12 +1712,17 @@ boot();
 /* עדכון אוטומטי: בפתיחה, ובחזרה לכתר מאפליקציה אחרת, בודקים אם עלתה גרסה חדשה וטוענים אותה. חשוב בטלפון, כשכתר נפתח ממסך הבית */
 (function(){
   if(!/(^|\.)yuvalsnir\.co\.il$|^127\.|^localhost$/.test(location.hostname)) return;
-  const u = location.pathname, get = c => fetch(u, {cache:c}).then(r => r.ok ? r.text() : Promise.reject()); let mine = null, last = 0, run = false;
-  const busy = () => document.querySelector('.ask,.k-nsh,.h-panel.br,#dsPanel:not([hidden]),#kBox') || /^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
+  const u = location.pathname, get = c => fetch(u, {cache:c}).then(r => r.ok ? r.text() : Promise.reject()); let last = 0, run = false;
+  /* הגרסה שרצה עכשיו: הקוד שנמצא בעמוד הפתוח. אם הוא לא מופיע בקובץ שבאתר, יש גרסה חדשה */
+  const mine = [...document.scripts].map(s => s.textContent).sort((a, b) => b.length - a.length)[0];
+  const busy = () => document.querySelector('.ask,.k-nsh,.h-panel.br,#dsPanel:not([hidden]),#kBox,#kHs') || /^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
+  const fresh = async () => { try{ await get('reload'); }catch(e){} location.reload(); };
+  const sig = x => { let h = 0; for(let i=0; i<x.length; i+=7) h = (h*31 + x.charCodeAt(i)) | 0; return x.length + '.' + h; };
+  const pill = () => { if($('kUpd')) return; document.body.insertAdjacentHTML('beforeend', '<button type="button" id="kUpd">יש גרסה חדשה של כתר. לרענן</button>'); $('kUpd').onclick = fresh; };
   async function check(){
     if(run || Date.now()-last < 60000) return; run = true; last = Date.now();
-    try{ if(mine===null) mine = await get('force-cache'); const now = await get('no-store');
-      if(now !== mine && !busy() && sessionStorage.getItem('kt-upd') !== String(now.length)){ sessionStorage.setItem('kt-upd', String(now.length)); await get('reload'); location.reload(); }
+    try{ const now = await get('no-store');
+      if(!now.includes(mine)){ const k = sig(now); if(busy() || sessionStorage.getItem('kt-upd')===k) pill(); else { sessionStorage.setItem('kt-upd', k); await fresh(); } }
     }catch(e){} run = false; }
   addEventListener('load', () => setTimeout(check, 400)); document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') check(); }); addEventListener('pageshow', e => { if(e.persisted) check(); });
 })();
