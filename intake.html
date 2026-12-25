@@ -1707,6 +1707,20 @@ html:not([data-pt="night"]) body #app .iq-opt input:not(#x){accent-color:var(--y
 html:not([data-pt="night"]) body #app .ys-prog-fill:not(#x){background:var(--ys-acc)!important}
 html:not([data-pt="night"]) body #app .iq-opt:has(input:focus-visible):not(#x){outline-color:color-mix(in srgb, var(--ys-acc) 55%, #fff)!important}
 
+
+/* שאלון: שאלות קטנות יותר ובגוון הכהה של התצוגה, יותר אוויר בין שאלה לשאלה, אותו גודל לכל התשובות, ומסגרת דקה בגוון הכהה (25.12.2026) */
+html body #app :is(.iq-lbl):not(#x):not(#y){font-size:calc(18px * var(--pt-fs,1))!important;font-weight:600!important;line-height:1.45;margin-bottom:10px!important}
+html:not([data-pt="night"]) body #app :is(.iq-lbl):not(#x):not(#y){color:var(--ys-acc)!important}
+html body #app label.iq-opt.iq-lbl:not(#x):not(#y){font-size:calc(17px * var(--pt-fs,1))!important;font-weight:400!important;color:var(--pt-ink)!important;margin-bottom:0!important}
+html body #app :is(.iq-item,.iq-nature):not(#x):not(#y){margin:36px 0!important}
+html body #app :is(.iq-item,.iq-nature):first-child:not(#x):not(#y){margin-top:20px!important}
+html body #app :is(.iq-opt,.iq-stmt1 button.iq-stmtb,.iq-stmt1 button.iq-stmtb .t,.iq-stmt .t,.iq-opt > span):not(#x):not(#y){font-size:calc(17px * var(--pt-fs,1))!important;line-height:1.5}
+html:not([data-pt="night"]) body #app :is(.iq-opts .iq-opt,.iq-stmt1 button.iq-stmtb,input:not([type=checkbox]):not([type=radio]),textarea,select):not(#x):not(#y){border:1px solid color-mix(in srgb, var(--ys-acc) 55%, transparent)!important}
+html:not([data-pt="night"]) body #app :is(.iq-opts .iq-opt.on,.iq-stmt1 button.iq-stmtb.on):not(#x):not(#y){border-color:var(--ys-acc)!important}
+@media (max-width:640px){
+  html body #app :is(.iq-lbl):not(#x):not(#y){font-size:calc(17.5px * var(--pt-fs,1))!important}
+  html body #app :is(.iq-item,.iq-nature):not(#x):not(#y){margin:30px 0!important}
+}
 </style>
 <script id="pq-pt-js">
 (function(){
