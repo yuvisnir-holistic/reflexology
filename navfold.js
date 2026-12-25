@@ -35,6 +35,13 @@
   /* קו תחתון מעוצב לקישורים (ulfade.js), כלל לכל האתרים */
   (function(){ if(window.__ulf || document.getElementById('ulfJs')) return; var s = document.createElement('script'); s.id = 'ulfJs'; s.src = 'ulfade.js?t=' + Math.floor(Date.now()/600000); (document.head || document.documentElement).appendChild(s); })();
   apply();
+  /* שם האתר והעץ בראש התפריט מחזירים לדף הבית, הפריט הראשון בתפריט (25.12.2026) */
+  document.addEventListener('click', function(e){
+    var el = e.target.closest && e.target.closest('.ds-nav-brand, .k-tree'); if(!el) return;
+    var nav = document.querySelector('.ds-nav'), first = nav && nav.querySelector('button[data-k]'); if(!first) return;
+    e.preventDefault(); first.click(); try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(x){}
+  });
+  (function(){ var st = document.createElement('style'); st.textContent = '.ds-nav-brand,.k-tree{cursor:pointer}@media (hover:hover){.ds-nav-brand:hover{opacity:.8}}'; (document.head || document.documentElement).appendChild(st); })();
   /* בלי הבזק של המסך הישן: הדף מוצג רק אחרי שהעיצוב החדש מוכן (ysPre בראש הדף) */
   function ready(){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(function(){ document.documentElement.classList.add('ys-ready'); }, 40); }); }); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();

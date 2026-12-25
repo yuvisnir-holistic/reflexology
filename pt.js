@@ -92,7 +92,7 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
     var h = document.querySelector('body > header'); if(!h || h.classList.contains('pt-head')) return;
     h.classList.add('pt-head');
     var box = h.querySelector('.in') || h, t = h.querySelector('h1');
-    var tree = document.createElement('span'); tree.className = 'pt-tree'; tree.setAttribute('aria-hidden', 'true');
+    var tree = document.createElement('span'); tree.className = 'pt-tree'; tree.setAttribute('role', 'link'); tree.tabIndex = 0; tree.setAttribute('aria-label', 'לדף הבית'); tree.title = 'לדף הבית';
         if(t && t.parentNode){ t.parentNode.insertBefore(tree, t); } else { box.prepend(tree); }
     var g = document.createElement('button'); g.type = 'button'; g.className = 'pt-gear'; g.setAttribute('aria-label', 'הגדרות תצוגה'); g.setAttribute('aria-expanded', 'false');
     g.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -118,6 +118,17 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
     /* פס עליון בגלילה למעלה */
     var bar = document.createElement('div'); bar.className = 'pt-bar'; bar.setAttribute('aria-hidden', 'true');
     bar.innerHTML = '<span class="pt-tree"></span><b></b>'; document.body.appendChild(bar);
+    /* העץ (בכותרת, בפס העליון ובשורת הלשוניות) מחזיר לדף הבית: ללשונית הראשונה, לראש הדף (25.12.2026) */
+    function goHome(){
+      var tl = [].filter.call(document.querySelectorAll('[role="tablist"]'), function(x){ return !x.closest('.pt-save,.pt-panel'); })[0];
+      var first = tl && (tl.querySelector('[role="tab"]') || tl.querySelector('button,a'));
+      if(first && first.getAttribute('aria-selected') !== 'true' && !first.classList.contains('active')) first.click();
+      try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
+    }
+    var HOME_SEL = '.pt-tree, .pt-bar, .tv-tbt, .ys-tbt';
+    document.addEventListener('click', function(e){ var el = e.target.closest && e.target.closest(HOME_SEL); if(!el || el.closest('.pt-panel,.pt-save')) return; e.preventDefault(); e.stopPropagation(); goHome(); }, true);
+    document.addEventListener('keydown', function(e){ if((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('pt-tree')){ e.preventDefault(); goHome(); } });
+    var hcss = document.createElement('style'); hcss.textContent = 'header.pt-head .pt-tree,.pt-bar .pt-tree,.pt-bar b{cursor:pointer}header.pt-head .pt-tree:focus-visible{outline:2px solid var(--pt-primary);outline-offset:4px;border-radius:8px}@media (hover:hover){header.pt-head .pt-tree:hover,.pt-bar .pt-tree:hover{opacity:.8}}'; document.head.appendChild(hcss);
     var bt = bar.querySelector('b'), syncT = function(){ bt.textContent = t ? t.textContent : document.title; };
     syncT(); if(t && window.MutationObserver) new MutationObserver(syncT).observe(t, {childList:true, characterData:true, subtree:true});
     /* הפס העליון והגלגל הצף מופיעים כשהכותרת יוצאת מהמסך, ונשארים כל עוד גוללים בדף.
