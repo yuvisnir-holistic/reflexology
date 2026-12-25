@@ -373,6 +373,10 @@ html[data-ds=forest]{--b-lung:#5F8793;--b-dia:#5E6A58;--b-spl:#7F6D94;--b-pan:#9
 .k-bd .kz[data-z]:is(:hover,:focus-visible,.on) path{fill:var(--bm-hl)}
 .kz rect.t{stroke:none!important;fill:transparent!important}
 /* כף הרגל */
+.k-mtop{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}.k-mtop .k-seg{margin:0;flex:none}.k-ms{position:relative;flex:1;max-width:26rem;margin-inline-start:auto}.k-ms .k-search{margin:0;min-height:46px;padding:.3rem 1.1rem;cursor:text}.k-ms .k-search:focus-within{border-color:var(--ds-link)}.k-ms input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ds-ink);font:inherit;-webkit-appearance:none;appearance:none}
+.k-ms input::-webkit-search-cancel-button{filter:grayscale(1);cursor:pointer}.k-ms input::placeholder{color:var(--ds-muted);opacity:1}
+#kMl{position:absolute;z-index:60;inset-inline:0;top:calc(100% + .4rem);max-height:min(27rem,60vh);overflow:auto;padding:.4rem;border:1px solid var(--ds-border);border-radius:1.2rem;background:var(--ds-card);box-shadow:0 12px 32px rgba(20,40,35,.18)}#kMl[hidden]{display:none}#kMl [role=option]{display:flex;align-items:center;justify-content:space-between;gap:.8rem;width:100%;min-height:44px;padding:.3rem .8rem;border:0;border-radius:.8rem;background:none;color:var(--ds-ink);font:inherit;text-align:start;text-decoration:none;cursor:pointer}#kMl b{font-weight:500}#kMl a span{flex:none;color:var(--ds-muted);font-size:.88rem}#kMl [aria-selected=true]{background:var(--ds-active);color:var(--ds-active-ink)}#kMl button[role=option]{justify-content:flex-start;margin-top:.3rem;color:var(--ds-muted);font-size:.95rem}#kMl p{margin:.5rem .8rem;color:var(--ds-muted)}
+@media (max-width:760px){.k-mtop{display:block}.k-mtop .k-seg{margin-bottom:.7rem}.k-ms{max-width:none}.k-ms input{font-size:16px}}
 .k-boxes>.k-cf{grid-column:1/-1}
 .k-gln{margin-top:1rem}.k-bd .gl .gs :is(path,ellipse,circle){fill:var(--c);fill-opacity:.85;stroke:#4A5A55;stroke-width:.8;stroke-linejoin:round;transition:fill-opacity .15s;pointer-events:none}.k-bd .gl .gp :is(path,ellipse,circle){fill:transparent;stroke:transparent;stroke-width:9;pointer-events:all}.k-bd .gl .ld{fill:none;stroke:var(--c);stroke-width:1.1;stroke-opacity:.85;pointer-events:none}.k-bd .gl .lt{fill:transparent;stroke:none}.k-bd .gl text{direction:ltr;fill:var(--ds-ink);font:500 15px "Assistant",sans-serif}.k-bd .gl:is(:hover,:focus-visible,.on) .gs>*{fill-opacity:1;stroke:var(--ds-ink);stroke-width:1.8}.k-bd .gl:is(:hover,:focus-visible,.on) .ld{stroke-width:2.2}.k-bd .gl:is(:hover,:focus-visible,.on) text{font-weight:700}.k-bd .gl.off{opacity:.45}.k-bd .gl.off:hover{opacity:1}@media (max-width:760px){.k-bd .gl text{font-size:19px}}
 .k-doc{border-inline-start:5px solid #D98A2B}
@@ -1075,7 +1079,7 @@ function mapView(t, a){
   if(t==='zone' || t==='sys'){ mode = 'body'; if(t==='sys') mv = 'body'; ms = ''; }
   if(t==='organ'){ if(mode==='foot' && !fOrg(a)) mode = 'body'; mv = mode==='foot' ? 'foot' : 'org'; ms = ''; }
   const m = $('main'), old = m.querySelector('.k-map'), det = t==='organ', list = t==='map' && !ms, nav = mode + mv + (t==='map' ? 1 : 0); lastM = [t, a];
-  if(!old || old.dataset.m !== nav) m.innerHTML = seg([['#map:body','גוף'],['#map:foot','כף הרגל']], '#map:'+mode) + (t!=='organ' || !matchMedia('(max-width:760px)').matches ? `<nav class="k-mv${mode==='foot' ? ' f' : ''}" aria-label="${mode==='foot' ? 'מה לראות על כף הרגל' : 'מה לראות על הגוף'}">${(mode==='foot' ? FV : MV).map(([k,n]) => `<a href="#map:${k}"${k===mv ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</nav>` : '') + `<div class="k-map ${mode}" data-m="${nav}"><div class="k-fig"></div><div class="k-side"></div></div>${mv==='gln' && t==='map' ? glFoot() : ''}`;
+  if(!old || old.dataset.m !== nav) m.innerHTML = `<div class="k-mtop">${seg([['#map:body','גוף'],['#map:foot','כף הרגל']], '#map:'+mode)}<div class="k-ms"><label class="k-search">${IC.search}<input id="kMq" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="kMl" placeholder="חיפוש איבר, מערכת או בלוטה" aria-label="חיפוש במפה"></label><div id="kMl" role="listbox" aria-label="תוצאות" hidden></div></div></div>` + (t!=='organ' || !matchMedia('(max-width:760px)').matches ? `<nav class="k-mv${mode==='foot' ? ' f' : ''}" aria-label="${mode==='foot' ? 'מה לראות על כף הרגל' : 'מה לראות על הגוף'}">${(mode==='foot' ? FV : MV).map(([k,n]) => `<a href="#map:${k}"${k===mv ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</nav>` : '') + `<div class="k-map ${mode}" data-m="${nav}"><div class="k-fig"></div><div class="k-side"></div></div>${mv==='gln' && t==='map' ? glFoot() : ''}`;
   const mp = m.querySelector('.k-map'), fg = mp.querySelector('.k-fig'); fg.innerHTML = figHTML(t, a);
   mp.classList.toggle('det', det); mp.classList.toggle('list', list); mp.querySelector('.k-side').innerHTML = sideHTML(t, a);
   const on = z => t==='zone' ? z.dataset.z===a : t==='organ' ? (z.dataset.o===a || (z.dataset.z && BZ[z.dataset.z].o.includes(a) && !mp.querySelector(`.ko[data-o="${CSS.escape(a)}"]`))) : false;
@@ -1099,6 +1103,38 @@ function tip(z){ tipOff(); const h = z && tipHTML(z); if(!h) return; document.bo
 if(matchMedia('(hover:hover)').matches){ let cur = null; document.addEventListener('mouseover', e => { const z = e.target.closest && e.target.closest('.k-fig .kz'); if(z===cur) return; cur = z; tip(z); }); ['hashchange','wheel','scroll','pointerdown'].forEach(n => addEventListener(n, () => { cur = null; tipOff(); }, {passive:true, capture:true})); }
 const pickZ = z => { location.hash = z.dataset.h || (z.dataset.o ? H('organ', z.dataset.o) : H('zone', z.dataset.z)); };
 document.addEventListener('mouseover', e => { const z = e.target.closest && e.target.closest('.kz'); if(z) lab(z); else if(e.target.closest && e.target.closest('.k-fig')) lab(); });
+
+/* חיפוש מהיר במפה: איברים, מערכות, אזורים, בלוטות, חוליות, צ׳אקרות, ספירות ויסודות. התוצאה נפתחת על האיור שמוצג, גוף או כף רגל */
+const MSY = {'בלוטת האדרנל':'יותרת_הכליה אדרנלין קורטיזול','בלוטת התריס והפאראתריס':'בלוטת_המגן תירואיד','בלוטת התימוס (עוטף הלב-תימוס)':'טימוס','מקלעת השמש':'סולר_פלקסוס','עצב הוואגוס':'ואגוס','התוספתן (אפנדיקס)':'אפנדיציט','ריאות':'ריאה סימפונות','עיניים':'עין','אוזניים':'אוזן שמיעה','שיניים':'שן לסת חניכיים','ברכיים':'ברך','כתפיים':'כתף','ידיים וזרועות':'יד זרוע','מרפקים':'מרפק','קרסוליים':'קרסול','כפות רגליים':'רגל כף_הרגל','כפות ידיים':'כף_היד אצבעות','ירכיים':'ירך רגל','השדיים':'שד חזה','שרירי השלד (כללי)':'שריר','עצמות ומינרלים (כללי)':'עצם סידן','הדם':'דם','כליות':'כליה שופכן','שחלות':'שחלה חצוצרות','אשכים וערמונית':'אשך פרוסטטה','לבלב ותריסריון':'פנקריאס','האצטרובל (בלוטת האצטרובל)':'פיניאלית מלטונין','הסרעפת':'דיאפרגמה','עור (חוש המגע)':'עור','לשון ופה (חוש הטעם)':'גרון בליעה','קנה הנשימה':'גרון','עצם הזנב (קוקסיס)':'זנב','מערכת הלימפה':'בלוטות_הלימפה לימפה','המעי הגס':'מעיים פי_הטבעת','מעי דק':'מעיים'};
+const mNrm = s => String(s||'').toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/["'׳״’]/g,'').replace(/צאקר[הת]/g,'צאקרה').replace(/[^\u05d0-\u05eaa-z0-9]+/g,' ').trim();
+const mStem = w => w.length>3 && /^[הו]/.test(w) ? w.replace(/^ו(?=.)/,'').replace(/^ה(?=.{2})/,'') : w;
+function mFind(q){ const Q = mNrm(q).split(' ').filter(Boolean); if(!Q.length) return []; const ft = mode==='foot', L = [], add = (n, k, h, al, w) => L.push([n, k, h, al||'', w]);
+  K.organs.forEach(o => { const f = K.ft.r.filter(r => r.o===o.n).map(r => r.l); add(o.n.replace(/ \((בלוטת .*|כללי|חוש .*)\)$/,''), 'איבר', H('organ',o.n), [...f, ...(MSY[o.n]||'').split(' ').map(x => x.replace(/_/g,' '))], 0); });
+  K.gln.g.forEach(g => add(g.n, 'תרשים הבלוטות', '#map:gln-'+g.k, 'בלוטה בלוטות הורמון ' + g.ho, 2));
+  add('כל הבלוטות', 'תרשים', '#map:gln', 'בלוטות אנדוקרינית הורמונלית הורמונים', 1);
+  K.systems.forEach(s => add(s.n, 'מערכת', ft && fSys().some(x => x.id===s.id) ? '#map:fsys-'+s.id : H('sys',s.id), s.id==='endocrine' ? 'אנדוקרינית בלוטות' : s.id==='movement' ? 'עצמות' : '', 1));
+  BZ.forEach((z,i) => add(z.n, 'אזור', H('zone',i), '', 3));
+  if(ft) K.toes.forEach((x,i) => add(x.name, 'בוהן', '#map:ftoe-'+(i+1), 'בוהן אצבע ' + (i+1), 3));
+  add('עמוד השדרה, כל החוליות', 'תרשים', ft ? '#map:fspi' : '#map:spi', 'חוליה חוליות', 2);
+  K.spn.forEach(v => add(v[1].startsWith('אטלס') ? 'C1, אטלס' : v[1], 'חוליה', `#map:${ft ? 'fspi' : 'spi'}-${v[0]}`, v[0] + ' ' + (/^[CTL]/.test(v[0]) ? 'חוליה' : ''), 4));
+  CHK.forEach(c => add('צ׳אקרת ' + CHN(c), 'צ׳אקרה', `#map:${ft ? 'fchk' : 'chk'}-${c.k}`, c.n, 3));
+  SEFN.forEach(n => add('ספירת ' + n, 'ספירה', H('map', (ft ? 'fsef-' : 'sef-') + n), n, 3));
+  ELO.forEach(e => add('יסוד ה' + ELN[e], 'יסוד', `#map:${ft ? 'fel' : 'el'}-${e}`, ELN[e], 3));
+  K.conds.forEach(c => add(c.n, 'מצב', H('cond',c.n), '', 6));
+  const eq = (y, w) => y===w || mStem(y)===mStem(w), pre = (y, w) => [y, mStem(y)].some(a => a.startsWith(w) || a.startsWith(mStem(w))), cut = w => w.length>4 ? w.replace(/(ות|ים|ה|ת)$/,'') : w, qs = Q.join(' ');
+  const run = W => L.map(x => { const nm = mNrm(x[0]), a = nm.split(' '), al = [].concat(x[3]).map(mNrm).filter(Boolean), aw = al.flatMap(y => y.split(' ')); let s = x[4]*.5; if(eq(nm, qs)) return [s-20, x]; if(al.some(y => eq(y, qs))) return [s-15, x];
+    for(const w of W){ const i = a.findIndex(y => eq(y, w)), k = a.findIndex(y => pre(y, w)); if(i>=0) s += i ? 1 : 0; else if(k>=0) s += k ? 5 : 3; else if(aw.some(y => pre(y, w))) s += 7; else return [99, x]; } return [s, x]; }).filter(x => x[0]<99).sort((a,b) => a[0]-b[0]).slice(0, 8).map(x => x[1]);
+  const R = run(Q); return R.length ? R : run(Q.map(cut)); }
+let mI = 0;
+const mShut = () => { const l = $('kMl'); if(l && !l.hidden){ l.hidden = true; $('kMq').setAttribute('aria-expanded','false'); $('kMq').removeAttribute('aria-activedescendant'); } };
+const mMark = () => { const l = [...$('kMl').querySelectorAll('[role=option]')]; l.forEach((a,i) => a.setAttribute('aria-selected', i===mI)); if(l[mI]){ $('kMq').setAttribute('aria-activedescendant', l[mI].id); l[mI].scrollIntoView({block:'nearest'}); } };
+function mDraw(){ const i = $('kMq'), l = $('kMl'), q = i.value.trim(); if(!q) return mShut(); const R = mFind(q); mI = 0;
+  l.innerHTML = R.map((x,n) => `<a role="option" tabindex="-1" id="kMo${n}" href="${esc(x[2])}"><b>${esc(x[0])}</b><span>${x[1]}</span></a>`).join('') + (R.length ? '' : '<p>לא נמצא במפה.</p>') + `<button type="button" role="option" tabindex="-1" id="kMo${R.length}" data-mall>${IC.search}<span>לחפש בכל כתר</span></button>`; l.hidden = false; i.setAttribute('aria-expanded','true'); mMark(); }
+document.addEventListener('input', e => { if(e.target.id==='kMq') mDraw(); });
+document.addEventListener('mousemove', e => { const o = e.target.closest && e.target.closest('#kMl [role=option]'); if(o && o.getAttribute('aria-selected')!=='true'){ mI = +o.id.slice(3); mMark(); } });
+document.addEventListener('focusin', e => { if(e.target.id==='kMq' && e.target.value) mDraw(); else if(!(e.target.closest && e.target.closest('.k-ms'))) mShut(); });
+document.addEventListener('keydown', e => { if(e.target.id!=='kMq') return; const l = $('kMl'), n = l.querySelectorAll('[role=option]').length; if(e.key==='Escape'){ if(!l.hidden){ e.preventDefault(); e.stopPropagation(); mShut(); } } else if(l.hidden || !n) return; else if(e.key==='ArrowDown' || e.key==='ArrowUp'){ e.preventDefault(); mI = (mI + (e.key==='ArrowDown' ? 1 : n-1)) % n; mMark(); } else if(e.key==='Enter' && !e.isComposing){ e.preventDefault(); l.querySelectorAll('[role=option]')[mI].click(); } }, true);
+document.addEventListener('click', e => { const o = e.target.closest && e.target.closest('#kMl [role=option]'); if(!o){ if(!(e.target.closest && e.target.closest('.k-ms'))) mShut(); return; } const i = $('kMq'), q = i.value; mShut(); i.value = ''; i.blur(); if('mall' in o.dataset) find(i, q); });
 
 /* ===== יסודות וספירות ===== */
 let lastEl = 'fire', lastSef = 'כתר', lastChk = 'keter';
@@ -1512,9 +1548,9 @@ const loadAsk = () => {
   asking = asking || Promise.all([needK(), needX()]).then(() => { window.ASK = {name:'כתר', q:1, look, recent:() => jget('kt-recent'), go:h => { if(location.hash===h){ return; } clicked = true; location.hash = h.replace(/^#/,''); }, syn:[['40','ארבעים']], items:docs, hints:PRIV ? ['מה מהלך הטיפול בכאבי גב תחתון?','מה אומר צבע אדום באזור הכריות?','מה הקשר בין כבד וכעס?','איזה תרגיל מתאים לחרדה בלילה?'] : ['כבד','כאבי גב תחתון','חרדה','צבע אדום','נשימה'],
     img:k => K.charts[k] && K.charts[k].src, url:PRIV ? '' : 'https://claude.ai/artifact/XG81WispeEVDpjKQn3Nt8j',
     docs:PRIV ? [['מבשרי אחזה','kb/mevasrei.txt'],['קורס האבחון','kb/course.txt'],['המשמעות של איברי הגוף','kb/organs.txt'],['הסימבוליקה של מערכות הגוף','kb/symbolism.txt']] : null}; return need('ask.js'); }); return asking; };
-function find(from){
+function find(from, q){
   loadAsk();
-  asking.then(() => askOpen(null, from)).catch(() => { asking = null; toast('החיפוש לא נטען, כדאי לנסות שוב'); });
+  asking.then(() => askOpen(q || null, from)).catch(() => { asking = null; toast('החיפוש לא נטען, כדאי לנסות שוב'); });
 }
 function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback(() => needK().catch(() => {}), {timeout:3000}); else setTimeout(() => needK().catch(() => {}), 1200); }
 
