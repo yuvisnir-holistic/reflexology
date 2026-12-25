@@ -158,6 +158,14 @@
   .body-fig .sil > *{fill:var(--sage);opacity:.35;}
   .body-fig .tree line{stroke:var(--forest);stroke-width:1.4;opacity:.28;}
   .body-fig text{font-family:var(--sans);font-size:14px;font-weight:700;fill:var(--forest-dark);}
+  .body-fig.bf-img{max-width:230px;}
+  .split-sm .body-fig.bf-img{max-width:190px;}
+  .bf-wrap{position:relative;line-height:0;border-radius:18px;overflow:hidden}
+  .bf-wrap img{width:100%;height:auto;display:block}
+  .bf-on{position:absolute;inset:0;background:url(img/sefirot-body.jpg) center/100% 100% no-repeat;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+  .bf-ring{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 0 14px 4px rgba(255,255,255,.35);animation:bfPulse 3.2s ease-in-out infinite}
+  @keyframes bfPulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+  @media (prefers-reduced-motion:reduce){.bf-ring{animation:none}}
   .body-fig figcaption{font-size:0.82rem;color:var(--muted);line-height:1.5;text-align:center;margin-top:4px;}
   .bang{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--forest);background:#fff;color:var(--forest);
     font-family:var(--sans);font-weight:900;font-size:0.62rem;line-height:1;cursor:pointer;margin-inline-start:5px;vertical-align:middle;padding:0;}
@@ -608,30 +616,19 @@ const LINES = {
 };
 
 function makeBodyFig(hl){
-  const P={keter:[130,16,'כתר','air'],chochma:[150,46,'חכמה','water'],bina:[110,46,'בינה','fire'],daat:[130,84,'דעת','air'],
-    chesed:[192,120,'חסד','water'],gevura:[68,120,'גבורה','fire'],tiferet:[130,168,'תפארת','air'],
-    netzach:[160,236,'נצח','water'],hod:[100,236,'הוד','fire'],yesod:[130,266,'יסוד','air'],malchut:[130,452,'מלכות','earth']};
-  const E=[['keter','chochma'],['keter','bina'],['chochma','bina'],['chochma','chesed'],['bina','gevura'],['chesed','gevura'],['keter','daat'],['daat','tiferet'],
-    ['chesed','tiferet'],['gevura','tiferet'],['chesed','netzach'],['gevura','hod'],['tiferet','netzach'],['tiferet','hod'],['netzach','hod'],
-    ['netzach','yesod'],['hod','yesod'],['tiferet','yesod'],['yesod','malchut']];
-  const lines=E.map(([a,b])=>`<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('');
-  const dots=Object.values(P).map(([x,y,n,c])=>{
-    const side = x>140 ? 'R' : (x<120 ? 'L' : 'M');
-    const tx = side==='R' ? x+13 : x-13, anc = side==='R' ? 'start' : 'end';
-    const key = Object.keys(P).find(k=>P[k][2]===n);
-    const on = !hl || key===hl, big = hl && key===hl;
-    return `<g opacity="${on?1:0.22}"><circle cx="${x}" cy="${y}" r="${big?13:9}" fill="var(--${c})" stroke="#fff" stroke-width="2"/><text x="${big? (side==='R'?x+17:x-17) : tx}" y="${y+4}" text-anchor="${anc}" ${big?'font-size="16"':''}>${n}</text></g>`;
-  }).join('');
-  const mOn = !hl || hl==='malchut', mBig = hl==='malchut';
-  const mouth = `<g opacity="${mOn?1:0.22}"><circle cx="130" cy="67" r="${mBig?8:6}" fill="var(--earth)" stroke="#fff" stroke-width="1.5"/></g>`;
-  return `<figure class="body-fig"><svg viewBox="-20 0 300 470" role="img" aria-label="הספירות בגוף האדם">
-    <g class="sil"><circle cx="130" cy="54" r="28"/><rect x="118" y="78" width="24" height="24" rx="8"/>
-      <path d="M80,108 Q130,96 180,108 L174,252 Q130,272 86,252 Z"/>
-      <rect x="182" y="106" width="24" height="150" rx="12" transform="rotate(-9 194 106)"/>
-      <rect x="54" y="106" width="24" height="150" rx="12" transform="rotate(9 66 106)"/>
-      <rect x="90" y="246" width="36" height="196" rx="18"/><rect x="134" y="246" width="36" height="196" rx="18"/></g>
-    <g class="tree">${lines}</g><g class="sef">${dots}${mouth}</g></svg>
-    <figcaption>${hl==='malchut' ? 'הגוף מוצג מאחור. המלכות מופיעה בשני מקומות, בכפות הרגליים ובפה.' : hl ? 'הגוף מוצג מאחור, כך שהצד הימני של הציור הוא הצד הימני של הגוף.' : 'הגוף מוצג מאחור, ולכן הצד הימני של הציור הוא הצד הימני של הגוף. הצבע של כל ספירה הוא צבע היסוד של הקו שלה. הנקודה הקטנה בפה היא גם מלכות.'}</figcaption></figure>`;
+  /* הגוף בציור בצבעי מים (כמו באתרים): הספירה של השבוע חדה ובצבע, ושאר הספירות מעורפלות (25.12.2026) */
+  const D={keter:[49.1,7.3,10.7,4.4],chochma:[42.9,11.5,8.7,3.5],bina:[56.4,11.5,8.7,3.5],daat:[49.3,20.7,10.0,4.1],chesed:[25.6,25.4,12.0,4.9],gevura:[73.8,25.5,12.7,5.2],tiferet:[50.0,30.7,10.7,4.4],netzach:[38.4,43.3,12.0,4.9],hod:[60.9,43.3,11.3,4.6],yesod:[49.8,52.2,10.0,4.1]};
+  const NM={chesed:'חסד',gevura:'גבורה',tiferet:'תפארת',netzach:'נצח',hod:'הוד',yesod:'יסוד',malchut:'מלכות'};
+  const spots = !hl ? [] : hl==='malchut' ? [[35.3,95.3,8.7,3.5],[63.8,95.3,8.7,3.5]] : (D[hl] ? [D[hl]] : []);
+  const g = spots.map(([x,y,rx,ry])=>`radial-gradient(ellipse ${(rx*1.15).toFixed(2)}% ${(ry*1.15).toFixed(2)}% at ${x}% ${y}%, #000 45%, transparent 100%)`).join(',');
+  const on = g ? `<span class="bf-on" style="-webkit-mask-image:${g};mask-image:${g}"></span>` : '';
+  const ring = spots.map(([x,y,rx,ry])=>`<span class="bf-ring" style="left:${x}%;top:${y}%;width:${(rx*1.25).toFixed(2)}%"></span>`).join('');
+  const cap = !hl ? 'הספירות בגוף. הצד הימני של הגוף מופיע בצד שמאל של הציור.'
+    : hl==='malchut' ? 'המלכות, בכפות הרגליים, הבסיס שעליו עומדים.'
+    : (hl==='chesed'||hl==='netzach') ? NM[hl]+', בצד הימני של הגוף. בציור הוא מופיע משמאל.'
+    : (hl==='gevura'||hl==='hod') ? NM[hl]+', בצד השמאלי של הגוף. בציור היא מופיעה מימין.'
+    : NM[hl]+', בקו האמצעי של הגוף.';
+  return `<figure class="body-fig bf-img"><div class="bf-wrap${hl?' bf-hl':''}" role="img" aria-label="${hl ? 'הספירה '+(NM[hl]||'')+' בגוף האדם' : 'הספירות בגוף האדם'}"><img src="img/sefirot-body${hl?'-faded':''}.jpg" alt="" loading="lazy" width="450" height="1100">${on}${ring}</div><figcaption>${cap}</figcaption></figure>`;
 }
 const BODYFIG = makeBodyFig(null);
 

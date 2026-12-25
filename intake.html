@@ -1708,19 +1708,18 @@ html:not([data-pt="night"]) body #app .ys-prog-fill:not(#x){background:var(--ys-
 html:not([data-pt="night"]) body #app .iq-opt:has(input:focus-visible):not(#x){outline-color:color-mix(in srgb, var(--ys-acc) 55%, #fff)!important}
 
 
-/* אורח חיים בשאלון המלא: כל שאלה בקופסה משלה, ושאלות שבזוג כל אחת בקופסה (25.12.2026) */
-html body #app .iq-life :is(.iq-item:not(.iq-grid2),.iq-item.iq-grid2 > div):not(#x):not(#y){background:var(--pt-card,#fff);border:1px solid color-mix(in srgb, var(--ys-acc,#3D5E4A) 22%, transparent);border-radius:16px;padding:18px 20px 20px;box-sizing:border-box}
-html body #app .iq-life .iq-item.iq-grid2:not(#x):not(#y){display:grid!important;grid-template-columns:1fr 1fr;gap:14px!important;align-items:stretch}
-html body #app .iq-life :is(.iq-item,.iq-other):not(#x):not(#y){margin:0 0 14px!important}
-html body #app .iq-life > h3:not(#x):not(#y){margin-bottom:18px!important}
-html body #app .iq-life .iq-item.iq-grid2 > div > .iq-lbl:not(#x):not(#y),html body #app .iq-life .iq-item > .iq-lbl:not(#x):not(#y){margin-top:0!important}
-html body #app .iq-life .iq-item.iq-grid2 > .iq-note:not(#x):not(#y){grid-column:1 / -1;margin:-6px 0 0!important}
+/* אורח חיים בשאלון המלא: בין שאלה לשאלה קו דק שמתפוגג בשני הצדדים (25.12.2026, במקום הקופסאות) */
+html body #app .iq-life :is(.iq-item,.iq-other):not(#x):not(#y){position:relative;margin:0!important;padding:26px 0!important}
+html body #app .iq-life :is(.iq-item,.iq-other):not(#x):not(#y)::before{content:"";position:absolute;top:0;inset-inline:6%;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb, var(--ys-acc,#3D5E4A) 38%, transparent) 25%,color-mix(in srgb, var(--ys-acc,#3D5E4A) 38%, transparent) 75%,transparent)}
+html body #app .iq-life > h3 + :is(.iq-item,.iq-other):not(#x):not(#y)::before,html body #app .iq-life > .iq-acc-b > :is(.iq-item,.iq-other):first-child:not(#x):not(#y)::before{display:none}
+html body #app .iq-life .iq-item.iq-grid2:not(#x):not(#y){display:grid!important;grid-template-columns:1fr 1fr;gap:0 28px!important}
+html body #app .iq-life .iq-item.iq-grid2 > .iq-note:not(#x):not(#y){grid-column:1 / -1;margin-top:6px!important}
 html body #app .iq-life .iq-item.iq-grid2:has(> div.ys-trim) > div:not(.ys-trim):not(#x):not(#y){grid-column:1 / -1}
 html body #app .iq-life .iq-item.iq-grid2:not(:has(> div:not(.ys-trim))):not(#x):not(#y){display:none!important}
-html body #app .iq-life .iq-item:not(.iq-grid2) > .iq-note:not(#x):not(#y){margin-top:8px!important}
-html[data-pt="night"] body #app .iq-life :is(.iq-item:not(.iq-grid2),.iq-item.iq-grid2 > div):not(#x):not(#y){border-color:var(--pt-border)}
-@media (max-width:640px){ html body #app .iq-life .iq-item.iq-grid2:not(#x):not(#y){grid-template-columns:1fr} html body #app .iq-life :is(.iq-item:not(.iq-grid2),.iq-item.iq-grid2 > div):not(#x):not(#y){padding:16px 14px 18px} }
-@media print{ html body #app .iq-life :is(.iq-item:not(.iq-grid2),.iq-item.iq-grid2 > div):not(#x):not(#y){border:0;padding:0;background:none} }
+html body #app .iq-life .iq-lbl:not(#x):not(#y){margin-top:0!important}
+html[data-pt="night"] body #app .iq-life :is(.iq-item,.iq-other):not(#x):not(#y)::before{background:linear-gradient(90deg,transparent,var(--pt-border) 25%,var(--pt-border) 75%,transparent)}
+@media (max-width:640px){ html body #app .iq-life .iq-item.iq-grid2:not(#x):not(#y){grid-template-columns:1fr;gap:22px 0!important} html body #app .iq-life :is(.iq-item,.iq-other):not(#x):not(#y){padding:22px 0!important} }
+@media print{ html body #app .iq-life :is(.iq-item,.iq-other):not(#x):not(#y)::before{display:none} }
 /* שאלון: שאלות קטנות יותר ובגוון הכהה של התצוגה, יותר אוויר בין שאלה לשאלה, אותו גודל לכל התשובות, ומסגרת דקה בגוון הכהה (25.12.2026) */
 html body #app :is(.iq-lbl):not(#x):not(#y){font-size:calc(18px * var(--pt-fs,1))!important;font-weight:600!important;line-height:1.45;margin-bottom:10px!important}
 html:not([data-pt="night"]) body #app :is(.iq-lbl):not(#x):not(#y){color:var(--ys-acc)!important}
