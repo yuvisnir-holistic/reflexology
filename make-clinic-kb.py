@@ -60,6 +60,12 @@ for e in K['els'].values():
 for s in K['sefs']:
     add('ספירה', s['name'], 'בקצרה', '. '.join(f'{a}: {s[b]}' for a, b in [('איכות', 'quality'), ('פנימיות', 'inner'), ('כוח', 'force'), ('בגוף', 'body'), ('צבע', 'colorName'), ('מיקום', 'ln')] if s.get(b)))
     add('ספירה', s['name'], 'מה לשאול', s['ask']); add('ספירה', s['name'], 'מתח', s['stress']); walk('ספירה', s['name'], '', s['sec'])
+for c in K['chk']['c']:
+    n = {'keter':'כתר','ayin':'עין שלישית','garon':'גרון','lev':'לב','shemesh':'מקלעת השמש','min':'מין','basis':'בסיס'}[c['k']]
+    add('צ׳אקרה', n, 'בקצרה', f"מיקום: {c['at']}. בלוטה: {c['gl']}. גיל: {c['ag']}. חוש: {c['se']}. קריסטלים: {c['cr']}")
+    for k, l in (('es','המהות'),('ok','באיזון'),('no','בחוסר איזון'),('sf','הקשר לספירות'),('as','מה לשאול')): add('צ׳אקרה', n, l, c[k])
+    for k, l in (('bd','בגוף'),('wk','עבודה פנימית')): add('צ׳אקרה', n, l, [f'{a}: {b}' for a, b in c[k]])
+for a, b in K['chk']['about']: add('צ׳אקרות', a, '', b)
 for g in K['signs']:
     for i in g['it']: walk('סימן בכף הרגל, ' + g['n'], plain(i['title'])[0], '', {k: v for k, v in i.items() if k != 'title'})
 for x in K['toes']: add('בוהן', x['name'], '', '. '.join(f'{a}: {x[b]}' for a, b in [('יסוד', 'elem'), ('בגוף', 'body'), ('מערכת', 'system'), ('איברים', 'organs'), ('חוש', 'sense'), ('גיל', 'age'), ('צ׳אקרה', 'chakra')] if x.get(b)))
