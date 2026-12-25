@@ -326,7 +326,7 @@ CHARTS = {k: dict(t=v[0], g=v[1], src=IMG[k], st=STEPS.get(k,'')) for k, v in CH
 # תרשימי פריון וילדים: ציור חדש, keter-charts.json, שנוצר ב־make-keter-charts.py. שלושה תרשימים מהקורס היו שכובים, וכאן הם מיושרים
 for k, v in json.load(open(os.path.join(here, 'keter-charts.json'), encoding='utf-8')).items():
     c = CHARTS[k]; c.update(tf=v['v'], src=f'img/tf/{k}.webp'); v['note'] and c.update(note=v['note']); v['intro'] and c.update(intro=v['intro'])
-    v.get('cap') and c.update(cap=v['cap']); v.get('loc') and c.update(loc=1)
+    v.get('tv') and c.update(tv=v['tv']); v.get('cap') and c.update(cap=v['cap']); v.get('loc') and c.update(loc=1)
     if v['st']: c['st'] = f"<ol>{v['st']}</ol>"
 for l in open(os.path.join(here, 'keter-chart-inner.txt'), encoding='utf-8').read().split('\n'):
     if l and not l.startswith('//'): k, v = l.split(': ', 1); CHARTS[k]['inn'] = v.strip()
@@ -386,7 +386,7 @@ for d in LEARN:
     for x in d['s']: x[1] = x[1].replace('כהה, כמו .', 'כהה, כמו ב<a href="#shem:plain">תמונת השם</a>.')
 for m in MAPS: m[1] = m[1].replace(' לחצו על אזור למעבר לפרק המתאים.', '')
 
-data = dict(more=MORE, systems=SYS, organs=list(ORG.values()), conds=COND, condAlias=ALIAS, els=EL, sefs=SEFS, deep=DEEP, learn=LEARN, verses=VERSES, strong=STRONG, stam=STAM, shem=SHEM, shemB=SHEMB, yoman=YOMAN, bg=BG, hist=sect('view-ch1'), signs=SIGNS, toes=R['TOES'], pain=PAIN, ages=AGES, maps=MAPS, fert=FERT, kids=KIDS, charts=CHARTS, chk=json.load(open(os.path.join(here, 'keter-chakras.json'), encoding='utf-8')), gln=json.load(open(os.path.join(here, 'keter-glands.json'), encoding='utf-8')), spn=json.load(open(os.path.join(here, 'keter-spine.json'), encoding='utf-8')), ft=json.load(open(os.path.join(here, 'keter-foot.json'), encoding='utf-8')), body=json.load(open(os.path.join(here, 'keter-body.json'), encoding='utf-8')))
+data = dict(fsd=json.load(open(os.path.join(here, 'keter-foot-sides.json'), encoding='utf-8')), more=MORE, systems=SYS, organs=list(ORG.values()), conds=COND, condAlias=ALIAS, els=EL, sefs=SEFS, deep=DEEP, learn=LEARN, verses=VERSES, strong=STRONG, stam=STAM, shem=SHEM, shemB=SHEMB, yoman=YOMAN, bg=BG, hist=sect('view-ch1'), signs=SIGNS, toes=R['TOES'], pain=PAIN, ages=AGES, maps=MAPS, fert=FERT, kids=KIDS, charts=CHARTS, chk=json.load(open(os.path.join(here, 'keter-chakras.json'), encoding='utf-8')), gln=json.load(open(os.path.join(here, 'keter-glands.json'), encoding='utf-8')), spn=json.load(open(os.path.join(here, 'keter-spine.json'), encoding='utf-8')), ft=json.load(open(os.path.join(here, 'keter-foot.json'), encoding='utf-8')), body=json.load(open(os.path.join(here, 'keter-body.json'), encoding='utf-8')))
 js = '/* נוצר אוטומטית על ידי make-keter-data.py. לא עורכים ידנית. */\nconst K = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
 js = js.replace(' (5 עד 10 אחוזים מהנשים)', '').replace('ומופיעה אצל 5 עד 10 אחוזים מהנשים', 'והיא שכיחה מאוד').replace('קשורים הוליסטית ל', 'קשורים ל')
 open(os.path.join(here, 'keter-data.js'), 'w', encoding='utf-8').write(js)
