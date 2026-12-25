@@ -590,6 +590,8 @@ html body #dsFloat button{width:44px!important;height:44px!important}
 @media (max-width:760px){.ask-res h3,.ask-hist>h3{font-size:1.2rem!important}.ask-res .ask-row,.ask-hist .ask-row{padding-block:.85rem}.ask-row strong{font-size:1.1rem}.ask-row .ask-snip{font-size:1rem;line-height:1.6}.ask-res .ask-kind{font-size:.88rem}.ask-form{padding-top:.4rem;padding-bottom:1.4rem}}
 /* במחשב ההגדרות תמיד נראות בתחתית התפריט, גם כשהחלון נמוך */
 .ds-nav>button[data-set]{position:sticky;bottom:-1rem;z-index:1;flex:none;margin-bottom:-1rem;padding-bottom:1rem;min-height:3.6rem;border-radius:0;background:var(--ds-card);box-shadow:0 -10px 10px -4px var(--ds-card)}
+/* בעותק שבתוך Claude יש כפתור צף של Claude בפינה הימנית למטה, ולכן ההגדרות עולות מעליו */
+@media (min-width:761px){html[data-priv] .ds-nav>button[data-set]{min-height:7.6rem;padding-bottom:5rem}}
 /* לשלוח למטופלים, ברשימה */
 .k-vw{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 1.2rem}.k-vw .ds-ic{width:18px;height:18px}
 .k-list{padding:.3rem 1.1rem .5rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card)}
@@ -671,6 +673,7 @@ const IT = {
 };
 /* עותק פרטי בתוך Claude (make-keter-private.py): אותו קובץ בדיוק. שם הדפים האחרים נפתחים באתר הכלים, והשאלה לקלוד קוראת גם את מסמכי המקור */
 const SITE = 'https://tools.yuvalsnir.co.il/', PRIV = !/^(127\.0\.0\.1|localhost|tools\.yuvalsnir\.co\.il)$/.test(location.hostname);
+if(PRIV) document.documentElement.dataset.priv = 1;
 Object.values(IT).forEach(i => { i.p = i.f; if(PRIV && !/^https?:/.test(i.f)) i.f = SITE + i.f; });
 const MOST = ['yesodot','midot','tavnit'];
 IC.mine = IC.mark;
