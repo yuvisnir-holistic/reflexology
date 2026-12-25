@@ -118,7 +118,11 @@
   document.getElementById('ttl').textContent = first ? 'האבחון של ' + first : 'האבחון';
   document.getElementById('when').textContent = cur.d || '';
   document.title = (first ? 'האבחון של ' + first : 'האבחון') + ' · יובל שניר';
-  var html = '<div class="card rd">' + render(cur.t) + '</div>';
+  /* ההסבר על הדרך בטיפולים (מתוכנית הטיפול בקליניקה) בקופסה משלו, אחרי האבחון (25.12.2026) */
+  var PLH = '\n## הדרך שלנו בטיפולים\n', tx = String(cur.t||''), pi = tx.indexOf(PLH), plan = '';
+  if(pi >= 0){ plan = tx.slice(pi + PLH.length); tx = tx.slice(0, pi); }
+  var html = '<div class="card rd">' + render(tx) + '</div>';
+  if(plan.trim()) html += '<h2 class="sec-h">הדרך שלנו בטיפולים</h2><div class="card rd pl-way">' + render(plan) + '</div>';
   var ex = (cur.i || []).map(function(id){ return (typeof EXR !== 'undefined' && EXR[id]) ? EXR[id] : null; }).filter(Boolean);
   if(ex.length){
     html += '<h2 class="sec-h">התרגול עד המפגש הבא</h2>';

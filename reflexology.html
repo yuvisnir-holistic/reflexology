@@ -1828,6 +1828,13 @@ navigateTo('cat-colors');
     else if(kind==='path') el = openBlock('view-pathologies', val);
     else if(kind==='elem' && document.getElementById('elem-'+val)){ navigateTo('view-ch3'); navigateTo('elem-'+val); el = document.getElementById('elem-'+val); }
     else if(kind==='signs' && document.getElementById('cat-'+val)){ navigateTo('view-signs'); navigateTo('cat-'+val); el = document.getElementById('cat-'+val); }
+    else if(kind==='chart'){ /* תרשים טיפול לפי המפתח שלו, מהקליניקה (25.12.2026) */
+      const ims = [...document.querySelectorAll('img[data-key]')].filter(x=>x.dataset.key===val);
+      const im = ims.find(x=>x.closest('figure') && x.closest('figure').querySelector('.fert-steps')) || ims[0];
+      if(!im){ const g = [...document.querySelectorAll('#gallery-root [data-key]')].find(x=>x.dataset.key===val);
+        if(g){ const v = g.closest('.view'); if(v) navigateTo(v.id); let d = g.parentElement; while(d){ if(d.tagName==='DETAILS') d.open = true; d = d.parentElement; } el = g.closest('figure') || g; setTimeout(()=>{ try{ g.click(); }catch(e){} }, 400); } }
+      if(im){ const v = im.closest('.view'); if(v) navigateTo(v.id); let d = im.parentElement; while(d){ if(d.tagName==='DETAILS') d.open = true; d = d.parentElement; }
+        const f = im.closest('figure') || im; const st = f.querySelector && f.querySelector('.fert-steps'); if(st) st.open = true; el = f; } }
     else if(kind==='maps'){ navigateTo('view-maps'); const m = document.getElementById(val==='age' ? 'svg-age-map' : 'svg-elements-map'); el = m && m.closest('.map-card'); if(el) navigateTo(el.closest('.view').id); }
     if(el) setTimeout(()=>mark(el), 350);
   }
