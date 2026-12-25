@@ -619,18 +619,18 @@ const LINES = {
 
 function makeBodyFig(hl){
   /* הגוף בציור בצבעי מים (כמו באתרים): הספירה של השבוע חדה ובצבע, ושאר הספירות מעורפלות (25.12.2026) */
-  const D={keter:[49.1,7.3,10.7,4.4],chochma:[42.9,11.5,8.7,3.5],bina:[56.4,11.5,8.7,3.5],daat:[49.3,20.7,10.0,4.1],chesed:[25.6,25.4,12.0,4.9],gevura:[73.8,25.5,12.7,5.2],tiferet:[50.0,30.7,10.7,4.4],netzach:[38.4,43.3,12.0,4.9],hod:[60.9,43.3,11.3,4.6],yesod:[49.8,52.2,10.0,4.1]};
+  const D={chesed:[25.6,25.4,12.0,4.9],gevura:[73.8,25.5,12.7,5.2],tiferet:[50.0,30.7,10.7,4.4],netzach:[38.4,43.3,12.0,4.9],hod:[60.9,43.3,11.3,4.6],yesod:[49.8,52.2,10.0,4.1]};
   const NM={chesed:'חסד',gevura:'גבורה',tiferet:'תפארת',netzach:'נצח',hod:'הוד',yesod:'יסוד',malchut:'מלכות'};
   const spots = !hl ? [] : hl==='malchut' ? [[35.3,95.3,8.7,3.5],[63.8,95.3,8.7,3.5]] : (D[hl] ? [D[hl]] : []);
   const g = spots.map(([x,y,rx,ry])=>`radial-gradient(ellipse ${(rx*1.15).toFixed(2)}% ${(ry*1.15).toFixed(2)}% at ${x}% ${y}%, #000 45%, transparent 100%)`).join(',');
   const on = g ? `<span class="bf-on" style="-webkit-mask-image:${g};mask-image:${g}"></span>` : '';
   const ring = spots.map(([x,y,rx,ry])=>`<span class="bf-ring" style="left:${x}%;top:${y}%;width:${(rx*1.25).toFixed(2)}%"></span>`).join('');
-  const cap = !hl ? 'הספירות בגוף. הצד הימני של הגוף מופיע בצד שמאל של הציור.'
+  const cap = !hl ? 'שבע המידות בגוף. הצד הימני של הגוף מופיע בצד שמאל של הציור.'
     : hl==='malchut' ? 'המלכות, בכפות הרגליים, הבסיס שעליו עומדים.'
     : (hl==='chesed'||hl==='netzach') ? NM[hl]+', בצד הימני של הגוף. בציור הוא מופיע משמאל.'
     : (hl==='gevura'||hl==='hod') ? NM[hl]+', בצד השמאלי של הגוף. בציור היא מופיעה מימין.'
     : NM[hl]+', בקו האמצעי של הגוף.';
-  return `<figure class="body-fig bf-img"><div class="bf-wrap${hl?' bf-hl':''}" role="img" aria-label="${hl ? 'הספירה '+(NM[hl]||'')+' בגוף האדם' : 'הספירות בגוף האדם'}"><img src="img/sefirot-body${hl?'-faded':''}.jpg" alt="" loading="lazy" width="450" height="1100"><svg class="bf-lines" viewBox="0 0 450 1100" preserveAspectRatio="none" aria-hidden="true"><line x1="210" y1="99" x2="202" y2="112"/><line x1="233" y1="98" x2="244" y2="113"/><line x1="211" y1="127" x2="236" y2="127"/><line x1="185" y1="143" x2="126" y2="257"/><line x1="262" y1="143" x2="320" y2="257"/><line x1="139" y1="279" x2="306" y2="280"/><line x1="221" y1="102" x2="222" y2="208"/><line x1="223" y1="248" x2="224" y2="316"/><line x1="136" y1="290" x2="206" y2="328"/><line x1="309" y1="292" x2="244" y2="328"/><line x1="122" y1="302" x2="166" y2="453"/><line x1="325" y1="305" x2="281" y2="454"/><line x1="217" y1="358" x2="182" y2="453"/><line x1="232" y1="358" x2="266" y2="454"/><line x1="197" y1="476" x2="251" y2="476"/><line x1="184" y1="498" x2="215" y2="556"/><line x1="264" y1="496" x2="233" y2="556"/><line x1="225" y1="360" x2="224" y2="554"/><line x1="221" y1="594" x2="161" y2="1031"/><line x1="227" y1="594" x2="285" y2="1031"/></svg>${on}${ring}</div><figcaption>${cap}</figcaption></figure>`;
+  return `<figure class="body-fig bf-img"><div class="bf-wrap${hl?' bf-hl':''}" role="img" aria-label="${hl ? 'הספירה '+(NM[hl]||'')+' בגוף האדם' : 'שבע המידות בגוף האדם'}"><img src="img/sefirot-body${hl?'-faded':''}.jpg" alt="" loading="lazy" width="450" height="1100"><svg class="bf-lines" viewBox="0 0 450 1100" preserveAspectRatio="none" aria-hidden="true"><line x1="139" y1="279" x2="306" y2="280"/><line x1="136" y1="290" x2="206" y2="328"/><line x1="309" y1="292" x2="244" y2="328"/><line x1="122" y1="302" x2="166" y2="453"/><line x1="325" y1="305" x2="281" y2="454"/><line x1="217" y1="358" x2="182" y2="453"/><line x1="232" y1="358" x2="266" y2="454"/><line x1="197" y1="476" x2="251" y2="476"/><line x1="184" y1="498" x2="215" y2="556"/><line x1="264" y1="496" x2="233" y2="556"/><line x1="225" y1="360" x2="224" y2="554"/><line x1="221" y1="594" x2="161" y2="1031"/><line x1="227" y1="594" x2="285" y2="1031"/></svg>${on}${ring}</div><figcaption>${cap}</figcaption></figure>`;
 }
 const BODYFIG = makeBodyFig(null);
 
