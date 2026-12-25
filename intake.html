@@ -1720,6 +1720,10 @@ html body #app .iq-life .iq-lbl:not(#x):not(#y){margin-top:0!important}
 html[data-pt="night"] body #app .iq-life :is(.iq-item,.iq-other):not(#x):not(#y)::before{background:linear-gradient(90deg,transparent,var(--pt-border) 25%,var(--pt-border) 75%,transparent)}
 @media (max-width:640px){ html body #app .iq-life .iq-item.iq-grid2:not(#x):not(#y){grid-template-columns:1fr;gap:22px 0!important} html body #app .iq-life :is(.iq-item,.iq-other):not(#x):not(#y){padding:22px 0!important} }
 @media print{ html body #app .iq-life :is(.iq-item,.iq-other):not(#x):not(#y)::before{display:none} }
+/* בדיקה לפני שליחה: שמות החלקים קצת גדולים יותר (25.12.2026) */
+html body #app .ys-review .r:not(#x):not(#y){font-size:calc(18px * var(--pt-fs,1))!important}
+html body #app .ys-review .r span small:not(#x):not(#y){font-size:calc(14.5px * var(--pt-fs,1))!important}
+html body #app .ys-review .r button:not(#x):not(#y){font-size:calc(16px * var(--pt-fs,1))!important}
 /* שאלון: שאלות קטנות יותר ובגוון הכהה של התצוגה, יותר אוויר בין שאלה לשאלה, אותו גודל לכל התשובות, ומסגרת דקה בגוון הכהה (25.12.2026) */
 html body #app :is(.iq-lbl):not(#x):not(#y){font-size:calc(18px * var(--pt-fs,1))!important;font-weight:600!important;line-height:1.45;margin-bottom:10px!important}
 html:not([data-pt="night"]) body #app :is(.iq-lbl):not(#x):not(#y){color:var(--ys-acc)!important}

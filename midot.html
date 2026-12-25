@@ -163,7 +163,9 @@
   .bf-wrap{position:relative;line-height:0;border-radius:18px;overflow:hidden}
   .bf-wrap img{width:100%;height:auto;display:block}
   .bf-on{position:absolute;inset:0;background:url(img/sefirot-body.jpg) center/100% 100% no-repeat;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-  .bf-ring{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 0 14px 4px rgba(255,255,255,.35);animation:bfPulse 3.2s ease-in-out infinite}
+  .bf-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .bf-lines line{stroke:#6E5A43;stroke-opacity:.38;stroke-width:2.6;stroke-linecap:round}
+  .bf-ring{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 0 6px 1px rgba(255,255,255,.25);animation:bfPulse 3.2s ease-in-out infinite}
   @keyframes bfPulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
   @media (prefers-reduced-motion:reduce){.bf-ring{animation:none}}
   .body-fig figcaption{font-size:0.82rem;color:var(--muted);line-height:1.5;text-align:center;margin-top:4px;}
@@ -628,7 +630,7 @@ function makeBodyFig(hl){
     : (hl==='chesed'||hl==='netzach') ? NM[hl]+', בצד הימני של הגוף. בציור הוא מופיע משמאל.'
     : (hl==='gevura'||hl==='hod') ? NM[hl]+', בצד השמאלי של הגוף. בציור היא מופיעה מימין.'
     : NM[hl]+', בקו האמצעי של הגוף.';
-  return `<figure class="body-fig bf-img"><div class="bf-wrap${hl?' bf-hl':''}" role="img" aria-label="${hl ? 'הספירה '+(NM[hl]||'')+' בגוף האדם' : 'הספירות בגוף האדם'}"><img src="img/sefirot-body${hl?'-faded':''}.jpg" alt="" loading="lazy" width="450" height="1100">${on}${ring}</div><figcaption>${cap}</figcaption></figure>`;
+  return `<figure class="body-fig bf-img"><div class="bf-wrap${hl?' bf-hl':''}" role="img" aria-label="${hl ? 'הספירה '+(NM[hl]||'')+' בגוף האדם' : 'הספירות בגוף האדם'}"><img src="img/sefirot-body${hl?'-faded':''}.jpg" alt="" loading="lazy" width="450" height="1100"><svg class="bf-lines" viewBox="0 0 450 1100" preserveAspectRatio="none" aria-hidden="true"><line x1="210" y1="99" x2="202" y2="112"/><line x1="233" y1="98" x2="244" y2="113"/><line x1="211" y1="127" x2="236" y2="127"/><line x1="185" y1="143" x2="126" y2="257"/><line x1="262" y1="143" x2="320" y2="257"/><line x1="139" y1="279" x2="306" y2="280"/><line x1="221" y1="102" x2="222" y2="208"/><line x1="223" y1="248" x2="224" y2="316"/><line x1="136" y1="290" x2="206" y2="328"/><line x1="309" y1="292" x2="244" y2="328"/><line x1="122" y1="302" x2="166" y2="453"/><line x1="325" y1="305" x2="281" y2="454"/><line x1="217" y1="358" x2="182" y2="453"/><line x1="232" y1="358" x2="266" y2="454"/><line x1="197" y1="476" x2="251" y2="476"/><line x1="184" y1="498" x2="215" y2="556"/><line x1="264" y1="496" x2="233" y2="556"/><line x1="225" y1="360" x2="224" y2="554"/><line x1="221" y1="594" x2="161" y2="1031"/><line x1="227" y1="594" x2="285" y2="1031"/></svg>${on}${ring}</div><figcaption>${cap}</figcaption></figure>`;
 }
 const BODYFIG = makeBodyFig(null);
 
