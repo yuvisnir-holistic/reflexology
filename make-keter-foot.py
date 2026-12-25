@@ -110,6 +110,15 @@ def ann(sex):
     return o
 # חמישה קווי אורך, מהבהונות אל העקב
 LN=['M236 8C250 120 262 200 254 300C246 420 246 560 236 716','M147 24C160 140 206 210 200 310C196 430 214 560 208 716','M104 60C112 160 158 220 152 320C150 430 182 560 180 716','M67 96C74 190 106 240 104 330C106 440 148 560 152 710','M37 142C40 210 58 260 60 340C66 450 114 570 126 690']
+# עמוד השדרה לאורך הקשת הפנימית, מחולק ל־26: צוואר, גב, מותן, עצה וזנב
+def spine():
+    s='280 120 278 144 281 160 288 180 299 212 298 258 286 294 272 334 261 370 256 410 253 460 260 510 265 556 269 582 268 602 263 620'.split(); P=[(float(a),float(b)) for a,b in zip(s[::2],s[1::2])]; Q=[]
+    for i in range(0,len(P)-1,3):
+        a,b,c,d=P[i:i+4]
+        for k in range(80): u=k/80; v=1-u; Q.append(tuple(v**3*a[j]+3*v*v*u*b[j]+3*v*u*u*c[j]+u**3*d[j] for j in (0,1)))
+    Q.append(P[-1]); at=lambda y:min(Q,key=lambda q:abs(q[1]-y)); Y=[]
+    for a,b,n in ((120,178,7),(178,385,12),(385,535,5),(535,590,1),(590,620,1)): Y+=[(a+(b-a)*i/n,a+(b-a)*(i+1)/n) for i in range(n)]
+    return ['M'+'L'.join(f'{q[0]:.1f} {q[1]:.1f}' for q in [at(a+.9)]+[q for q in Q[::6] if a+1<q[1]<b-1]+[at(b-.9)]) for a,b in Y]
 if __name__=='__main__':
     from playwright.sync_api import sync_playwright
     from PIL import Image
@@ -123,7 +132,7 @@ if __name__=='__main__':
         for r in rr:
             if r[3] not in memo: memo[r[3]]=hit(r[3])
     im.save(os.path.join(here,'img/charts/foot_art.webp'),quality=86,method=6)
-    out=dict(ln=LN,clip=SOLE+BIG+''.join(t[0] for t in T), toes=[BIG]+[t[0] for t in T], sole=SOLE, img='img/charts/foot_art.webp', r=[], ann={s:ann(s) for s in 'fm'})
+    out=dict(sp=spine(),ln=LN,clip=SOLE+BIG+''.join(t[0] for t in T), toes=[BIG]+[t[0] for t in T], sole=SOLE, img='img/charts/foot_art.webp', r=[], ann={s:ann(s) for s in 'fm'})
     seen={}
     for sx in 'fm':
         for L in (0,1):

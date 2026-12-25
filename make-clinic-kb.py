@@ -68,6 +68,8 @@ walk('טיפול', 'פריון, הריון ולידה', '', K['fert']); walk('ט
 for b in K['bg']: walk('רקע', b[0], '', b[1:])
 for d in K['deep'] + K['learn']: walk('תרגול מלא' if d in K['deep'] else 'לימוד', d['n'], '', d['s'])
 for d in K['more']: walk({'foot':'אבחון','treat':'במפגש','elements':'יסודות וספירות','tools':'לימוד'}[d['a']], d['n'], '', d['s'])
+for v in K['spn']: add('חוליה', v[1], 'האזור בגוף', v[2] + '. איברים: ' + ', '.join(v[3]))
+for n, x in re.findall(r"'([^']+)':'([^']+)'", re.search(r'const FST = \{(.*?)\};', open(os.path.join(here, 'keter.html'), encoding='utf-8').read())[1]): add('ספירה', n, 'המקום בכפות הרגליים', x)
 for g in K['verses']: add('פסוקים', plain(g[0])[0], '', [f'{v[0]} ({v[1]})' for v in g[1]])
 for g in K['strong']['g']: add('משפטי חיזוק', g[0], '', g[1])
 for g in K['yoman']: add('יומן התרגול', g[0], '', g[1])
