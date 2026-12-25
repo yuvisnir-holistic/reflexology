@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="keter-icon-180.png?v=4">
 <link rel="icon" type="image/png" href="keter-icon-192.png?v=4">
 <title>כתר | יובל שניר</title>
-<script>(function(){var d=document.documentElement,b="beige",w="narrow";try{b=localStorage.getItem("ys-bg-choice")||b;w=localStorage.getItem("ys-width")||w}catch(e){}d.setAttribute("data-ds",b==="white"?"white":b==="forest"?"forest":"cream");d.setAttribute("data-ds-w",w);try{if(localStorage.getItem("kt-white")!=="plain")d.setAttribute("data-tint","1")}catch(e){d.setAttribute("data-tint","1")}try{var h=localStorage.getItem("kt-head");if(h==="lilac"||h==="sky")d.setAttribute("data-kh",h)}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement,b="beige",w="narrow";try{b=localStorage.getItem("ys-bg-choice")||b;w=localStorage.getItem("ys-width")||w}catch(e){}d.setAttribute("data-ds",b==="white"?"white":b==="forest"?"forest":"cream");d.setAttribute("data-ds-w",w);try{if(localStorage.getItem("kt-white")!=="plain")d.setAttribute("data-tint","1")}catch(e){d.setAttribute("data-tint","1")}try{var h=localStorage.getItem("kt-head");if(h==="lilac"||h==="sky")d.setAttribute("data-kh",h);var o=localStorage.getItem("kt-tone");if(b!=="white"&&b!=="forest"&&/^(sage|sky|lilac)$/.test(o||""))d.setAttribute("data-tone",o)}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -23,6 +23,10 @@
   --fire-solid:#8A3A1E;--water-solid:#1F4A73;--air-solid:#6F5415;--earth-solid:#1F4D33;--on-solid:#FFFFFF;
   --bm-skin:#E4EDE2;--bm-edge:#A9BFAD;--bm-org:#3F6257;--bm-lung:rgba(255,255,255,.6);--bm-heart:#E9C3B3;--bm-heart-l:#8A3A1E;--bm-hl:rgba(38,112,84,.34);
 }
+/* רקעים בגוונים של דפי המטופלים: הגוון המלא במקום הפעיל ובהאדר, ורקע הדף מעט בהיר ממנו */
+html[data-ds="cream"][data-tone=sage]{--ds-page:#EDF2EA;--ds-box:#F6F9F4;--ds-border:#D2DDCE;--ds-ink:#24352F;--ds-muted:#526058;--ds-primary:#3D5E4A;--ds-primary-ink:#FFFFFF;--ds-link:#3D5E4A;--ds-ring:#3D5E4A;--ds-active:#E4ECE1;--ds-active-ink:#2C4837;--bm-skin:#E4ECE1;--bm-edge:#A5BBA3;--bm-org:#3D5E4A;--bm-hl:rgba(61,94,74,.3)}
+html[data-ds="cream"][data-tone=sky]{--ds-page:#EAF1F5;--ds-box:#F5F9FB;--ds-border:#CDDAE2;--ds-ink:#1E2F3A;--ds-muted:#506069;--ds-primary:#2F6690;--ds-primary-ink:#FFFFFF;--ds-link:#285B7F;--ds-ring:#285B7F;--ds-active:#DFE8ED;--ds-active-ink:#1F4A68;--bm-skin:#DFE8ED;--bm-edge:#9BB5C4;--bm-org:#285B7F;--bm-hl:rgba(40,91,127,.28)}
+html[data-ds="cream"][data-tone=lilac]{--ds-page:#F1EDF6;--ds-box:#F9F7FB;--ds-border:#D9D2E4;--ds-ink:#2A2636;--ds-muted:#5C5669;--ds-primary:#5B4C82;--ds-primary-ink:#FFFFFF;--ds-link:#5B4C82;--ds-ring:#5B4C82;--ds-active:#E9E4F0;--ds-active-ink:#45386A;--bm-skin:#E9E4F0;--bm-edge:#B1A6C6;--bm-org:#5B4C82;--bm-hl:rgba(91,76,130,.28)}
 html[data-ds="white"]{
   --ds-page:#FFFFFF;--ds-card:#FFFFFF;--ds-box:#F5F6F8;--ds-field:#FFFFFF;--ds-border:#D5D9E0;--ds-ink:#1F2430;--ds-muted:#566070;
   --ds-primary:#0F5A62;--ds-primary-ink:#FFFFFF;--ds-link:#0F5A62;--ds-ring:#0F5A62;--ds-active:#E1F0F1;--ds-active-ink:#0B4A51;
@@ -125,7 +129,7 @@ html[data-ys-font="3"] .ds-tabbar button{font-size:13px}
 .k-tree{flex:none;width:1.7rem;height:1.7rem;background:var(--ds-link);-webkit-mask:url(tree-mono-dark.png) center/contain no-repeat;mask:url(tree-mono-dark.png) center/contain no-repeat}
 .k-hero{display:grid;justify-items:center;gap:.15rem;margin:0 0 1.1rem;text-align:center}
 .k-hero .k-tree{width:3.3rem;height:3.3rem}
-.k-date{margin-top:.5rem;color:#75560F;font-weight:600}html[data-ds=white] .k-date{color:#0F6B75}html[data-ds=forest] .k-date{color:#E9CF97}
+.k-date{margin-top:.5rem;color:#75560F;font-weight:600}html[data-ds=white] .k-date{color:#0F6B75}html[data-ds=cream][data-tone] .k-date{color:var(--ds-link)}html[data-ds=forest] .k-date{color:#E9CF97}
 .k-verse{font:500 1.35rem/1.5 var(--ds-serif)}
 .k-search{display:flex;align-items:center;gap:.6rem;width:100%;min-height:3.1rem;margin-bottom:1.6rem;padding:.6rem 1.1rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-field);color:var(--ds-muted);font-size:1rem;text-align:start;cursor:pointer}
 .k-search:hover{border-color:var(--ds-ring)}
@@ -1445,10 +1449,10 @@ const VIEW = {more, mine, map:mapView, foot:footDx, elements, cond:conds, treat,
 const pos = {}, opn = {}; let prev = null, clicked = false, depth = 0, run = 0;
 history.scrollRestoration = 'manual';
 /* השאלה עוברת לעותק שבתוך Claude יחד עם ההגדרות (גודל כתב, רקע, צבע ההאדר), כי לכל עותק יש זיכרון משלו */
-const LOOK = {w:'white', c:'cream', f:'forest'}, DE = document.documentElement;
-const look = () => 'k' + (DE.getAttribute('data-ys-font')||'1') + (DE.getAttribute('data-ds')==='white' ? (DE.hasAttribute('data-tint') ? 't' : 'w') : DE.getAttribute('data-ds')==='forest' ? 'f' : 'c') + ({lilac:'l', sky:'s'}[DE.getAttribute('data-kh')] || 'n');
+const LOOK = {w:'white', c:'cream', f:'forest', g:'cream', s:'cream', l:'cream'}, setTone = v => { try{ v ? localStorage.setItem('kt-tone',v) : localStorage.removeItem('kt-tone'); }catch(e){} v ? DE.setAttribute('data-tone',v) : DE.removeAttribute('data-tone'); }, DE = document.documentElement;
+const look = () => 'k' + (DE.getAttribute('data-ys-font')||'1') + (DE.getAttribute('data-ds')==='white' ? (DE.hasAttribute('data-tint') ? 't' : 'w') : DE.getAttribute('data-ds')==='forest' ? 'f' : ({sage:'g', sky:'s', lilac:'l'}[DE.getAttribute('data-tone')] || 'c')) + ({lilac:'l', sky:'s'}[DE.getAttribute('data-kh')] || 'n');
 function setLook(c){ const s = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} }, w = c[1]==='t' ? 'white' : LOOK[c[1]];
-  if(/[0-3]/.test(c[0])){ s(window.YS_FONT_KEY||'ys-font',c[0]); if(window.ysFontSet) ysFontSet(c[0]); } if(w){ s('ys-bg-choice', w==='cream' ? 'beige' : w); DE.setAttribute('data-ds',w); if(w==='white'){ s('kt-white', c[1]==='t' ? 'tint' : 'plain'); DE.toggleAttribute('data-tint', c[1]==='t'); } }
+  if(/[0-3]/.test(c[0])){ s(window.YS_FONT_KEY||'ys-font',c[0]); if(window.ysFontSet) ysFontSet(c[0]); } if(w){ s('ys-bg-choice', w==='cream' ? 'beige' : w); DE.setAttribute('data-ds',w); setTone({g:'sage', s:'sky', l:'lilac'}[c[1]] || ''); if(w==='white'){ s('kt-white', c[1]==='t' ? 'tint' : 'plain'); DE.toggleAttribute('data-tint', c[1]==='t'); } }
   const kh = {l:'lilac', s:'sky'}[c[2]] || ''; s('kt-head', kh); if(kh) DE.setAttribute('data-kh',kh); else DE.removeAttribute('data-kh'); }
 async function show(){
   const raw = location.hash.slice(1), i = raw.indexOf(':'); let t = i<0 ? raw : raw.slice(0,i), a = i<0 ? null : raw.slice(i+1); try{ a = a && decodeURIComponent(a); }catch(e){}
@@ -1559,12 +1563,12 @@ function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback
 
 /* ===== הגדרות, משותפות עם מפת הגוף והרפלקסולוגיה ===== */
 (function(){
-  const mob = () => matchMedia('(max-width:760px)').matches, BG = {white:'white', beige:'cream', forest:'forest'}; let from = null;
+  const mob = () => matchMedia('(max-width:760px)').matches, BG = {white:'white', beige:'cream', forest:'forest'}, TN = {sage:'מרווה', sky:'תכלת', lilac:'לילך'}; let from = null;
   const row = (l, s, o, c) => `<p class="ds-label">${l}</p><div class="ds-seg" role="group" aria-label="${l}">${o.map(([k,t]) => `<button type="button" data-s="${s}" data-v="${k}" aria-pressed="${k===c}">${t}</button>`).join('')}</div>`;
   const paint = () => { $('dsPanel').innerHTML = '<p class="ds-sheet-title">הגדרות</p>'
     + row('גודל כתב','font', mob() ? [['1','קטן'],['2','רגיל'],['3','גדול']] : [['0','קטן'],['1','רגיל'],['2','גדול']], de.getAttribute('data-ys-font')||'1')
     + (mob() ? '' : row('רוחב המסך','w',[['narrow','צר'],['wide','רחב']], de.getAttribute('data-ds-w')))
-    + row('רקע','bg',[['tint','לבן בצבע'],['white','לבן'],['beige','קרם'],['forest','כהה']], de.getAttribute('data-ds')==='white' && de.hasAttribute('data-tint') ? 'tint' : Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds')))
+    + row('רקע','bg',[['tint','לבן בצבע'],['white','לבן'],['beige','קרם'],...Object.entries(TN),['forest','כהה']], de.getAttribute('data-ds')==='cream' && de.getAttribute('data-tone') ? de.getAttribute('data-tone') : de.getAttribute('data-ds')==='white' && de.hasAttribute('data-tint') ? 'tint' : Object.keys(BG).find(k => BG[k]===de.getAttribute('data-ds')))
     + (mob() ? row('צבע ההאדר','kh',[['','רגיל'],['sky','תכלת'],['lilac','לילך']], de.getAttribute('data-kh')||'') : ''); };
   const tone = () => { const m = innerWidth<=760, head = m && ($('kMini').classList.contains('on') || document.body.classList.contains('ask-on') || $('shell').classList.contains('k-ishome')), v = getComputedStyle($('shell')).getPropertyValue(head ? '--kh' : '--ds-page').trim(), x = document.createElement('canvas').getContext('2d'); x.fillStyle = v; x.fillRect(0,0,1,1); const c = 'rgb(' + [...x.getImageData(0,0,1,1).data].slice(0,3).join(',') + ')'; document.querySelector('meta[name="theme-color"]').content = c;
     /* באייפון הפס של השעון לוקח את הצבע מהרקע של הדף עצמו */
@@ -1578,7 +1582,7 @@ function boot(){ show(); if('requestIdleCallback' in window) requestIdleCallback
     const o = e.target.closest('[data-set]');
     if(o){ if($('dsPanelWrap')){ close(); return; } from = o; o.setAttribute('aria-expanded','true'); document.body.insertAdjacentHTML('beforeend','<div id="dsPanelWrap"><div class="ds-backdrop"></div><div id="dsPanel" role="dialog" aria-label="הגדרות"></div></div>'); paint(); return; }
     if(!$('dsPanelWrap')) return; const b = e.target.closest('#dsPanel button[data-s]');
-    if(b){ const {s,v} = b.dataset; if(s==='font') ysFontSet(v); if(s==='w'){ store('ys-width',v); de.setAttribute('data-ds-w',v); } if(s==='kh'){ store('kt-head',v); v ? de.setAttribute('data-kh',v) : de.removeAttribute('data-kh'); tone(); } if(s==='bg'){ const w = v==='tint' ? 'white' : v; store('ys-bg-choice',w); if(w==='white'){ store('kt-white', v==='tint' ? 'tint' : 'plain'); de.toggleAttribute('data-tint', v==='tint'); } de.setAttribute('data-ds',BG[w]); tone(); } paint(); const n = $('dsPanel').querySelector(`[data-s="${s}"][data-v="${v}"]`); if(n) n.focus({preventScroll:true}); return; }
+    if(b){ const {s,v} = b.dataset; if(s==='font') ysFontSet(v); if(s==='w'){ store('ys-width',v); de.setAttribute('data-ds-w',v); } if(s==='kh'){ store('kt-head',v); v ? de.setAttribute('data-kh',v) : de.removeAttribute('data-kh'); tone(); } if(s==='bg'){ const w = v==='tint' ? 'white' : TN[v] ? 'beige' : v; setTone(TN[v] ? v : ''); store('ys-bg-choice',w); if(w==='white'){ store('kt-white', v==='tint' ? 'tint' : 'plain'); de.toggleAttribute('data-tint', v==='tint'); } de.setAttribute('data-ds',BG[w]); tone(); } paint(); const n = $('dsPanel').querySelector(`[data-s="${s}"][data-v="${v}"]`); if(n) n.focus({preventScroll:true}); return; }
     if(!e.target.closest('#dsPanel')) close(); });
   tone();
 })();
