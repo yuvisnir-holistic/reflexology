@@ -339,10 +339,11 @@ html{--kh:var(--ds-active)}html[data-kh=lilac]{--kh:#E9E4F0}html[data-kh=lilac][
 @media (max-width:760px){.k-shem{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.k-ot{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* המפות */
 .shell:has(.k-map){max-width:72rem}
-.k-map{display:grid;grid-template-columns:27rem minmax(0,1fr);gap:1rem;align-items:start}
+.k-map{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:1rem;align-items:start}
 .k-map.foot{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
 .k-fig{position:sticky;top:1rem;padding:1rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);text-align:center}
 .k-fig>svg{display:block;height:min(47rem,calc(100vh - 16rem));min-height:32rem;margin:0 auto;max-width:100%}
+@media (min-width:761px){.k-map.body .k-fig>svg{height:min(58rem,calc(100vh - 8rem));min-height:42rem}}
 .k-lab{min-height:1.6rem;margin-top:.5rem;font-weight:600}
 .b-skin{fill:var(--bm-skin)}.b-line{fill:var(--bm-edge);pointer-events:none}
 .k-bd .ko path{stroke:var(--bm-org);stroke-width:1;stroke-linejoin:round;stroke-linecap:round;transition:filter .15s,stroke-width .15s}
@@ -433,6 +434,7 @@ section.only-mob{display:block}
 .k-cats .k-grid{--c:2!important}.k-cats .k-main{min-height:3.5rem;padding:.5rem .8rem}.k-cats .k-card .n{margin-inline-end:.8rem}.k-cats .k-tx b{font-size:.95rem}
 .k-fig{position:static;padding:.7rem}
 .k-fig>svg{width:100%;height:auto;min-height:0;max-height:42rem}.k-mv{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}.k-mv a{grid-column:span 2;justify-content:center;min-height:44px;padding:.1rem .3rem}.k-mv:not(.f) a:nth-child(n+4){grid-column:span 3}.k-sex button{min-height:44px}.k-bar{grid-template-columns:auto auto;justify-content:space-between}.k-bar .k-lab{grid-column:1/-1;grid-row:2}.k-zb{min-height:44px}#main .k-fo .tx text{font-size:23px}#main .k-fo .tx .n{font-size:29px}#main .k-fo .tx .h{font-size:30px}#main .k-fo .kp circle{r:21px}
+@media (min-width:761px){.k-map.body .k-fig>svg{height:min(58rem,calc(100vh - 8rem));min-height:42rem}}
 .k-map.det .k-fig{display:none}
 .k-charts,.k-box .k-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .k-seg a{flex:1 1 auto;padding-inline:.6rem;text-align:center}
@@ -859,7 +861,7 @@ function bodySVG(t, a){ const B = K.body[sex], names = n => new Set(K.organs.fil
   const ly = t==='sys' ? LAY[a] : t==='organ' ? LAYO[a] : '', soft = mv!=='body' && mv!=='org' && t==='map';
   const zones = mv==='el' && t==='map' ? ELO.map(e => `<g class="kz ez ${e}${ms===e ? ' on' : ''}" data-h="#map:el-${e}" data-l="${ELN[e]}: ${EZN[e]}" tabindex="0" role="button" aria-label="${ELN[e]}, ${EZN[e]}">${EZ[e]}</g>`).join('') : soft ? '' : BZ.map((z,i) => `<g class="kz" data-z="${i}" data-l="${z.n}" tabindex="0" role="button" aria-label="${z.n}">${z.s}</g>`).join('');
   const pts = t!=='map' ? '' : mv==='chk' ? `<path class="ax" d="M212 4V390"/>` + CHK.map(c => pt('#map:chk-'+c.k, c.n, 212, c.y, 19, c.c)).join('') : mv==='sef' ? `<path class="ax" d="${SLN.map(([x,y]) => `M${SPT[x]}L${SPT[y]}`).join('')}"/>` + SEFN.map(n => pt('#map:sef-'+n, n, SPT[n][0], SPT[n][1], 30, sefC(K.sefs.find(s => s.name===n)), n)).join('') : '';
-  return `<svg class="k-bd${soft ? ' soft' : ''}${hi ? ' has-hi' : ''}${ly ? ' has-ly' : ''}" viewBox="-4 -42 432 828" aria-label="מפת הגוף"><defs><clipPath id="kBc"><path d="${B.skin}"/></clipPath></defs><path class="b-skin" d="${B.skin}"/><g clip-path="url(#kBc)">${zones}</g><path class="b-line" d="${B.line}"/>${BO.filter(o => o[0]==='tra' || B[o[0]]).map(([k,n,l]) => `<g class="kz ko o-${k}${hi && hi.has(n) ? ' hi' : ''}" data-o="${n}" data-l="${l||n}" role="button" aria-label="${l||n}">${k==='tra' ? TRA : `<path d="${B[k]}"/>`}${k==='brain' ? `<path class="gy" d="${B.gyri}"/>` : ''}</g>`).join('')}${ly ? `<g class="ly ly-${ly}">${layer(ly)}</g>` : ''}${pts}</svg>`; }
+  return `<svg class="k-bd${soft ? ' soft' : ''}${hi ? ' has-hi' : ''}${ly ? ' has-ly' : ''}" viewBox="${mv==="sef" && t==="map" ? "-4 -42 432 828" : "0 -18 424 802"}" aria-label="מפת הגוף"><defs><clipPath id="kBc"><path d="${B.skin}"/></clipPath></defs><path class="b-skin" d="${B.skin}"/><g clip-path="url(#kBc)">${zones}</g><path class="b-line" d="${B.line}"/>${BO.filter(o => o[0]==='tra' || B[o[0]]).map(([k,n,l]) => `<g class="kz ko o-${k}${hi && hi.has(n) ? ' hi' : ''}" data-o="${n}" data-l="${l||n}" role="button" aria-label="${l||n}">${k==='tra' ? TRA : `<path d="${B[k]}"/>`}${k==='brain' ? `<path class="gy" d="${B.gyri}"/>` : ''}</g>`).join('')}${ly ? `<g class="ly ly-${ly}">${layer(ly)}</g>` : ''}${pts}</svg>`; }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sex]'); if(!b || b.dataset.sex===sex) return; sex = b.dataset.sex; try{ localStorage.setItem('kt-body', sex); }catch(x){} const on = document.querySelector('.k-fig .kz.on'), key = on && (on.dataset.o || on.dataset.z); document.querySelector('.k-fig').innerHTML = figHTML(...lastM); if(mode==='foot' && lastM[0]==='map' && !ms) document.querySelector('.k-side').innerHTML = fSide(); if(key) document.querySelectorAll('.k-fig .kz').forEach(z => z.classList.toggle('on', z.dataset.o===key || z.dataset.z===key)); lab(); $('main').querySelector(`[data-sex="${sex}"]`).focus({preventScroll:true}); });
 const oChip = n => chip(H('organ',n), n.replace(/ \((בלוטת .*|עוטף .*|פריקרד|סטרנום|קוקסיס|אפנדיקס|חוש .*)\)$/,''));
 let lastM = ['map','body'];
