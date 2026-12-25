@@ -338,10 +338,11 @@ html{--kh:var(--ds-active)}html[data-kh=lilac]{--kh:#E9E4F0}html[data-kh=lilac][
 .k-yq{display:grid;gap:.4rem;margin:.4rem .3rem 1.1rem}.k-yq textarea{width:100%;padding:.7rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-field);color:var(--ds-ink);font:inherit;line-height:1.6;resize:vertical;field-sizing:content;min-height:5.4rem}
 @media (max-width:760px){.k-shem{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.k-ot{grid-template-columns:repeat(6,minmax(0,1fr))}}
 /* המפות */
-.k-map{display:grid;grid-template-columns:22rem minmax(0,1fr);gap:1rem;align-items:start}
-.k-map.foot{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.shell:has(.k-map){max-width:72rem}
+.k-map{display:grid;grid-template-columns:27rem minmax(0,1fr);gap:1rem;align-items:start}
+.k-map.foot{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
 .k-fig{position:sticky;top:1rem;padding:1rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);text-align:center}
-.k-fig>svg{display:block;height:min(40rem,calc(100vh - 23.5rem));min-height:25rem;margin:0 auto;max-width:100%}
+.k-fig>svg{display:block;height:min(47rem,calc(100vh - 16rem));min-height:32rem;margin:0 auto;max-width:100%}
 .k-lab{min-height:1.6rem;margin-top:.5rem;font-weight:600}
 .b-skin{fill:var(--bm-skin)}.b-line{fill:var(--bm-edge);pointer-events:none}
 .k-bd .ko path{stroke:var(--bm-org);stroke-width:1;stroke-linejoin:round;stroke-linecap:round;transition:filter .15s,stroke-width .15s}
@@ -355,7 +356,7 @@ html[data-ds=forest]{--b-lung:#5F8793;--b-dia:#5E6A58;--b-spl:#7F6D94;--b-pan:#9
 .k-sex{display:flex;width:fit-content;margin:0 auto .6rem;gap:.2rem;padding:.2rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-box)}.k-sex button{min-height:36px;padding:.1rem 1.1rem;border:0;border-radius:var(--ds-pill);background:none;color:var(--ds-ink);font:inherit;cursor:pointer}.k-sex button[aria-pressed=true]{background:var(--ds-active);color:var(--ds-active-ink)}
 .k-mv{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem}.k-mv a{display:inline-flex;align-items:center;min-height:40px;padding:.1rem 1.1rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-ink);text-decoration:none!important}.k-mv a[aria-current]{background:var(--ds-active);border-color:var(--ds-link);color:var(--ds-active-ink)}
 /* במבט הראשי המסגרת של הגוף והקופסאות באותו גובה, מלמעלה עד למטה */
-@media (min-width:761px){.k-map.body.list:not(:has(.k-side details[open])){align-items:stretch}.k-map.list .k-side{display:flex;flex-direction:column}.k-map.list .k-side>:only-child{flex:1}.k-map.list .k-side>.k-grid{grid-auto-rows:1fr}.k-map.list .k-side>.k-folds{display:flex;flex-direction:column;gap:.6rem}.k-map.list .k-folds>.k-acc{margin:0}.k-map.list:not(:has(details[open])) .k-folds>.k-acc{flex:1;display:flex;flex-direction:column;justify-content:center}.k-map.list .k-main{align-content:center}.k-map.list .k-side>*{margin:0}}
+@media (min-width:761px){.k-map.list:not(:has(.k-side details[open])){align-items:stretch}.k-map.list .k-side{display:flex;flex-direction:column}.k-map.list .k-side>:only-child{flex:1}.k-map.list .k-side>.k-grid{grid-auto-rows:1fr}.k-map.list .k-side>.k-folds{display:flex;flex-direction:column;gap:.6rem}.k-map.list .k-folds>.k-acc{margin:0}.k-map.list:not(:has(details[open])) .k-folds>.k-acc{flex:1;display:flex;flex-direction:column;justify-content:center}.k-map.list .k-main{align-content:center}.k-map.list .k-side>*{margin:0}}
 .k-map.list .k-side .k-card:last-child:nth-child(odd){grid-column:1/-1}.k-map.list .k-side .k-grid:has(.ec){--c:1!important}
 .k-bd.soft .ko{opacity:.3;pointer-events:none}.k-bd.has-hi .ko{opacity:.2}.k-bd.has-hi .ko.hi{opacity:1}.k-bd.has-ly:not(.has-hi) .ko{opacity:.2}
 .kp{cursor:pointer}.kz.kp circle{fill:var(--ds-card);stroke:var(--c);stroke-width:2.6;transition:fill .15s}@supports (color:color-mix(in srgb,red,blue)){.kz.kp circle{fill:color-mix(in srgb,var(--c) 22%,var(--ds-card))}.kz.kp:is(:hover,:focus-visible,.on) circle{fill:color-mix(in srgb,var(--c) 60%,var(--ds-card))}}.kp:is(:hover,:focus-visible,.on) circle{stroke-width:4.4}.kp text{fill:var(--ds-ink);font:500 20px var(--ds-serif);text-anchor:middle;pointer-events:none}.ax{fill:none;stroke:var(--bm-edge);stroke-width:1.4;stroke-dasharray:4 4;pointer-events:none}
@@ -364,13 +365,24 @@ html[data-ds=forest]{--b-lung:#5F8793;--b-dia:#5E6A58;--b-spl:#7F6D94;--b-pan:#9
 .k-card.pc,.k-card.ec{border-inline-start:5px solid var(--c)}.k-card.air{--c:#D9AE2B}.k-card.fire{--c:#D98062}.k-card.water{--c:#5B92D0}.k-card.earth{--c:#6BA56A}
 .k-cr{margin:.3rem 0 0;color:var(--ds-muted);font-size:.8rem}.k-cr a{color:inherit}
 .kz{cursor:pointer;outline:none}
-.kz:not(.ko) :is(path,ellipse,rect){fill:transparent;stroke:transparent;transition:fill .15s}
-.k-bd .kz[data-z]:is(:hover,:focus-visible,.on) path{fill:var(--bm-hl)}.k-ft .kz:is(:hover,:focus-visible,.on) :is(path,ellipse,rect){fill:var(--bm-hl);stroke:var(--ds-link);stroke-width:1.2}
+.kz:not(.ko,.fr) :is(path,ellipse,rect){fill:transparent;stroke:transparent;transition:fill .15s}
+.k-bd .kz[data-z]:is(:hover,:focus-visible,.on) path{fill:var(--bm-hl)}
 .kz rect.t{stroke:none!important;fill:transparent!important}
-.k-ft{position:relative}
-.k-ft img{display:block;width:100%;height:auto;border-radius:.6rem;background:#fff}
-.k-ft svg{position:absolute;inset:0;width:100%;height:100%}
-.k-ft .kz:is(:hover,:focus-visible,.on) path{fill:rgba(38,112,84,.38);stroke:#1E3B35;stroke-width:2}
+/* כף הרגל */
+.k-fo .fr>*{fill:var(--f);fill-opacity:.78;stroke:#8A5A48;stroke-width:1.1;stroke-linejoin:round;transition:stroke-width .15s,fill-opacity .15s}.k-fo .fr .o{fill:none;stroke-opacity:1}.k-fo .fr .i{fill:none;stroke:var(--f)}.k-fo .fr .h{fill:none;stroke:transparent;pointer-events:stroke}.k-fo .fr .ds{fill:none;stroke-dasharray:6 5;stroke-width:1.5}.k-fo .fr .sp{fill:none;stroke-width:1.6}.k-fo .fr .v{fill:none;stroke:var(--f);stroke-width:5.8;stroke-dasharray:6 2}.k-fo .fr :is(.o,.i,.v){stroke-linecap:butt}
+.k-fo .kz.fr:is(:hover,:focus-visible,.on,.hi)>:not(.i,.h,.v,.sp){fill-opacity:1;stroke:#2B3A35;stroke-width:2.5}.k-fo .kz.fr:is(:hover,:focus-visible,.on,.hi)>.o{stroke:#2B3A35}
+.k-fo .fr.dim{opacity:.2}.k-fo.soft .fr{opacity:.16;pointer-events:none}.k-map.det .k-fo .fr:not(.on){opacity:.35}.k-map.det .k-fo .fr:hover{opacity:1}
+.k-fo .tx text{fill:#22302c;font:500 15px var(--ds-font,"Assistant"),sans-serif;text-anchor:middle;pointer-events:none}.k-fo .tx .n{font-size:20px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-opacity:.75;stroke-width:4px}.k-fo .tx .h{fill:var(--ds-ink);font:500 19px var(--ds-serif)}
+.k-fo .kz.fb path{fill:var(--c);fill-opacity:.42;stroke:#fff;stroke-width:2}.fb.air{--c:#D9AE2B}.fb.fire{--c:#D98062}.fb.water{--c:#5B92D0}.fb.earth{--c:#6BA56A}.k-fo .kz.fb:is(:hover,:focus-visible,.on) path{fill-opacity:.75}
+.k-fo .kz.ft path{fill:var(--c);fill-opacity:.35;stroke:var(--c);stroke-width:1.5}.k-fo .kz.ft:is(:hover,:focus-visible,.on) path{fill-opacity:.7;stroke-width:3}
+.k-fo .kz.fl .t{fill:none;stroke:transparent;stroke-width:34;pointer-events:stroke}.k-fo .kz.fl .u{fill:none;stroke:var(--c);stroke-width:5;pointer-events:none;transition:stroke-width .15s}.k-fo .kz.fl:is(:hover,:focus-visible,.on) .u{stroke-width:11}.k-fo .fl.off{opacity:.3}
+.k-fo .kz.fs path{fill:transparent}.k-fo .kz.fs:is(:hover,:focus-visible,.on) path{fill:var(--ds-link);fill-opacity:.16;stroke:var(--ds-link);stroke-width:2}
+.k-fo text{direction:ltr}.k-fo .an path{fill:none;stroke:#7b8a86;stroke-width:.9;pointer-events:none}.k-fo .an .kz{cursor:default}.k-fo .an text{fill:var(--ds-ink);font:500 14.5px "Assistant",sans-serif}
+.k-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.6rem;margin:0 0 .6rem}.k-bar .k-sex,.k-bar .k-lab{margin:0}.k-bar .k-lab{line-height:1.25}
+.k-zb{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.1rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-box);color:var(--ds-ink);text-decoration:none!important}.k-zb .ds-ic{width:18px;height:18px}
+.k-col{display:flex;flex-direction:column;gap:.6rem}.k-map.list .k-col>.k-card{flex:1}.k-note{margin:0;padding:0 .2rem}
+#kBox.k-zm{grid-template-rows:auto minmax(0,1fr)}.k-zc{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--ds-border);border-radius:50%;background:var(--ds-box);color:var(--ds-ink);font:500 1.5rem/1 var(--ds-serif);cursor:pointer}
+#kBox .k-zs{position:static;min-height:0;padding:0;border:0;border-radius:0;overflow:hidden}#kBox .k-zs>svg{width:100%;height:100%;min-height:0;max-height:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .k-side .k-boxes{grid-template-columns:minmax(0,1fr)}
 .k-side .k-grid{--c:2!important;gap:.6rem}
 /* תרשימים */
@@ -398,7 +410,7 @@ html[data-ds=forest]{--b-lung:#5F8793;--b-dia:#5E6A58;--b-spl:#7F6D94;--b-pan:#9
 #kToast{position:fixed;bottom:1.6rem;left:50%;z-index:1900;display:flex;align-items:center;gap:.6rem;max-width:calc(100vw - 2rem);padding:.6rem 1.1rem .6rem 1.3rem;border:1px solid var(--ds-border);border-radius:1.2rem;background:var(--ds-card);color:var(--ds-ink);box-shadow:0 .5rem 1.6rem rgb(0 0 0/.12);opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .2s,transform .2s,visibility .2s}
 #kToast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 #kToast i{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ds-active);color:var(--ds-active-ink)}
-@media (max-width:1180px){.k-map,.k-map.foot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k-charts{grid-template-columns:repeat(3,minmax(0,1fr))}.k-grid{--c:2!important}.k-tiles .k-grid{--c:3!important}}
+@media (max-width:1180px){.k-map{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k-map.foot{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.k-map.foot .k-fig>svg{min-height:0}.k-charts{grid-template-columns:repeat(3,minmax(0,1fr))}.k-grid{--c:2!important}.k-tiles .k-grid{--c:3!important}}
 @media (max-width:760px){
 .k-grid,.k-tiles .k-grid{--c:1!important;gap:.6rem}
 .k-side .k-grid,.k-duo .k-grid,.only-mob .k-grid{--c:2!important}
@@ -420,7 +432,7 @@ section.only-mob{display:block}
 .k-tabs{gap:.4rem}.k-tabs a{font-size:1rem;white-space:nowrap}.k-tabs .ds-ic{display:none}
 .k-cats .k-grid{--c:2!important}.k-cats .k-main{min-height:3.5rem;padding:.5rem .8rem}.k-cats .k-card .n{margin-inline-end:.8rem}.k-cats .k-tx b{font-size:.95rem}
 .k-fig{position:static;padding:.7rem}
-.k-fig>svg{width:100%;height:auto;min-height:0;max-height:42rem}.k-mv{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}.k-mv a{grid-column:span 2;justify-content:center;min-height:44px;padding:.1rem .3rem}.k-mv a:nth-child(n+4){grid-column:span 3}.k-sex button{min-height:44px}
+.k-fig>svg{width:100%;height:auto;min-height:0;max-height:42rem}.k-mv{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}.k-mv a{grid-column:span 2;justify-content:center;min-height:44px;padding:.1rem .3rem}.k-mv:not(.f) a:nth-child(n+4){grid-column:span 3}.k-sex button{min-height:44px}.k-bar{grid-template-columns:auto auto;justify-content:space-between}.k-bar .k-lab{grid-column:1/-1;grid-row:2}.k-zb{min-height:44px}#main .k-fo .tx text{font-size:23px}#main .k-fo .tx .n{font-size:29px}#main .k-fo .tx .h{font-size:30px}#main .k-fo .kp circle{r:21px}
 .k-map.det .k-fig{display:none}
 .k-charts,.k-box .k-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .k-seg a{flex:1 1 auto;padding-inline:.6rem;text-align:center}
@@ -848,26 +860,95 @@ function bodySVG(t, a){ const B = K.body[sex], names = n => new Set(K.organs.fil
   const zones = mv==='el' && t==='map' ? ELO.map(e => `<g class="kz ez ${e}${ms===e ? ' on' : ''}" data-h="#map:el-${e}" data-l="${ELN[e]}: ${EZN[e]}" tabindex="0" role="button" aria-label="${ELN[e]}, ${EZN[e]}">${EZ[e]}</g>`).join('') : soft ? '' : BZ.map((z,i) => `<g class="kz" data-z="${i}" data-l="${z.n}" tabindex="0" role="button" aria-label="${z.n}">${z.s}</g>`).join('');
   const pts = t!=='map' ? '' : mv==='chk' ? `<path class="ax" d="M212 4V390"/>` + CHK.map(c => pt('#map:chk-'+c.k, c.n, 212, c.y, 19, c.c)).join('') : mv==='sef' ? `<path class="ax" d="${SLN.map(([x,y]) => `M${SPT[x]}L${SPT[y]}`).join('')}"/>` + SEFN.map(n => pt('#map:sef-'+n, n, SPT[n][0], SPT[n][1], 30, sefC(K.sefs.find(s => s.name===n)), n)).join('') : '';
   return `<svg class="k-bd${soft ? ' soft' : ''}${hi ? ' has-hi' : ''}${ly ? ' has-ly' : ''}" viewBox="-4 -42 432 828" aria-label="מפת הגוף"><defs><clipPath id="kBc"><path d="${B.skin}"/></clipPath></defs><path class="b-skin" d="${B.skin}"/><g clip-path="url(#kBc)">${zones}</g><path class="b-line" d="${B.line}"/>${BO.filter(o => o[0]==='tra' || B[o[0]]).map(([k,n,l]) => `<g class="kz ko o-${k}${hi && hi.has(n) ? ' hi' : ''}" data-o="${n}" data-l="${l||n}" role="button" aria-label="${l||n}">${k==='tra' ? TRA : `<path d="${B[k]}"/>`}${k==='brain' ? `<path class="gy" d="${B.gyri}"/>` : ''}</g>`).join('')}${ly ? `<g class="ly ly-${ly}">${layer(ly)}</g>` : ''}${pts}</svg>`; }
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sex]'); if(!b || b.dataset.sex===sex) return; sex = b.dataset.sex; try{ localStorage.setItem('kt-body', sex); }catch(x){} const on = document.querySelector('.k-fig .kz.on'), key = on && (on.dataset.o || on.dataset.z); document.querySelector('.k-fig').innerHTML = figHTML(...lastM); if(key) document.querySelectorAll('.k-fig .kz').forEach(z => z.classList.toggle('on', z.dataset.o===key || z.dataset.z===key)); lab(); $('main').querySelector(`[data-sex="${sex}"]`).focus({preventScroll:true}); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sex]'); if(!b || b.dataset.sex===sex) return; sex = b.dataset.sex; try{ localStorage.setItem('kt-body', sex); }catch(x){} const on = document.querySelector('.k-fig .kz.on'), key = on && (on.dataset.o || on.dataset.z); document.querySelector('.k-fig').innerHTML = figHTML(...lastM); if(mode==='foot' && lastM[0]==='map' && !ms) document.querySelector('.k-side').innerHTML = fSide(); if(key) document.querySelectorAll('.k-fig .kz').forEach(z => z.classList.toggle('on', z.dataset.o===key || z.dataset.z===key)); lab(); $('main').querySelector(`[data-sex="${sex}"]`).focus({preventScroll:true}); });
 const oChip = n => chip(H('organ',n), n.replace(/ \((בלוטת .*|עוטף .*|פריקרד|סטרנום|קוקסיס|אפנדיקס|חוש .*)\)$/,''));
 let lastM = ['map','body'];
-function figHTML(t, a){
-  return mode==='foot'
-    ? `<div class="k-ft"><img src="${K.charts.foot_master.src}" width="820" height="722" alt="מפת האיברים על סוליית כף הרגל"><svg viewBox="0 0 820 722" aria-label="אזורי האיברים בכף הרגל">${K.foot.map(z => `<g class="kz" data-o="${esc(z[1])}" data-l="${esc(z[0])}" tabindex="0" role="button" aria-label="${esc(z[0])}">${z[2]}</g>`).join('')}</svg></div><p class="k-lab" id="kLab"></p><a class="k-chip" href="${H('chart','foot_master')}">הגדלת המפה</a>`
-    : `<div class="k-sex" role="group" aria-label="האיור">${[['f','אישה'],['m','גבר']].map(([v,n]) => `<button type="button" data-sex="${v}" aria-pressed="${sex===v}">${n}</button>`).join('')}</div>${bodySVG(t, a)}<p class="k-lab" id="kLab"></p><p class="k-cr">איור: <a href="https://github.com/ebi-gene-expression-group/anatomogram" target="_blank" rel="noopener">EMBL-EBI</a>, CC BY 4.0, בעיבוד</p>`;
-}
+/* כף הרגל: ציור מקורי (make-keter-foot.py). ימין ושמאל, מבטים כמו בגוף, וכל האזורים ניתנים ללחיצה */
+const FV = [['foot','איברים'],['fsys','מערכות'],['fel','יסודות'],['ftoe','בהונות'],['fzon','קווי אורך'],['fage','מעגלי זמנים'],['fchk','צ׳אקרות'],['fpain','כאב'],['flr','ימין ושמאל']];
+const FG = ['בהונות: ראש וצוואר','כריות: חזה ונשימה','קשת: בטן','עקב: אגן ורבייה','עמוד השדרה, כתפיים וגפיים'];
+const FB = {air:'M-20 -20H330V166C290 172 240 174 200 172C150 178 90 206 14 240H-20Z', fire:'M14 240C90 206 150 178 200 172C240 174 290 172 330 166V286L290 288C262 308 218 320 178 312C140 304 86 298 36 328L-20 336V240Z', water:'M-20 336L36 328C86 298 140 304 178 312C218 320 262 308 290 288L330 286V552C250 540 150 540 -20 560Z', earth:'M-20 560C150 540 250 540 330 552V740H-20Z'};
+const FC = {keter:[232,22], ayin:[231,66], garon:[234,146], lev:[266,232], shemesh:[266,304], min:[262,548], basis:[246,648]};
+const FCT = {keter:'רפלקס האצטרובל, בראש הבוהן.', ayin:'רפלקס ההיפופיזה, במרכז הבוהן.', garon:'רפלקס בלוטת התריס, בבסיס הבוהן.', lev:'אזור הלב, בצד הפנימי של כרית כף הרגל.', shemesh:'בגבול בין האש למים.', min:'בגבול בין המים לאדמה.', basis:'עצם הזנב, בתחתית רפלקס עמוד השדרה בעקב.'};
+const FP = [['אדרנל'],['מקלעת השמש'],['ואגוס'],['לוע וושט'],['עיניים'],['אוזניים'],['קיבה','טחול','כבד','מעי דק','מעי גס'],['כליה','שופכן','שלפוחית'],['עמוד השדרה'],['כתף','בית השחי ושכמה'],['היפופיזה'],['רגל']];
+const TOE = [[232,72],[145,48],[103,80],[67,115],[38,159]], EN = {'אוויר':'air','אש':'fire','מים':'water','אדמה':'earth'}, ECL = {air:'#D9AE2B', fire:'#D98062', water:'#5B92D0', earth:'#6BA56A'}, tc = i => ECL[EN[K.toes[i].elem]] || '#9B84C9';
+const fsw = (s, L) => r => r.w.includes(s + 'RL'[L]), fOrg = n => K.ft.r.some(r => r.o===n), fReg = s => K.ft.r.filter(r => r.w.includes(s));
+const fsex = (t, a) => t==='organ' && !fReg(sex).some(r => r.o===a) ? (sex==='f' ? 'm' : 'f') : sex;
+const fv = t => t==='map' ? mv : 'foot';
+function footSVG(t, a, wide){ const v = fv(t), F = K.ft, S = fsex(t, a), W = wide ? 1180 : 690, X = wide ? 150 : 22, tr = ['translate('+X+' 14)', `translate(${W-X} 14) scale(-1 1)`];
+  const soft = v!=='foot' && v!=='fsys' && v!=='fpain', attr = (h, l) => `data-h="${esc(h)}" data-l="${esc(l)}" tabindex="0" role="button" aria-label="${esc(l)}"`;
+  const pain = l => FP.findIndex(x => x.includes(l)), sysOf = r => (organ(r.o)||{}).sys;
+  const reg = (r, L) => { const st = `style="--f:${r.c}"`, side = r.l + (L ? ', שמאל' : ', ימין'); if(soft) return `<g class="fr k-${r.k}" ${st}>${r.s}</g>`;
+    if(v==='fpain'){ const i = pain(r.l); return i<0 ? `<g class="fr dim k-${r.k}" ${st}>${r.s}</g>` : `<g class="kz fr k-${r.k}${ms!=='' && +ms===i ? ' hi' : ms!=='' ? ' dim' : ''}" ${st} ${attr('#map:fpain-'+i, K.pain.org[i][0])}>${r.s}</g>`; }
+    if(v==='fsys' && !ms){ const s = K.systems.find(x => x.id===sysOf(r)); return `<g class="kz fr k-${r.k}" ${st} ${attr('#map:fsys-'+s.id, r.l + ', ' + s.n)}>${r.s}</g>`; }
+    return `<g class="kz fr k-${r.k}${v==='fsys' ? sysOf(r)===ms ? ' hi' : ' dim' : ''}" ${st} data-o="${esc(r.o)}" data-l="${esc(side)}" tabindex="0" role="button" aria-label="${esc(side)}">${r.s}</g>`; };
+  const over = L => v==='fel' || v==='fage' ? `<g clip-path="url(#kFc)">${ELO.map(e => { const z = K.ages.z.find(x => x.elem===e); return `<g class="kz fb ${e}${ms===e ? ' on' : ''}" ${attr(`#map:${v}-${e}`, v==='fel' ? ELN[e] + ': ' + K.els[e].foot.loc : z.label.replace(' — ',', ') + ', ' + z.growth)}><path d="${FB[e]}"/></g>`; }).join('')}</g>`
+    : v==='ftoe' ? '<g clip-path="url(#kFa)">' + F.toes.map((d,i) => `<g class="kz ft${+ms===i+1 ? ' on' : ''}" style="--c:${tc(i)}" ${attr('#map:ftoe-'+(i+1), K.toes[i].name)}><path d="${d}"/></g>`).join('') + '</g>'
+    : v==='fzon' ? `<g clip-path="url(#kFc)">${F.ln.map((d,i) => `<g class="kz fl${+ms===i+1 ? ' on' : ms ? ' off' : ''}" style="--c:${tc(i)}" ${attr('#map:fzon-'+(i+1), 'קו אורך '+(i+1)+', '+K.toes[i].name)}><path class="t" d="${d}"/><path class="u" d="${d}"/></g>`).join('')}</g>`
+    : v==='fchk' ? `<path class="ax" d="M${CHK.map(c => FC[c.k]).join('L')}"/>` + CHK.map(c => pt('#map:fchk-'+c.k, c.n, ...FC[c.k], 16, c.c)).join('')
+    : v==='flr' ? `<g class="kz fs${ms==='rl'[L] ? ' on' : ''}" ${attr('#map:flr-'+'rl'[L], L ? 'כף רגל שמאל' : 'כף רגל ימין')}><path d="${F.clip}"/></g>` : '';
+  const at = (L, x) => L ? W-X-x : X+x, txt = L => (v==='foot' || v==='fsys') ? F.r.filter(fsw(S,L)).filter(r => r.t && !(v==='fsys' && ms && sysOf(r)!==ms)).map(r => `<text x="${at(L,r.t[0])}" y="${r.t[1]+14}">${r.l}</text>`).join('')
+    : v==='ftoe' || v==='fzon' ? TOE.map((p,i) => `<text class="n" x="${at(L,p[0])}" y="${p[1]+20}">${i+1}</text>`).join('')
+    : v==='fel' || v==='fage' ? [['air',231,90],['fire',160,256],['water',168,440],['earth',178,632]].map(([e,x,y]) => `<text class="n" x="${at(L,x)}" y="${y+14}">${v==='fel' ? ELN[e] : {air:'20 עד 25', fire:'12 עד 20', water:'3 עד 12', earth:'לידה עד 3'}[e]}</text>`).join('') : '';
+  return `<svg class="k-fo${soft ? ' soft' : ''}" viewBox="${wide ? '0 -34 1180 782' : '0 -34 690 770'}" aria-label="מפת כפות הרגליים"><defs><clipPath id="kFc">${[F.sole].concat(F.toes).map(d => `<path d="${d}"/>`).join('')}</clipPath><clipPath id="kFa"><path d="${FB.air}"/></clipPath></defs>${wide ? `<g class="an">${F.ann[S]}</g>` : ''}${tr.map((m,L) => `<g transform="${m}"><image href="${F.img}" x="-14" y="-14" width="330" height="740"/><g class="fo">${F.r.filter(fsw(S,L)).map(r => reg(r,L)).join('')}</g>${over(L)}</g>`).join('')}<g class="tx">${[0,1].map(txt).join('')}<text class="h" x="${X+165}" y="-14">רגל ימין</text><text class="h" x="${W-X-165}" y="-14">רגל שמאל</text></g></svg>`; }
+const sexHTML = () => `<div class="k-sex" role="group" aria-label="האיור">${[['f','אישה'],['m','גבר']].map(([v,n]) => `<button type="button" data-sex="${v}" aria-pressed="${sex===v}">${n}</button>`).join('')}</div>`;
+const barHTML = () => `<div class="k-bar">${sexHTML()}<p class="k-lab" id="kLab"></p><a class="k-zb" href="#zoom">${IC.search}<span>הגדלה</span></a></div>`;
+const CRED = '<p class="k-cr">איור: <a href="https://github.com/ebi-gene-expression-group/anatomogram" target="_blank" rel="noopener">EMBL-EBI</a>, CC BY 4.0, בעיבוד</p>';
+function figHTML(t, a){ return barHTML() + (mode==='foot' ? footSVG(t, a) : bodySVG(t, a) + CRED); }
+/* מה שנבחר במבט על כף הרגל */
+function fSel(){ const ps = (l, f) => `<div class="k-pills">${l.map(([k,n]) => chip(`#map:${mv}-${k}`, n, String(k)===ms)).join('')}</div>`, h = n => `<h2 class="k-h">${esc(n)}</h2>`, one = x => `<div class="k-boxes one">${x}</div>`, orgs = l => box('איברים', chips([...new Set(l)].map(oChip)));
+  if(mv==='fsys'){ const s = K.systems.find(x => x.id===ms); return ps(fSys().map(x => [x.id, x.n.replace(/^ה?מערכת /,'').replace(/ \(.*/,'')])) + h(s.n) + one(orgs(fReg(sex).filter(r => organ(r.o).sys===ms).map(r => r.o)) + s.foot.map(f => box(esc(f[0]), P(f[1], f[2]))).join('') + box('', P(s.d))) + chips([chip(H('sys',ms), 'המערכת בגוף')]); }
+  if(mv==='fel'){ const f = K.els[ms].foot; return ps(ELO.map(e => [e,ELN[e]])) + h(ELN[ms]) + one(box(esc(f.loc), P(f.phys)) + box('עודף', P(f.ex)) + box('חוסר', P(f.de))) + chips([chip(H('el',ms), 'לעמוד המלא של יסוד ה' + ELN[ms])]); }
+  if(mv==='ftoe'){ const x = K.toes[ms-1]; return ps(K.toes.map((y,i) => [i+1, 'בוהן '+(i+1)])) + h(x.name) + one(box('', `<dl class="k-dl">${[['היסוד',x.elem],['בגוף',x.body],['המערכת',x.system],['איברים',x.organs],['החוש',x.sense],['הגיל',x.age],['הצ׳אקרה',x.chakra]].map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`)) + (EN[x.elem] ? chips([chip(H('el',EN[x.elem]), 'יסוד ה' + x.elem)]) : ''); }
+  if(mv==='fzon'){ const x = K.toes[ms-1]; return ps(K.toes.map((y,i) => [i+1, 'קו '+(i+1)])) + h('קו אורך ' + ms) + one(box('', P('יוצא מה' + x.name.replace('בוהן ','בוהן ה').replace(/ \(.*/,'') + ' ונמתח עד העקב, ובגוף לכל אורכו.')) + box('איברים שהקו עובר בהם בציור', chips([...new Set(fReg(sex).filter(r => r.z.includes(+ms)).map(r => r.o))].map(oChip)))); }
+  if(mv==='fage'){ const z = K.ages.z.find(x => x.elem===ms); return ps(ELO.slice().reverse().map(e => [e,ELN[e]])) + h(z.label.replace(' — ',', ')) + one(box('הגיל', P(z.growth)) + box('חוזר בגילאים', P(z.echoes)) + box('', P(z.desc))) + chips([chip('#foot:ages','לחשב לפי גיל')]); }
+  if(mv==='fchk'){ const c = CHK.find(x => x.k===ms); return ps(CHK.map(x => [x.k,x.n])) + h(c.n) + one(box('איפה בכף הרגל', P(FCT[ms])) + box('מה עובדים בה', P(c.w)) + box('איברים באזור', chips(c.o.map(oChip)))) + chips([chip('#map:chk-'+ms, 'על הגוף'), chip('#deep:chakrot','צ׳אקרות, שכבות וצבעים')]); }
+  if(mv==='fpain'){ const x = K.pain.org[ms]; return ps(K.pain.org.map((y,i) => [i,y[0]])) + h(x[0]) + one(box('', rich(x[1]))) + chips([chip('#foot:pain','איך קוראים מפת כאב')]); }
+  const x = LR()[ms==='r' ? 1 : 2]; return ps([['r','ימין'],['l','שמאל']]) + h(x.title) + one(box('', P(x.body)) + (x.emo ? box('', P(x.emo)) : '')); }
+const LR = () => K.signs.find(s => s.k==='lr').it, fSys = () => K.systems.filter(s => K.ft.r.some(r => (organ(r.o)||{}).sys===s.id));
+function fSide(){ const card = (k, n, s, c) => `<div class="k-card${c ? ' pc' : ''}"${c ? ` style="--c:${c}"` : ''}><a class="k-main" href="#map:${mv}-${k}">${tx(n, s)}</a></div>`;
+  if(ms) return fSel();
+  if(mv==='foot') return folds(FG.map((n,g) => { const o = [...new Set(fReg(sex).filter(r => r.g===g).map(r => r.o))]; return fold(n, bxs(chips(o.map(oChip))), {n:o.length, k:'fo'+g}); }));
+  if(mv==='fsys') return grid(fSys().map(s => (n => card(s.id, s.n, n===1 ? 'איבר אחד' : n + ' איברים'))(new Set(fReg(sex).filter(r => organ(r.o).sys===s.id).map(r => r.o)).size)));
+  if(mv==='fel') return `<div class="k-col">${ELO.map(e => card(e, ELN[e], K.els[e].foot.loc, ECL[e])).join('')}</div>`;
+  if(mv==='ftoe') return `<div class="k-col">${K.toes.map((x,i) => card(i+1, x.name, x.elem + '. ' + x.body, tc(i))).join('')}</div>`;
+  if(mv==='fzon') return `<div class="k-col"><p class="k-note">חמישה קווים בכל רגל, עשרה בגוף כולו. בעיה באיבר אחד יכולה להשפיע על איברים אחרים שיושבים על אותו הקו.</p>${K.toes.map((x,i) => card(i+1, 'קו אורך '+(i+1), 'מה' + x.name.replace('בוהן ','בוהן ה').replace(/ \(.*/,''), tc(i))).join('')}</div>`;
+  if(mv==='fage') return `<div class="k-col">${ELO.slice().reverse().map(e => { const z = K.ages.z.find(x => x.elem===e); return card(e, z.label.replace(' — ',', '), z.growth, ECL[e]); }).join('')}</div>`;
+  if(mv==='fchk') return grid(CHK.map(c => card(c.k, c.n, FCT[c.k], c.c)));
+  if(mv==='fpain') return grid(K.pain.org.map((x,i) => card(i, x[0], '')));
+  return `<div class="k-col">${card('r','רגל ימין','ההווה, המודע וההתנהלות כלפי חוץ. הצד של הנתינה.')}${card('l','רגל שמאל','העבר שחי בתוכנו, התת מודע והיחס לעצמנו ולקרובים. הצד של הקבלה.')}</div>`; }
+/* הגדלה: האיור על כל המסך. צביטה או גלגלת להגדלה, גרירה להזזה, לחיצה על איבר פותחת אותו */
+function openZoom(){ closeChart(); const [t, a] = lastM, foot = mode==='foot', wide = foot && fv(t)==='foot';
+  document.body.insertAdjacentHTML('beforeend', `<div id="kBox" class="k-zm" role="dialog" aria-label="הגדלת האיור"><header><h2 id="kZl">${foot ? 'כף הרגל' : 'גוף האדם'}</h2><button type="button" class="k-zc" data-zm="-1" aria-label="הקטנה">−</button><button type="button" class="k-zc" data-zm="1" aria-label="הגדלה">+</button><button type="button" class="k-back" data-back style="margin:0">${IC.x}<span>סגירה</span></button></header><div class="k-zs k-fig">${foot ? footSVG(t, a, wide) : bodySVG(t, a)}</div></div>`);
+  document.body.style.overflow = 'hidden'; const B = $('kBox'), s = B.querySelector('.k-zs>svg'), vb = s.viewBox.baseVal, O = {x:vb.x, y:vb.y, w:vb.width, h:vb.height}, ttl = $('kZl'), T0 = ttl.textContent;
+  s.querySelectorAll('[id]').forEach(e => { const o = e.id; e.id = 'z'+o; s.querySelectorAll(`[clip-path="url(#${o})"]`).forEach(g => g.setAttribute('clip-path', `url(#z${o})`)); });
+  if(t==='organ' || t==='zone') s.querySelectorAll('.kz').forEach(z => z.classList.toggle('on', z.dataset.o===a || (t==='zone' && z.dataset.z===a)));
+  const box0 = s.getBoundingClientRect(), ar = box0.width/box0.height, F = {w:Math.max(O.w, O.h*ar)}; F.h = F.w/ar; F.x = O.x + (O.w-F.w)/2; F.y = O.y + (O.h-F.h)/2; let c = {...F};
+  const put = n => { const w = Math.min(F.w, Math.max(F.w/9, n.w)), h = w/ar, lim = (v, o, l, z) => z>=l ? o + (l-z)/2 : Math.min(o+l-z, Math.max(o, v)); c = {w, h, x:lim(n.x, O.x, O.w, w), y:lim(n.y, O.y, O.h, h)}; s.setAttribute('viewBox', [c.x,c.y,c.w,c.h].map(v => v.toFixed(2)).join(' ')); };
+  const by = (k, px, py) => { const r = s.getBoundingClientRect(), fx = (px-r.left)/r.width, fy = (py-r.top)/r.height, w = Math.min(F.w, Math.max(F.w/9, c.w/k)); put({w, x:c.x + fx*(c.w-w), y:c.y + fy*(c.h-w/ar)}); };
+  put(foot && ar<.8 ? {w:wide ? 640 : 350, x:O.x, y:O.y} : F);
+  const P = new Map(); let moved = 0, d0 = 0;
+  s.addEventListener('pointerdown', e => { if(!P.size) moved = 0; P.set(e.pointerId, [e.clientX,e.clientY]); d0 = 0; });
+  const mv2 = e => { if(!P.has(e.pointerId)) return; const o = P.get(e.pointerId), r = s.getBoundingClientRect(); P.set(e.pointerId, [e.clientX,e.clientY]); moved += Math.abs(e.clientX-o[0]) + Math.abs(e.clientY-o[1]);
+    if(P.size===1){ if(moved>6) put({w:c.w, x:c.x-(e.clientX-o[0])*c.w/r.width, y:c.y-(e.clientY-o[1])*c.h/r.height}); }
+    else { const [p,q] = [...P.values()], d = Math.hypot(p[0]-q[0], p[1]-q[1]); moved = 99; if(d0) by(d/d0, (p[0]+q[0])/2, (p[1]+q[1])/2); d0 = d; } };
+  const up = e => { P.delete(e.pointerId); d0 = 0; };
+  B.addEventListener('pointermove', mv2); B.addEventListener('pointerup', up); B.addEventListener('pointercancel', up); B.addEventListener('pointerleave', up);
+  B.addEventListener('click', e => { if(e.target.closest('svg.k-bd,svg.k-fo') && moved>6){ e.stopPropagation(); e.preventDefault(); } const b = e.target.closest('[data-zm]'); if(b){ const r = s.getBoundingClientRect(); by(+b.dataset.zm>0 ? 1.45 : 1/1.45, r.left+r.width/2, r.top+r.height/2); } }, true);
+  s.addEventListener('wheel', e => { e.preventDefault(); by(Math.exp(-e.deltaY*(e.ctrlKey ? .01 : .0018)), e.clientX, e.clientY); }, {passive:false});
+  s.addEventListener('mouseover', e => { const z = e.target.closest('.kz'); ttl.textContent = z ? z.dataset.l : T0; });
+  B.querySelector('[data-back]').focus({preventScroll:true}); }
 /* מה שנבחר במבט: יסוד, צ׳אקרה או ספירה */
 function selHTML(){
   const orgs = f => box('איברים', chips(K.organs.filter(f).map(o => oChip(o.n))));
   if(mv==='el'){ const e = K.els[ms]; return `<div class="k-pills">${ELO.map(x => chip('#map:el-'+x, ELN[x], x===ms)).join('')}</div><h2 class="k-h">${ELN[ms]}</h2><div class="k-boxes one">${box('', P(e.tagline, 'בגוף: ' + EZN[ms] + '.'))}${box('באיזון', P(e.balanced))}${orgs(o => o.el[0]===ms)}</div>${chips([chip(H('el',ms), 'לעמוד המלא של יסוד ה' + ELN[ms])])}`; }
-  if(mv==='chk'){ const c = CHK.find(x => x.k===ms); return `<div class="k-pills">${CHK.map(x => chip('#map:chk-'+x.k, x.n, x.k===ms)).join('')}</div><h2 class="k-h">${c.n}</h2><div class="k-boxes one">${box('מה עובדים בה', P(c.w))}${box('', `<dl class="k-dl"><div><dt>השכבה</dt><dd>${c.l}</dd></div><div><dt>הצבע</dt><dd>${c.cn}</dd></div><div><dt>המקבילה בספירות</dt><dd><a href="${H('map','sef-'+c.s)}">${c.s}</a></dd></div></dl>`)}${box('איברים באזור', chips(c.o.map(oChip)))}</div>${chips([chip('#deep:chakrot','צ׳אקרות, שכבות וצבעים'), chip(H('chart','fert_t_chakras'),'הצ׳אקרות בכף הרגל')])}`; }
+  if(mv==='chk'){ const c = CHK.find(x => x.k===ms); return `<div class="k-pills">${CHK.map(x => chip('#map:chk-'+x.k, x.n, x.k===ms)).join('')}</div><h2 class="k-h">${c.n}</h2><div class="k-boxes one">${box('מה עובדים בה', P(c.w))}${box('', `<dl class="k-dl"><div><dt>השכבה</dt><dd>${c.l}</dd></div><div><dt>הצבע</dt><dd>${c.cn}</dd></div><div><dt>המקבילה בספירות</dt><dd><a href="${H('map','sef-'+c.s)}">${c.s}</a></dd></div></dl>`)}${box('איברים באזור', chips(c.o.map(oChip)))}</div>${chips([chip('#deep:chakrot','צ׳אקרות, שכבות וצבעים'), chip('#map:fchk-'+ms,'בכף הרגל')])}`; }
   const s = K.sefs.find(x => x.name===ms); return `<div class="k-pills">${SEFN.map(x => chip(H('map','sef-'+x), x, x===ms)).join('')}</div><h2 class="k-h">${ms}</h2><div class="k-boxes one">${box('', P(s.quality + '.', 'הפנימיות: ' + s.inner + '. הכוח בנפש: ' + s.force + '.'))}${box('בגוף', P(s.body + '.') + (s.bodyT||''))}${orgs(o => inSef(o,ms))}</div>${chips([chip(H('sef',ms), 'לעמוד המלא של ' + ms)])}`;
 }
 function sideHTML(t, a){
   if(t==='organ' && organ(a)) return back() + organHTML(organ(a));
   if(t==='zone' && BZ[a]) return `<h2 class="k-h">${BZ[a].n}</h2>` + chips(BZ[a].o.map(oChip));
   if(t==='sys'){ const s = K.systems.find(x => x.id===a); if(s) return back() + `<h2 class="k-h">${esc(s.n)}</h2><div class="k-boxes">${box('', P(s.d))}${box('איברים', chips(K.organs.filter(o => o.sys===a).map(o => oChip(o.n))))}${s.foot.map(f => box(IC.foot + 'בכף הרגל: ' + esc(f[0]), P(f[1], f[2]), 'k-foot-box')).join('')}</div>`; }
-  if(mode==='foot') return `<p class="k-lead">לחיצה על איבר, במפה או כאן, פותחת את הכרטיס שלו.</p>` + chips([...new Set(K.foot.map(z => z[1]))].map(oChip));
+  if(mode==='foot') return fSide();
   if(t==='map' && mv==='org') return folds(BZ.map(z => fold(z.n, bxs(chips(z.o.map(oChip))), {n:z.o.length, k:'mo'+z.n})).concat(fold('כל הגוף', bxs(chips(K.organs.filter(o => !BZ.some(z => z.o.includes(o.n))).map(o => oChip(o.n)))), {k:'moall'})));
   if(t==='map' && ms) return selHTML();
   if(t==='map' && mv==='el') return grid(ELO.map(e => `<div class="k-card ec ${e}"><a class="k-main" href="#map:el-${e}">${tx(ELN[e], EZN[e] + '. ' + K.els[e].tagline)}</a></div>`));
@@ -886,20 +967,21 @@ function organHTML(o){
 }
 const SEFN = ['כתר','חכמה','בינה','דעת','חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'];
 const sefTags = t => [...new Set((t||'').split(/[,\s()]+/).filter(w => SEFN.includes(w)))].map(w => `<a class="k-tag" href="${H('sef',w)}">${w}</a>`).join('');
+const fOk = (v, s) => v==='fsys' ? fSys().some(x => x.id===s) : v==='fel' || v==='fage' ? ELO.includes(s) : v==='ftoe' || v==='fzon' ? /^[1-5]$/.test(s) : v==='fchk' ? !!FC[s] : v==='fpain' ? !!K.pain.org[s] : v==='flr' ? s==='r' || s==='l' : false;
 function mapView(t, a){
-  const PV = mode+mv; if(t==='map'){ const [v,s] = String(a||'body').split('-'); mode = v==='foot' ? 'foot' : 'body'; mv = MV.some(x => x[0]===v) ? v : 'body'; ms = s && ((mv==='el' && ELO.includes(s)) || (mv==='chk' && CHK.some(c => c.k===s)) || (mv==='sef' && SEFN.includes(s))) ? s : ''; }
+  const PV = mode+mv; if(t==='map'){ const [v,s] = String(a||'body').split('-'); mode = FV.some(x => x[0]===v) ? 'foot' : 'body'; mv = mode==='foot' || MV.some(x => x[0]===v) ? v : 'body'; ms = s && (fOk(v,s) || (mv==='el' && ELO.includes(s)) || (mv==='chk' && CHK.some(c => c.k===s)) || (mv==='sef' && SEFN.includes(s))) ? s : ''; }
   if(t==='zone' || t==='sys'){ mode = 'body'; if(t==='sys') mv = 'body'; ms = ''; }
-  if(t==='organ' && mode==='foot' && !K.foot.some(z => z[1]===a)) mode = 'body';
-  const m = $('main'), old = m.querySelector('.k-map'), det = t==='organ', list = t==='map' && !ms && mode==='body', nav = mode + mv + (t==='map' ? 1 : 0); lastM = [t, a];
-  if(!old || old.dataset.m !== nav) m.innerHTML = seg([['#map:body','גוף'],['#map:foot','כף הרגל']], '#map:'+mode) + (mode==='body' ? `<nav class="k-mv" aria-label="מה לראות על הגוף">${MV.map(([k,n]) => `<a href="#map:${k}"${k===mv ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</nav>` : '') + `<div class="k-map ${mode}" data-m="${nav}"><div class="k-fig"></div><div class="k-side"></div></div>`;
-  const mp = m.querySelector('.k-map'), fg = mp.querySelector('.k-fig'); if(mode==='body' || !fg.firstChild) fg.innerHTML = figHTML(t, a);
+  if(t==='organ'){ if(mode==='foot' && !fOrg(a)){ mode = 'body'; mv = 'body'; } ms = ''; }
+  const m = $('main'), old = m.querySelector('.k-map'), det = t==='organ', list = t==='map' && !ms, nav = mode + mv + (t==='map' ? 1 : 0); lastM = [t, a];
+  if(!old || old.dataset.m !== nav) m.innerHTML = seg([['#map:body','גוף'],['#map:foot','כף הרגל']], '#map:'+mode) + (t!=='organ' || !matchMedia('(max-width:760px)').matches ? `<nav class="k-mv${mode==='foot' ? ' f' : ''}" aria-label="${mode==='foot' ? 'מה לראות על כף הרגל' : 'מה לראות על הגוף'}">${(mode==='foot' ? FV : MV).map(([k,n]) => `<a href="#map:${k}"${k===mv ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</nav>` : '') + `<div class="k-map ${mode}" data-m="${nav}"><div class="k-fig"></div><div class="k-side"></div></div>`;
+  const mp = m.querySelector('.k-map'), fg = mp.querySelector('.k-fig'); fg.innerHTML = figHTML(t, a);
   mp.classList.toggle('det', det); mp.classList.toggle('list', list); mp.querySelector('.k-side').innerHTML = sideHTML(t, a);
   const on = z => t==='zone' ? z.dataset.z===a : t==='organ' ? (z.dataset.o===a || (z.dataset.z && BZ[z.dataset.z].o.includes(a) && !mp.querySelector(`.ko[data-o="${CSS.escape(a)}"]`))) : false;
   mp.querySelectorAll('.kz:not([data-h])').forEach(z => z.classList.toggle('on', !!on(z))); lab();
   if((t==='zone' || (t==='map' && ms)) && matchMedia('(max-width:760px)').matches) setTimeout(() => mp.querySelector('.k-side').scrollIntoView({behavior:'smooth', block:'start'}), 30);
-  return det || t==='sys' ? 'detail' : t==='zone' || (t==='map' && (ms || PV===mode+mv || (old && mode==='body'))) ? 'stay' : '';
+  return det || t==='sys' ? 'detail' : t==='zone' || (t==='map' && (ms || PV===mode+mv || old)) ? 'stay' : '';
 }
-function lab(z){ const l = $('kLab'); if(!l) return; const on = z || document.querySelector('.k-fig .ko.on') || document.querySelector('.k-fig .kz.on'); l.textContent = on ? on.dataset.l : mode==='foot' ? 'בחרו איבר בכף הרגל' : {el:'בחרו יסוד', chk:'בחרו צ׳אקרה', sef:'בחרו ספירה'}[lastM[0]==='map' ? mv : ''] || 'בחרו איבר או אזור בגוף'; }
+function lab(z){ const l = $('kLab'); if(!l) return; const on = z || document.querySelector('.k-fig .ko.on') || document.querySelector('.k-fig .kz.on') || document.querySelector('.k-fig .kz.fr.hi[data-h]'); l.textContent = on ? on.dataset.l : mode==='foot' ? {fsys:'בחרו איבר', fel:'בחרו יסוד', ftoe:'בחרו בוהן', fzon:'בחרו קו', fage:'בחרו אזור', fchk:'בחרו צ׳אקרה', fpain:'בחרו איבר', flr:'בחרו רגל'}[lastM[0]==='map' ? mv : ''] || 'בחרו איבר' : {el:'בחרו יסוד', chk:'בחרו צ׳אקרה', sef:'בחרו ספירה'}[lastM[0]==='map' ? mv : ''] || 'בחרו איבר או אזור'; }
 const pickZ = z => { location.hash = z.dataset.h || (z.dataset.o ? H('organ', z.dataset.o) : H('zone', z.dataset.z)); };
 document.addEventListener('mouseover', e => { const z = e.target.closest && e.target.closest('.kz'); if(z) lab(z); else if(e.target.closest && e.target.closest('.k-fig')) lab(); });
 
@@ -1192,6 +1274,7 @@ async function show(){
   const raw = location.hash.slice(1), i = raw.indexOf(':'); let t = i<0 ? raw : raw.slice(0,i), a = i<0 ? null : raw.slice(i+1); try{ a = a && decodeURIComponent(a); }catch(e){}
   if(t==='ask' || t==='item' || /^(q|k\d[a-z]{2})-[a-z0-9-]*$/.test(raw)){ if(raw[0]==='k') setLook(raw.slice(1,4)); if(!$('main').firstChild){ $('main').innerHTML = homeHTML(); $('shell').classList.add('k-ishome'); $('shell').dataset.a = 'home'; prev = 'home'; homeFill(); } if(!window.askOpen) loadAsk().catch(() => {}); return; } const me = ++run, fwd = clicked; clicked = false; if(prev !== null){ pos[prev] = scrollY; opn[prev] = [...document.querySelectorAll('#main details')].map(d => d.open); }
   if(t==='chart'){ try{ await needK(); if(me===run){ if(!$('main').firstChild) treat('treat'); openChart(a); } }catch(e){ fail(); } prev = prev || 'treat'; return; }
+  if(t==='zoom'){ try{ await needK(); if(me!==run) return; if(!document.querySelector('#main .k-map')){ history.replaceState(null, '', '#map:body'); await show(); history.pushState(null, '', '#zoom'); depth++; } openZoom(); }catch(e){ fail(); } return; }
   if(t==='nsh'){ if(prev===null || !$('main').firstChild){ $('main').innerHTML = homeHTML(); $('shell').classList.add('k-ishome'); $('shell').dataset.a = 'home'; prev = 'home'; homeFill(); } openNsh(a); return; }
   if(t==='shem' && a){ try{ await needK(); if(me===run){ if(prev!=='shem'){ learnView('shem'); prev = prev || 'tools:learn'; } if(!openShem(a)) location.replace('#shem'); } }catch(e){ fail(); } return; }
   const was = $('kBox'); closeChart(); if(was && prev===raw) return;
