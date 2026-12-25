@@ -141,5 +141,6 @@ if __name__=='__main__':
                 if key in seen: seen[key]['w'].add(sx+'RL'[L])
                 else: seen[key]=dict(k=k,o=o,l=l,s=s,t=t,z=memo[s],g=GR.get(l,2),c=C.get(k,''),w={sx+'RL'[L]})
     for v in seen.values(): v['w']=''.join(sorted(v['w'])); out['r'].append(v)
+    out['r'].sort(key=lambda v:{'kid':1,'adr':2}.get(v['k'],0))  # הכליה והאדרנל מעל האיברים הגדולים, כדי שאפשר יהיה ללחוץ עליהם
     json.dump(out,open(os.path.join(here,'keter-foot.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     print(len(out['r']),os.path.getsize(os.path.join(here,'img/charts/foot_art.webp')),os.path.getsize(os.path.join(here,'keter-foot.json')))
