@@ -112,6 +112,9 @@ INTRO = {
 STEPS = {'fert_t_chakras': [('בסיס', 'עצם הזנב, בתחתית הרפלקס של עמוד השדרה, בעקב.'), ('מין', 'בגבול שבין המים לאדמה.'), ('מקלעת השמש', 'בגבול שבין האש למים.'), ('לב', 'אזור הלב, בצד הפנימי של הכרית.'), ('גרון', 'בלוטת התריס, בבסיס הבוהן.'), ('עין שלישית', 'ההיפופיזה, במרכז הבוהן.'), ('כתר', 'האצטרובל, בראש הבוהן.')]}
 CALM = '<g class="t" data-s="4"><g class="bd"><rect x="166" y="640" width="36" height="21" rx="10.5"/><text x="184" y="655.5">4:2</text></g><g class="bd"><rect x="166" y="682" width="36" height="21" rx="10.5"/><text x="184" y="697.5">4:1</text></g></g>'
 BASE = '<g class="ln"><path d="M36 328C86 298 140 304 178 312C218 320 262 308 290 288"/><path d="M80 554Q176 530 267 546"/></g>'
+import keter_sys_charts as SY
+WHOLE = SY.WHOLE
+T['fert_t_male'].append(('1', WHOLE, [(16, 690)])); T['fert_t_labor'].append(('1', WHOLE, [(16, 690)])); T['kid_bedwetting'].append(('7', WHOLE, [(16, 690)]))
 def badge(n, x, y): return f'<g class="bd"><circle cx="{x}" cy="{y}" r="11.5"/><text x="{x}" y="{y+4.9:g}">{n}</text></g>'
 def svg(k):
     a = b = ''; xs = [0, 303]; ys = [-4, 712]

@@ -1,7 +1,7 @@
 """גב כף הרגל, הצד הפנימי והצד החיצוני: סימנים לתרשימים, ואזורים למפה הראשית (#map:fside). נקרא מתוך make-keter-charts.py.
 הציורים: make-keter-foot-sides.py. כף רגל ימין, ובתרשימים שב־LEFT היפוך לרגל שמאל. גב: 303 על 740, הבוהן משמאל. פנימי: 680 על 400, אצבעות משמאל. חיצוני: 680 על 400, אצבעות מימין."""
 import math, re
-from keter_sys_charts import dark, mir
+from keter_sys_charts import dark, mir, org, FT
 def build(G):
     L, O, D, spiral, R, B, ab = (G[k] for k in ('L', 'O', 'D', 'spiral', 'R', 'B', 'ab'))
     ov = lambda x, y, r, c, ry=None, rot=0: f'<ellipse class="z" cx="{x}" cy="{y}" rx="{r}" ry="{ry or r}" fill="{c}" fill-opacity=".88" stroke="{dark(c, .6)}" stroke-width="1.8"' + (f' transform="rotate({rot} {x} {y})"' if rot else '') + '/>'
@@ -75,6 +75,11 @@ def build(G):
     a('kid_teeth', 1, 'top', ''.join(L(f'M{p} {q}L{r} {s}', R, 3, z=7) for p, q, r, s in ((40, 84, 104, 84), (134, 82, 164, 87), (171, 114, 199, 120), (206, 148, 231, 155), (238, 186, 259, 194))), (18, 130))
     a('kid_ears', 1, 'top', L('M206 176L233 184', R, 3, z=7)+L('M236 204L258 211', R, 3, z=7), (276, 226)); a('kid_eyes', 1, 'top', L('M136 124L164 130', R, 3, z=7)+L('M173 150L200 157', R, 3, z=7), (200, 190))
     a('kid_fever', 1, 'top', L('M144 680C150 560 160 420 152 300C148 200 146 90 146 -16', B, 4, z=12), (190, 420))
+    # הטחול: תמיד על רגל שמאל (הקואורדינטות כמו ברגל ימין, וההיפוך נעשה ב־render)
+    SPL = org('טחול', 'L'); lift = L('M96 392V340', R, 3.6, z=12)
+    for k, n in (('immune_flow', 6), ('immune_loc', 6), ('fert_t_trim2', 4), ('fert_t_labor', 6)): a(k, n, 'left', SPL, (50, 390))
+    for k, n in (('fert_t_nausea', 5), ('fert_t_hemorrhoids', 5)): a(k, n, 'left', SPL+lift, (50, 390))
+    a('fert_t_male', 9, 'left', SPL+spiral(160, 454, 30, B, 1.9), (50, 390))
     # מיקומים
     a('urinary_loc', 3, 'in', I['bla'], (420, 356)); a('urinary_loc', 4, 'in', I['ureth'], (478, 262)); a('urinary_loc', 5, 'in', I['ach'], (556, 100)); a('urinary_loc', 5, 'out', U['ach'], *X((556, 100)))
     a('immune_loc', 2, 'in', I['ton3'], (84, 246)); a('immune_loc', 4, 'in', I['thm'], (166, 366)); a('immune_loc', 10, 'in', I['bone'], (546, 382)); a('immune_loc', 2, 'top', T['tons'], (144, 146))
@@ -105,22 +110,23 @@ def build(G):
         ('out', 'ישבן', 'אגן', U['but'], 'כל העקב.', [112, 334]), ('out', 'מותניים', 'מקלעת מותני', U['hip'], 'גם מקלעת המותן.', [206, 400, 'middle', 244, 346]), ('out', 'מרפק וברך', 'מרפקים', U['elb'], 'באמצע הצד החיצוני.', [334, 400, 'middle', 334, 342]), ('out', 'יד', 'ידיים וזרועות', U['arm'], 'מהכתף אל המרפק.', [430, 400, 'middle', 410, 332]), ('out', 'כתף', 'כתפיים', U['sho'], 'מאחורי אצבע 5.', [500, 400, 'middle', 474, 336]),
         ('out', 'אוזן פנימית', 'אוזניים', U['ear'], 'שיווי משקל. ליד אצבעות 4 ו־5.', [526, 196, 'start', 494, 268]), ('out', 'גיד אכילס', 'גב תחתון', U['ach'], 'גב תחתון, ניקוז כללי של האגן, ואוקסיטוצין.', [24, 92, 'end', 84, 104]), ('out', 'מפרק הירך', 'ירכיים', U['hj'], 'מתחת לקרסול.', [24, 146, 'end', 170, 250]), ('out', 'שחלה או אשך', 'שחלות', U['ova'], 'בין הקרסול לעקב.', [24, 200, 'end', 124, 272]), ('out', 'מקלעת הסאקרום', 'מערכת העצבים (כללי)', '', 'באותו אזור של השחלה, וגם העכוז.', [24, 250, 'end', 126, 284]), ('out', 'מרכז הערנות', 'מערכת העצבים (כללי)', U['alert'], 'מסביב לעקב.', [24, 346, 'end', 52, 330])]
     return V, M
-ART = {'top': ('foot_top', 331, 740, 303, 726), 'in': ('foot_in', 708, 418, 680, 390), 'out': ('foot_out', 708, 418, 680, 390)}
+ART = {'left': ('foot_art', 330, 740, 303, 712), 'top': ('foot_top', 331, 740, 303, 726), 'in': ('foot_in', 708, 418, 680, 390), 'out': ('foot_out', 708, 418, 680, 390)}
 LEFT = ('lymph_flow',) # תרשימים שהסוליה שלהם היא של רגל שמאל: גם הגב והצדדים בהיפוך, כמו במראה
+BASE = '<g class="ln"><path d="M36 328C86 298 140 304 178 312C218 320 262 308 290 288"/><path d="M80 554Q176 530 267 546"/></g>'
 def render(V, badge):
     o = {}
     for k, l in V.items():
         o[k] = {}
-        for v in ('top', 'in', 'out'):
+        for v in ('left', 'top', 'in', 'out'):
             q = [x for x in l if x[1] == v]
             if not q: continue
-            n, iw, ih, w, h = ART[v]; xs, ys = [0, w], [-4, h if v == 'top' else 372]; a = b = ''
-            lf = k in LEFT
+            n, iw, ih, w, h = ART[v]; xs, ys = [0, w], [-4, h if v in ('top', 'left') else 372]; a = b = ''
+            lf = k in LEFT or v == 'left'
             for s, _, g, p in q:
                 if lf: g = mir(g, w); p = [(w-x, y) for x, y in p]
                 a += f'<g class="t" data-s="{s}">{g}</g>'
                 for x, y in p: b += f'<g class="t" data-s="{s}">{badge(s, x, y)}</g>'; xs += [x-14, x+14]; ys += [y-14, y+14]
             x0, x1, y0, y1 = min(xs)-6, max(xs)+6, min(ys)-6, max(ys)+6
             if v == 'top' and min(ys) > -20 and 'kid_fever' == k: y0 = -34
-            o[k][v] = f'<svg class="k-tf{" wide" if v != "top" else ""}" data-v="{v}" viewBox="{x0:g} {y0:g} {x1-x0:g} {y1-y0:g}" role="img"><image href="img/charts/{n}.webp" x="-14" y="-14" width="{iw}" height="{ih}"{f' transform="matrix(-1 0 0 1 {w} 0)"' if lf else ''}/>{a}{b}</svg>'
+            o[k][v] = f'<svg class="k-tf{" wide" if v in ("in", "out") else ""}" data-v="{v}" viewBox="{x0:g} {y0:g} {x1-x0:g} {y1-y0:g}" role="img"><image href="img/charts/{n}.webp" x="-14" y="-14" width="{iw}" height="{ih}"{f' transform="matrix(-1 0 0 1 {w} 0)"' if lf else ''}/>{BASE.replace('<g class="ln"', '<g class="ln" transform="matrix(-1 0 0 1 303 0)"') if v == 'left' else ''}{a}{b}</svg>'
     return o
