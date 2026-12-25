@@ -127,6 +127,15 @@ for m in re.finditer(r"'([^']+)':\[\[(.*?)\],\[(.*?)\],\[(.*?)\]\]", ol):
     for o in ORG.values():
         if m[1] in o['alias']: o['cond'] = con; o['ch'] = f(m[3])
 
+# חומר נוסף לכל מצב, נערך ב־keter-conds.txt
+for blk in re.split(r'^@@ ', open(os.path.join(here, 'keter-conds.txt'), encoding='utf-8').read(), flags=re.M)[1:]:
+    nm, *ls = [l.strip() for l in blk.strip().split('\n')]; x = {}
+    for l in ls:
+        if not l: continue
+        f, v = l.split(': ', 1)
+        x.setdefault(f, []).append((lambda q: [q[0], q[1] if len(q) > 1 else ''])(v[2:].split(': ', 1)) if v.startswith('+ ') else v)
+    CM[nm]['x'] = x
+
 # ---------- יסודות ----------
 EL = {}
 for k in ('fire','air','water','earth'):
@@ -368,6 +377,7 @@ for m in MAPS: m[1] = m[1].replace(' לחצו על אזור למעבר לפרק 
 
 data = dict(more=MORE, systems=SYS, organs=list(ORG.values()), conds=COND, condAlias=ALIAS, els=EL, sefs=SEFS, deep=DEEP, learn=LEARN, verses=VERSES, strong=STRONG, stam=STAM, shem=SHEM, shemB=SHEMB, yoman=YOMAN, bg=BG, hist=sect('view-ch1'), signs=SIGNS, toes=R['TOES'], pain=PAIN, ages=AGES, maps=MAPS, fert=FERT, kids=KIDS, charts=CHARTS, chk=json.load(open(os.path.join(here, 'keter-chakras.json'), encoding='utf-8')), spn=json.load(open(os.path.join(here, 'keter-spine.json'), encoding='utf-8')), ft=json.load(open(os.path.join(here, 'keter-foot.json'), encoding='utf-8')), body=json.load(open(os.path.join(here, 'keter-body.json'), encoding='utf-8')))
 js = '/* נוצר אוטומטית על ידי make-keter-data.py. לא עורכים ידנית. */\nconst K = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
+js = js.replace('ומופיעה אצל 5 עד 10 אחוזים מהנשים', 'והיא שכיחה מאוד').replace('קשורים הוליסטית ל', 'קשורים ל')
 open(os.path.join(here, 'keter-data.js'), 'w', encoding='utf-8').write(js)
 print(len(js.encode())//1024, 'KB', '| organs', len(ORG), '| with foot', sum(bool(o['foot']) for o in ORG.values()), '| conds', len(COND), '| with both', sum(bool(c['foot'] and c['phys']) for c in COND), '| charts', len(CHARTS), '| signs', sum(len(c['it']) for c in data['signs']), '| foot zones', len(ZONES), 'of', len(Z), '| dropped', len(DROP))
 print('learn', [(d['id'], len(d['s']), sum(len(flat(h)) for _, h in d['s'])) for d in LEARN], 'verses', sum(len(v[1]) for v in VERSES), 'strong', sum(len(v[1]) for v in STRONG['g']), 'stam', len(STAM), [s['k'] for s in SHEM], len(SHEMB), sum(len(g[1]) for g in YOMAN))

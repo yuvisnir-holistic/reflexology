@@ -372,6 +372,8 @@ html[data-ds=forest]{--b-lung:#5F8793;--b-dia:#5E6A58;--b-spl:#7F6D94;--b-pan:#9
 .k-bd .kz[data-z]:is(:hover,:focus-visible,.on) path{fill:var(--bm-hl)}
 .kz rect.t{stroke:none!important;fill:transparent!important}
 /* כף הרגל */
+.k-boxes>.k-cf{grid-column:1/-1}
+.k-doc{border-inline-start:5px solid #D98A2B}
 .k-hd{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.9rem}.k-hd .k-h{margin:0}.k-full{display:inline-flex;align-items:center;gap:.25rem;flex:none;min-height:40px;padding:.1rem .8rem .1rem .6rem;border:1px solid var(--ds-link);border-radius:var(--ds-pill);background:var(--ds-active);color:var(--ds-active-ink);font-weight:600;font-size:.95rem;text-decoration:none!important}.k-full:hover{background:var(--ds-card)}.k-full .ds-ic{width:17px;height:17px}
 .k-tip{position:fixed;z-index:1900;width:17rem;padding:.75rem .95rem .7rem;border:1px solid var(--ds-border);border-top:4px solid var(--c,var(--ds-link));border-radius:.9rem;background:var(--ds-card);color:var(--ds-ink);box-shadow:0 10px 30px rgba(20,40,35,.18);pointer-events:none;animation:ktip .14s ease-out}.k-tip b{display:block;font:500 1.15rem/1.3 var(--ds-serif)}.k-tip i{display:block;color:var(--ds-muted);font-style:normal;font-size:.85rem}.k-tip p{margin:.35rem 0;font-size:.95rem;line-height:1.45}.k-tip small{color:var(--ds-link);font-size:.82rem;font-weight:600}@keyframes ktip{from{opacity:0;transform:translateY(4px)}}
 .k-ck{border-inline-start:6px solid var(--c)}.k-ck h3 small{margin-inline-start:.6rem;color:var(--ds-muted);font-size:.85em;font-weight:400}.k-ck .k-chips{margin-top:.8rem}@media (min-width:761px){.k-dl.two{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}}
@@ -1136,8 +1138,18 @@ function sefHTML(n){
 function conds(t, a){
   const c = t==='cond' && K.conds.find(x => x.n===a || x.n===K.condAlias[a]);
   if(c){
-    const foot = c.foot.map(f => box(IC.foot + 'בכף הרגל', P(f.t) + (f.s.length ? `<h4>מה מחפשים</h4><ul>${f.s.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''), 'w k-foot-box')).join('');
-    $('main').innerHTML = back() + `<h2 class="k-h">${esc(c.n)}</h2><div class="k-boxes">${box('מה מרגישים', P(c.sym), 'w')}${box('מה קורה בגוף', P(c.phys))}${box('מה זה מספר', P(c.emo))}${foot}<div class="w">${folds([c.tools.length ? fold('מה אפשר לתרגל', bxs(c.tools.map(x => box(esc(x[0]), P(x[1])))), {n:c.tools.length}) : '', c.ch.length ? fold('תרשימי טיפול', `<div class="k-in">${chartsRow(c.ch)}</div>`, {n:c.ch.length}) : ''])}</div><div class="w" data-ex="cond" data-n="${esc(c.n)}" hidden></div></div>`; return 'detail'; }
+    const x = c.x || {}, thin = !!x.sum, ft = c.foot, li = l => l ? `<dl class="k-dl">${l.map(y => Array.isArray(y) ? `<div><dt>${esc(y[0])}</dt>${y[1] ? `<dd>${esc(y[1])}</dd>` : ''}</div>` : `<div><dd>${esc(y)}</dd></div>`).join('')}</dl>` : '', one = h => h ? `<div class="k-in">${h}</div>` : '', orgs = K.organs.filter(o => (o.cond||[]).includes(c.n) || (o.cond||[]).some(y => K.condAlias[y]===c.n)), s = K.systems.find(y => y.id===c.sys);
+    const signs = ft.map(f => (thin ? '' : P(f.t)) + (f.s.length ? `<h4>מה מחפשים</h4><ul>${f.s.map(y => `<li>${esc(y)}</li>`).join('')}</ul>` : '')).join('');
+    $('main').innerHTML = back() + `<h2 class="k-h">${esc(c.n)}</h2><div class="k-boxes">${box(thin ? 'בקצרה' : 'מה מרגישים', P(thin ? x.sum : c.sym), 'w')}${thin ? box('מה מרגישים', P(x.feel), 'w') : ''}${box('מה קורה בגוף', P(x.phys || c.phys))}${box('מה זה מספר', P(x.emo || c.emo))}<div class="w k-cf">${folds([
+      c.ch.length ? fold('תרשימי טיפול', one(chartsRow(c.ch)), {n:c.ch.length, k:'cch'}) : '',
+      fold('לפי היסודות', one(li(x.el)), {k:'cel'}),
+      fold('בכף הרגל', one((signs ? `<div class="k-body">${signs}</div>` : '') + (x.foot ? (signs ? '<h4>איפה מסתכלים</h4>' : '') + li(x.foot) : '')), {foot:1, k:'cft'}),
+      fold('מה עושים בטיפול', one(P(x.work||[])), {k:'cwk'}),
+      fold('מה עוזר ביום יום', one(li(x.day)), {k:'cdy'}),
+      c.tools.length ? fold('מה אפשר לתרגל', bxs(c.tools.map(y => box(esc(y[0]), P(y[1])))), {n:c.tools.length, k:'ctl'}) : '',
+      x.ask ? fold('מה לשאול', bxs(x.ask.map(y => box('', `<p class="k-ask">${esc(y)}</p>`))), {k:'cas'}) : '',
+      thin && ft.length ? fold('עוד מהחומר של הקורס', one(ft.map(f => P(f.t)).join('')), {k:'cks'}) : '',
+      orgs.length || s ? fold('איברים ומערכות קשורים', one(chips((s ? [chip(H('system',s.id), s.n)] : []).concat(orgs.map(o => oChip(o.n))))), {k:'cog'}) : ''])}</div>${x.doc ? box('מתי לפנות לבדיקה', P(x.doc), 'w k-doc') : ''}<div class="w" data-ex="cond" data-n="${esc(c.n)}" hidden></div></div>`; return 'detail'; }
   const g = new Map(); K.conds.forEach(x => { if(!g.has(x.g)) g.set(x.g, []); g.get(x.g).push(x.n); });
   $('main').innerHTML = `<p class="k-lead">בכל מצב נמצאים יחד הגוף, הרגש, מה שרואים בכף הרגל והתרגול.</p>` + [...g].map(([n,l]) => acc(esc(n), l.length, chips(l.map(x => chip(H('cond',x), x))))).join('') + sec('', '');
 }
@@ -1442,7 +1454,7 @@ function docs(){
   const L = [], add = (t, k, x, h) => L.push({t, k, x:[x].flat(3).filter(Boolean).join(' '), go(){ clicked = true; location.hash = h; }});
   K.organs.forEach(o => add(o.n, 'איבר · ' + K.systems.find(s => s.id===o.sys).n, [o.func,o.mean,o.more,o.path,o.pl,o.extra,o.prac,o.refl,o.foot,o.qa,o.sides ? [o.sides.right,o.sides.left] : ''], H('organ',o.n)));
   K.systems.forEach(s => add(s.n, 'מערכת', [s.d, s.foot.map(f => f.slice(1))], H('system',s.id)));
-  K.conds.forEach(c => add(c.n, 'מצב · ' + c.g, [c.sym,c.phys,c.emo,c.foot.map(f => [f.n,f.t,f.s]),c.tools.map(x => x[1])], H('cond',c.n)));
+  K.conds.forEach(c => add(c.n, 'מצב · ' + c.g, [c.sym,c.phys,c.emo,c.foot.map(f => [f.n,f.t,f.s]),c.tools.map(x => x[1]),Object.values(c.x||{})], H('cond',c.n)));
   ELO.forEach(e => { const x = K.els[e]; add('יסוד ה'+x.name, 'יסודות', [x.tagline,x.essence,x.more,x.balanced,x.positive,x.excess,x.deficiency,x.pathologies,x.defense,x.practice,x.foot.phys,x.foot.ex,x.foot.de], H('el',e)); x.inv.forEach(v => add(v.t, 'יסודות', [v.b,v.e,v.qa], H('el',e))); x.emo.forEach(m => add(m[0], 'רגש · יסוד ה'+x.name, m[1], H('el',e))); });
   K.sefs.forEach(s => add(s.name, 'ספירה', [s.quality,s.inner,s.force,s.body,s.sec.concat(s.main,s.off).map(x => [x[0],plain(x[1])]),plain(s.bodyT),plain(s.work),s.ask,s.stress,s.tools], H('sef',s.name)));
   K.bg.forEach((g,gi) => g[2].forEach((c,i) => add(c[0], 'רקע · '+g[0], [c[1],plain(c[2])], H('bg',gi+'.'+i))));

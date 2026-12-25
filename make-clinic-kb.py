@@ -47,10 +47,14 @@ for o in K['organs']:
         if k == 'cond': add('איבר', o['n'], LB[k], ', '.join(v))
         elif k in LB: add('איבר', o['n'], LB[k], v)
         elif k not in ('n', 'sys', 'el', 'sef', 'ch', 'ex', 'alias') and isinstance(v, (str, list)): walk('איבר', o['n'], '', v)
+XB = {'sum': 'בקצרה', 'feel': 'מה מרגישים', 'phys': 'מה קורה בגוף', 'emo': 'מה זה מספר', 'el': 'לפי היסודות', 'foot': 'איפה מסתכלים בכף הרגל', 'work': 'מה עושים בטיפול', 'day': 'מה עוזר ביום יום', 'ask': 'מה לשאול', 'doc': 'מתי לפנות לבדיקה'}
 CB = {'sym': 'מה מרגישים', 'phys': 'מה קורה בגוף', 'emo': 'מה זה מספר'}
 for c in K['conds']:
     for k, v in c.items():
-        if k in CB: add('מצב', c['n'], CB[k], v)
+        if k == 'x': [add('מצב', c['n'], XB[f], '. '.join((': '.join(filter(None, y)) if isinstance(y, list) else y).rstrip('.') for y in l) + '.') for f, l in v.items()]
+        elif k in CB and k in c.get('x', {}): continue
+        elif k == 'sym' and 'feel' in c.get('x', {}): continue
+        elif k in CB: add('מצב', c['n'], CB[k], v)
         elif k == 'foot': [(add('מצב', c['n'], 'בכף הרגל', f['t']), add('מצב', c['n'], 'מה מחפשים בכף הרגל', '. '.join(f['s']))) for f in v]
         elif k not in ('n', 'g', 'sys', 'ch', 'ex', 'org', 'el') and isinstance(v, (str, list)): walk('מצב', c['n'], '', v)
 EB = {'tagline': '', 'essence': 'מהות', 'balanced': 'באיזון', 'positive': 'כוחות', 'excess': 'עודף', 'deficiency': 'חוסר', 'pathologies': 'מצבים', 'defense': 'מנגנון הגנה', 'practice': 'העבודה', 'more': 'עוד', 'inv': 'חדירה של יסוד אחר', 'foot': 'בכף הרגל', 'emo': 'רגשות', 'week': 'תרגול שבועי'}
