@@ -341,18 +341,27 @@ html{--kh:var(--ds-active)}html[data-kh=lilac]{--kh:#E9E4F0}html[data-kh=lilac][
 .k-map{display:grid;grid-template-columns:22rem minmax(0,1fr);gap:1rem;align-items:start}
 .k-map.foot{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 .k-fig{position:sticky;top:1rem;padding:1rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card);text-align:center}
-.k-fig>svg{display:block;height:min(38rem,calc(100vh - 13.5rem));margin:0 auto;max-width:100%}
+.k-fig>svg{display:block;height:min(40rem,calc(100vh - 23.5rem));min-height:25rem;margin:0 auto;max-width:100%}
 .k-lab{min-height:1.6rem;margin-top:.5rem;font-weight:600}
 .b-skin{fill:var(--bm-skin)}.b-line{fill:var(--bm-edge);pointer-events:none}
 .k-bd .ko path{stroke:var(--bm-org);stroke-width:1;stroke-linejoin:round;stroke-linecap:round;transition:filter .15s,stroke-width .15s}
 .k-bd .ko .ln{fill:none!important;stroke:var(--b-tra);stroke-width:7}.k-bd .ko .gy{fill:var(--bm-org);stroke:none;opacity:.55}
-.o-lung path{fill:var(--b-lung)}.o-dia path{fill:var(--b-dia)}.o-spl path,.o-mal path{fill:var(--b-spl)}.o-pan path{fill:var(--b-pan)}.o-sto path{fill:var(--b-sto)}.o-liv path{fill:var(--b-liv)}.o-gal path{fill:var(--b-gal)}.o-smi path{fill:var(--b-smi)}.o-col path{fill:var(--b-col)}.o-bla path{fill:var(--b-bla)}.o-hea path{fill:var(--b-hea)}.o-thy path,.o-adr path{fill:var(--b-adr)}.o-brain path{fill:var(--b-brain)}.o-ute path,.o-ova path{fill:var(--b-ute)}
+.o-lung path{fill:var(--b-lung)}.o-eso path{fill:var(--b-sto)}.o-app path{fill:var(--b-col)}.k-bd .o-eye path{fill:var(--b-lung);fill-opacity:.75}.o-dia path{fill:var(--b-dia)}.o-spl path,.o-mal path{fill:var(--b-spl)}.o-pan path{fill:var(--b-pan)}.o-sto path{fill:var(--b-sto)}.o-liv path{fill:var(--b-liv)}.o-gal path{fill:var(--b-gal)}.o-smi path{fill:var(--b-smi)}.o-col path{fill:var(--b-col)}.o-bla path{fill:var(--b-bla)}.o-hea path{fill:var(--b-hea)}.o-thy path,.o-adr path{fill:var(--b-adr)}.o-brain path{fill:var(--b-brain)}.o-ute path,.o-ova path{fill:var(--b-ute)}
 /* הכליות והאדרנל נמצאים מאחור: קו מקווקו, והלחיצה עוברת לאיבר שלפניהם */
 .k-bd :is(.o-kid,.o-adr) path{fill:var(--b-kid);fill-opacity:.28;stroke-dasharray:3 2.4;pointer-events:stroke}.k-bd :is(.o-kid,.o-adr).on path{fill-opacity:.9}
 :root{--b-lung:#D3E6EF;--b-dia:#EFE4D2;--b-spl:#CDBBDD;--b-pan:#EFD8A6;--b-sto:#F3DBBE;--b-liv:#D9B098;--b-gal:#AFC9A2;--b-smi:#F5E1D6;--b-col:#E8C9B8;--b-bla:#EEE3B4;--b-hea:#E9A48F;--b-adr:#E9C98A;--b-brain:#EADFEC;--b-ute:#EACBD6;--b-kid:#C99A83;--b-tra:#B4CEDA}
 html[data-ds=forest]{--b-lung:#5F8793;--b-dia:#5E6A58;--b-spl:#7F6D94;--b-pan:#94804F;--b-sto:#94795C;--b-liv:#8A6350;--b-gal:#5F8057;--b-smi:#7E6A5E;--b-col:#8B6C5C;--b-bla:#8A8152;--b-hea:#B06A54;--b-adr:#94793F;--b-brain:#766A80;--b-ute:#8C6674;--b-kid:#7D5442;--b-tra:#7FA3AF}
 .k-bd .ko:is(:hover,:focus-visible,.on) path:not(.gy,.ln){stroke:var(--ds-ink);stroke-width:2.4;filter:saturate(1.35) brightness(.96)}.k-bd .ko:is(:hover,:focus-visible,.on) .ln{stroke:var(--ds-link)}
 .k-sex{display:flex;width:fit-content;margin:0 auto .6rem;gap:.2rem;padding:.2rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-box)}.k-sex button{min-height:36px;padding:.1rem 1.1rem;border:0;border-radius:var(--ds-pill);background:none;color:var(--ds-ink);font:inherit;cursor:pointer}.k-sex button[aria-pressed=true]{background:var(--ds-active);color:var(--ds-active-ink)}
+.k-mv{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1rem}.k-mv a{display:inline-flex;align-items:center;min-height:40px;padding:.1rem 1.1rem;border:1px solid var(--ds-border);border-radius:var(--ds-pill);background:var(--ds-card);color:var(--ds-ink);text-decoration:none!important}.k-mv a[aria-current]{background:var(--ds-active);border-color:var(--ds-link);color:var(--ds-active-ink)}
+/* במבט הראשי המסגרת של הגוף והקופסאות באותו גובה, מלמעלה עד למטה */
+@media (min-width:761px){.k-map.body.list:not(:has(.k-side details[open])){align-items:stretch}.k-map.list .k-side{display:flex;flex-direction:column}.k-map.list .k-side>:only-child{flex:1}.k-map.list .k-side>.k-grid{grid-auto-rows:1fr}.k-map.list .k-side>.k-folds{display:flex;flex-direction:column;gap:.6rem}.k-map.list .k-folds>.k-acc{margin:0}.k-map.list:not(:has(details[open])) .k-folds>.k-acc{flex:1;display:flex;flex-direction:column;justify-content:center}.k-map.list .k-main{align-content:center}.k-map.list .k-side>*{margin:0}}
+.k-map.list .k-side .k-card:last-child:nth-child(odd){grid-column:1/-1}.k-map.list .k-side .k-grid:has(.ec){--c:1!important}
+.k-bd.soft .ko{opacity:.3;pointer-events:none}.k-bd.has-hi .ko{opacity:.2}.k-bd.has-hi .ko.hi{opacity:1}.k-bd.has-ly:not(.has-hi) .ko{opacity:.2}
+.kp{cursor:pointer}.kz.kp circle{fill:var(--ds-card);stroke:var(--c);stroke-width:2.6;transition:fill .15s}@supports (color:color-mix(in srgb,red,blue)){.kz.kp circle{fill:color-mix(in srgb,var(--c) 22%,var(--ds-card))}.kz.kp:is(:hover,:focus-visible,.on) circle{fill:color-mix(in srgb,var(--c) 60%,var(--ds-card))}}.kp:is(:hover,:focus-visible,.on) circle{stroke-width:4.4}.kp text{fill:var(--ds-ink);font:500 20px var(--ds-serif);text-anchor:middle;pointer-events:none}.ax{fill:none;stroke:var(--bm-edge);stroke-width:1.4;stroke-dasharray:4 4;pointer-events:none}
+.k-bd .ez.air path{fill:#F2D88E;fill-opacity:.55}.k-bd .ez.fire path{fill:#F0A98C;fill-opacity:.5}.k-bd .ez.water path{fill:#9CC3EC;fill-opacity:.55}.k-bd .ez.earth path{fill:#A9CFA0;fill-opacity:.55}.k-bd .kz.ez:is(:hover,:focus-visible,.on) path{fill-opacity:.95}
+.k-bd .ly{pointer-events:none;fill:none;stroke-linecap:round;stroke-linejoin:round}.ly .n{fill:#B8860B}.ly .l{fill:#5E9A5C;stroke:#5E9A5C;stroke-width:1.5}.ly .a{stroke:#C9705A;stroke-width:3}.ly .v{stroke:#6E96C4;stroke-width:3}.ly .s,.ly .j{fill:var(--b-bone);stroke:var(--bm-org);stroke-width:.9}.ly .r{stroke:var(--b-bone2);stroke-width:2.6}.ly .r.p{stroke-width:6}.ly .b{stroke:var(--b-bone2);stroke-width:6}:root{--b-bone:#FBF6E9;--b-bone2:#D8C9A6}html[data-ds=forest]{--b-bone:#D9CDB0;--b-bone2:#B7A67E}html[data-ds=forest] .ly .n{fill:#E8C766}
+.k-card.pc,.k-card.ec{border-inline-start:5px solid var(--c)}.k-card.air{--c:#D9AE2B}.k-card.fire{--c:#D98062}.k-card.water{--c:#5B92D0}.k-card.earth{--c:#6BA56A}
 .k-cr{margin:.3rem 0 0;color:var(--ds-muted);font-size:.8rem}.k-cr a{color:inherit}
 .kz{cursor:pointer;outline:none}
 .kz:not(.ko) :is(path,ellipse,rect){fill:transparent;stroke:transparent;transition:fill .15s}
@@ -411,7 +420,7 @@ section.only-mob{display:block}
 .k-tabs{gap:.4rem}.k-tabs a{font-size:1rem;white-space:nowrap}.k-tabs .ds-ic{display:none}
 .k-cats .k-grid{--c:2!important}.k-cats .k-main{min-height:3.5rem;padding:.5rem .8rem}.k-cats .k-card .n{margin-inline-end:.8rem}.k-cats .k-tx b{font-size:.95rem}
 .k-fig{position:static;padding:.7rem}
-.k-fig>svg{width:100%;height:auto;max-height:42rem}.k-sex button{min-height:44px}
+.k-fig>svg{width:100%;height:auto;min-height:0;max-height:42rem}.k-mv{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}.k-mv a{grid-column:span 2;justify-content:center;min-height:44px;padding:.1rem .3rem}.k-mv a:nth-child(n+4){grid-column:span 3}.k-sex button{min-height:44px}
 .k-map.det .k-fig{display:none}
 .k-charts,.k-box .k-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .k-seg a{flex:1 1 auto;padding-inline:.6rem;text-align:center}
@@ -800,24 +809,71 @@ const BZ = [
 const organ = n => K.organs.find(o => o.n===n);
 let mode = 'body';
 /* איור הגוף: [מפתח, שם האיבר בכתר, תווית]. הסדר הוא מאחור לפנים. האיור: EMBL-EBI Anatomogram, רישיון CC BY 4.0, נשמר ב־keter-body.json */
-const BO = [['tra','קנה הנשימה'],['thy','בלוטת התריס והפאראתריס','בלוטת התריס'],['lung','ריאות'],['dia','הסרעפת'],['spl','הטחול'],['pan','לבלב ותריסריון','לבלב'],['sto','קיבה'],['liv','כבד'],['gal','כיס המרה'],['smi','מעי דק'],['col','המעי הגס'],['kid','כליות'],['adr','בלוטת האדרנל'],['bla','שלפוחית השתן'],['mal','אשכים וערמונית','ערמונית'],['ova','שחלות'],['ute','רחם'],['hea','הלב'],['brain','מוח']];
+const BO = [['tra','קנה הנשימה'],['eso','ושט'],['thy','בלוטת התריס והפאראתריס','בלוטת התריס'],['lung','ריאות'],['dia','הסרעפת'],['spl','הטחול'],['pan','לבלב ותריסריון','לבלב'],['sto','קיבה'],['liv','כבד'],['gal','כיס המרה'],['smi','מעי דק'],['col','המעי הגס'],['kid','כליות'],['app','התוספתן (אפנדיקס)','התוספתן'],['eye','עיניים'],['adr','בלוטת האדרנל'],['bla','שלפוחית השתן'],['mal','אשכים וערמונית','ערמונית'],['ova','שחלות'],['ute','רחם'],['hea','הלב'],['brain','מוח']];
 let sex = 'f'; try{ if(localStorage.getItem('kt-body')==='m') sex = 'm'; }catch(e){}
 const TRA = '<path class="ln" d="M213 116V168M213 168Q211 176 198 181M213 168Q215 176 228 181"/>';
-function bodySVG(){ const B = K.body[sex];
-  return `<svg class="k-bd" viewBox="-4 -4 432 790" aria-label="מפת הגוף"><defs><clipPath id="kBc"><path d="${B.skin}"/></clipPath></defs><path class="b-skin" d="${B.skin}"/><g clip-path="url(#kBc)">${BZ.map((z,i) => `<g class="kz" data-z="${i}" data-l="${z.n}" tabindex="0" role="button" aria-label="${z.n}">${z.s}</g>`).join('')}</g><path class="b-line" d="${B.line}"/>${BO.filter(o => o[0]==='tra' || B[o[0]]).map(([k,n,l]) => `<g class="kz ko o-${k}" data-o="${n}" data-l="${l||n}" role="button" aria-label="${l||n}">${k==='tra' ? TRA : `<path d="${B[k]}"/>`}${k==='brain' ? `<path class="gy" d="${B.gyri}"/>` : ''}</g>`).join('')}</svg>`; }
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sex]'); if(!b || b.dataset.sex===sex) return; sex = b.dataset.sex; try{ localStorage.setItem('kt-body', sex); }catch(x){} const on = document.querySelector('.k-fig .kz.on'), key = on && (on.dataset.o || on.dataset.z); document.querySelector('.k-fig').innerHTML = figHTML(); if(key) document.querySelectorAll('.k-fig .kz').forEach(z => z.classList.toggle('on', z.dataset.o===key || z.dataset.z===key)); lab(); $('main').querySelector(`[data-sex="${sex}"]`).focus({preventScroll:true}); });
+/* מבטים על הגוף: מערכות, איברים, יסודות, צ׳אקרות וספירות. mv = המבט, ms = מה שנבחר בו */
+const MV = [['body','מערכות'],['org','איברים'],['el','יסודות'],['chk','צ׳אקרות'],['sef','ספירות']]; let mv = 'body', ms = '';
+const CHK = [
+  {k:'keter', n:'כתר', c:'#CDB46A', y:4, l:'יחידה', cn:'לבן, זהב או שקוף', s:'כתר', w:'חיבור למקור, תחושה שהכול אחד.', o:['מוח','האצטרובל (בלוטת האצטרובל)']},
+  {k:'ayin', n:'עין שלישית', c:'#9B84C9', y:52, l:'חיה', cn:'סגול לבנדר', s:'דעת', w:'לראות מעבר למה שנראה.', o:['היפופיזה (בלוטת יותרת המוח)','היפותלמוס','עיניים']},
+  {k:'garon', n:'גרון', c:'#5B8FC9', y:120, l:'נשמה', cn:'כחול', s:'דעת', w:'גשר בין למעלה ללמטה. תקשורת עם עצמי ועם אחרים.', o:['בלוטת התריס והפאראתריס','צוואר','קנה הנשימה','עצב הוואגוס']},
+  {k:'lev', n:'לב', c:'#6BAA75', y:180, l:'גוף הקשרים והמעשים', cn:'ירוק או ורוד', s:'תפארת', w:'שמחה, נתינה, ומה שאני מוציא לעולם במחשבה, במילה ובמעשה.', o:['הלב','עוטף הלב (פריקרד)','בלוטת התימוס (עוטף הלב-תימוס)','ריאות']},
+  {k:'shemesh', n:'מקלעת השמש', c:'#E3BE45', y:242, l:'הגוף המנטלי', cn:'צהוב', s:'תפארת', w:'לעכל, פיזית ורגשית. להבין למה עברתי את מה שעברתי, וללמוד ממנו.', o:['מקלעת השמש','הסרעפת','קיבה','כבד','הטחול','לבלב ותריסריון']},
+  {k:'min', n:'מין', c:'#E5924B', y:330, l:'הגוף הרגשי', cn:'כתום', s:'יסוד', w:'יצירה, פריון וזרימה של רגש.', o:['רחם','שחלות','אשכים וערמונית','שלפוחית השתן','מקלעת מותני','מיניות ואינטימיות']},
+  {k:'basis', n:'בסיס', c:'#C8685A', y:390, l:'הגוף האתרי, הקרוב לגוף', cn:'אדום', s:'מלכות', w:'ביטחון, גוף וקרקע.', o:['עצם הזנב (קוקסיס)','אגן','עצמות ומינרלים (כללי)','כפות רגליים']}
+];
+/* מקום הספירות: ימין של הגוף הוא שמאל של המסך, כי הדמות עומדת מולנו */
+const SPT = {'כתר':[212,-8],'חכמה':[136,40],'בינה':[288,40],'דעת':[212,108],'חסד':[118,182],'גבורה':[306,182],'תפארת':[212,196],'נצח':[168,500],'הוד':[256,500],'יסוד':[212,372],'מלכות':[212,752]};
+const SLN = [['כתר','חכמה'],['כתר','בינה'],['חכמה','חסד'],['בינה','גבורה'],['חסד','תפארת'],['גבורה','תפארת'],['חסד','נצח'],['גבורה','הוד'],['תפארת','יסוד'],['נצח','יסוד'],['הוד','יסוד'],['נצח','מלכות'],['הוד','מלכות'],['יסוד','מלכות'],['כתר','דעת'],['דעת','תפארת']];
+const EZ = {air:'<path d="M-5 -5H429V121H150V105H-5Z"/>', fire:'<path d="M-5 105H150V121H274V105H429V440H312L293 305L278 226H146L131 305L112 440H-5Z"/>', water:'<path d="M130 226H294V340H130Z"/>', earth:'<path d="M120 340H304V790H120Z"/>'};
+const EZN = {air:'ראש וצוואר', fire:'חזה, כתפיים וידיים', water:'בטן', earth:'אגן ורגליים'};
+const inSef = (o,s) => (o.sef||'').replace(/יסוד ה(אוויר|מים|אדמה|אש)/g,'').split(/[,\s()]+/).includes(s);
+/* שכבות מצוירות: עצבים, לימפה, כלי דם ושלד */
+const LAY = {nervous:'ner', immune:'lym', cardio:'ves', movement:'ske'};
+const LAYO = {'מערכת העצבים (כללי)':'ner','חוט השדרה':'ner','עצב הוואגוס':'ner','מקלעת השמש':'ner','מקלעת מותני':'ner','מערכת הלימפה':'lym','שקדים':'lym','כלי הדם':'ves','הדם':'ves','עצמות ומינרלים (כללי)':'ske','עמוד השדרה':'ske','עצם הזנב (קוקסיס)':'ske','אגן':'ske','עצם החזה (סטרנום)':'ske','גב עליון':'ske','גב אמצעי':'ske','גב תחתון':'ske'};
+const JT = {m:{sh:[129,150],el:[122,240],wr:[60,352],hd:[30,392],hp:[176,346],kn:[169,545],an:[179,735],ft:[166,768]}, f:{sh:[136,146],el:[106,240],wr:[50,336],hd:[32,372],hp:[174,352],kn:[181,562],an:[185,730],ft:[172,768]}};
+function layer(k){ const J = JT[sex], X = 212 - (sex==='f' ? 1.5 : 0), two = f => f(p => p[0]+' '+p[1], 1) + f(p => (2*X-p[0]).toFixed(1)+' '+p[1], -1);
+  if(k==='ner') return `<path class="n" d="${K.body[sex].ner}"/>`;
+  if(k==='lym') return `<path class="l" d="${K.body[sex].lym}"/>`;
+  if(k==='ves') return ['v','a'].map((c,i) => { const d = i ? 0 : 5; return `<path class="${c}" d="M${X+(i?2:-3)} 60V${178}M${X+(i?2:-3)} 178V300` + two((q,s) => { const o = p => q([p[0]+d, p[1]+(i?0:4)]); return `M${X+(i?2:-3)} 146Q${o([J.sh[0]+30,J.sh[1]-10])} ${o(J.sh)}Q${o([J.el[0]+4,(J.sh[1]+J.el[1])/2])} ${o(J.el)}T${o(J.wr)}L${o(J.hd)}M${X+(i?2:-3)} 298Q${o([J.hp[0]+18,J.hp[1]-22])} ${o(J.hp)}Q${o([J.hp[0]-6,(J.hp[1]+J.kn[1])/2])} ${o(J.kn)}T${o(J.an)}L${o(J.ft)}M${X} 100Q${o([X-14,86])} ${o([X-13,62])}`; }) + '"/>'; }).join('');
+  const sp = Array.from({length:22}, (_,i) => { const w = i<6 ? 9 : i<17 ? 11 : 15; return `<rect x="${X-w/2}" y="${100+i*9.6}" width="${w}" height="6.6" rx="2.4"/>`; }).join('');
+  const rib = Array.from({length:8}, (_,i) => two(q => { const y = 142+i*10.5, w = [30,38,44,48,51,52,50,44][i]; return `M${X} ${y}Q${q([X-w,y-9])} ${q([X-w,y+12])}Q${q([X-w+4,y+24])} ${q([X-(i<6?6:20),y+(i<6?20:26)])}`; })).join('');
+  return `<path class="r" d="${rib}M${X} 146V206"/><g class="s">${sp}</g><path class="s" d="M${X-9} 312H${X+9}L${X+3} 346L${X} 356L${X-3} 346Z"/><path class="r p" d="${two(q => `M${q([X-8,316])}Q${q([X-46,298])} ${q([X-47,326])}Q${q([X-36,346])} ${q([X-20,356])}Q${q([X-14,376])} ${q([X-3,366])}`)}"/><path class="b" d="${two(q => `M${q([X-5,136])}L${q(J.sh)}M${q(J.sh)}L${q(J.el)}M${q(J.el)}L${q(J.wr)}M${q(J.wr)}L${q(J.hd)}M${q(J.hp)}L${q(J.kn)}M${q(J.kn)}L${q(J.an)}M${q(J.an)}L${q(J.ft)}`)}"/><g class="j">${['sh','el','wr','hp','kn','an'].map(k => [J[k], [2*X-J[k][0],J[k][1]]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${k==='wr'||k==='an' ? 4.2 : 6.2}"/>`).join('')).join('')}</g>`;
+}
+const pt = (h, l, x, y, rr, c, tx) => `<g class="kz kp${ms && h.endsWith('-'+ms) ? ' on' : ''}" data-h="${esc(h)}" data-l="${esc(l)}" tabindex="0" role="button" aria-label="${esc(l)}" style="--c:${c}"><circle cx="${x}" cy="${y}" r="${rr}"/>${tx ? `<text x="${x}" y="${y+6.5}">${tx}</text>` : ''}</g>`;
+function bodySVG(t, a){ const B = K.body[sex], names = n => new Set(K.organs.filter(n).map(o => o.n));
+  const hi = t==='sys' ? names(o => o.sys===a) : t!=='map' ? null : mv==='el' && ms ? names(o => o.el[0]===ms) : mv==='chk' && ms ? new Set(CHK.find(c => c.k===ms).o) : mv==='sef' && ms ? names(o => inSef(o,ms)) : null;
+  const ly = t==='sys' ? LAY[a] : t==='organ' ? LAYO[a] : '', soft = mv!=='body' && mv!=='org' && t==='map';
+  const zones = mv==='el' && t==='map' ? ELO.map(e => `<g class="kz ez ${e}${ms===e ? ' on' : ''}" data-h="#map:el-${e}" data-l="${ELN[e]}: ${EZN[e]}" tabindex="0" role="button" aria-label="${ELN[e]}, ${EZN[e]}">${EZ[e]}</g>`).join('') : soft ? '' : BZ.map((z,i) => `<g class="kz" data-z="${i}" data-l="${z.n}" tabindex="0" role="button" aria-label="${z.n}">${z.s}</g>`).join('');
+  const pts = t!=='map' ? '' : mv==='chk' ? `<path class="ax" d="M212 4V390"/>` + CHK.map(c => pt('#map:chk-'+c.k, c.n, 212, c.y, 19, c.c)).join('') : mv==='sef' ? `<path class="ax" d="${SLN.map(([x,y]) => `M${SPT[x]}L${SPT[y]}`).join('')}"/>` + SEFN.map(n => pt('#map:sef-'+n, n, SPT[n][0], SPT[n][1], 30, sefC(K.sefs.find(s => s.name===n)), n)).join('') : '';
+  return `<svg class="k-bd${soft ? ' soft' : ''}${hi ? ' has-hi' : ''}${ly ? ' has-ly' : ''}" viewBox="-4 -42 432 828" aria-label="מפת הגוף"><defs><clipPath id="kBc"><path d="${B.skin}"/></clipPath></defs><path class="b-skin" d="${B.skin}"/><g clip-path="url(#kBc)">${zones}</g><path class="b-line" d="${B.line}"/>${BO.filter(o => o[0]==='tra' || B[o[0]]).map(([k,n,l]) => `<g class="kz ko o-${k}${hi && hi.has(n) ? ' hi' : ''}" data-o="${n}" data-l="${l||n}" role="button" aria-label="${l||n}">${k==='tra' ? TRA : `<path d="${B[k]}"/>`}${k==='brain' ? `<path class="gy" d="${B.gyri}"/>` : ''}</g>`).join('')}${ly ? `<g class="ly ly-${ly}">${layer(ly)}</g>` : ''}${pts}</svg>`; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sex]'); if(!b || b.dataset.sex===sex) return; sex = b.dataset.sex; try{ localStorage.setItem('kt-body', sex); }catch(x){} const on = document.querySelector('.k-fig .kz.on'), key = on && (on.dataset.o || on.dataset.z); document.querySelector('.k-fig').innerHTML = figHTML(...lastM); if(key) document.querySelectorAll('.k-fig .kz').forEach(z => z.classList.toggle('on', z.dataset.o===key || z.dataset.z===key)); lab(); $('main').querySelector(`[data-sex="${sex}"]`).focus({preventScroll:true}); });
 const oChip = n => chip(H('organ',n), n.replace(/ \((בלוטת .*|עוטף .*|פריקרד|סטרנום|קוקסיס|אפנדיקס|חוש .*)\)$/,''));
-function figHTML(){
+let lastM = ['map','body'];
+function figHTML(t, a){
   return mode==='foot'
     ? `<div class="k-ft"><img src="${K.charts.foot_master.src}" width="820" height="722" alt="מפת האיברים על סוליית כף הרגל"><svg viewBox="0 0 820 722" aria-label="אזורי האיברים בכף הרגל">${K.foot.map(z => `<g class="kz" data-o="${esc(z[1])}" data-l="${esc(z[0])}" tabindex="0" role="button" aria-label="${esc(z[0])}">${z[2]}</g>`).join('')}</svg></div><p class="k-lab" id="kLab"></p><a class="k-chip" href="${H('chart','foot_master')}">הגדלת המפה</a>`
-    : `<div class="k-sex" role="group" aria-label="האיור">${[['f','אישה'],['m','גבר']].map(([v,n]) => `<button type="button" data-sex="${v}" aria-pressed="${sex===v}">${n}</button>`).join('')}</div>${bodySVG()}<p class="k-lab" id="kLab"></p><p class="k-cr">איור: <a href="https://github.com/ebi-gene-expression-group/anatomogram" target="_blank" rel="noopener">EMBL-EBI</a>, CC BY 4.0, בעיבוד</p>`;
+    : `<div class="k-sex" role="group" aria-label="האיור">${[['f','אישה'],['m','גבר']].map(([v,n]) => `<button type="button" data-sex="${v}" aria-pressed="${sex===v}">${n}</button>`).join('')}</div>${bodySVG(t, a)}<p class="k-lab" id="kLab"></p><p class="k-cr">איור: <a href="https://github.com/ebi-gene-expression-group/anatomogram" target="_blank" rel="noopener">EMBL-EBI</a>, CC BY 4.0, בעיבוד</p>`;
+}
+/* מה שנבחר במבט: יסוד, צ׳אקרה או ספירה */
+function selHTML(){
+  const orgs = f => box('איברים', chips(K.organs.filter(f).map(o => oChip(o.n))));
+  if(mv==='el'){ const e = K.els[ms]; return `<div class="k-pills">${ELO.map(x => chip('#map:el-'+x, ELN[x], x===ms)).join('')}</div><h2 class="k-h">${ELN[ms]}</h2><div class="k-boxes one">${box('', P(e.tagline, 'בגוף: ' + EZN[ms] + '.'))}${box('באיזון', P(e.balanced))}${orgs(o => o.el[0]===ms)}</div>${chips([chip(H('el',ms), 'לעמוד המלא של יסוד ה' + ELN[ms])])}`; }
+  if(mv==='chk'){ const c = CHK.find(x => x.k===ms); return `<div class="k-pills">${CHK.map(x => chip('#map:chk-'+x.k, x.n, x.k===ms)).join('')}</div><h2 class="k-h">${c.n}</h2><div class="k-boxes one">${box('מה עובדים בה', P(c.w))}${box('', `<dl class="k-dl"><div><dt>השכבה</dt><dd>${c.l}</dd></div><div><dt>הצבע</dt><dd>${c.cn}</dd></div><div><dt>המקבילה בספירות</dt><dd><a href="${H('map','sef-'+c.s)}">${c.s}</a></dd></div></dl>`)}${box('איברים באזור', chips(c.o.map(oChip)))}</div>${chips([chip('#deep:chakrot','צ׳אקרות, שכבות וצבעים'), chip(H('chart','fert_t_chakras'),'הצ׳אקרות בכף הרגל')])}`; }
+  const s = K.sefs.find(x => x.name===ms); return `<div class="k-pills">${SEFN.map(x => chip(H('map','sef-'+x), x, x===ms)).join('')}</div><h2 class="k-h">${ms}</h2><div class="k-boxes one">${box('', P(s.quality + '.', 'הפנימיות: ' + s.inner + '. הכוח בנפש: ' + s.force + '.'))}${box('בגוף', P(s.body + '.') + (s.bodyT||''))}${orgs(o => inSef(o,ms))}</div>${chips([chip(H('sef',ms), 'לעמוד המלא של ' + ms)])}`;
 }
 function sideHTML(t, a){
   if(t==='organ' && organ(a)) return back() + organHTML(organ(a));
   if(t==='zone' && BZ[a]) return `<h2 class="k-h">${BZ[a].n}</h2>` + chips(BZ[a].o.map(oChip));
   if(t==='sys'){ const s = K.systems.find(x => x.id===a); if(s) return back() + `<h2 class="k-h">${esc(s.n)}</h2><div class="k-boxes">${box('', P(s.d))}${box('איברים', chips(K.organs.filter(o => o.sys===a).map(o => oChip(o.n))))}${s.foot.map(f => box(IC.foot + 'בכף הרגל: ' + esc(f[0]), P(f[1], f[2]), 'k-foot-box')).join('')}</div>`; }
   if(mode==='foot') return `<p class="k-lead">לחיצה על איבר, במפה או כאן, פותחת את הכרטיס שלו.</p>` + chips([...new Set(K.foot.map(z => z[1]))].map(oChip));
-  return `<p class="k-lead">לחיצה על איבר פותחת את הכרטיס שלו, ולחיצה על אזור בגוף מראה את כל האיברים שבו. אפשר גם לבחור מערכת.</p>` + grid(K.systems.map(s => linkCard(H('sys',s.id), s.n, K.organs.filter(o => o.sys===s.id).length + ' איברים')));
+  if(t==='map' && mv==='org') return folds(BZ.map(z => fold(z.n, bxs(chips(z.o.map(oChip))), {n:z.o.length, k:'mo'+z.n})).concat(fold('כל הגוף', bxs(chips(K.organs.filter(o => !BZ.some(z => z.o.includes(o.n))).map(o => oChip(o.n)))), {k:'moall'})));
+  if(t==='map' && ms) return selHTML();
+  if(t==='map' && mv==='el') return grid(ELO.map(e => `<div class="k-card ec ${e}"><a class="k-main" href="#map:el-${e}">${tx(ELN[e], EZN[e] + '. ' + K.els[e].tagline)}</a></div>`));
+  if(t==='map' && mv==='chk') return grid(CHK.map(c => `<div class="k-card pc" style="--c:${c.c}"><a class="k-main" href="#map:chk-${c.k}">${tx(c.n, c.w)}</a></div>`));
+  if(t==='map' && mv==='sef') return grid(SEFN.map(n => { const s = K.sefs.find(x => x.name===n); return `<div class="k-card pc" style="--c:${sefC(s)}"><a class="k-main" href="${H('map','sef-'+n)}">${tx(n, s.force)}</a></div>`; }));
+  return grid(K.systems.map(s => linkCard(H('sys',s.id), s.n, K.organs.filter(o => o.sys===s.id).length + ' איברים')));
 }
 function organHTML(o){
   const s = K.systems.find(x => x.id===o.sys);
@@ -831,19 +887,20 @@ function organHTML(o){
 const SEFN = ['כתר','חכמה','בינה','דעת','חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'];
 const sefTags = t => [...new Set((t||'').split(/[,\s()]+/).filter(w => SEFN.includes(w)))].map(w => `<a class="k-tag" href="${H('sef',w)}">${w}</a>`).join('');
 function mapView(t, a){
-  if(t==='map'){ if(a==='foot' || a==='body') mode = a; else if(!a) mode = 'body'; }
-  if(t==='zone' || t==='sys') mode = 'body';
+  const PV = mode+mv; if(t==='map'){ const [v,s] = String(a||'body').split('-'); mode = v==='foot' ? 'foot' : 'body'; mv = MV.some(x => x[0]===v) ? v : 'body'; ms = s && ((mv==='el' && ELO.includes(s)) || (mv==='chk' && CHK.some(c => c.k===s)) || (mv==='sef' && SEFN.includes(s))) ? s : ''; }
+  if(t==='zone' || t==='sys'){ mode = 'body'; if(t==='sys') mv = 'body'; ms = ''; }
   if(t==='organ' && mode==='foot' && !K.foot.some(z => z[1]===a)) mode = 'body';
-  const m = $('main'), old = m.querySelector('.k-map'), det = t==='organ' || t==='sys';
-  if(!old || old.dataset.m !== mode) m.innerHTML = seg([['#map:body','גוף'],['#map:foot','כף הרגל']], '#map:'+mode) + `<div class="k-map ${mode}" data-m="${mode}"><div class="k-fig">${figHTML()}</div><div class="k-side"></div></div>`;
-  const mp = m.querySelector('.k-map'); mp.classList.toggle('det', det); mp.querySelector('.k-side').innerHTML = sideHTML(t, a);
+  const m = $('main'), old = m.querySelector('.k-map'), det = t==='organ', list = t==='map' && !ms && mode==='body', nav = mode + mv + (t==='map' ? 1 : 0); lastM = [t, a];
+  if(!old || old.dataset.m !== nav) m.innerHTML = seg([['#map:body','גוף'],['#map:foot','כף הרגל']], '#map:'+mode) + (mode==='body' ? `<nav class="k-mv" aria-label="מה לראות על הגוף">${MV.map(([k,n]) => `<a href="#map:${k}"${k===mv ? ' aria-current="true"' : ''}>${n}</a>`).join('')}</nav>` : '') + `<div class="k-map ${mode}" data-m="${nav}"><div class="k-fig"></div><div class="k-side"></div></div>`;
+  const mp = m.querySelector('.k-map'), fg = mp.querySelector('.k-fig'); if(mode==='body' || !fg.firstChild) fg.innerHTML = figHTML(t, a);
+  mp.classList.toggle('det', det); mp.classList.toggle('list', list); mp.querySelector('.k-side').innerHTML = sideHTML(t, a);
   const on = z => t==='zone' ? z.dataset.z===a : t==='organ' ? (z.dataset.o===a || (z.dataset.z && BZ[z.dataset.z].o.includes(a) && !mp.querySelector(`.ko[data-o="${CSS.escape(a)}"]`))) : false;
-  mp.querySelectorAll('.kz').forEach(z => z.classList.toggle('on', !!on(z))); lab();
-  if(t==='zone' && matchMedia('(max-width:760px)').matches) setTimeout(() => mp.querySelector('.k-side').scrollIntoView({behavior:'smooth', block:'start'}), 30);
-  return det ? 'detail' : t==='zone' ? 'stay' : '';
+  mp.querySelectorAll('.kz:not([data-h])').forEach(z => z.classList.toggle('on', !!on(z))); lab();
+  if((t==='zone' || (t==='map' && ms)) && matchMedia('(max-width:760px)').matches) setTimeout(() => mp.querySelector('.k-side').scrollIntoView({behavior:'smooth', block:'start'}), 30);
+  return det || t==='sys' ? 'detail' : t==='zone' || (t==='map' && (ms || PV===mode+mv || (old && mode==='body'))) ? 'stay' : '';
 }
-function lab(z){ const l = $('kLab'); if(!l) return; const on = z || document.querySelector('.k-fig .ko.on') || document.querySelector('.k-fig .kz.on'); l.textContent = on ? on.dataset.l : (mode==='foot' ? 'בחרו איבר בכף הרגל' : 'בחרו איבר או אזור בגוף'); }
-const pickZ = z => { location.hash = z.dataset.o ? H('organ', z.dataset.o) : H('zone', z.dataset.z); };
+function lab(z){ const l = $('kLab'); if(!l) return; const on = z || document.querySelector('.k-fig .ko.on') || document.querySelector('.k-fig .kz.on'); l.textContent = on ? on.dataset.l : mode==='foot' ? 'בחרו איבר בכף הרגל' : {el:'בחרו יסוד', chk:'בחרו צ׳אקרה', sef:'בחרו ספירה'}[lastM[0]==='map' ? mv : ''] || 'בחרו איבר או אזור בגוף'; }
+const pickZ = z => { location.hash = z.dataset.h || (z.dataset.o ? H('organ', z.dataset.o) : H('zone', z.dataset.z)); };
 document.addEventListener('mouseover', e => { const z = e.target.closest && e.target.closest('.kz'); if(z) lab(z); else if(e.target.closest && e.target.closest('.k-fig')) lab(); });
 
 /* ===== יסודות וספירות ===== */
@@ -1147,7 +1204,7 @@ async function show(){
   if(k!=='home') br = null;
   if(k==='home'){ hSel = null; $('main').innerHTML = homeHTML(); await homeFill(); if(me!==run) return; }
   else { try{ if(k!=='patients' && k!=='more' && k!=='mine') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = (t==='deep' ? VIEW.tools : VIEW[k])(t, a) || ''; fillEx(); if(/^(organ|cond|sef|el|deep|tool|ex|bg|cat|topic)$/.test(t) && a){ const e = t==='ex' ? EXR[a] : t==='el' ? {title:'יסוד ה'+ELN[a]} : t==='sef' ? {title:'ספירת '+a} : null, hd = $('main').querySelector('.k-h'); const n = e ? e.title : hd && hd.textContent; if(n) seen('#'+raw, n); } }
-  if(k==='elements' && t!=='bg' && !(t==='sef' || a==='sef')) $('shell').dataset.a = lastEl; if(t==='sef' || a==='sef'){ const s = K.sefs.find(x => x.name===lastSef); $('shell').dataset.a = ELH[s.el] || 'elements'; }
+  if(k==='elements' && t!=='bg' && !(t==='sef' || a==='sef')) $('shell').dataset.a = lastEl; if(t==='sef' || (k==='elements' && a==='sef')){ const s = K.sefs.find(x => x.name===lastSef); $('shell').dataset.a = ELH[s.el] || 'elements'; }
   $('kFloat').dataset.d = k==='home' ? '' : 1; float();
   if(!fwd && pos[raw] != null){ const d = document.querySelectorAll('#main details'), o = opn[raw]||[]; if(d.length===o.length) d.forEach((x,i) => { x.open = o[i]; }); scrollTo(0, pos[raw]); return; }
   if(how==='keep') return;
@@ -1170,7 +1227,7 @@ addEventListener('scroll', mini, {passive:true}); addEventListener('resize', min
 let tt; function toast(m){ const e = $('kToast'); e.innerHTML = `<i>${IC.check}</i><span>${esc(m)}</span>`; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2200); }
 document.addEventListener('click', async e => {
   const l = e.target.closest('a[href^="#"]'); if(l){ if(l.getAttribute('href')!==location.hash) clicked = true; return; }
-  const z = e.target.closest('.kz'); if(z){ clicked = true; pickZ(z); if(location.hash===(z.dataset.o ? H('organ',z.dataset.o) : H('zone',z.dataset.z))) setTimeout(() => clicked = false, 50); return; }
+  const z = e.target.closest('.kz'); if(z){ clicked = true; pickZ(z); if(location.hash===(z.dataset.h || (z.dataset.o ? H('organ',z.dataset.o) : H('zone',z.dataset.z)))) setTimeout(() => clicked = false, 50); return; }
   const b = e.target.closest('button'); if(!b) return;
   if(b.dataset.k){ if((location.hash.slice(1)||'home')===b.dataset.k) scrollTo({top:0, behavior:'smooth'}); else { if(b.dataset.k==='tools') tq = ''; clicked = true; location.hash = b.dataset.k; } }
   else if(b.dataset.ot != null){ const u = H('shem','ot.'+b.dataset.ot); history.replaceState(null, '', u); openShem('ot.'+b.dataset.ot); }
