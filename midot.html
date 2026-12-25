@@ -162,12 +162,13 @@
   .split-sm .body-fig.bf-img{max-width:190px;}
   .bf-wrap{position:relative;line-height:0;border-radius:18px;overflow:hidden}
   .bf-wrap img{width:100%;height:auto;display:block}
-  .bf-on{position:absolute;inset:0;background:url(img/sefirot-body.jpg) center/100% 100% no-repeat;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
   .bf-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .bf-lines line{stroke:#6E5A43;stroke-opacity:.38;stroke-width:2.6;stroke-linecap:round}
-  .bf-ring{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 0 6px 1px rgba(255,255,255,.25);animation:bfPulse 3.2s ease-in-out infinite}
-  @keyframes bfPulse{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
-  @media (prefers-reduced-motion:reduce){.bf-ring{animation:none}}
+  .bf-dot{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 34%,color-mix(in srgb,var(--c) 55%,#fff) 0,var(--c) 62%,color-mix(in srgb,var(--c) 80%,#000) 100%)}
+  .bf-dot.bf-off{opacity:.62;filter:saturate(.8)}
+  .bf-dot.bf-on{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 0 4.5px color-mix(in srgb,var(--c) 45%,transparent);animation:bfPulse 3.2s ease-in-out infinite}
+  @keyframes bfPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.1)}}
+  @media (prefers-reduced-motion:reduce){.bf-dot{animation:none}}
   .body-fig figcaption{font-size:0.82rem;color:var(--muted);line-height:1.5;text-align:center;margin-top:4px;}
   .bang{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--forest);background:#fff;color:var(--forest);
     font-family:var(--sans);font-weight:900;font-size:0.62rem;line-height:1;cursor:pointer;margin-inline-start:5px;vertical-align:middle;padding:0;}
@@ -618,19 +619,18 @@ const LINES = {
 };
 
 function makeBodyFig(hl){
-  /* הגוף בציור בצבעי מים (כמו באתרים): הספירה של השבוע חדה ובצבע, ושאר הספירות מעורפלות (25.12.2026) */
-  const D={chesed:[25.6,25.4,12.0,4.9],gevura:[73.8,25.5,12.7,5.2],tiferet:[50.0,30.7,10.7,4.4],netzach:[38.4,43.3,12.0,4.9],hod:[60.9,43.3,11.3,4.6],yesod:[49.8,52.2,10.0,4.1]};
+  /* הגוף בציור בצבעי מים, ושבע המידות כעיגולי צבע. הספירה של השבוע בצבע מלא עם טבעת, והשאר בצבע רך יותר (25.12.2026) */
+  const S={"chesed": [27.78, 24.09, 7.56], "gevura": [71.56, 24.09, 7.56], "tiferet": [49.78, 29.27, 7.11], "netzach": [38.44, 40.45, 7.56], "hod": [61.11, 40.45, 7.56], "yesod": [49.56, 52.64, 6.67], "mal1": [38.22, 95.45, 5.33], "mal2": [61.78, 95.45, 5.33]};
+  const C={chesed:'#2E4BC6',gevura:'#E0612E',tiferet:'#2F8A4A',netzach:'#3E434B',hod:'#73502F',yesod:'#E2BE1F',malchut:'#222222'};
   const NM={chesed:'חסד',gevura:'גבורה',tiferet:'תפארת',netzach:'נצח',hod:'הוד',yesod:'יסוד',malchut:'מלכות'};
-  const spots = !hl ? [] : hl==='malchut' ? [[35.3,95.3,8.7,3.5],[63.8,95.3,8.7,3.5]] : (D[hl] ? [D[hl]] : []);
-  const g = spots.map(([x,y,rx,ry])=>`radial-gradient(ellipse ${(rx*1.15).toFixed(2)}% ${(ry*1.15).toFixed(2)}% at ${x}% ${y}%, #000 45%, transparent 100%)`).join(',');
-  const on = g ? `<span class="bf-on" style="-webkit-mask-image:${g};mask-image:${g}"></span>` : '';
-  const ring = spots.map(([x,y,rx,ry])=>`<span class="bf-ring" style="left:${x}%;top:${y}%;width:${(rx*1.25).toFixed(2)}%"></span>`).join('');
+  const dot=(k,key)=>{ const [x,y,d]=S[k], on = hl===key; return `<span class="bf-dot${on?' bf-on':''}${hl&&!on?' bf-off':''}" style="left:${x}%;top:${y}%;width:${d}%;--c:${C[key]}"></span>`; };
+  const dots = ['chesed','gevura','tiferet','netzach','hod','yesod'].map(k=>dot(k,k)).join('') + dot('mal1','malchut') + dot('mal2','malchut');
   const cap = !hl ? 'שבע המידות בגוף. הצד הימני של הגוף מופיע בצד שמאל של הציור.'
     : hl==='malchut' ? 'המלכות, בכפות הרגליים, הבסיס שעליו עומדים.'
     : (hl==='chesed'||hl==='netzach') ? NM[hl]+', בצד הימני של הגוף. בציור הוא מופיע משמאל.'
     : (hl==='gevura'||hl==='hod') ? NM[hl]+', בצד השמאלי של הגוף. בציור היא מופיעה מימין.'
     : NM[hl]+', בקו האמצעי של הגוף.';
-  return `<figure class="body-fig bf-img"><div class="bf-wrap${hl?' bf-hl':''}" role="img" aria-label="${hl ? 'הספירה '+(NM[hl]||'')+' בגוף האדם' : 'שבע המידות בגוף האדם'}"><img src="img/sefirot-body${hl?'-faded':''}.jpg" alt="" loading="lazy" width="450" height="1100"><svg class="bf-lines" viewBox="0 0 450 1100" preserveAspectRatio="none" aria-hidden="true"><line x1="139" y1="279" x2="306" y2="280"/><line x1="136" y1="290" x2="206" y2="328"/><line x1="309" y1="292" x2="244" y2="328"/><line x1="122" y1="302" x2="166" y2="453"/><line x1="325" y1="305" x2="281" y2="454"/><line x1="217" y1="358" x2="182" y2="453"/><line x1="232" y1="358" x2="266" y2="454"/><line x1="197" y1="476" x2="251" y2="476"/><line x1="184" y1="498" x2="215" y2="556"/><line x1="264" y1="496" x2="233" y2="556"/><line x1="225" y1="360" x2="224" y2="554"/><line x1="221" y1="594" x2="161" y2="1031"/><line x1="227" y1="594" x2="285" y2="1031"/></svg>${on}${ring}</div><figcaption>${cap}</figcaption></figure>`;
+  return `<figure class="body-fig bf-img"><div class="bf-wrap" role="img" aria-label="${hl ? 'הספירה '+(NM[hl]||'')+' בגוף האדם' : 'שבע המידות בגוף האדם'}"><img src="img/sefirot-body.jpg" alt="" loading="lazy" width="450" height="1100"><svg class="bf-lines" viewBox="0 0 450 1100" preserveAspectRatio="none" aria-hidden="true"><line x1="150" y1="265" x2="296" y2="265"/><line x1="147" y1="278" x2="203" y2="310"/><line x1="300" y1="278" x2="245" y2="310"/><line x1="132" y1="290" x2="166" y2="420"/><line x1="316" y1="290" x2="281" y2="420"/><line x1="215" y1="344" x2="183" y2="421"/><line x1="233" y1="344" x2="265" y2="421"/><line x1="198" y1="445" x2="250" y2="445"/><line x1="182" y1="469" x2="215" y2="558"/><line x1="266" y1="469" x2="231" y2="558"/><line x1="224" y1="346" x2="223" y2="557"/><line x1="221" y1="601" x2="174" y2="1032"/><line x1="226" y1="601" x2="276" y2="1032"/></svg>${dots}</div><figcaption>${cap}</figcaption></figure>`;
 }
 const BODYFIG = makeBodyFig(null);
 
