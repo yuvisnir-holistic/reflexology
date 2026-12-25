@@ -1,5 +1,5 @@
 """גב כף הרגל, הצד הפנימי והצד החיצוני: סימנים לתרשימים, ואזורים למפה הראשית (#map:fside). נקרא מתוך make-keter-charts.py.
-הציורים: make-keter-foot-sides.py. תמיד כף רגל ימין. גב: 303 על 740, הבוהן משמאל. פנימי: 680 על 400, אצבעות משמאל. חיצוני: 680 על 400, אצבעות מימין."""
+הציורים: make-keter-foot-sides.py. כף רגל ימין, ובתרשימים שב־LEFT היפוך לרגל שמאל. גב: 303 על 740, הבוהן משמאל. פנימי: 680 על 400, אצבעות משמאל. חיצוני: 680 על 400, אצבעות מימין."""
 import math, re
 from keter_sys_charts import dark, mir
 def build(G):
@@ -99,6 +99,7 @@ def build(G):
         ('out', 'כתף', 'כתפיים', U['sho'], 'מאחורי אצבע 5.', (472, 292)), ('out', 'יד', 'ידיים וזרועות', U['arm'], 'מהכתף אל המרפק.', (0, 0)), ('out', 'מרפק וברך', 'מרפקים', U['elb'], 'באמצע הצד החיצוני.', (334, 314)), ('out', 'מותניים', 'מקלעת מותני', U['hip'], 'גם מקלעת המותן.', (254, 300)), ('out', 'ישבן', 'אגן', U['but'], 'כל העקב.', (110, 332)), ('out', 'שחלה או אשך', 'שחלות', U['ova'], 'בין הקרסול לעקב. גם מקלעת הסאקרום והעכוז.', (144, 281)), ('out', 'מפרק הירך', 'ירכיים', U['hj'], 'מתחת לקרסול.', (212, 238)), ('out', 'אוזן פנימית', 'אוזניים', U['ear'], 'שיווי משקל. ליד אצבעות 4 ו־5.', (0, 0)), ('out', 'גיד אכילס', 'גב תחתון', U['ach'], 'גב תחתון, ניקוז כללי של האגן, ואוקסיטוצין.', (140, 100))]
     return V, M
 ART = {'top': ('foot_top', 331, 740, 303, 726), 'in': ('foot_in', 708, 418, 680, 390), 'out': ('foot_out', 708, 418, 680, 390)}
+LEFT = ('lymph_flow',) # תרשימים שהסוליה שלהם היא של רגל שמאל: גם הגב והצדדים בהיפוך, כמו במראה
 def render(V, badge):
     o = {}
     for k, l in V.items():
@@ -107,10 +108,12 @@ def render(V, badge):
             q = [x for x in l if x[1] == v]
             if not q: continue
             n, iw, ih, w, h = ART[v]; xs, ys = [0, w], [-4, h if v == 'top' else 372]; a = b = ''
+            lf = k in LEFT
             for s, _, g, p in q:
+                if lf: g = mir(g, w); p = [(w-x, y) for x, y in p]
                 a += f'<g class="t" data-s="{s}">{g}</g>'
                 for x, y in p: b += f'<g class="t" data-s="{s}">{badge(s, x, y)}</g>'; xs += [x-14, x+14]; ys += [y-14, y+14]
             x0, x1, y0, y1 = min(xs)-6, max(xs)+6, min(ys)-6, max(ys)+6
             if v == 'top' and min(ys) > -20 and 'kid_fever' == k: y0 = -34
-            o[k][v] = f'<svg class="k-tf{" wide" if v != "top" else ""}" data-v="{v}" viewBox="{x0:g} {y0:g} {x1-x0:g} {y1-y0:g}" role="img"><image href="img/charts/{n}.webp" x="-14" y="-14" width="{iw}" height="{ih}"/>{a}{b}</svg>'
+            o[k][v] = f'<svg class="k-tf{" wide" if v != "top" else ""}" data-v="{v}" viewBox="{x0:g} {y0:g} {x1-x0:g} {y1-y0:g}" role="img"><image href="img/charts/{n}.webp" x="-14" y="-14" width="{iw}" height="{ih}"{f' transform="matrix(-1 0 0 1 {w} 0)"' if lf else ''}/>{a}{b}</svg>'
     return o
