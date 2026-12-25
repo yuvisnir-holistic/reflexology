@@ -129,12 +129,24 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
     document.addEventListener('click', function(e){ var el = e.target.closest && e.target.closest(HOME_SEL); if(!el || el.closest('.pt-panel,.pt-save')) return; e.preventDefault(); e.stopPropagation(); goHome(); }, true);
     document.addEventListener('keydown', function(e){ if((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('pt-tree')){ e.preventDefault(); goHome(); } });
     var hcss = document.createElement('style'); hcss.textContent = 'header.pt-head .pt-tree,.pt-bar .pt-tree,.pt-bar b{cursor:pointer}header.pt-head .pt-tree:focus-visible{outline:2px solid var(--pt-primary);outline-offset:4px;border-radius:8px}@media (hover:hover){header.pt-head .pt-tree:hover,.pt-bar .pt-tree:hover{opacity:.8}}'; document.head.appendChild(hcss);
+    /* כותרות של קופסאות מקופלות: חצי מודגש (600), 17.5 פיקסלים, כמו ביסודות ובמידות (25.12.2026) */
+    var scss = document.createElement('style'); scss.textContent = 'html:not(.pt-doc) body main details > summary .t:not(#x):not(#y):not(#z),html:not(.pt-doc) body main details.tool > summary:not(#x):not(#y):not(#z),html:not(.pt-doc) body main details > summary .title:not(#x):not(#y):not(#z){font-weight:600!important;font-size:calc(17.5px * var(--pt-fs,1))!important}html body main details > summary .t .kicker:not(#x):not(#y):not(#z),html:not(.pt-doc) body main details.tool > summary .wk:not(#x):not(#y):not(#z){font-weight:500!important}'; document.head.appendChild(scss);
     var bt = bar.querySelector('b'), syncT = function(){ bt.textContent = t ? t.textContent : document.title; };
     syncT(); if(t && window.MutationObserver) new MutationObserver(syncT).observe(t, {childList:true, characterData:true, subtree:true});
     /* הפס העליון והגלגל הצף מופיעים כשהכותרת יוצאת מהמסך, ונשארים כל עוד גוללים בדף.
        הבדיקה לפי מיקום הכותרת, בכל גלילה ובבדיקה קבועה, כדי שתעבוד גם באייפון */
     var shown = null;
-    function upd(){ var out = h.getBoundingClientRect().bottom < 2; if(out === shown) return; shown = out;
+    /* במחשב, הגלגל הצף ממורכז לגובה הפס שנצמד לראש המסך (שורת הלשוניות או הפס העליון) (25.12.2026) */
+    function centerFab(){
+      if(innerWidth < 980 || !shown){ fab.style.removeProperty('top'); return; }
+      var band = null, els = document.elementsFromPoint ? document.elementsFromPoint(innerWidth / 2, 3) : [];
+      for(var i = 0; i < els.length && !band; i++){ for(var e = els[i]; e && e !== document.body && e !== de; e = e.parentElement){
+        if(e === fab || e.closest('.pt-panel')) break; var ps = getComputedStyle(e).position;
+        if(ps === 'sticky' || ps === 'fixed'){ var rr = e.getBoundingClientRect(); if(rr.top <= 2 && rr.height >= 40 && rr.height < 200){ band = rr; } break; } } }
+      if(!band){ fab.style.removeProperty('top'); return; }
+      fab.style.setProperty('top', Math.round(band.top + (band.height - fab.offsetHeight) / 2) + 'px', 'important');
+    }
+    function upd(){ var out = h.getBoundingClientRect().bottom < 2; if(out === shown){ centerFab(); return; } shown = out; centerFab();
       bar.classList.toggle('on', out); fab.classList.toggle('on', out); fab.tabIndex = out ? 0 : -1; de.classList.toggle('pt-bar-on', out);
       if(!out && pn.classList.contains('fixed')) close(); }
     var q = 0, onScroll = function(){ if(q) return; q = 1; requestAnimationFrame(function(){ q = 0; upd(); }); };
