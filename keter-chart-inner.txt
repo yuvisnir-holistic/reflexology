@@ -1,0 +1,46 @@
+// המשפט הפנימי שמופיע ליד השם בכותרת של כל תרשים. עד 35 תווים בערך, כדי שייכנס באותה שורה. אחרי עריכה מריצים make-keter-data.py
+fert_t_cycle: לחזור לקצב הטבעי של הגוף
+fert_t_chakras: שבעה מרכזים, מהשורש ועד הכתר
+fert_t_pcos: יצירתיות שמחכה לקצב שלה
+fert_t_endo: הצרכים שלי מול דרישות העולם
+fert_t_lining: להכין בפנים מקום רך לקבל
+fert_t_male: לתת, בלי למדוד את הערך שלי
+fert_t_nausea: לעכל שינוי גדול, לאט
+fert_t_trim2: לתת מקום לחיים שגדלים בפנים
+fert_t_labor: להרפות, לסמוך ולתת לזה לקרות
+fert_t_puerperium: לחזור הביתה, אל הגוף
+fert_t_urine: להרשות לעצמי לשחרר
+fert_t_hemorrhoids: לשחרר מאמץ שנשאר בגוף
+fert_t_calm: לקבל תמיכה, כדי שיהיה ממה לתת
+fert_t_balance: לחזור מהקצוות אל המרכז
+kid_gas: עולם חדש, שעוד לומדים לעכל
+kid_constipation: להחזיק, עד שבטוח לשחרר
+kid_diarrhea: הגוף מנקה ומשחרר מהר
+kid_reflux: מה שנכנס ועוד לא מצא מקום
+kid_teeth: כוח חדש שפורץ החוצה
+kid_ears: יותר מדי רעש, וצורך בשקט
+kid_eyes: לראות, וגם לנוח ממה שרואים
+kid_nose: לפנות מקום לאוויר
+kid_fever: האש של הגוף בעבודה
+kid_bedwetting: מה שנאגר ביום משתחרר בלילה
+urinary_loc: לסנן, להחזיק ולשחרר
+lymph_flow: לנקות, ולדעת איפה הגבול שלי
+immune_loc: להבחין מה שלי ומה לא
+immune_flow: להבחין מה שלי ומה לא
+nerves_loc: להקשיב, להעביר ולהירגע
+nerves_flow: להקשיב, להעביר ולהירגע
+movement_loc: תמיכה, ורצון לצאת לדרך
+movement_muscles: תמיכה, ורצון לצאת לדרך
+movement_flow: תמיכה, ורצון לצאת לדרך
+spine: תמיכה, והיכולת להתכופף
+respiratory_loc: לקבל ולתת, ולתפוס מקום
+respiratory_flow: לקבל ולתת, ולתפוס מקום
+cardio_loc: אהבה שזורמת וחוזרת
+cardio_flow: אהבה שזורמת וחוזרת
+digest_loc1: לקלוט, לעכל ולשחרר
+digest_loc2: לקלוט, לעכל ולשחרר
+digest_flow: לקלוט, לעכל ולשחרר
+hormone_loc: עיתוי, קצב ואיזון
+hormone_flow: עיתוי, קצב ואיזון
+sexual_loc: חיבור, קבלה ויצירה
+emotional_flow: לאסוף פנימה ולהרגיע

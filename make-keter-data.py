@@ -323,6 +323,16 @@ for f in rd.select('#fertility-list .fert-fig, #kids-list .fert-fig'):
 for k in AGES['ch']: CH.setdefault(k, ['מעגלי זמנים','מעגלי זמנים'])
 for k, n in (('elements_chart','מפת ארבעת היסודות בכף הרגל'),('zones_chart','קווי האורך')): CH.setdefault(k, [n, 'מפת האיברים המלאה'])
 CHARTS = {k: dict(t=v[0], g=v[1], src=IMG[k], st=STEPS.get(k,'')) for k, v in CH.items() if k in IMG}
+# תרשימי פריון וילדים: ציור חדש, keter-charts.json, שנוצר ב־make-keter-charts.py. שלושה תרשימים מהקורס היו שכובים, וכאן הם מיושרים
+for k, v in json.load(open(os.path.join(here, 'keter-charts.json'), encoding='utf-8')).items():
+    c = CHARTS[k]; c.update(tf=v['v'], src=f'img/tf/{k}.webp'); v['note'] and c.update(note=v['note']); v['intro'] and c.update(intro=v['intro'])
+    if v['st']: c['st'] = f"<ol>{v['st']}</ol>"
+for l in open(os.path.join(here, 'keter-chart-inner.txt'), encoding='utf-8').read().split('\n'):
+    if l and not l.startswith('//'): k, v = l.split(': ', 1); CHARTS[k]['inn'] = v.strip()
+from PIL import Image
+for k in ('cardio_flow', 'hormone_flow', 'emotional_flow'):
+    q = f'img/charts/{k}_r.jpg'; CHARTS[k]['src'] = q
+    if not os.path.exists(os.path.join(here, q)): Image.open(os.path.join(here, f'img/charts/{k}.jpg')).rotate(90, expand=True).save(os.path.join(here, q), quality=90)
 z = re.search(r'zones\s*=\s*(\[\s*\{.*?\n\])\.filter', rsrc, re.S)[1]
 FX = {'תריסריון':'לבלב ותריסריון','קנה הנשימה':'קנה הנשימה','ושט':'ושט'}
 Z = json.loads(z); al = {a: o['n'] for o in ORG.values() for a in o['alias'] if o['n'] not in ('המעי הגס','היפופיזה (בלוטת יותרת המוח)')}
