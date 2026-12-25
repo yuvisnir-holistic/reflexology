@@ -40,7 +40,7 @@ def walk(kind, name, sec, v):
             walk(kind, name, ' · '.join(filter(None, [sec, n])), x)
 ELN = {k: v['name'] for k, v in K['els'].items()}; SYS = {s['id']: s['n'] for s in K['systems']}
 for s in K['systems']: add('מערכת', s['n'], '', s['d']); [add('מערכת', s['n'], 'בכף הרגל', ' '.join(map(str, f))) for f in s['foot']]
-LB = {'func': 'תפקיד בגוף', 'mean': 'המשמעות', 'path': 'כשיש קושי', 'pl': 'מצבים', 'foot': 'בכף הרגל', 'qa': 'מה לשאול', 'prac': 'תרגול', 'refl': 'שאלה לעצמי', 'more': 'עוד', 'extra': 'עוד', 'cond': 'מצבים קשורים'}
+LB = {'func': 'תפקיד בגוף', 'mean': 'המשמעות', 'path': 'כשיש קושי', 'pl': 'מצבים', 'foot': 'בכף הרגל', 'footx': 'בכף הרגל, השלמה לפי המפה והיסודות', 'qa': 'מה לשאול', 'prac': 'תרגול', 'refl': 'שאלה לעצמי', 'more': 'עוד', 'extra': 'עוד', 'cond': 'מצבים קשורים'}
 for o in K['organs']:
     add('איבר', o['n'], 'שיוך', f"יסוד {' ו'.join(ELN.get(e, e) for e in o['el'])}, ספירת {o['sef']}, {SYS.get(o['sys'], '')}." if o.get('el') else f"ספירת {o.get('sef','')}, {SYS.get(o['sys'],'')}.")
     for k, v in o.items():

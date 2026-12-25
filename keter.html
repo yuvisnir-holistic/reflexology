@@ -594,6 +594,8 @@ html body #dsFloat button{width:44px!important;height:44px!important}
 @media (max-width:760px){.ask-res h3,.ask-hist>h3{font-size:1.2rem!important}.ask-res .ask-row,.ask-hist .ask-row{padding-block:.85rem}.ask-row strong{font-size:1.1rem}.ask-row .ask-snip{font-size:1rem;line-height:1.6}.ask-res .ask-kind{font-size:.88rem}.ask-form{padding-top:.4rem;padding-bottom:1.4rem}}
 /* במחשב ההגדרות תמיד נראות בתחתית התפריט, גם כשהחלון נמוך */
 .ds-nav>button[data-set]{position:sticky;bottom:-1rem;z-index:1;flex:none;margin-bottom:-1rem;padding-bottom:1rem;min-height:3.6rem;border-radius:0;background:var(--ds-card);box-shadow:0 -10px 10px -4px var(--ds-card)}
+/* כשהתפריט מקופל, כפתור ההגדרות מופיע למטה בצד ימין */
+#kSet{display:none}@media screen and (min-width:761px){html.nf-off #kSet{display:grid;place-items:center;position:fixed;right:12px;bottom:14px;z-index:1500;width:40px;height:40px;padding:0;border:1px solid var(--ds-border);border-radius:50%;background:var(--ds-card);color:var(--ds-muted);box-shadow:0 2px 8px rgba(20,35,30,.08);cursor:pointer}html.nf-off #kSet:hover{background:var(--ds-active);color:var(--ds-ink)}html.nf-off[data-priv] #kSet{bottom:5rem}#kSet .ds-ic{width:1.15rem;height:1.15rem}}@media print{#kSet{display:none!important}}
 /* בעותק שבתוך Claude יש כפתור צף של Claude בפינה הימנית למטה, ולכן ההגדרות עולות מעליו */
 @media (min-width:761px){html[data-priv] .ds-nav>button[data-set]{min-height:7.6rem;padding-bottom:5rem}}
 /* לשלוח למטופלים, ברשימה */
@@ -694,6 +696,7 @@ const need = f => JS[f] || (JS[f] = new Promise((ok, no) => { const s = document
 const needK = () => need('keter-data.js'), needX = () => need('exercises.js');
 
 /* ===== תפריטים ===== */
+document.body.insertAdjacentHTML('beforeend', `<button type="button" id="kSet" data-set aria-haspopup="dialog" aria-label="הגדרות" title="הגדרות">${IC.set}</button>`);
 const ext = (k, n) => `<a class="ds-nav-link" href="${esc(IT[k].f)}" target="_blank" rel="noopener">${n}</a>`;
 $('dsNav').innerHTML = `<p class="ds-nav-brand"><span class="k-tree" aria-hidden="true"></span>כתר</p><button type="button" class="ask-open" data-find>${IC.search}<span>${PRIV ? 'שאלה וחיפוש' : 'חיפוש'}</span></button>`
   + MENU.filter(m => m.k!=='more').map(m => `<button type="button" data-k="${m.k}" data-a="${m.k}">${IC[m.k]}<span>${m.n}</span></button>`).join('')
@@ -1053,7 +1056,7 @@ function sideHTML(t, a){
 }
 function organHTML(o){
   const s = K.systems.find(x => x.id===o.sys);
-  const foot = box(IC.foot + 'בכף הרגל', (P(o.foot.join(' ')) + (o.qa.length ? '<h4>מה לשאול</h4>' + P(o.qa.join(' ')) : '') + chartsRow(o.ch)), 'k-foot-box');
+  const foot = box(IC.foot + 'בכף הרגל', ((o.fp ? P(o.foot) : P(o.foot.join(' '))) + ((o.footx||[]).length ? `<h4>השלמה לפי המפה והיסודות</h4>${P(o.footx)}` : '') + (o.qa.length ? '<h4>מה לשאול</h4>' + P(o.qa.join(' ')) : '') + chartsRow(o.ch)), 'k-foot-box');
   const vx = K.spn.filter(v => v[3].includes(o.n)), vert = o.n==='עמוד השדרה' ? box('מה כל חוליה מספרת', chips([chip('#map:spi','החוליות והאיברים, על הגוף'), chip('#map:fspi','החוליות בכף הרגל')])) : vx.length ? box('בעמוד השדרה', chips(vx.map(v => chip('#map:spi-'+v[0], v[0]==='C1' ? 'C1' : v[1])))) : '';
   const cks = CHK.filter(c => c.o.includes(o.n)), ckb = cks.length ? box('בצ׳אקרות', chips(cks.map(c => chip(H('chak',c.k), 'צ׳אקרת ' + CHN(c))))) : '';
   const gls = K.gln.g.filter(g => g.o===o.n);
@@ -1519,7 +1522,7 @@ document.addEventListener('keydown', e => {
 const plain = h => String(h||'').replace(/<[^>]+>/g,' ').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 function docs(){
   const L = [], add = (t, k, x, h) => L.push({t, k, x:[x].flat(3).filter(Boolean).join(' '), go(){ clicked = true; location.hash = h; }});
-  K.organs.forEach(o => add(o.n, 'איבר · ' + K.systems.find(s => s.id===o.sys).n, [o.func,o.mean,o.more,o.path,o.pl,o.extra,o.prac,o.refl,o.foot,o.qa,o.sides ? [o.sides.right,o.sides.left] : ''], H('organ',o.n)));
+  K.organs.forEach(o => add(o.n, 'איבר · ' + K.systems.find(s => s.id===o.sys).n, [o.func,o.mean,o.more,o.path,o.pl,o.extra,o.prac,o.refl,o.foot,o.footx||'',o.qa,o.sides ? [o.sides.right,o.sides.left] : ''], H('organ',o.n)));
   K.systems.forEach(s => add(s.n, 'מערכת', [s.d, s.foot.map(f => f.slice(1))], H('system',s.id)));
   K.conds.forEach(c => add(c.n, 'מצב · ' + c.g, [c.sym,c.phys,c.emo,c.foot.map(f => [f.n,f.t,f.s]),c.tools.map(x => x[1]),Object.values(c.x||{})], H('cond',c.n)));
   ELO.forEach(e => { const x = K.els[e]; add('יסוד ה'+x.name, 'יסודות', [x.tagline,x.essence,x.more,x.balanced,x.positive,x.excess,x.deficiency,x.pathologies,x.defense,x.practice,x.foot.phys,x.foot.ex,x.foot.de], H('el',e)); x.inv.forEach(v => add(v.t, 'יסודות', [v.b,v.e,v.qa], H('el',e))); x.emo.forEach(m => add(m[0], 'רגש · יסוד ה'+x.name, m[1], H('el',e))); });

@@ -100,6 +100,10 @@ for s in R['SYSTEMS']:
             i = next(i for i, x in enumerate(t) if x.startswith('ההיפופיזה')); add('היפותלמוס', t[:i]); add('היפופיזה (בלוטת יותרת המוח)', t[i:]); ORG['היפותלמוס']['alias'].append(n); ORG['היפופיזה (בלוטת יותרת המוח)']['alias'].append(n)
         elif n == 'מערכת העצבים המרכזית וההיקפית (כללי)': add('מערכת העצבים (כללי)', t); ORG['מערכת העצבים (כללי)']['alias'].append(n)
         else: k = OP.get(n, n); add(k, t, q); n in ORG[k]['alias'] or ORG[k]['alias'].append(n)
+# כף הרגל לאיברים שלא היה להם הסבר, נערך ב־keter-organfoot.txt
+for blk in re.split(r'^@@ ', open(os.path.join(here, 'keter-organfoot.txt'), encoding='utf-8').read(), flags=re.M)[1:]:
+    nm, *ls = [l.strip() for l in blk.strip().split('\n') if l.strip()]; o = ORG[nm]
+    o['foot'] += [l for l in ls if l[0] != '~']; o['footx'] = [l[1:].strip() for l in ls if l[0] == '~']; o['fp'] = 1
 SM = {'digest':'digestive','hormone':'endocrine','urinary':'urinary','cardio':'cardio','cardioresp':'cardio','senses':'nervous','nervous':'nervous','sexual':'reproductive','lymph':'immune','immune':'immune','emotional':'endocrine'}
 SYS = [dict(id=s['id'], n=s['name'], d=s['desc'], foot=[]) for s in B['SYSTEMS']]
 for s in R['SYSTEMS']:
