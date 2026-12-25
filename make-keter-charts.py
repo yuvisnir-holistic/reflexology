@@ -132,6 +132,7 @@ def svg(k):
     return f'<svg class="k-tf" viewBox="{x0:g} {y0:g} {x1-x0:g} {y1-y0:g}" role="img"><image href="img/charts/foot_art.webp" x="-14" y="-14" width="330" height="740"/>{BASE}{a}{b}</svg>'
 if __name__ == '__main__':
     out = {k: dict(v=svg(k), note=NOTE.get(k, {}), intro=INTRO.get(k, ''), st=''.join(f'<li><b>{a}.</b> {b}</li>' for a, b in STEPS.get(k, []))) for k in T}
+    import keter_sys_charts as S; out.update(S.render(S.build(globals()), BASE, badge)) # תרשימי המערכות
     json.dump(out, open(os.path.join(here, 'keter-charts.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     from playwright.sync_api import sync_playwright
     from PIL import Image
