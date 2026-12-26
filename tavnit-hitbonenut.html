@@ -217,7 +217,7 @@ summary .chev{border-color:#B89A5E;color:#8C7240}
 @media (max-width:640px){header.top{padding-top:calc(64px + env(safe-area-inset-top,0px))}main{padding-left:16px;padding-right:16px}main p{text-align:right}}
 
 </style>
-<script>try{var g=new URLSearchParams(location.search).get("g")||localStorage.getItem("tavnit-gender");if(g==="w")document.documentElement.classList.add("gw")}catch(e){}</script>
+<script>/* לשון הפנייה משותפת לכל האתרים (pt-gender), ונשמרת גם כאן כמו קודם */try{var g=new URLSearchParams(location.search).get("g");if(!g){var pg=localStorage.getItem("pt-gender");g=pg==="f"?"w":pg==="m"?"m":localStorage.getItem("tavnit-gender")}if(g==="w"||g==="f")document.documentElement.classList.add("gw")}catch(e){}</script>
 <style>
 /* במחשב: טקסט הקריאה קצת קטן יותר, כ־19 פיקסלים */
 @media (min-width:900px){html{font-size:17px!important}}
@@ -409,7 +409,7 @@ document.addEventListener('click', e => {
 </script>
 <script>
 (function(){var r=document.documentElement,bs=document.querySelectorAll('.g-toggle button');
-function set(g,save){r.classList.toggle('gw',g==='w');bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===g?'true':'false')});if(save){try{localStorage.setItem('tavnit-gender',g)}catch(e){}}}
+function set(g,save){r.classList.toggle('gw',g==='w');bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===g?'true':'false')});if(save){try{localStorage.setItem('tavnit-gender',g);localStorage.setItem('pt-gender',g==='w'?'f':'m')}catch(e){}}}
 set(r.classList.contains('gw')?'w':'m',false);
 bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.g,true)})});})();
 </script>

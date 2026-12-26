@@ -31,6 +31,16 @@
       var st = a.slice(0, -1) + (FN[a.slice(-1)] || a.slice(-1));
       var ok = b === a + 'ת' || b === a + 'ה' || (a.slice(-1) === 'ה' && b === a.slice(0, -1) + 'ית') || (FN[a.slice(-1)] && (b === st + 'ת' || b === st + 'ה'));
       return ok ? pre + '{' + a + '|' + b + '|' + a + ' או ' + b + '}' : all; }); };
+  /* טקסט שיוצא מהדף (העתקה, שיתוף, וואטסאפ, קובץ, חלונות אישור) עובר באותה בחירה, כדי שלא יופיעו סוגריים */
+  window.ptGText = function(t){ return typeof t === 'string' && GHAS.test(t) ? gPick(t) : t; };
+  (function(){ var T = window.ptGText;
+    try{ var cb = navigator.clipboard; if(cb && cb.writeText){ var w0 = cb.writeText.bind(cb); cb.writeText = function(t){ return w0(T(t)); }; } }catch(e){}
+    try{ if(navigator.share){ var s0 = navigator.share.bind(navigator); navigator.share = function(d){ if(d){ d = Object.assign({}, d); ['text','title'].forEach(function(k){ d[k] = T(d[k]); }); } return s0(d); }; } }catch(e){}
+    ['alert','confirm','prompt'].forEach(function(k){ var f = window[k]; if(f) window[k] = function(m, d){ return f.call(window, T(m), d); }; });
+    var o0 = window.open; window.open = function(u){ var a = [].slice.call(arguments); try{ if(typeof u === 'string' && /%7B[^%]/i.test(u)){ var d = decodeURIComponent(u.replace(/\+/g, '%20')); if(GHAS.test(d)) a[0] = u.replace(/([?&](?:text|body)=)([^&#]*)/g, function(_, k, v){ var x; try{ x = decodeURIComponent(v); }catch(e){ return _; } return k + encodeURIComponent(T(x)); }); } }catch(e){} return o0.apply(window, a); };
+    try{ var B0 = window.Blob; if(B0){ var NB = function(parts, o){ return new B0((parts || []).map(function(x){ return T(x); }), o); }; NB.prototype = B0.prototype; window.Blob = NB; } }catch(e){}
+    var e0 = document.execCommand; if(e0) document.execCommand = function(c){ try{ if(/^copy$/i.test(c)){ var el = document.activeElement; if(el && /^(TEXTAREA|INPUT)$/.test(el.tagName) && GHAS.test(el.value)){ var a = el.selectionStart, b = el.selectionEnd, all = a === 0 && b === el.value.length; el.value = T(el.value); if(all) el.select(); } } }catch(e){} return e0.apply(document, arguments); };
+  })();
   (function gWatch(){ if(!document.body){ document.addEventListener('DOMContentLoaded', gWatch); return; } gAll();
     new MutationObserver(function(ms){ for(var i = 0; i < ms.length; i++){ var m = ms[i];
       if(m.type === 'characterData'){ var t = m.target, tv = t.nodeValue; if(GHAS.test(tv)){ t.__ptG = tv; gNode(t); } else if(t.__ptG != null && tv !== gPick(t.__ptG)) t.__ptG = null; continue; }
