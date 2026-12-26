@@ -67,6 +67,10 @@ def morning(n):
 R = [[k, nm, {'n': night(k), 'm': morning(k)}] for k, nm in (('ashkenaz', 'אשכנז'), ('sefard', 'ספרד'), ('edot', 'עדות המזרח'))]
 R = json.loads(N(json.dumps(R, ensure_ascii=False)).replace(N('<b>ישֵׁב</b>'), N('<b>יֹשֵׁב</b>')))
 json.dump(R, open(os.path.join(here, 'keter-tefila.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# שיר של יום: יום, מזמור, ההתחלה של כל אחד. הנוסח מתוך המסורה (הקרי), ביום רביעי גם שלושת הפסוקים הראשונים של צ״ה
+Y = [clean(l.split('\t')[1].strip()) for l in open(os.path.join(src, 'shir_shel_yom.txt'), encoding='utf-8')]; assert len(Y) == 7
+Y = [[d, n, s.replace(N('הוֹפִיַע'), N('הוֹפִיעַ'))] for (d, n), s in zip((('יום ראשון', 'כ״ד'), ('יום שני', 'מ״ח'), ('יום שלישי', 'פ״ב'), ('יום רביעי', 'צ״ד'), ('יום חמישי', 'פ״א'), ('יום שישי', 'צ״ג'), ('שבת', 'צ״ב')), Y)]
+json.dump(Y, open(os.path.join(here, 'keter-yom.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 if __name__ == '__main__':
     for k, nm, v in R:
         for w in 'nm':
