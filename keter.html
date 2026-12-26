@@ -733,7 +733,7 @@ const store = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
 const H = (t, a) => '#' + t + (a == null ? '' : ':' + encodeURIComponent(a));
 
 /* ===== טעינת החומר: keter-data.js (מפת הגוף והרפלקסולוגיה יחד) ו־exercises.js המשותף ===== */
-const DV = 'bea90c4f';
+const DV = '68f5e755';
 const JS = {};
 const need = f => JS[f] || (JS[f] = new Promise((ok, no) => { const s = document.createElement('script'); s.src = PRIV ? f : f + (f==='keter-data.js' ? '?v=' + DV : '?t=' + Math.floor(Date.now()/600000)); s.onload = ok; s.onerror = () => { delete JS[f]; s.remove(); no(new Error(f)); }; document.head.append(s); }));
 const needK = () => need('keter-data.js'), needX = () => need('exercises.js');
