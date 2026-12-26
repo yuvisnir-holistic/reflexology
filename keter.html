@@ -768,17 +768,22 @@ const back = () => `<button type="button" class="k-back" data-back>${IC.go}<span
 /* ===== בית ===== */
 const LE = {1:'א',2:'ב',3:'ג',4:'ד',5:'ה',6:'ו',7:'ז',8:'ח',9:'ט',10:'י',20:'כ',30:'ל',40:'מ',50:'נ',60:'ס',70:'ע',80:'פ',90:'צ',100:'ק',200:'ר',300:'ש',400:'ת'};
 const heb = n => { const o = n%10, t = (n%100)-o, h = (n%1000)-t-o, l = ('ת'.repeat(Math.floor(h/400))+(LE[h%400]||'')+(LE[t]||'')+(LE[o]||'')).replace('יה','טו').replace('יו','טז'); return l.length>1 ? l.slice(0,-1)+'״'+l.slice(-1) : l ? l+'׳' : ''; };
+/* היום בכתר מתחיל בשקיעה, לפי תל אביב. hday הוא התאריך של היום העברי: אחרי השקיעה הוא כבר מחר */
+const sunset = d => { const R = Math.PI/180, day = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0))/864e5), g = 2*Math.PI/365*(day-1+.25), eq = 229.18*(.000075 + .001868*Math.cos(g) - .032077*Math.sin(g) - .014615*Math.cos(2*g) - .040849*Math.sin(2*g)), dc = .006918 - .399912*Math.cos(g) + .070257*Math.sin(g) - .006758*Math.cos(2*g) + .000907*Math.sin(2*g) - .002697*Math.cos(3*g) + .00148*Math.sin(3*g), la = 32.08*R;
+  const ha = Math.acos(Math.cos(90.833*R)/(Math.cos(la)*Math.cos(dc)) - Math.tan(la)*Math.tan(dc))/R; return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) + (720 - 4*(34.78 - ha) - eq)*6e4; };
+const eve = (n = new Date()) => n.getTime() >= sunset(n);
+const hday = (n = new Date()) => new Date(n.getFullYear(), n.getMonth(), n.getDate() + (eve(n) ? 1 : 0), 12);
 function dates(){
   const n = new Date(), out = [];
-  try{ out.push(new Intl.DateTimeFormat('he-IL',{weekday:'long'}).format(n)); }catch(e){}
-  try{ const p = new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).formatToParts(n), g = t => (p.find(x => x.type===t)||{}).value||''; out.push(`${heb(+g('day'))} ב${g('month').replace(/^ב/,'')} ${heb(+g('year')%1000)}`); }catch(e){}
+  try{ out.push(new Intl.DateTimeFormat('he-IL',{weekday:'long'}).format(n) + (eve(n) ? ' בערב' : '')); }catch(e){}
+  try{ const p = new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).formatToParts(hday(n)), g = t => (p.find(x => x.type===t)||{}).value||''; out.push(`${heb(+g('day'))} ב${g('month').replace(/^ב/,'')} ${heb(+g('year')%1000)}`); }catch(e){}
   out.push(n.getDate()+'.'+(n.getMonth()+1)+'.'+n.getFullYear()); return out.join(' · ');
 }
 /* אילן היום, לפי ההצעה של Lovable: ספירה לכל יום בשבוע, והנשימה יורדת באילן. יום ראשון חסד, ועד שבת מלכות */
 const TREE = {'כתר':[150,40],'חכמה':[240,105],'בינה':[60,105],'דעת':[150,158],'חסד':[240,215],'גבורה':[60,215],'תפארת':[150,270],'נצח':[240,345],'הוד':[60,345],'יסוד':[150,410],'מלכות':[150,485]};
 const TPATH = 'כתר-חכמה כתר-בינה כתר-תפארת חכמה-בינה חכמה-חסד חכמה-תפארת בינה-גבורה בינה-תפארת חסד-גבורה חסד-תפארת חסד-נצח גבורה-תפארת גבורה-הוד תפארת-נצח תפארת-הוד תפארת-יסוד נצח-הוד נצח-יסוד נצח-מלכות הוד-יסוד הוד-מלכות יסוד-מלכות'.split(' ').map(x => x.split('-'));
 const DAYSEF = ['חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'], DAYN = ['יום ראשון','יום שני','יום שלישי','יום רביעי','יום חמישי','יום שישי','שבת'];
-const dayNo = () => { const n = new Date(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())/864e5); };
+const dayNo = () => { const n = hday(); return Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())/864e5); };
 /* הנשימה לפי נשמה ונשימה: שואפים כמה שנוח, ורק כשהאוויר בפנים משהים. ו׳ עוברת בשש הספירות. הזמנים נשמרים במכשיר */
 const BDEF = {i:4, h1:10, h2:6, e:8, r:0}, BLIM = {i:[2,12], h1:[0,20], h2:[0,20], e:[3,24], r:[0,12]}, BNAME = {i:'שאיפה', h1:'השהייה באות י׳, במוח', h2:'השהייה באות ו׳, בסרעפת', e:'נשיפה', r:'מנוחה אחרי הנשיפה'};
 const BPRE = [['לפי השם', BDEF], ['קל, להתחלה', {i:3, h1:3, h2:3, e:6, r:0}], ['בלי השהייה', {i:4, h1:0, h2:0, e:7, r:0}]];
@@ -797,15 +802,19 @@ const sefC = s => /^#f{6}$/i.test(s.color) ? '#A9B0B8' : s.color;
 function treeSVG(){
   return `<svg class="h-tree" viewBox="8 0 284 526" role="group" aria-label="אילן הספירות">${TPATH.map(([a,b]) => `<line x1="${TREE[a][0]}" y1="${TREE[a][1]}" x2="${TREE[b][0]}" y2="${TREE[b][1]}"/>`).join('')}${SEFN.map(n => { const s = K.sefs.find(x => x.name===n), [x,y] = TREE[n]; return `<g class="h-n${n==='דעת' ? ' daat' : ''}" data-sf="${n}" style="--c:${sefC(s)}" tabindex="0" role="button" aria-label="${n}"><circle class="hal" cx="${x}" cy="${y}" r="30"/><circle class="dot" cx="${x}" cy="${y}" r="${n==='דעת' ? 22 : 29}"/><text x="${x}" y="${y+5}" text-anchor="middle">${n}</text></g>`; }).join('')}</svg>`;
 }
-const today = () => DAYSEF[new Date().getDay()];
+const today = () => DAYSEF[hday().getDay()], weekNo = () => Math.floor((dayNo()+4)/7);
+/* מסך בית שנשאר פתוח מתעדכן כשהיום מתחלף, בשקיעה ובחצות. לא באמצע נשימה או קריאה */
+{ const key = () => dates() + dayNo(); let k = key();
+  const turn = () => { const d = document.querySelector('.h-head .k-date'); if(!d){ k = key(); return; } const x = key(); if(x===k || br || document.querySelector('.k-nsh,.ask,#kBox,#kHs,.h-ex[open]')) return; k = x; d.innerHTML = dates(); hSel = null; exOff = 0; homeFill(); };
+  setInterval(turn, 30000); document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') turn(); }); addEventListener('pageshow', turn); }
 function panelHTML(){
   if(br){ const f = BR[br.p]; return `<div class="h-panel br">${ORB}<p class="h-now" aria-live="polite">${f.t}</p><p class="h-cnt">${br.c+' מתוך '+f.n}</p><div class="k-chips"><button type="button" class="k-chip" data-breath>לסיים</button><a class="k-chip" href="#nsh">מסך מלא וזמנים</a></div></div>`; }
-  const n = hSel || today(), s = K.sefs.find(x => x.name===n), t = n===today(), d = DAYSEF.indexOf(n), q = s.ask[0].split('?')[0]+'?';
+  const n = hSel || today(), s = K.sefs.find(x => x.name===n), t = n===today(), d = DAYSEF.indexOf(n), qs = s.ask.join(' ').split('?').map(x => x.trim()).filter(Boolean), q = qs[weekNo() % qs.length]+'?';
   return `<div class="h-panel" style="--c:${sefC(s)}"><p class="h-lb"><i></i>${t ? 'ספירת '+DAYN[d] : d>=0 ? DAYN[d] : 'מהספירות העליונות'}</p><h2>${n}</h2><p>${esc(s.quality)}</p><p class="h-q">${esc(q)}</p><div class="k-chips"><a class="k-chip tone" href="${H('sef',n)}">לפתוח את הספירה</a>${t ? '<button type="button" class="k-chip" data-breath>לנשום רגע</button><a class="k-chip" href="#nsh:clock">שעון</a>' : '<button type="button" class="k-chip" data-today>חזרה להיום</button>'}</div></div>`;
 }
 const lb = (c, n) => `<p class="h-lb" style="--c:${c}"><i></i>${n}</p>`;
 function dayBits(){
-  const N = dayNo(), V = K.verses.flatMap(g => g[1]), v = V[N % V.length], E = live().filter(e => e.src==='sf:'+today()), e = E[(Math.floor(N/7)+exOff) % E.length];
+  const N = dayNo(), V = K.verses.flatMap(g => g[1]), v = V[N % V.length], E = live().filter(e => e.src==='sf:'+today()), e = E[(weekNo()+exOff) % E.length];
   const sg = K.signs.flatMap(c => c.it.map((it,i) => ({n:it.title.replace(' — ',', '), l:'סימן היום', k:c.n, x:it.body, h:H('sign',c.k), op:c.k+i}))), og = K.organs.filter(o => o.mean).map(o => ({n:o.n, l:'איבר היום', k:'', x:o.mean, h:H('organ',o.n)})), L = N%2 ? og : sg, g = L[Math.floor(N/2)*7 % L.length], first = (g.x.match(/^.{25,}?[.](?=\s|$)/) || [g.x])[0];
   return {verse:lb('#D9A21B','פסוק היום') + `<a class="h-v" href="#psuk">${v[0]}</a><p>${esc(v[1])}</p>`,
     ex:e ? `<div class="h-lbr">${lb('#2F9E55','תרגיל היום, מספירת '+today())}${E.length>1 ? '<button type="button" class="h-alt" data-alt>אחר</button>' : ''}</div><details class="h-ex"><summary><span>${esc(e.title)}</span><i class="k-pl" aria-hidden="true"></i></summary><div>${esc(e.text).split('\n').map(x => `<p>${x}</p>`).join('')}<p>${favBtn(H('ex',e.id), e.title)}</p></div></details>` : '',
