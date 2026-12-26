@@ -24,6 +24,13 @@
   window.ptG = function(m, f, p){ return GEN==='m' ? m : GEN==='f' ? f : p; };
   /* הבחירה מופיעה בהגדרות רק בדף שכל הטקסט שלו כבר כתוב בשלוש הצורות (window.PT_GENDER_UI = true בראש הדף) */
   window.ptGenderUsed = function(){ return !!window.PT_GENDER_UI; };
+  /* טקסט שנכתב בשתי הצורות בגוף ראשון ("אני מחזיק או מחזיקה") הופך לצורה אחת לפי הבחירה */
+  var FN = {'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+  window.ptPair = function(t){ t = String(t == null ? '' : t); if(!/(^|[^\u05D0-\u05EA])(ש|ו)?(אני|לי|עצמי)([^\u05D0-\u05EA]|$)/.test(t)) return t;
+    return t.replace(/(^|[^\u05D0-\u05EA{|])([\u05D0-\u05EA]{2,}) או ([\u05D0-\u05EA]{3,})(?=[^\u05D0-\u05EA|}]|$)/g, function(all, pre, a, b){
+      var st = a.slice(0, -1) + (FN[a.slice(-1)] || a.slice(-1));
+      var ok = b === a + 'ת' || b === a + 'ה' || (a.slice(-1) === 'ה' && b === a.slice(0, -1) + 'ית') || (FN[a.slice(-1)] && (b === st + 'ת' || b === st + 'ה'));
+      return ok ? pre + '{' + a + '|' + b + '|' + a + ' או ' + b + '}' : all; }); };
   (function gWatch(){ if(!document.body){ document.addEventListener('DOMContentLoaded', gWatch); return; } gAll();
     new MutationObserver(function(ms){ for(var i = 0; i < ms.length; i++){ var m = ms[i];
       if(m.type === 'characterData'){ var t = m.target, tv = t.nodeValue; if(GHAS.test(tv)){ t.__ptG = tv; gNode(t); } else if(t.__ptG != null && tv !== gPick(t.__ptG)) t.__ptG = null; continue; }

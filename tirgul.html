@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="התרגול שלי">
 <title>התרגול שלי · יובל שניר</title>
+<script>window.PT_GENDER_UI = true;</script>
 <script>/* תמיד הגרסה האחרונה של pt.js, גם כשהטלפון שומר את הדף בזיכרון */document.write('<script src="pt.js?t='+Math.floor(Date.now()/60000)+'"><\/script>');</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="התרגול שלך לשבוע · יובל שניר">
@@ -163,6 +164,7 @@
 <div class="bar" id="bar" aria-hidden="true"><span class="tree"></span><b id="barT">התרגול שלי</b></div>
 <main id="main"></main>
 <script src="exercises.js"></script>
+<script src="exercises-g.js"></script>
 <script>
 (function(){
   var STORE = 'ys-tirgul-v1', DONE = 'ys-tirgul-done-v1';
@@ -338,7 +340,7 @@
       if(s.indexOf('sf:') === 0 && typeof WEEK_SF !== 'undefined' && WEEK_SF[s.slice(3)]) q = WEEK_SF[s.slice(3)].q;
       if(q && qs.indexOf(q) < 0) qs.push(q); });
     if(!qs.length) qs = ['מה עבד, מה היה קשה, ומה התגלה?']; }
-  if(qs.length) html += '<div class="card qs"><span class="eye">רגע של התבוננות</span><h3>לרישום, ולהביא למפגש הבא</h3><p class="intro">אפשר {לכתוב לעצמך|לכתוב לעצמך|לכתוב לעצמכם} במחברת או בטלפון, ולהביא את הדברים למפגש הבא.</p>' + qs.map(function(q){ return '<p class="q">' + esc(q) + '</p>'; }).join('') + '</div>';
+  if(qs.length) html += '<div class="card qs"><span class="eye">רגע של התבוננות</span><h3>לרישום, ולהביא למפגש הבא</h3><p class="intro">אפשר {לכתוב לעצמך|לכתוב לעצמך|לכתוב לעצמכם} במחברת או בטלפון, ולהביא את הדברים למפגש הבא.</p>' + qs.map(function(q){ return '<p class="q">' + esc(window.ptPair ? ptPair(q) : q) + '</p>'; }).join('') + '</div>';
 
   /* תרגילים ממפגשים קודמים: מקופל, החדש למעלה, בלי המפגש הפתוח עכשיו (24.12.2026) */
   /* רק מפגשים של אותו מטופל: בטלפון או במחשב של יובל נשמרים גם תרגולים של מטופלים אחרים ושל בדיקות */
