@@ -28,6 +28,7 @@ def night(n):
         if q[0] != 'P': continue
         s = q[-1].strip(); b = bare(s).strip()
         whole = re.fullmatch(r'<small>.*</small>', s)
+        if whole and b.startswith('לשם יחוד'): out.append({'h': 'לשם ייחוד', 'n': '', 't': [clean(s[7:-8])]}); continue
         if whole and 'ברוך שם' in b: out[-1]['t'].append('<small>בלחש:</small> ' + clean(re.sub(r'</?small>|בלחש:', '', re.sub(r'<small>בלחש:</small>', '', s)))); continue
         if s.startswith('<small><small>') and 'ברוך' in b: out[-1]['t'].append(clean(s)); continue
         if whole and not s.startswith('<small>ליל'): continue        # הערות של המקור, לא נכנסות
@@ -37,7 +38,11 @@ def night(n):
         if h is None: out[-1]['t'].append(clean(s)); continue
         if (h[1] == '' and not h[2]) or (out and h[1] and out[-1]['h'] == h[1]): out[-1]['t'].append(clean(s)); continue
         out.append({'h': h[1] or '', 'n': h[2], 't': [clean(s)]})
-    i = next(k for k, x in enumerate(out) if x['h'] == 'ואהבת') + 1; assert [x['h'] for x in out[:4]] == ['לסלוח, לפני השינה', 'ברכת המפיל', 'שמע', 'ואהבת'], [x['h'] for x in out[:5]]
+    i = next(k for k, x in enumerate(out) if x['h'] == 'ואהבת') + 1; assert [x['h'] for x in out if x['h'] != 'לשם ייחוד'][:4] == ['לסלוח, לפני השינה', 'ברכת המפיל', 'שמע', 'ואהבת'], [x['h'] for x in out[:5]]
+    if n == 'sefard':       # בסידורי ספרד אומרים את כל שלוש הפרשיות, ובסוף מזמורים א׳ עד ד׳
+        P = [x for g in night('ashkenaz') for x in g[1] if x['h'] in ('והיה אם שמוע', 'פרשת ציצית')]; assert len(P) == 2; out[i:i] = P
+        ps = [clean(l.split('\t')[-1].strip()) for l in open(os.path.join(src, 'psalms_1_4.txt'), encoding='utf-8')]; assert len(ps) == 4
+        out += [{'h': 'תהילים ' + x, 'n': 'יש סידורים שמסיימים במזמורים א׳ עד ד׳.' if k == 0 else '', 't': [s]} for k, (x, s) in enumerate(zip(('א׳', 'ב׳', 'ג׳', 'ד׳'), ps))]
     a, rest = out[:i], out[i:]; g = [['העיקר', a]]
     k = next((k for k, x in enumerate(rest) if x['h'] not in ('והיה אם שמוע', 'פרשת ציצית')), 0)
     if k: g.append(['המשך קריאת שמע', rest[:k]])
