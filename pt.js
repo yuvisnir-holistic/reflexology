@@ -4,6 +4,31 @@
 (function(){
   if (window.__pt) return; window.__pt = true;
   var de = document.documentElement, KEY = 'pt-theme';
+  /* לשון פנייה (26.12.2026): זכר, נקבה או רבים. מהלינק מהקליניקה (g=m או g=f), או מהבחירה בהגדרות. נשמר ב־pt-gender, משותף לכל הדפים.
+     בטקסט כותבים {זכר|נקבה|רבים}, למשל {כתוב|כתבי|כתבו}, ו־pt.js מחליף לפי הבחירה. בלי בחירה: רבים */
+  var GEN = (function(){ var m = (location.hash + '&' + location.search).match(/[#&?]g=(m|f|w)\b/), v = m ? (m[1]==='w' ? 'f' : m[1]) : '';
+    try{ if(v) localStorage.setItem('pt-gender', v); else v = localStorage.getItem('pt-gender') || ''; }catch(e){}
+    return v==='m' || v==='f' ? v : 'p'; })();
+  de.setAttribute('data-g', GEN); if(GEN==='f') de.classList.add('gw');
+  var GRE = /\{([^{}|\n]*)\|([^{}|\n]*)\|([^{}|\n]*)\}/g, GHAS = /\{[^{}|\n]*\|[^{}|\n]*\|[^{}|\n]*\}/, GATTR = ['placeholder','aria-label','title'], gUsed = false;
+  function gPick(t){ return t.replace(GRE, function(_, m, f, p){ return GEN==='m' ? m : GEN==='f' ? f : p; }); }
+  function gNode(n){
+    if(n.nodeType === 3){ var o = n.__ptG; if(o == null){ if(!GHAS.test(n.nodeValue)) return; o = n.__ptG = n.nodeValue; } gUsed = true; var v = gPick(o); if(n.nodeValue !== v) n.nodeValue = v; return; }
+    if(n.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(n.tagName)) return;
+    for(var i = 0; i < GATTR.length; i++){ var at = GATTR[i], k = '__ptG_' + at, o2 = n[k]; if(o2 == null){ var cur = n.getAttribute(at); if(!cur || !GHAS.test(cur)) continue; o2 = n[k] = cur; } gUsed = true; var v2 = gPick(o2); if(n.getAttribute(at) !== v2) n.setAttribute(at, v2); }
+    for(var c = n.firstChild; c; c = c.nextSibling) gNode(c); }
+  function gAll(){ if(document.body) gNode(document.body); if(document.title && GHAS.test(document.title)) document.title = gPick(document.title); }
+  window.ptGender = function(){ return GEN; };
+  window.ptGenderSet = function(v){ GEN = v==='m' || v==='f' ? v : 'p'; try{ localStorage.setItem('pt-gender', GEN==='p' ? '' : GEN); }catch(e){} de.setAttribute('data-g', GEN); de.classList.toggle('gw', GEN==='f'); gAll();
+    try{ window.dispatchEvent(new CustomEvent('pt-gender', {detail:GEN})); }catch(e){} };
+  window.ptG = function(m, f, p){ return GEN==='m' ? m : GEN==='f' ? f : p; };
+  /* הבחירה מופיעה בהגדרות רק בדף שכל הטקסט שלו כבר כתוב בשלוש הצורות (window.PT_GENDER_UI = true בראש הדף) */
+  window.ptGenderUsed = function(){ return !!window.PT_GENDER_UI; };
+  (function gWatch(){ if(!document.body){ document.addEventListener('DOMContentLoaded', gWatch); return; } gAll();
+    new MutationObserver(function(ms){ for(var i = 0; i < ms.length; i++){ var m = ms[i];
+      if(m.type === 'characterData'){ var t = m.target, tv = t.nodeValue; if(GHAS.test(tv)){ t.__ptG = tv; gNode(t); } else if(t.__ptG != null && tv !== gPick(t.__ptG)) t.__ptG = null; continue; }
+      if(m.type === 'attributes'){ var el = m.target, at = m.attributeName, val = el.getAttribute(at) || '', k = '__ptG_' + at; if(GHAS.test(val)){ el[k] = val; gNode(el); } else if(el[k] != null && val !== gPick(el[k])) el[k] = null; continue; }
+      for(var j = 0; j < m.addedNodes.length; j++) gNode(m.addedNodes[j]); } }).observe(document.body, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:GATTR}); })();
   /* גודל טקסט בלי זום: fontsize.js רק שומר את הבחירה, והגודל עצמו נקבע כאן במשתנה --pt-fs */
   window.YS_FONT_SIZES = [['1','רגיל',1]];
   /* גודל הטקסט כמו בקליניקה, ונשמר בנפרד (pt-font), כדי שבחירה כאן לא תשנה את הגודל באתרים האחרים */
@@ -103,14 +128,14 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
 
     var fGet = getF;
     function seg(lbl, opts, cur, f){ return '<p>' + lbl + '</p><div class="pt-seg" role="group" aria-label="' + lbl + '">' + opts.map(function(o){ return '<button type="button" data-f="' + f + '" data-k="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }
-    function paint(){ pn.innerHTML = seg('גודל טקסט', FS(), fGet(), 'font') + seg('תצוגה', [['day','יום'],['night','לילה']], getT(), 'theme'); }
+    function paint(){ pn.innerHTML = seg('גודל טקסט', FS(), fGet(), 'font') + seg('תצוגה', [['day','יום'],['night','לילה']], getT(), 'theme') + (window.ptGenderUsed && ptGenderUsed() ? seg('פנייה', [['m','אתה'],['f','את'],['p','אתם']], ptGender(), 'gender') : ''); }
     function close(){ pn.classList.remove('open'); g.setAttribute('aria-expanded', 'false'); }
     function openFrom(fixed){ paint(); pn.classList.toggle('fixed', fixed); if(pn.parentNode !== document.body) document.body.appendChild(pn);
       if(fixed){ pn.style.top = ''; pn.style.left = ''; } else { var r = g.getBoundingClientRect(); pn.style.top = (r.bottom + window.scrollY + 8) + 'px'; pn.style.left = Math.max(10, r.left) + 'px'; } var o = !pn.classList.contains('open'); pn.classList.toggle('open', o); g.setAttribute('aria-expanded', String(o)); }
     g.addEventListener('click', function(e){ e.stopPropagation(); openFrom(false); });
     fab.addEventListener('click', function(e){ e.stopPropagation(); openFrom(true); });
     pn.addEventListener('click', function(e){ e.stopPropagation(); var b = e.target.closest('button[data-f]'); if(!b) return;
-      if(b.dataset.f === 'font'){ setF(b.dataset.k); } else setT(b.dataset.k);
+      if(b.dataset.f === 'font'){ setF(b.dataset.k); } else if(b.dataset.f === 'gender'){ ptGenderSet(b.dataset.k); } else setT(b.dataset.k);
       paint(); });
     document.addEventListener('click', close);
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
@@ -272,8 +297,8 @@ html[data-pt] body header .sub:not(#x){font-family:'Assistant',system-ui,sans-se
   var IOS_HOW = '<ol><li>פותחים את הדף בספארי. אם הוא נפתח בתוך וואטסאפ, לוחצים על החץ או על "פתיחה בספארי".</li><li>לוחצים על כפתור השיתוף, הריבוע עם החץ למעלה (בתחתית המסך או ליד שורת הכתובת).</li><li>גוללים ובוחרים "הוספה למסך הבית".</li><li>לוחצים "הוספה". האייקון יופיע במסך הבית.</li></ol>';
   var isTg = /(^|\/)(tirgul|t)\.html$/.test(location.pathname);
   IOS_HOW += isTg
-    ? '<p class="pt-sv-n">חשוב לדעת באייפון: האייקון שומר את התרגול של השבוע שבו הוספתם אותו. כשמגיע לינק חדש בוואטסאפ, הוא נפתח בספארי ולא באייקון. כדי לראות אותו באייקון: לחיצה ארוכה על הלינק בוואטסאפ, "העתקה", ואז באייקון לוחצים על "פתיחה מהלינק שהעתקתי". אפשר גם פשוט לפתוח את הלינק מהוואטסאפ, כמו תמיד.</p>'
-    : '<p class="pt-sv-n">חשוב לדעת באייפון: האייקון והספארי שומרים כל אחד בנפרד את מה שכתבתם וסימנתם. לכן כדאי להוסיף למסך הבית כבר בהתחלה, ומאז לפתוח תמיד מהאייקון.</p>';
+    ? '<p class="pt-sv-n">חשוב לדעת באייפון: האייקון שומר את התרגול של השבוע שבו {הוספת|הוספת|הוספתם} אותו. כשמגיע לינק חדש בוואטסאפ, הוא נפתח בספארי ולא באייקון. כדי לראות אותו באייקון: לחיצה ארוכה על הלינק בוואטסאפ, "העתקה", ואז באייקון לוחצים על "פתיחה מהלינק שהעתקתי". אפשר גם פשוט לפתוח את הלינק מהוואטסאפ, כמו תמיד.</p>'
+    : '<p class="pt-sv-n">חשוב לדעת באייפון: האייקון והספארי שומרים כל אחד בנפרד את מה {שכתבת וסימנת|שכתבת וסימנת|שכתבתם וסימנתם}. לכן כדאי להוסיף למסך הבית כבר בהתחלה, ומאז לפתוח תמיד מהאייקון.</p>';
   var samsung = /SamsungBrowser/i.test(navigator.userAgent);
   var AND_SAM = '<p class="pt-sv-b">בדפדפן של סמסונג (סמסונג אינטרנט)</p><ol><li>לוחצים על שלושת הקווים בפינה למטה.</li><li>בוחרים "הוסף דף אל" (או "הוספת דף ל").</li><li>בוחרים "מסך הבית" ומאשרים.</li></ol>';
   var AND_CHR = '<p class="pt-sv-b">בכרום</p><ol><li>לוחצים על שלוש הנקודות למעלה.</li><li>בוחרים "הוספה למסך הבית" או "התקנת אפליקציה".</li><li>מאשרים. האייקון יופיע במסך הבית.</li></ol>';
@@ -289,7 +314,7 @@ html[data-pt] body header .sub:not(#x){font-family:'Assistant',system-ui,sans-se
     if(!home && !pdf) return '';
     var hb = home ? '<button type="button" class="' + (o.pdfFirst ? 'gh' : '') + '" data-pt-home>הוספה למסך הבית</button>' : '';
     var pb = pdf ? '<button type="button" class="' + (o.pdfFirst || !home ? '' : 'gh') + '" data-pt-pdf>הדפסה או שמירה כ־PDF</button>' : '';
-    var title = o.title || 'שיהיה קרוב אליכם';
+    var title = o.title || 'שיהיה {קרוב אליך|קרוב אלייך|קרוב אליכם}';
     var text = o.text || (home ? 'כדי לחזור לכאן בקלות, אפשר להוסיף את העמוד למסך הבית.' : '');
     if(pdf) text += (text ? ' ' : '') + 'בשמירה כ־PDF ייפתח חלון הדפסה, ושם אפשר לבחור לשמור כקובץ.';
     return '<details class="pt-save"><summary><h3>' + title + '</h3><svg class="pt-sv-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="pt-sv-in"><p>' + text + '</p><div class="pt-sv-btns">' + (o.pdfFirst ? pb + hb : hb + pb)
