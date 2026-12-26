@@ -243,6 +243,7 @@ html[data-ds=white][data-tint] .ds-nav .ask-open{color:var(--ds-ink)!important}
 .k-card1{padding:.2rem .9rem;border:1px solid var(--ds-border);border-radius:var(--ds-r);background:var(--ds-card)}.k-in>.k-charts{margin-top:0}
 .k-box a.k-tag{color:inherit;text-decoration:none}.k-box a.k-tag.fire{color:var(--fire)}.k-box a.k-tag.water{color:var(--water)}.k-box a.k-tag.air{color:var(--air)}.k-box a.k-tag.earth{color:var(--earth)}
 .k-tags.in{margin:0 0 .7rem}
+.k-chips:has(+.k-op){margin-bottom:1.1rem}.k-who{display:grid;gap:.4rem;margin:0 0 1.1rem}.k-who>div{display:flex;align-items:baseline;gap:.5rem}.k-who dt{flex:none;width:3.6rem;color:var(--ds-ink);font-size:.98rem}.k-who dd{display:flex;flex-wrap:wrap;gap:.35rem;margin:0}.k-who .k-tag small{margin-inline-start:.25rem;font-size:.9em;font-weight:400}.k-tag.sy{background:var(--ds-box);color:var(--ds-ink)}
 .k-long{max-width:44rem}.k-long:has(>.k-in){max-width:none;padding:0}
 .k-q{cursor:text}.k-q input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ds-ink);font:inherit}.k-q input::placeholder{color:var(--ds-muted)}.k-q:focus-within{border-color:var(--ds-ring)}
 [hidden]{display:none!important}
@@ -721,7 +722,7 @@ Object.values(IT).forEach(i => { i.p = i.f; if(PRIV && !/^https?:/.test(i.f)) i.
 const MOST = ['yesodot','midot','tavnit'];
 IC.mine = IC.mark;
 /* איזה חלק בתפריט פעיל בכל כתובת */
-const PART = {system:'map', chak:'elements', organ:'map', sys:'map', zone:'map', el:'elements', sef:'elements', bg:'elements', cond:'cond', tool:'tools', ex:'tools', cat:'tools', topic:'tools', deep:'tools', learn:'tools', psuk:'tools', strong:'tools', tefila:'tools', shem:'tools', yoman:'tools', nsh:'home', sign:'foot', chart:'treat'};
+const PART = {opage:'map', system:'map', chak:'elements', organ:'map', sys:'map', zone:'map', el:'elements', sef:'elements', bg:'elements', cond:'cond', tool:'tools', ex:'tools', cat:'tools', topic:'tools', deep:'tools', learn:'tools', psuk:'tools', strong:'tools', tefila:'tools', shem:'tools', yoman:'tools', nsh:'home', sign:'foot', chart:'treat'};
 const $ = id => document.getElementById(id), de = document.documentElement;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = (k,v) => { try{ localStorage.setItem(k,v); }catch(e){} };
@@ -1040,7 +1041,7 @@ function glnSVG(){ const B = K.body[sex], X = 212 - (sex==='f' ? 1.5 : 0), f = s
 const glRow = g => `<dl class="k-dl"><div><dt>מה היא מפרישה</dt><dd>${esc(g.ho)}</dd></div><div><dt>מה היא עושה</dt><dd>${esc(g.d)}</dd></div><div><dt>סימנים שכדאי לשים לב אליהם</dt><dd>${esc(g.x)}</dd></div></dl>`;
 const glNote = q => P(q[0]) + chips(q[1].map(oChip));
 function glSide(){ if(!ms) return grid(glns().map(g => `<div class="k-card pc" style="--c:${g.c}"><a class="k-main" href="#map:gln-${g.k}">${tx(g.n, g.ho)}</a></div>`)) ;
-  const g = K.gln.g.find(x => x.k===ms), o = organ(g.o); return `<div class="k-pills">${glns().map(x => chip('#map:gln-'+x.k, x.n, x.k===ms)).join('')}</div>${hd(g.n, H('organ',g.o))}<div class="k-boxes one">${box('', glRow(g))}${box('המשמעות', P(s1(o.mean, 260)))}${o.foot.length ? box(IC.foot + 'בכף הרגל', P(s1(o.foot[0], 220)), 'k-foot-box') : ''}</div>`; }
+  const g = K.gln.g.find(x => x.k===ms), o = organ(g.o); return `<div class="k-pills">${glns().map(x => chip('#map:gln-'+x.k, x.n, x.k===ms)).join('')}</div>${hd(g.n, H('opage',g.o))}<div class="k-boxes one">${box('', glRow(g))}${box('המשמעות', P(s1(o.mean, 260)))}${o.foot.length ? box(IC.foot + 'בכף הרגל', P(s1(o.foot[0], 220)), 'k-foot-box') : ''}</div>`; }
 const glFoot = () => `<div class="k-boxes k-gln">${box('איך זה עובד', P(...K.gln.intro))}${box('ומה עם הטחול?', glNote(K.gln.not))}${box('מפרישים גם הורמונים', glNote(K.gln.also), 'w')}</div>`;
 function spineSVG(){ const X = 212 - (sex==='f' ? 1.5 : 0);
   const shape = i => { if(i===24) return `<path d="M${X-17} 317.5Q${X} 313 ${X+17} 317.5Q${X+14} 338 ${X+5} 350H${X-5}Q${X-14} 338 ${X-17} 317.5Z"/>`; if(i===25) return `<path d="M${X-4.5} 352H${X+4.5}Q${X+3} 363 ${X} 368Q${X-3} 363 ${X-4.5} 352Z"/>`;
@@ -1049,7 +1050,7 @@ function spineSVG(){ const X = 212 - (sex==='f' ? 1.5 : 0);
     return `<g class="kz sv${on ? ' on' : ''}" style="--c:${spg(v[0])[2]}" data-h="#map:spi-${v[0]}" data-l="${esc(v[1]+': '+v[2])}" tabindex="0" role="button" aria-label="${esc(v[1]+': '+v[2])}"><rect class="t" x="${X-38}" y="${y}" width="76" height="${h}"/>${shape(i)}<text x="${tx}" y="${y+h/2+2.3}">${spc(v)}</text></g>`; }).join(''); }
 const spTable = m => `<div class="k-sp">${SPG.map((g,gi) => { const a = SPG.slice(0,gi).reduce((s,x) => s+x[3], 0); return `<section style="--c:${g[2]};flex:${g[3]} 1 auto" aria-label="${g[1]}"><h3>${g[1]}</h3><div>${K.spn.slice(a, a+g[3]).map(v => `<a href="#map:${m}-${v[0]}"><b>${spc(v)}</b><span>${esc(v[2])}</span></a>`).join('')}</div></section>`; }).join('')}</div>`;
 function spSel(m){ const i = K.spn.findIndex(v => v[0]===ms), v = K.spn[i], g = spg(ms), st = (j, n) => K.spn[j] ? chip(`#map:${m}-${K.spn[j][0]}`, n + ' ' + spc(K.spn[j])) : '';
-  return `<div class="k-pills">${chip('#map:'+m, 'לטבלה המלאה')}${st(i-1,'מעל:')}${st(i+1,'מתחת:')}</div>${hd(v[1], H('organ','עמוד השדרה'), 'לעמוד השדרה')}<div class="k-boxes one">${box(g[1], P(v[2] + '.'))}${box('איברים', chips(v[3].map(oChip)))}</div>${chips([chip(`#map:${m==='spi' ? 'fspi' : 'spi'}-${ms}`, m==='spi' ? 'בכף הרגל' : 'על הגוף')])}`; }
+  return `<div class="k-pills">${chip('#map:'+m, 'לטבלה המלאה')}${st(i-1,'מעל:')}${st(i+1,'מתחת:')}</div>${hd(v[1], H('opage','עמוד השדרה'), 'לעמוד השדרה')}<div class="k-boxes one">${box(g[1], P(v[2] + '.'))}${box('איברים', chips(v[3].map(oChip)))}</div>${chips([chip(`#map:${m==='spi' ? 'fspi' : 'spi'}-${ms}`, m==='spi' ? 'בכף הרגל' : 'על הגוף')])}`; }
 /* הספירות בכפות הרגליים, לפי יובל. r = רגל ימין בלבד, l = שמאל בלבד, b = שתיהן */
 const FS = {'חכמה':['r',231,66], 'בינה':['l',231,66], 'דעת':['b',279,122], 'חסד':['r',200,192], 'גבורה':['l',200,192], 'תפארת':['b',283,236], 'נצח':['r',171,411], 'הוד':['l',171,411], 'יסוד':['b',254,560], 'מלכות':['b',252,646]};
 const FSO = {'כתר':[], 'חכמה':['היפופיזה','מוח'], 'בינה':['היפופיזה','מוח'], 'דעת':['ואגוס'], 'חסד':['כתף','בית השחי ושכמה','יד'], 'גבורה':['כתף','בית השחי ושכמה','יד'], 'תפארת':['לב','תימוס'], 'נצח':['כליה','רגל','מרפק וברך','אשך','שחלה'], 'הוד':['כליה','רגל','מרפק וברך','אשך','שחלה'], 'יסוד':['שלפוחית','רחם','ערמונית','פי הטבעת'], 'מלכות':['מפרק הירך','רצפת האגן']};
@@ -1152,15 +1153,28 @@ function organHTML(o){
   const sides = o.sides ? P(o.sides.right, o.sides.left) : '';
   const top = box('תפקיד בגוף', P(o.func)) + box('המשמעות', P(o.mean, o.more.join(' ')) + sides);
   const rest = folds([fold('כשיש חוסר איזון', bxs(box('', P(o.path) + (o.pl ? `<h4>תלונות אופייניות</h4>${P(o.pl)}` : '')))), fold('כיוונים לעבודה', bxs(box('', P(o.extra, o.prac)))), o.refl ? fold('שאלה להתבוננות', bxs(box('', `<p class="k-ask">${esc(o.refl)}</p>`))) : '']);
-  return `<h2 class="k-h">${esc(o.n)}</h2><div class="k-tags">${o.el.map(e => `<a class="k-tag ${e}" href="${H('el',e)}">${ELN[e]}</a>`).join('')}${sefTags(o.sef)}<a class="k-tag" style="background:var(--ds-box);color:var(--ds-ink)" href="${H('sys',o.sys)}">${esc(s.n)}</a></div>
+  return hd(o.n, H('opage',o.n)) + orgWho(o) + `
     <div class="k-boxes">${mode==='foot' ? foot + top : top + foot}${vert}${gls.length ? box('במערכת האנדוקרינית', chips(gls.map(g => chip('#map:gln-'+g.k, g.n)))) : ''}${ckb}${rest}${o.cond && o.cond.length ? box('מצבים ותופעות קשורים', chips(o.cond.map(c => chip(H('cond',c), c)))) : ''}<div data-ex="organ" data-n="${esc(o.n)}" hidden></div></div>`;
 }
+/* לאן האיבר שייך: יסוד, ספירה ומערכת, עם שם ליד כל אחד */
+const orgSef = o => SEFN.filter(n => inSef(o, n)).map(n => [n, ((o.sef||'').match(new RegExp('(?:^|, )' + n + '[^,(]*\\(([^)]+)\\)')) || [])[1] || '']);
+function orgWho(o){ const s = K.systems.find(x => x.id===o.sys), S = orgSef(o), row = (l, x) => `<div><dt>${l}</dt><dd>${x}</dd></div>`; return `<dl class="k-who">${row('יסוד', o.el.map(e => `<a class="k-tag ${e}" href="${H('el',e)}">${ELN[e]}</a>`).join(''))}${S.length ? row(S.length>1 ? 'ספירות' : 'ספירה', S.map(([n, x]) => `<a class="k-tag" href="${H('sef',n)}">${n}${x ? ` <small>${esc(x)}</small>` : ''}</a>`).join('')) : ''}${row('מערכת', `<a class="k-tag sy" href="${H('sys',o.sys)}">${esc(s.n.replace(/ \(.*/,''))}</a>`)}</dl>`; }
+/* העמוד המלא של איבר. #opage:כבד */
+function orgPage(o){
+  const s = K.systems.find(x => x.id===o.sys), S = orgSef(o).map(([n, x]) => [K.sefs.find(z => z.name===n), x]).filter(x => x[0]), vx = K.spn.filter(v => v[3].includes(o.n)), cks = CHK.filter(c => c.o.includes(o.n)), gls = K.gln.g.filter(g => g.o===o.n);
+  const same = K.organs.filter(x => x.n!==o.n && S.length && inSef(x, S[0][0].name));
+  return `<h2 class="k-h">${esc(o.n)}</h2>${orgWho(o)}${chips([`<a class="k-chip" data-mm="body" href="${H('organ',o.n)}">על הגוף</a>`].concat(fOrg(o.n) ? [`<a class="k-chip" data-mm="foot" href="${H('organ',o.n)}">בכף הרגל</a>`] : []))}
+    <div class="k-boxes k-op">${box('תפקיד בגוף', P(o.func))}${box('המשמעות', P(o.mean, o.more.join(' ')) + (o.sides ? P(o.sides.right, o.sides.left) : ''))}${S.length ? box(S.length>1 ? 'הספירות' : 'הספירה', S.map(([z, x]) => `<h4><a href="${H('sef',z.name)}">${z.name}</a>${x ? ` (${esc(x)})` : ''}</h4>${P([z.quality + '.', 'הכוח: ' + z.force + '.', 'הפנימיות: ' + z.inner + '.'].join(' '))}`).join('')) : ''}${box(o.el.length>1 ? 'היסודות' : 'היסוד', o.el.map(e => `<h4><a href="${H('el',e)}">${ELN[e]}</a></h4>${P(K.els[e].tagline)}`).join(''))}${box(IC.foot + 'בכף הרגל', (o.fp ? P(o.foot) : P(o.foot.join(' '))) + ((o.footx||[]).length ? `<h4>השלמה לפי המפה והיסודות</h4>${P(o.footx)}` : '') + (o.qa.length ? '<h4>מה לשאול</h4>' + P(o.qa.join(' ')) : '') + chartsRow(o.ch), 'k-foot-box')}${box('כשיש חוסר איזון', P(o.path) + (o.pl ? `<h4>תלונות אופייניות</h4>${P(o.pl)}` : ''))}${box('כיוונים לעבודה', P(o.extra, o.prac) + (o.refl ? `<h4>שאלה להתבוננות</h4><p class="k-ask">${esc(o.refl)}</p>` : ''))}${o.cond && o.cond.length ? box('מצבים ותופעות קשורים', chips(o.cond.map(c => chip(H('cond',c), c)))) : ''}</div>`
+    + folds([vx.length ? fold('בעמוד השדרה', one1(chips(vx.map(v => chip('#map:spi-'+v[0], v[0]==='C1' ? 'C1' : v[1]))))) : '', cks.length || gls.length ? fold('בצ׳אקרות' + (gls.length ? ' ובבלוטות' : ''), one1(chips(cks.map(c => chip(H('chak',c.k), 'צ׳אקרת ' + CHN(c))).concat(gls.map(g => chip('#map:gln-'+g.k, g.n)))))) : '', same.length ? fold('עוד איברים בספירת ' + S[0][0].name, one1(chips(same.map(x => chip(H('opage',x.n), x.n)))), {n:same.length}) : '', fold('עוד איברים ב' + s.n, one1(chips(K.organs.filter(x => x.sys===o.sys && x.n!==o.n).map(x => chip(H('opage',x.n), x.n)))), {n:K.organs.filter(x => x.sys===o.sys).length-1})]) + `<div data-ex="organ" data-n="${esc(o.n)}" hidden></div>`;
+}
+const one1 = x => `<div class="k-in">${x}</div>`;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-mm]'); if(b) mode = b.dataset.mm; }, true);
 const SEFN = ['כתר','חכמה','בינה','דעת','חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'];
-const sefTags = t => [...new Set((t||'').split(/[,\s()]+/).filter(w => SEFN.includes(w)))].map(w => `<a class="k-tag" href="${H('sef',w)}">${w}</a>`).join('');
+const sefTags = t => [...new Set((t||'').replace(/יסוד ה(אוויר|מים|אדמה|אש)/g,'').split(/[,\s()]+/).filter(w => SEFN.includes(w)))].map(w => `<a class="k-tag" href="${H('sef',w)}">${w}</a>`).join('');
 const fOk = (v, s) => v==='fsys' ? fSys().some(x => x.id===s) : v==='fel' || v==='fage' ? ELO.includes(s) : v==='ftoe' || v==='fzon' ? /^[1-5]$/.test(s) : v==='fchk' ? !!FC[s] : v==='fsef' ? SEFN.includes(s) : v==='fspi' || v==='spi' ? !!spn(s) : v==='fpain' ? !!K.pain.org[s] : v==='flr' ? s==='r' || s==='l' : false;
 /* העמוד המלא של מערכת, נבנה מהאיברים, המצבים והתרשימים שלה */
 function sysPage(s){ const O = K.organs.filter(o => o.sys===s.id), nm = o => o.n.replace(/ \(.*\)$/,''), un = f => [...new Set(O.flatMap(f))], cd = K.conds.filter(c => c.g===s.n).map(c => c.n), all = [...new Set(cd.concat(un(o => o.cond || [])))], sf = SEFN.filter(n => O.some(o => inSef(o,n))), vs = K.spn.filter(v => v[3].some(n => O.some(o => o.n===n))), rf = O.filter(o => o.refl), ch = un(o => o.ch || []);
-  const org = o => acc(esc(nm(o)) + `<small>${esc(s1(o.func, 90))}</small>`, null, `<div class="k-body"><h4>תפקיד בגוף</h4>${P(o.func)}<h4>המשמעות</h4>${P(o.mean)}${o.path ? `<h4>כשיש חוסר איזון</h4>${P(o.path)}` : ''}${chips([chip(H('organ',o.n), 'לכרטיס המלא')])}</div>`);
+  const org = o => acc(esc(nm(o)) + `<small>${esc(s1(o.func, 90))}</small>`, null, `<div class="k-body"><h4>תפקיד בגוף</h4>${P(o.func)}<h4>המשמעות</h4>${P(o.mean)}${o.path ? `<h4>כשיש חוסר איזון</h4>${P(o.path)}` : ''}${chips([chip(H('opage',o.n), 'לעמוד המלא')])}</div>`);
   return `<div class="k-pills">${K.systems.map(x => chip(H('system',x.id), x.n.replace(/^ה?מערכת /,'').replace(/ \(.*/,''), x===s)).join('')}</div>`
     + `<div class="k-boxes one"><div class="k-box k-ck" style="--c:${SYC[s.id]}"><h3 class="k-h">${esc(s.n)}</h3>${P(s.d)}${chips((s.id==='endocrine' ? [chip('#map:gln','תרשים הבלוטות')] : []).concat([chip(H('sys',s.id), 'על הגוף')]).concat(fSys().includes(s) ? [chip('#map:fsys-'+s.id, 'בכף הרגל')] : []))}</div></div>`
     + folds([
@@ -1173,6 +1187,7 @@ function sysPage(s){ const O = K.organs.filter(o => o.sys===s.id), nm = o => o.n
       rf.length ? fold('שאלות להתבוננות', `<div class="k-in k-rows">${rf.map(o => acc(esc(nm(o)), null, `<div class="k-body"><p class="k-ask">${esc(o.refl)}</p></div>`)).join('')}</div>`, {n:rf.length, k:'syq'}) : '',
       ch.length ? fold('תרשימי טיפול', `<div class="k-in">${chartsRow(ch)}</div>`, {n:ch.length, k:'syt'}) : '']); }
 function mapView(t, a){
+  if(t==='opage' && organ(a)){ $('main').innerHTML = back() + orgPage(organ(a)); return 'detail'; }
   if(t==='system'){ const s = sysN(a) || K.systems[0]; $('main').innerHTML = back() + sysPage(s); return 'detail'; }
   const PV = mode+mv; if(t==='map'){ let [v,s] = String(a||'body').split('-'); if(v==='fside'){ face = s==='top' ? 'top' : 'side'; v = 'foot'; s = ''; } mode = FV.some(x => x[0]===v) ? 'foot' : 'body'; mv = mode==='foot' || MV.some(x => x[0]===v) ? v : 'body'; ms = s && (fOk(v,s) || (mv==='el' && ELO.includes(s)) || (mv==='chk' && CHK.some(c => c.k===s)) || (mv==='sef' && SEFN.includes(s)) || (mv==='spi' && spn(s)) || (mv==='gln' && K.gln.g.some(x => x.k===s))) ? s : ''; }
   if(t==='zone' || t==='sys'){ mode = 'body'; if(t==='sys') mv = 'body'; ms = ''; }
@@ -1647,7 +1662,7 @@ async function show(){
   $('shell').dataset.a = t==='el' && ELN[a] ? a : t==='sef' ? 'elements' : k; let how = '';
   if(k!=='home') br = null;
   if(k==='home'){ hSel = null; $('main').innerHTML = homeHTML(); await homeFill(); if(me!==run) return; }
-  else { try{ if(k!=='patients' && k!=='more' && k!=='mine') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = (t==='deep' ? VIEW.tools : VIEW[k])(t, a) || ''; fillEx(); if(/^(organ|system|cond|sef|chak|el|deep|tool|ex|bg|cat|topic)$/.test(t) && a){ const e = t==='ex' ? EXR[a] : t==='el' ? {title:'יסוד ה'+ELN[a]} : t==='sef' ? {title:'ספירת '+a} : t==='chak' && FC[a] ? {title:'צ׳אקרת '+CHN({k:a})} : null, hd = $('main').querySelector('.k-h'); const n = e ? e.title : hd && hd.textContent; if(n) seen('#'+raw, n); } hist('#'+raw, histName(raw, name)); }
+  else { try{ if(k!=='patients' && k!=='more' && k!=='mine') await needK(); if(k==='tools') await needX(); }catch(e){ if(me===run) fail(); return; } if(me!==run) return; how = (t==='deep' ? VIEW.tools : VIEW[k])(t, a) || ''; fillEx(); if(/^(organ|opage|system|cond|sef|chak|el|deep|tool|ex|bg|cat|topic)$/.test(t) && a){ const e = t==='ex' ? EXR[a] : t==='el' ? {title:'יסוד ה'+ELN[a]} : t==='sef' ? {title:'ספירת '+a} : t==='chak' && FC[a] ? {title:'צ׳אקרת '+CHN({k:a})} : null, hd = $('main').querySelector('.k-h'); const n = e ? e.title : hd && hd.textContent; if(n) seen('#'+raw, n); } hist('#'+raw, histName(raw, name)); }
   if(k==='elements' && t!=='bg' && t!=='chak' && !(t==='sef' || a==='sef')) $('shell').dataset.a = lastEl; if(t==='sef' || (k==='elements' && a==='sef')){ const s = K.sefs.find(x => x.name===lastSef); $('shell').dataset.a = ELH[s.el] || 'elements'; }
   $('kFloat').dataset.d = k==='home' ? '' : 1; float();
   if(!fwd && !resume && pos[raw] != null){ const d = document.querySelectorAll('#main details'), o = opn[raw]||[]; if(d.length===o.length) d.forEach((x,i) => { x.open = o[i]; }); scrollTo(0, pos[raw]); return; }
