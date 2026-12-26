@@ -136,6 +136,20 @@ def svg(k):
 if __name__ == '__main__':
     out = {k: dict(v=svg(k), note=NOTE.get(k, {}), intro=INTRO.get(k, ''), st=''.join(f'<li><b>{a}.</b> {b}</li>' for a, b in STEPS.get(k, []))) for k in T}
     import keter_sys_charts as S; out.update(S.render(S.build(globals()), BASE, badge)) # תרשימי המערכות
+    # ---- אזורים שמתווספים לסוליה כשבוחרים מערכת, מתוך תרשימי המיקומים: [מערכת, שם, איבר, ציור, רגליים, הסבר] ----
+    X0 = S.build(globals())
+    def pk(k, n, foot='B'):
+        s = next(x for x in X0[k]['st'] if x[0] == n); return s[2][foot] if isinstance(s[2], dict) else s[2]
+    E = lambda x, y, rx, ry, c: f'<ellipse class="z" cx="{x}" cy="{y}" rx="{rx}" ry="{ry}" fill="{c}" fill-opacity=".9" stroke="#4F6B45" stroke-width="1.8"/>'
+    FX = [['immune', 'בלוטות הלימפה של הצוואר והחזה', 'מערכת הלימפה', ''.join(E(x, y+13, 6.5, 13, '#7DB07A') for x, y in ((183, 158), (134, 172), (96, 194), (62, 214))), 'RL', 'בין האצבעות.'],
+        ['immune', 'שקד שלישי', 'שקדים', pk('immune_loc', 'שקד שלישי'), 'RL', 'בצד הפנימי של הבוהן.'], ['immune', 'העצמות הגדולות, מח העצם', 'תאי הדם הלבנים', pk('immune_loc', 'עצמות גדולות'), 'RL', 'כל אזור האדמה, בעקב.'],
+        ['nervous', 'עצבי הפנים', 'מערכת העצבים (כללי)', pk('nerves_loc', 'עצבי הפנים'), 'RL', 'בצד הבוהן שפונה לאצבע 2.'], ['nervous', 'מקלעת הכתף', 'מערכת העצבים (כללי)', pk('nerves_loc', 'מקלעת הכתף'), 'RL', 'מתחת לאצבע 5.'], ['nervous', 'מקלעת המותן', 'מקלעת מותני', pk('nerves_loc', 'מקלעת המותן'), 'RL', 'בצד החיצוני, מעל העקב.'], ['nervous', 'עצב האישיאס', 'מערכת העצבים (כללי)', pk('nerves_loc', 'עצב האישיאס'), 'RL', 'רצועה לרוחב העקב, ומהמרכז שלה כלפי מטה.'], ['nervous', 'מרכז הערנות', 'מערכת העצבים (כללי)', pk('nerves_loc', 'מרכז הערנות'), 'RL', 'בקצה העקב.'],
+        ['endocrine', 'מקלעת המותן', 'מקלעת מותני', pk('nerves_loc', 'מקלעת המותן'), 'RL', 'בצד החיצוני, מעל העקב.'], ['endocrine', 'אזור התגובה לתריס', 'בלוטת התריס והפאראתריס', pk('hormone_loc', 'אזור התגובה לתריס'), 'RL', 'בקשת, מסביב לכרית של הבוהן.'],
+        ['cardio', 'עוטף הלב', 'עוטף הלב (פריקרד)', pk('cardio_loc', 'עוטף הלב'), 'RL', 'בקשת, מסביב ללב.'], ['cardio', 'כלי הדם של חגורת הכתפיים', 'כלי הדם', pk('cardio_loc', 'כלי הדם של חגורת הכתפיים'), 'RL', 'רצועה מתחת לאצבעות.'], ['cardio', 'כלי דם עורקיים', 'כלי הדם', pk('cardio_loc', 'כלי דם עורקיים', 'L'), 'L', 'מהלב לצד החיצוני, למטה ומסביב לעקב. ברגל שמאל.'], ['cardio', 'כלי דם ורידיים', 'כלי הדם', pk('cardio_loc', 'כלי דם ורידיים', 'R'), 'R', 'מהעקב, בצד החיצוני, בחזרה אל הלב. ברגל ימין.'], ['cardio', 'אזור התגובה של הלב', 'הלב', pk('cardio_loc', 'אזור התגובה של הלב', 'L'), 'L', 'בכתף, ברגל שמאל.'],
+        ['respiratory', 'מיתרי הקול', 'קנה הנשימה', pk('respiratory_loc', 'מיתרי הקול'), 'RL', 'בבסיס הבוהן.'], ['respiratory', 'גרון ולוע', 'קנה הנשימה', pk('respiratory_loc', 'גרון ולוע'), 'RL', 'מתחת למיתרי הקול.'],
+        ['movement', 'רקות', 'גולגולת', pk('movement_loc', 'רקות'), 'RL', 'בצד הבוהן שפונה לאצבע 2, למעלה.'], ['movement', 'שרירי הלסת', 'שרירי השלד (כללי)', pk('movement_loc', 'שרירי הלסת'), 'RL', 'מתחת לרקות.'], ['movement', 'מותניים', 'גב תחתון', pk('movement_loc', 'מותניים'), 'RL', 'בצד החיצוני, מעל העקב.'], ['movement', 'רגליים', 'כפות רגליים', pk('movement_muscles', 'רגליים'), 'RL', 'בקצה העקב.'],
+        ['reproductive', 'מערכת המין הכללית', 'מיניות ואינטימיות', pk('sexual_loc', 'מערכת המין הכללית'), 'RL', 'במרכז העקב.']]
+    assert all(x[3] for x in FX); json.dump(FX, open(os.path.join(here, 'keter-foot-extra.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     import keter_side_charts as W; V, M = W.build(globals()) # גב כף הרגל והצדדים
     for k, v in W.render(V, badge).items(): out[k]['tv'] = v
     json.dump([list(m) for m in M], open(os.path.join(here, 'keter-foot-sides.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
