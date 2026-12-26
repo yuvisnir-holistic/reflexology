@@ -97,6 +97,18 @@
   .list a:last-child{border-bottom:0}
   .list small{color:var(--mut);font-weight:400}
   .empty{text-align:center;color:var(--mut)}
+  /* פתיחה מהלינק שהועתק (26.12.2026): באייפון האייקון במסך הבית לא רואה לינק שנפתח בספארי */
+  .tg-paste{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px}
+  .tg-paste .tp-t{margin:0;font-size:1rem;color:var(--ink,inherit);line-height:1.45}
+  .tg-paste .tp-t small{display:block;color:var(--mut);font-size:.9rem;margin-top:2px}
+  .tg-paste .tp-b{font:inherit;font-size:.95rem;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid var(--pt-primary,#3D5E4A);background:transparent;color:var(--pt-primary,#3D5E4A);cursor:pointer;white-space:nowrap}
+  .tg-paste .tp-in{display:none;width:100%;gap:8px}
+  .tg-paste.manual .tp-in{display:flex}
+  .tg-paste .tp-in input{flex:1;min-width:0;font:inherit;font-size:1rem;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;direction:ltr;text-align:left}
+  .tg-paste .tp-msg{width:100%;margin:0;font-size:.92rem;color:var(--mut)}
+  .tg-paste .tp-msg:empty{display:none}
+  .card.empty .tg-paste{border:0;box-shadow:none;padding:16px 0 0;justify-content:center;text-align:center}
+  @media print{.tg-paste{display:none!important}}
   footer{border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:.88rem;margin-top:10px;padding-top:20px}
   footer .nm{font-family:'Frank Ruhl Libre',serif;font-size:1.3rem;color:var(--forest);margin:0}
   footer a{color:var(--forest)}
@@ -201,10 +213,26 @@
   }
 
   var main = document.getElementById('main');
+  /* פתיחה מהלינק שהועתק: לוחצים לחיצה ארוכה על הלינק בוואטסאפ, "העתקה", ואז כאן. בלי שרת: התרגול נקרא מהלינק עצמו */
+  var appMode0 = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  function pasteHTML(cls){ return '<div class="card tg-paste' + (cls||'') + '" id="tgPaste"><p class="tp-t">קיבלת לינק חדש בוואטסאפ?<small>לחיצה ארוכה על הלינק, "העתקה", ואז כאן.</small></p>'
+    + '<button type="button" class="tp-b" id="tpGo">פתיחה מהלינק שהעתקתי</button>'
+    + '<div class="tp-in"><input type="url" id="tpIn" placeholder="להדביק כאן את הלינק" aria-label="הלינק מהוואטסאפ"><button type="button" class="tp-b" id="tpOpen">פתיחה</button></div><p class="tp-msg" id="tpMsg" role="status"></p></div>'; }
+  function openFrom(txt){ var mm = String(txt||'').match(/[#&]([dt])=([^&\s]+)/), msg = document.getElementById('tpMsg');
+    if(!mm){ if(msg) msg.textContent = 'לא מצאתי כאן לינק של תרגול. מעתיקים את הלינק מההודעה בוואטסאפ ומנסים שוב.'; return false; }
+    if(cur && String(mm[2]).slice(0,80) === cur.key){ if(msg) msg.textContent = 'זה התרגול שכבר פתוח כאן.'; return false; }
+    location.hash = mm[1] + '=' + mm[2]; if(!cur) location.reload(); return true; }
+  function wirePaste(){ var box = document.getElementById('tgPaste'); if(!box) return;
+    var manual = function(){ box.classList.add('manual'); var i = document.getElementById('tpIn'); if(i) i.focus(); };
+    document.getElementById('tpGo').onclick = function(){
+      if(navigator.clipboard && navigator.clipboard.readText){ navigator.clipboard.readText().then(function(t){ if(!openFrom(t) && !/[#&][dt]=/.test(String(t||''))) manual(); }, manual); }
+      else manual(); };
+    document.getElementById('tpOpen').onclick = function(){ openFrom(document.getElementById('tpIn').value); };
+    document.getElementById('tpIn').addEventListener('keydown', function(e){ if(e.key==='Enter') openFrom(this.value); }); }
   if(!cur){
     document.getElementById('when').textContent = '';
-    main.innerHTML = '<div class="card empty"><p>עוד לא נשמר כאן תרגול.<br>פותחים את הלינק שקיבלת בוואטסאפ, והתרגול יישמר בטלפון.</p></div>';
-    return;
+    main.innerHTML = '<div class="card empty"><p>עוד לא נשמר כאן תרגול.<br>פותחים את הלינק שקיבלת בוואטסאפ, והתרגול יישמר בטלפון.</p>' + (appMode0 ? pasteHTML() : '') + '</div>';
+    wirePaste(); return;
   }
   var note = String(cur.m || ''), myQs = null, linkProgs = [], linkHist = [], linkStart = {};
   /* תוספת מהקליניקה (24.12.2026): התוכניות לבית שנשלחו, והתרגילים מהשבועות הקודמים */
@@ -342,7 +370,8 @@
   html += (window.ptSave ? ptSave.html({title:'שיהיה קרוב אליכם', text:'התרגול כבר שמור בטלפון הזה. אפשר להוסיף אותו למסך הבית, כמו אפליקציה.', pdf:true}) : '');
 
   html += '<footer class="pt-foot1"><span class="ys-sign-name">יובל שניר</span> · רפלקסולוג ומטפל הוליסטי · <a class="ys-sign-site" href="https://yuvalsnir.co.il/" target="_blank" rel="noopener" dir="ltr">yuvalsnir.co.il</a><span class="ys-sign-social"><a class="ys-sign-ic" href="https://www.instagram.com/yuvalsnir.holistic" target="_blank" rel="noopener" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a class="ys-sign-ic" href="https://www.facebook.com/yuvalsnir.holistic" target="_blank" rel="noopener" aria-label="פייסבוק"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></span></footer>';
-  main.innerHTML = html;
+  main.innerHTML = (appMode0 ? pasteHTML() : '') + html;
+  wirePaste();
 
   main.addEventListener('click', function(ev){
     var b = ev.target.closest('.day'); if(!b) return;
