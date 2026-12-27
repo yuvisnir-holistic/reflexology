@@ -117,7 +117,7 @@ def spine():
         a,b,c,d=P[i:i+4]
         for k in range(80): u=k/80; v=1-u; Q.append(tuple(v**3*a[j]+3*v*v*u*b[j]+3*v*u*u*c[j]+u**3*d[j] for j in (0,1)))
     Q.append(P[-1]); at=lambda y:min(Q,key=lambda q:abs(q[1]-y)); Y=[]
-    for a,b,n in ((120,178,7),(178,385,12),(385,535,5),(535,590,1),(590,620,1)): Y+=[(a+(b-a)*i/n,a+(b-a)*(i+1)/n) for i in range(n)]
+    for a,b,n in ((120,170,7),(170,362,12),(362,478,5),(478,586,1),(586,620,1)): Y+=[(a+(b-a)*i/n,a+(b-a)*(i+1)/n) for i in range(n)]
     return ['M'+'L'.join(f'{q[0]:.1f} {q[1]:.1f}' for q in [at(a+.9)]+[q for q in Q[::6] if a+1<q[1]<b-1]+[at(b-.9)]) for a,b in Y]
 if __name__=='__main__':
     from playwright.sync_api import sync_playwright
