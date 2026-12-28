@@ -407,6 +407,7 @@ html:not([data-pt="night"]){--ys-acc:#6B5634}
 html[data-yhhead="lilac"]:not([data-pt="night"]){--pt-head:#E9E4F0;--ys-acc:#5B4C82}
 html[data-yhhead="sage"]:not([data-pt="night"]){--pt-head:#E4ECE1;--ys-acc:#3D5E4A}
 html[data-yhhead="sky"]:not([data-pt="night"]){--pt-head:#DFE8ED;--ys-acc:#2F6690}
+html[data-yhhead="peach"]:not([data-pt="night"]){--pt-head:#F4E5DC;--ys-acc:#8C5A45}
 html[data-pt="night"]{--ys-acc:#2F6358}
 html body :is(main,nav.tabs,footer) :is(*,*::before,*::after){font-family:'Assistant',system-ui,sans-serif!important}
 html body main{font-size:calc(17px * var(--pt-fs,1))}
@@ -491,7 +492,7 @@ html body .fab-back:not(#x){border-color:var(--pt-border)!important;color:var(--
 (function(){
   var de=document.documentElement;
   /* רקע הכותרת: שלוש אפשרויות, נשמר בנפרד */
-  var K='yh2-head', O=[['sand','חול'],['sage','מרווה'],['sky','תכלת'],['lilac','לילך']];
+  var K='yh2-head', O=[['sand','חול'],['peach','אפרסק'],['sage','מרווה'],['sky','תכלת'],['lilac','לילך']];
   function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sky'; }
   function applyH(v){ if(v==='sand') de.removeAttribute('data-yhhead'); else de.setAttribute('data-yhhead', v); }
   applyH(getH());

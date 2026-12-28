@@ -143,7 +143,7 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
     var fab = document.createElement('button'); fab.type = 'button'; fab.className = 'pt-fab'; fab.setAttribute('aria-label', 'הגדרות תצוגה'); fab.tabIndex = -1; fab.innerHTML = g.innerHTML;
     document.body.appendChild(fab);
     /* רקע הכותרת בעיגולי צבע במקום מילים, כמו בכתר, והשם של הצבע שנבחר ליד הכותרת (28.12.2026) */
-    var SWC = {'חול':['#E9DCC2','#6B5634'],'מרווה':['#CFDDCB','#3D5E4A'],'תכלת':['#C8DAE6','#2F6690'],'לילך':['#D9D0E7','#5B4C82']};
+    var SWC = {'חול':['#E9DCC2','#6B5634'],'אפרסק':['#EFCDBD','#8C5A45'],'מרווה':['#CFDDCB','#3D5E4A'],'תכלת':['#C8DAE6','#2F6690'],'לילך':['#D9D0E7','#5B4C82']};
     function sws(){ [].forEach.call(pn.querySelectorAll('.pt-seg[aria-label="רקע הכותרת"]'), function(g){ if(g.classList.contains('pt-sws')) return; g.classList.add('pt-sws');
       var lb = g.previousElementSibling, nm = document.createElement('span'); nm.className = 'pt-sw-nm';
       if(lb && lb.tagName === 'P'){ lb.classList.add('pt-sw-lbl'); lb.textContent = 'רקע הכותרת'; lb.appendChild(nm); }

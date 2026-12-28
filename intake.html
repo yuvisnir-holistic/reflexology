@@ -1653,6 +1653,7 @@ html[data-pt] body .iq-lbl,html[data-pt] body .iq-details label,html[data-pt] bo
 html:not([data-pt="night"]){--ys-acc:#6B5634}
 html[data-pqhead="sage"]:not([data-pt="night"]){--pt-head:#E4ECE1;--ys-acc:#3D5E4A}
 html[data-pqhead="sky"]:not([data-pt="night"]){--pt-head:#DFE8ED;--ys-acc:#2F6690}
+html[data-pqhead="peach"]:not([data-pt="night"]){--pt-head:#F4E5DC;--ys-acc:#8C5A45}
 html[data-pqhead="lilac"]:not([data-pt="night"]){--pt-head:#E9E4F0;--ys-acc:#5B4C82}
 html[data-pt="night"]{--ys-acc:#2F6358}
 html[data-pqhead]:not([data-pt="night"]){--pt-primary:color-mix(in srgb, var(--ys-acc) 70%, #1F2E29)}
@@ -1742,7 +1743,7 @@ html:not([data-pt="night"]) body #app :is(.iq-opts .iq-opt.on,.iq-stmt1 button.i
 <script id="pq-pt-js">
 (function(){
   var de=document.documentElement;
-  var K='iq-head', O=[['sand','חול'],['sage','מרווה'],['sky','תכלת'],['lilac','לילך']];
+  var K='iq-head', O=[['sand','חול'],['peach','אפרסק'],['sage','מרווה'],['sky','תכלת'],['lilac','לילך']];
   function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sky'; }
   function applyH(v){ if(v==='sand') de.removeAttribute('data-pqhead'); else de.setAttribute('data-pqhead', v); }
   applyH(getH());
