@@ -53,7 +53,7 @@ blockquote{margin:4px 0 18px;padding:2px 16px 2px 0;border-inline-start:3px soli
 .kicker{display:block;color:var(--green);font-size:.95rem;font-weight:500;line-height:1.4}
 /* accordion */
 .acc{margin-top:22px;border-top:1px solid var(--line)}
-.acc + .acc{margin-top:0}
+.acc + .acc{margin-top:0;border-top:0}
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 2px}
 summary::-webkit-details-marker{display:none}
@@ -234,6 +234,9 @@ html body nav.tabs .row{border-radius:8px!important}
 html body nav.tabs .row button{border-radius:6px!important}
 </style>
 <style id="ys-logo-css">.ys-logo{position:absolute;top:10px;right:14px;margin:0!important;z-index:5;display:block;width:max-content;line-height:0;text-decoration:none}.ys-logo img{height:22px;width:auto;display:block}@media(min-width:900px){.ys-logo{right:clamp(24px,8vw,190px)}.ys-logo img{height:52px}}header.compact .ys-logo,.compact .ys-logo{display:none!important}</style>
+<style id="tv-acc-line">/* בלי הקו מעל רשימת הקופסאות המקופלות, שנשאר מהעיצוב הקודם (28.12.2026) */
+.acc{border-top:0!important}
+</style>
 <style id="tv-tabs-size">/* לשוניות באותו גובה כמו בהיסודות והמידות, וגם הפס כשגוללים (25.12.2026) */
 html body nav.tabs#tabbar:not(#x){padding-bottom:10px!important}
 html body nav.tabs#tabbar .row button:not(.tv-tbt):not(#x){min-height:0!important;height:auto!important;line-height:1.25!important;padding-top:11px!important;padding-bottom:11px!important}
@@ -423,6 +426,7 @@ bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.g,tru
 /* (23.12.2026) תבנית ההתבוננות בעיצוב של הדפים למטופלים, כמו היסודות והמידות */
 html:not([data-pt="night"]){--ys-acc:#6B5634}
 html[data-tvhead="lilac"]:not([data-pt="night"]){--pt-head:#E9E4F0;--ys-acc:#5B4C82}
+html[data-tvhead="sky"]:not([data-pt="night"]){--pt-head:#DFE8ED;--ys-acc:#2F6690}
 html[data-tvhead="sage"]:not([data-pt="night"]){--pt-head:#E4ECE1;--ys-acc:#3D5E4A}
 html[data-pt="night"]{--ys-acc:#2F6358}
 html body :is(main,nav.tabs,footer) :is(*,*::before,*::after){font-family:'Assistant',system-ui,sans-serif!important}
@@ -490,8 +494,8 @@ html body .fab-back:not(#x){border-color:var(--pt-border)!important;color:var(--
 (function(){
   var de=document.documentElement;
   /* רקע הכותרת: שלוש אפשרויות, נשמר בנפרד */
-  var K='tv-head', O=[['sand','חול'],['sage','מרווה'],['lilac','לילך']];
-  function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'lilac'; }
+  var K='tv-head', O=[['sand','חול'],['sage','מרווה'],['sky','תכלת'],['lilac','לילך']];
+  function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sky'; }
   function applyH(v){ if(v==='sand') de.removeAttribute('data-tvhead'); else de.setAttribute('data-tvhead', v); }
   applyH(getH());
   function seg(label, opts, cur, cls, on){ var w=document.createDocumentFragment(); var p=document.createElement('p'); p.textContent=label; p.className=cls+'-lbl';

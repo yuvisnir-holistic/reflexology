@@ -330,7 +330,7 @@ html body main .small:not(#x),html body main .hint:not(#x){font-size:calc(15.5px
 (function(){
   var de=document.documentElement;
   var K='gb-head', O=[['sand','חול'],['sage','מרווה'],['sky','תכלת'],['lilac','לילך']];
-  function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sky'; }
+  function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sand'; }
   function applyH(v){ if(v==='sand') de.removeAttribute('data-pqhead'); else de.setAttribute('data-pqhead', v); }
   applyH(getH());
   function add(pn){ if(!pn || pn.querySelector('.pq-h')) return;

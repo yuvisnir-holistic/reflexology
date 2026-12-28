@@ -87,7 +87,7 @@ header.pt-head .in{max-width:720px;margin:0 auto}
 .pt-panel.open{display:block}
 .pt-panel p{margin:0 0 8px;font:400 15px 'Assistant',system-ui,sans-serif;color:var(--pt-ink)}
 .pt-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border:1px solid var(--pt-border);border-radius:999px;background:var(--pt-box);margin:0 0 16px}
-.pt-seg:last-child{margin-bottom:0}
+.pt-seg:last-child{margin-bottom:0}.pt-panel .pt-seg.pt-sws{display:flex!important;gap:10px;padding:2px 0!important;border:0!important;background:none!important;justify-content:flex-start}.pt-panel .pt-seg.pt-sws button{flex:none;width:40px;height:40px;min-height:0!important;padding:0!important;border-radius:50%!important;background:none!important;display:grid;place-items:center;box-shadow:none}.pt-sws button i{display:block;width:30px;height:30px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}.pt-panel .pt-seg.pt-sws button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--swr)!important}.pt-panel .pt-seg.pt-sws button:focus-visible{outline:2px solid var(--swr);outline-offset:2px}.pt-sw-lbl .pt-sw-nm{margin-inline-start:10px;color:var(--pt-muted);font-size:.92em}
 .pt-seg button{min-height:42px;border:0;border-radius:999px;background:none;font:400 15px 'Assistant',system-ui,sans-serif;color:var(--pt-muted);cursor:pointer;padding:0 10px}
 .pt-seg button[aria-pressed="true"]{background:var(--pt-primary);color:var(--pt-primary-ink)}
 #ysFontBtn,#ysFontMenu,html[data-pt] #bkTheme{display:none!important}
@@ -142,6 +142,15 @@ html body *:not(#a):not(#b):not(#c){text-decoration-thickness:1px!important;text
     h.appendChild(g); h.appendChild(pn);
     var fab = document.createElement('button'); fab.type = 'button'; fab.className = 'pt-fab'; fab.setAttribute('aria-label', 'הגדרות תצוגה'); fab.tabIndex = -1; fab.innerHTML = g.innerHTML;
     document.body.appendChild(fab);
+    /* רקע הכותרת בעיגולי צבע במקום מילים, כמו בכתר, והשם של הצבע שנבחר ליד הכותרת (28.12.2026) */
+    var SWC = {'חול':['#E9DCC2','#6B5634'],'מרווה':['#CFDDCB','#3D5E4A'],'תכלת':['#C8DAE6','#2F6690'],'לילך':['#D9D0E7','#5B4C82']};
+    function sws(){ [].forEach.call(pn.querySelectorAll('.pt-seg[aria-label="רקע הכותרת"]'), function(g){ if(g.classList.contains('pt-sws')) return; g.classList.add('pt-sws');
+      var lb = g.previousElementSibling, nm = document.createElement('span'); nm.className = 'pt-sw-nm';
+      if(lb && lb.tagName === 'P'){ lb.classList.add('pt-sw-lbl'); lb.textContent = 'רקע הכותרת'; lb.appendChild(nm); }
+      [].forEach.call(g.querySelectorAll('button'), function(b){ var t = b.textContent.trim(), c = SWC[t]; if(!c) return; b.setAttribute('aria-label', t); b.title = t; b.style.setProperty('--sw', c[0]); b.style.setProperty('--swr', c[1]); b.innerHTML = '<i aria-hidden="true"></i>'; });
+      var upd = function(){ var on = g.querySelector('button[aria-pressed="true"]'); nm.textContent = on ? (on.getAttribute('aria-label') || '') : ''; };
+      g.addEventListener('click', function(){ setTimeout(upd, 0); }, true); upd(); }); }
+    new MutationObserver(sws).observe(pn, {childList: true});
 
     var fGet = getF;
     function seg(lbl, opts, cur, f){ return '<p>' + lbl + '</p><div class="pt-seg" role="group" aria-label="' + lbl + '">' + opts.map(function(o){ return '<button type="button" data-f="' + f + '" data-k="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>'; }

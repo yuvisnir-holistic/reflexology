@@ -1823,11 +1823,12 @@ html body .bk-scene svg{left:50%!important;width:min(100%,780px)!important;trans
 /* לבדיקה (23.12.2026): רקע הכותרת. רק בתצוגת יום */
 html[data-yshead="sage"]:not([data-pt="night"]){--pt-head:#E4ECE1}
 html[data-yshead="lilac"]:not([data-pt="night"]){--pt-head:#E9E4F0}
+html[data-yshead="sky"]:not([data-pt="night"]){--pt-head:#DFE8ED}
 html[data-yshead]:not([data-pt="night"]) body :is(header,#hdr,.pt-bar,.tabbar){background-color:var(--pt-head)!important}
 </style>
 <script id="ys-head-js">
 (function(){
-  var K='ys-head', O=[['sand','חול'],['sage','מרווה'],['lilac','לילך']];
+  var K='ys-head', O=[['sand','חול'],['sage','מרווה'],['sky','תכלת'],['lilac','לילך']];
   function get(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'lilac'; }
   function apply(v){ if(v==='sand') document.documentElement.removeAttribute('data-yshead'); else document.documentElement.setAttribute('data-yshead', v); }
   apply(get());
@@ -2001,6 +2002,7 @@ html body .weeks .week .what{font-size:calc(16.5px * var(--pt-fs,1))!important}
 /* צבע כפתורים לפי רקע הכותרת (ביום). בלילה נשאר כמו שהוא */
 html:not([data-pt="night"]){--ys-acc:#6B5634;--ys-acc-soft:#F3ECDF}
 html[data-yshead="lilac"]:not([data-pt="night"]){--ys-acc:#5B4C82;--ys-acc-soft:#EFEBF5}
+html[data-yshead="sky"]:not([data-pt="night"]){--ys-acc:#2F6690;--ys-acc-soft:#E8EFF4}
 html[data-yshead="sage"]:not([data-pt="night"]){--ys-acc:#3D5E4A;--ys-acc-soft:#ECF2EA}
 html:not([data-pt="night"]) body :is(.btn:not(.ghost),.tabnav button.active,.ysj-cal button.on,.ysj-chip.on):not(#x):not(#y):not(#z){background:var(--ys-acc)!important;border-color:var(--ys-acc)!important;color:#fff!important}
 /* הסבר על היסודות: בצבע של הכותרת */

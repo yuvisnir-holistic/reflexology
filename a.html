@@ -176,7 +176,7 @@ html[data-pt] body main#main:not(#x){padding-bottom:calc(18px + env(safe-area-in
 (function(){
   var de=document.documentElement;
   var K='av-head', O=[['sand','חול'],['sage','מרווה'],['sky','תכלת'],['lilac','לילך']];
-  function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'sage'; }
+  function getH(){ var v; try{ v=localStorage.getItem(K); }catch(e){} return O.some(function(o){return o[0]===v;}) ? v : 'lilac'; }
   function applyH(v){ if(v==='sand') de.removeAttribute('data-pqhead'); else de.setAttribute('data-pqhead', v); }
   applyH(getH());
   function add(pn){ if(!pn || pn.querySelector('.pq-h')) return;
