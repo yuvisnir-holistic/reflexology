@@ -435,12 +435,16 @@ html body .phase:not(#x){color:var(--ys-acc,#3D5E4A)!important}
     <div class="j-card">
       <h2>יומן נשימה</h2>
       <p class="j-private">היומן נשמר רק במכשיר הזה, ואף אחד אחר לא רואה אותו. אפשר לכתוב כל יום או פעם בשבוע, מה הצליח, מה היה קשה ומה הופיע.</p>
+      <p class="nb-hint" style="font-size:15px!important;line-height:1.6!important;opacity:.72;margin:.6rem 0 .7rem!important">הכי טוב לכתוב ביד, במחברת שמיועדת רק לזה. הכתיבה ביד היא כבר עשייה, והיא משאירה חותם עמוק יותר.</p>
+      <button type="button" class="nb-mark" id="jNb" aria-pressed="false">כתבתי היום במחברת</button>
+      <details class="nb-type" id="jType" style="border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:12px 0 0!important"><summary style="border:0!important;background:none!important;padding:4px 0!important;font-size:15px!important;font-weight:400!important;min-height:0!important">אין מחברת בהישג יד? אפשר לכתוב כאן</summary>
       <label for="jText" class="j-private" style="display:block;margin-top:.6rem">מה עלה היום?</label>
       <textarea id="jText"></textarea>
       <div class="j-actions">
         <button class="save-btn" id="jSave">שמירה ביומן</button>
         <span class="save-msg" id="jMsg" aria-live="polite"></span>
       </div>
+      </details>
       <div class="j-prompts" id="jPrompts"></div>
     </div>
     <div class="entries" id="entries"></div>
@@ -785,9 +789,13 @@ function renderJournal(){
   document.getElementById('jPrompts').innerHTML = `<h3>שאלות שיכולות לעזור, שבוע ${myWeek}</h3>` +
     prompts.map(p => `<button class="q" data-q="${esc(p)}">${p}</button>`).join('');
   document.querySelectorAll('#jPrompts .q').forEach(b => b.addEventListener('click', () => {
-    ta.value = (ta.value ? ta.value.trimEnd()+'\n\n' : '') + b.dataset.q + '\n'; ta.focus();
+    document.getElementById('jType').open = true; ta.value = (ta.value ? ta.value.trimEnd()+'\n\n' : '') + b.dataset.q + '\n'; ta.focus();
   }));
   const entries = store.get('journal', []);
+  /* כתיבה במחברת קודם (30.12.2026): מי שכבר כתב כאן רואה את התיבה פתוחה; "כתבתי היום במחברת" נרשם ביומן בלי להקליד */
+  { const jt = document.getElementById('jType'); if(ta.value || entries.some(e => !e.nb)) jt.open = true;
+    const td = new Date().toDateString(), on = entries.some(e => e.nb && new Date(e.date).toDateString()===td), nb = document.getElementById('jNb');
+    nb.classList.toggle('on', on); nb.setAttribute('aria-pressed', String(on)); nb.textContent = on ? '✓ כתבתי היום במחברת' : 'כתבתי היום במחברת'; }
   const box = document.getElementById('entries');
   box.innerHTML = entries.length ? entries.slice().reverse().map(e => `<div class="entry">
       <div class="entry-meta"><span>${fmtDate(e.date)}, שבוע ${e.week}</span><button class="del" data-id="${e.id}">מחיקה</button></div>
@@ -799,6 +807,12 @@ function renderJournal(){
     renderJournal();
   }));
 }
+document.getElementById('jNb').addEventListener('click', () => {
+  const td = new Date().toDateString(); let entries = store.get('journal', []);
+  if(entries.some(e => e.nb && new Date(e.date).toDateString()===td)) entries = entries.filter(e => !(e.nb && new Date(e.date).toDateString()===td));
+  else entries.push({id: String(Date.now()), date: new Date().toISOString(), week: myWeek, text: '✓ כתבתי במחברת', nb: true});
+  store.set('journal', entries); renderJournal();
+});
 document.getElementById('jSave').addEventListener('click', () => {
   const ta = document.getElementById('jText'), msg = document.getElementById('jMsg');
   const text = ta.value.trim();
@@ -1049,6 +1063,19 @@ html body details.tool:not([open]) > summary .wk:not(#x){flex:1 0 calc(100% - 44
 html:not([data-pt="night"]) body details.tool:not(#x):not(#y){border:1px solid color-mix(in srgb, var(--ys-acc) 38%, #fff)!important}
 html:not([data-pt="night"]) body details.tool[open]:not(#x):not(#y){border-color:color-mix(in srgb, var(--ys-acc) 60%, #fff)!important}
 html:not([data-pt="night"]) body details.tool > summary::after{border-color:color-mix(in srgb, var(--ys-acc) 45%, #fff)!important;color:var(--ys-acc)!important}
+
+/* כתיבה במחברת (30.12.2026) */
+html body .nb-hint{margin:.6rem 0 .7rem!important;font-size:15px!important;line-height:1.6;opacity:.72}
+.nb-mark{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--pt-primary,#1E4744);background:transparent;color:var(--pt-primary,#1E4744);font:inherit;font-size:.95em;cursor:pointer}
+.nb-mark.on{background:var(--pt-primary,#1E4744);color:#fff}
+.nb-type{margin-top:12px}
+.nb-type>summary{cursor:pointer;list-style:none;font-size:.94em;color:var(--pt-primary,#1E4744);padding:4px 0}
+.nb-type>summary::-webkit-details-marker{display:none}
+.nb-type>summary::after{content:' +';opacity:.7}
+.nb-type[open]>summary::after{content:' −'}
+html body .j-card p.nb-hint{font-size:15px!important;line-height:1.6!important;opacity:.72;margin:.6rem 0 .7rem!important}
+html body .j-card details.nb-type{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:12px 0 0!important;border-radius:0!important}
+html body .j-card details.nb-type>summary{border:0!important;background:none!important;padding:4px 0!important;font-size:15px!important;font-weight:400!important;color:var(--pt-primary,#1E4744)!important;min-height:0!important}
 </style>
 <script id="nn-boxes-js">
 (function(){

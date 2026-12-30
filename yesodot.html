@@ -1361,6 +1361,12 @@ function renderWeek(id){
       + `<h4 class="pgroup">תרגיל לנפש</h4>` + w.practices.map((p,k)=>p.g==='inner'?pBtn(p,k,'practice2'):'').join('')
     : w.practices.map((p,k)=>pBtn(p,k,'practice')).join('');
 
+  /* כתיבה במחברת קודם (30.12.2026): ההנחיה ממליצה על מחברת, יש "כתבתי במחברת", והתיבה באתר מקופלת. מה שכבר נכתב נשאר גלוי */
+  const nbBlock = (k, dd, ph) => `<div class="nb">
+          <p class="nb-hint">הכי טוב לכתוב ביד, במחברת שמיועדת רק לזה. הכתיבה ביד היא כבר עשייה, והיא משאירה חותם עמוק יותר.</p>
+          <button type="button" class="nb-mark ${dd.nb?'on':''}" data-nb="${k}" aria-pressed="${dd.nb?'true':'false'}">${dd.nb?'✓ כתבתי במחברת':'כתבתי במחברת'}</button>
+          <details class="nb-type" ${dd.a&&String(dd.a).trim()?'open':''}><summary>אין מחברת בהישג יד? אפשר לכתוב כאן</summary><textarea data-ans="${k}" placeholder="${ph}">${esc(dd.a)}</textarea></details>
+        </div>`;
   const strip = w.days.map((d,k)=>{
     const done = st.days[k] && st.days[k].done;
     return `<button class="dchip ${done?'done':''} ${started&&k===i?'today':''} ${k===sel?'sel':''}" data-day="${k}" aria-label="${DAYNAMES[k]}"><span class="c">${k+1}</span></button>`;
@@ -1380,11 +1386,11 @@ function renderWeek(id){
         <div class="look">קחו איתכם את השאלה <b>${d.look}</b></div>
         <h5 class="dpart">בערב</h5>
         <div class="q">${EVE_Q}</div>
-        <textarea data-ans="${k}" placeholder="כמה מילים על היום, כאן או במחברת...">${esc(dd.a)}</textarea>` : `
+        ${nbBlock(k, dd, 'כמה מילים על היום...')}` : `
         <div class="ex">${d.ex||''}</div>
         <div class="q"><b>שאלה לערב</b><br>${d.q}</div>
         <div class="eve">עונים בערב, אחרי שהיום עבר.</div>
-        <textarea data-ans="${k}" placeholder="מה עלה היום...">${esc(dd.a)}</textarea>`}
+        ${nbBlock(k, dd, 'מה עלה היום...')}`}
         ${(isEl||daily) ? '' : `<div class="dprac"><span class="lbl">התרגיל שעשיתי היום</span>${w.practices.map((p,n)=>`<button data-dp="${k}" data-pi="${n}" class="${(dd.p!=null?dd.p:st.practice)===n?'on':''}">${p.t}</button>`).join('')}</div>`}
         <label class="check"><input type="checkbox" data-done="${k}" ${dd.done?'checked':''}> ${(isEl&&!daily)?'עשיתי היום את התרגילים':'עשיתי היום את התרגיל'}</label>
         <div class="bk-daynav no-print">${k>0?`<button class="btn small ghost" data-goday="${k-1}">היום הקודם</button>`:'<span></span>'}${k<6?`<button class="btn small" data-goday="${k+1}">ליום הבא</button>`:`<button class="btn small" data-goday="end">לסיכום השבוע</button>`}</div>
@@ -1440,6 +1446,7 @@ function renderWeek(id){
     window.open((WA_NUMBER?'https://wa.me/'+WA_NUMBER:'https://wa.me/')+'?text='+encodeURIComponent(t),'_blank');
   };
   let tm;
+  v.querySelectorAll('[data-nb]').forEach(b=>b.onclick=()=>{ const k=b.dataset.nb; const dd=st.days[k]=Object.assign(st.days[k]||{}, {}); dd.nb=!dd.nb; save(dd.nb?'יפה, נשמר':'נשמר'); b.classList.toggle('on', dd.nb); b.setAttribute('aria-pressed', String(dd.nb)); b.textContent = dd.nb?'✓ כתבתי במחברת':'כתבתי במחברת'; });
   v.querySelectorAll('[data-ans]').forEach(t=>t.oninput=()=>{ const k=t.dataset.ans; st.days[k]=Object.assign(st.days[k]||{}, {a:t.value}); clearTimeout(tm); tm=setTimeout(()=>save('נשמר'),700); });
   v.querySelectorAll('[data-done]').forEach(c=>c.onchange=()=>{ const k=c.dataset.done; st.days[k]=Object.assign(st.days[k]||{}, {done:c.checked}); save(c.checked?'כל הכבוד':'נשמר'); const chip=v.querySelector(`.dchip[data-day="${k}"]`); if(chip) chip.classList.toggle('done',c.checked); });
   v.querySelector('[data-end]').oninput=e=>{ st.end=e.target.value; clearTimeout(tm); tm=setTimeout(()=>save('נשמר'),700); };
@@ -2064,6 +2071,18 @@ html body .ysj-today .ysj-eyebrow:not(#x){font-size:calc(15px * var(--pt-fs,1))!
   html body .ysj-today .ysj-eyebrow:not(#x){font-size:calc(16px * var(--pt-fs,1))!important}
 }
 html[data-pt="night"] body .ysj-today .ysj-do b:not(#x){color:var(--pt-primary)!important}
+
+/* כתיבה במחברת (30.12.2026) */
+.nb{margin-top:10px}
+html body #v-week .day .nb-hint{margin:0 0 10px!important;font-size:calc(15px * var(--pt-fs,1))!important;line-height:1.6;opacity:.72}
+.nb-mark{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--pt-primary,#1E4744);background:transparent;color:var(--pt-primary,#1E4744);font:inherit;font-size:.95em;cursor:pointer}
+.nb-mark.on{background:var(--pt-primary,#1E4744);color:#fff}
+.nb-type{margin-top:12px}
+.nb-type>summary{cursor:pointer;list-style:none;font-size:.94em;color:var(--pt-primary,#1E4744);padding:4px 0}
+.nb-type>summary::-webkit-details-marker{display:none}
+.nb-type>summary::after{content:' +';opacity:.7}
+.nb-type[open]>summary::after{content:' −'}
+.nb-type textarea{margin-top:8px}
 </style>
 </body>
 </html>
