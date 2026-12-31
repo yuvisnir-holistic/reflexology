@@ -44,6 +44,7 @@ for k,c in d.items():
         if not n or len(n)>40: continue
         if not any(x['g'] for x in vs.values()): continue
         if not vs.get('sole') or not vs['sole']['g']: continue
+        if (vs['sole']['b'] or [0])[0]>320: continue   # תרשים של שתי רגליים, והסימון על הרגל השנייה
         if n in Z and (not Z[n]['m'] or mir): continue
         Z[n]={'m':mir,'ch':k,'v':{v:x for v,x in vs.items() if x['g']}}
 json.dump({'head':HEAD,'zones':Z},open('clinic-zones.json','w'),ensure_ascii=False,separators=(',',':'))
