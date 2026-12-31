@@ -18,6 +18,28 @@ def groups(svg):
 def clean(t):
     t=re.sub(r'<[^>]+>','',t).strip().rstrip('.').strip()
     return t
+def x0(e):
+    m=re.search(r' cx="(-?[\d.]+)"| d="M ?(-?[\d.]+)| x1?="(-?[\d.]+)"',e); return float(next(g for g in m.groups() if g)) if m else 0
+def left(e):
+    # מזיז את הצורה מרגל שמאל שבתרשים אל רגל אחת. בנתיבים יש רק פקודות מוחלטות
+    n=lambda v:f'{float(v)-337:g}'
+    e=re.sub(r' (cx|x1|x2|x)="(-?[\d.]+)"',lambda m:f' {m[1]}="{n(m[2])}"',e)
+    def path(m):
+        i=[0]
+        def q(t): i[0]+=1; return n(t[0]) if i[0]%2 else t[0]
+        return ' d="'+re.sub(r'-?\d*\.?\d+',q,m[1])+'"'
+    return re.sub(r' d="([^"]*)"',path,e)
+def fit(vs,wide):
+    # הציור במערך הוא של רגל אחת. תרשים של שתי רגליים: לוקחים את רגל ימין, ואיבר שקיים רק בשמאל עובר למבט "סוליה שמאל"
+    o=vs['sole']
+    if wide and o['g']:
+        el=[e for g in o['g'] for e in re.findall(r'<[^/][^>]*/>',g)]; R=[e for e in el if x0(e)<=320]; L=[e for e in el if x0(e)>320]
+        if R:
+            o['g']=[''.join(R)]
+            if o['b'] and o['b'][0]>320: o['b'][0]=640-o['b'][0]
+        elif L:
+            b=o['b']; vs['left']={'g':[''.join(map(left,L))],'b':[b[0]-337 if b[0]>320 else 303-b[0],b[1]] if b else None}; del vs['sole']; return
+    if o['b']: o['b'][0]=min(o['b'][0],297.0)
 for k,c in d.items():
     if not isinstance(c,dict) or not c.get('tf'): continue
     lis=re.findall(r'<li>(.*?)</li>',c.get('st',''),re.S)
@@ -38,13 +60,14 @@ for k,c in d.items():
             e=per.setdefault(s,{}).setdefault(v,{'g':[], 'b':None})
             if bd: e['b']=[float(bd.group(1)),float(bd.group(2))]
             else: e['g'].append(inner)
+    wide=float(re.search(r'viewBox="([^"]+)"',c['tf']).group(1).split()[2])>500
     for s,vs in per.items():
+        if vs.get('sole') and not mir: fit(vs,wide)
         if s-1>=len(titles): continue
         n=titles[s-1]
         if not n or len(n)>40: continue
         if not any(x['g'] for x in vs.values()): continue
-        if not vs.get('sole') or not vs['sole']['g']: continue
-        if (vs['sole']['b'] or [0])[0]>320: continue   # תרשים של שתי רגליים, והסימון על הרגל השנייה
+        if not (vs.get('sole') or vs.get('left') or {'g':0})['g']: continue
         if n in Z and (not Z[n]['m'] or mir): continue
         Z[n]={'m':mir,'ch':k,'v':{v:x for v,x in vs.items() if x['g']}}
 json.dump({'head':HEAD,'zones':Z},open('clinic-zones.json','w'),ensure_ascii=False,separators=(',',':'))
