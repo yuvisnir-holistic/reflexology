@@ -106,6 +106,7 @@ def ann(sex):
         for l,(x,y),Y in S:
             if not l: continue
             q=X0+x if not L else X1-x; e=112 if not L else W-112
+            for x2,y2 in {'עיניים':[(155,113)],'אוזניים':[(79,159)]}.get(l,[]): o+=f'<path d="M{e} {Y+14:g}L{X0+x2 if not L else X1-x2:g} {y2+14:g}"/>'
             o+=f'<path d="M{e} {Y+14:g}L{q:g} {y+14:g}"/>'+lab(e-4 if not L else e+4,Y+19,'end' if not L else 'start',l)
     return o
 # חמישה קווי אורך, מהבהונות אל העקב
